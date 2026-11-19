@@ -37,6 +37,60 @@ def _joint(x, z):
     return np.asarray([[0, 3], [1, 2]], dtype=np.uint8)[x, z]
 
 
+class BinaryBp:
+    """Independent CSS component BP on one jointly sampled Pauli error."""
+
+    bp_calls = 2
+
+    def __init__(self, checks, p, policy):
+        from bp_registry.canonical.compiled import CompiledBinaryFlooding
+        from bp_registry.canonical.numerics import BINARY_SPA_F64_V2
+
+        self.x_rows, self.z_rows = _split(checks)
+        rule = "spa" if policy.check_rule == "sum_product" else "min_sum"
+        self.x_graph, self.z_graph = (
+            CompiledBinaryFlooding.from_check_matrix(
+                (checks[rows] != 0).astype(np.uint8), rule=rule,
+                profile=BINARY_SPA_F64_V2, policy=policy)
+            for rows in (self.z_rows, self.x_rows)
+        )
+        if self.x_graph.table.edge_count != self.z_graph.table.edge_count:
+            raise ValueError("Combined sweep accounting requires equal CSS component edge counts")
+        self.edge_count = self.x_graph.table.edge_count
+        self.error_rate = 2 * p / 3
+        self.effective_numerics = {
+            "decoder": "canonical separate CSS BP", "per_component_prior": self.error_rate,
+            "schedule": "flooding", "policy": policy.as_evidence(),
+        }
+
+    def run_batch(self, syndrome, *, max_iterations, workers):
+        x = self.x_graph.run_batch(syndrome[:, self.z_rows], error_rate=self.error_rate,
+                                   max_iterations=max_iterations, workers=workers)
+        z = self.z_graph.run_batch(syndrome[:, self.x_rows], error_rate=self.error_rate,
+                                   max_iterations=max_iterations, workers=workers)
+        return SimpleNamespace(candidates=_joint(x.candidates, z.candidates),
+                               iterations=x.iterations + z.iterations,
+                               converged=x.converged & z.converged)
+
+
+def standalone_bp(checks, p, family, controls):
+    """Build a matched ordinary-graph BP comparison arm."""
+    from bp_registry.quaternary.compiled import CompiledBp4Graph
+    from bp_registry.resolution import BpFloodingPolicy, ResolutionPolicy
+
+    if family not in {"binary", "joint"}:
+        raise ValueError(f"Unknown BP comparison family: {family}")
+    policy = BpFloodingPolicy(
+        **controls, resolution=ResolutionPolicy("float64"),
+        hard_decision="map_pauli" if family == "joint" else "min_llr",
+        zero_syndrome_shortcut=False, version="bp-flooding-policy-v2",
+        check_stabilization="exact_unity", product_epsilon=1e-10)
+    if family == "binary":
+        return BinaryBp(checks, p, policy)
+    prior = np.broadcast_to([1-p, p/3, p/3, p/3], (checks.shape[1], 4))
+    return CompiledBp4Graph.from_working_checks(checks, prior, policy=policy)
+
+
 class Matching:
     cap = 0
     bp_calls = 0

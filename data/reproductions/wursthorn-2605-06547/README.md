@@ -61,3 +61,39 @@ comparison after the array tasks exit.
 .venv/bin/python data/reproductions/wursthorn-2605-06547/report.py \
   /hpc/group/pfisterlab/mg551/storage/asced-2605-06547-261119
 ```
+
+## Standalone BP comparisons
+
+The follow-up adds regular binary BP, tuned binary BP, and tuned joint Q-BP
+at each of the 26 distinct code and physical rate pairs. These decoders use
+the original stabilizer checks. All three arms at a given point share
+depolarizing error draws and independently retain a prefix through
+400 block failures or one million shots. Regular BP uses undamped binary
+sum-product with the depolarizing marginal prior `2p/3` for each CSS component.
+Tuned Q-BP uses the joint four-state prior `(1-p, p/3, p/3, p/3)`.
+
+| Code | Rates | Tuning anchor | Sweep cap |
+| --- | ---: | ---: | ---: |
+| GB46 | 8 | 0.06 | 25 |
+| Toric128 | 10 | 0.075 | 25 |
+| GB126 | 8 | 0.06 | 200 |
+
+The cap applies to the joint decoder or independently to each binary
+component. The selected policies are fixed across the rates within each
+code. The screen uses 8,192 shared anchor shots for 50 policies, including
+sum-product damping and min-sum damping, scaling and offset.
+The six screened leaders and neutral SPA are compared on 16,384 held-out
+shots. The fewest sweeps decides among policies within 2% of the lowest
+held-out failure count, with a minimum tolerance of one failure. The
+confirmation samples are disjoint from both tuning stages.
+
+[Slurm dispatch](bp-comparison-dispatch.tsv) lists the 20-CPU tuning tasks
+and 16-CPU confirmation points. The collector will write `comparison.csv`
+with Type I and II counts, block LER, pointwise intervals, selected controls,
+and mean sweeps and directed edge updates per shot. Current point summaries
+can be read while the arrays run.
+
+```sh
+root=/hpc/group/pfisterlab/mg551/storage/asced-standalone-bp-261119
+PYTHONPATH="$root/frozen" .venv/bin/python "$root/frozen/bp_comparison.py" collect --root "$root"
+```

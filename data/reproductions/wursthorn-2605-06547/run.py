@@ -138,6 +138,13 @@ def prepare(source, point):
     k, delta, oc = point["paths"], point["delta"], point["overcomplete"]
     iterations = iterations_oc if oc else 25
     p0 = p0_oc if oc else point["p"]
+    if family := point.get("bp_family"):
+        from baselines import standalone_bp
+        cap = point["iteration_limit"]
+        if k != 1 or delta or oc or type(cap) is not int or not 1 <= cap <= 200:
+            raise ValueError("Standalone BP comparison requires the original graph and a bounded sweep cap")
+        graph = standalone_bp(original, p0, family, point["controls"])
+        return orig_bits, logical_bits, [(graph, np.eye(m, dtype=np.uint8))], cap, file_hashes
     if method := point.get("comparator"):
         from baselines import BpOsd, Matching
         graph = BpOsd(original, p0) if method == "osd" else Matching(original, p0, method == "cmwpm")

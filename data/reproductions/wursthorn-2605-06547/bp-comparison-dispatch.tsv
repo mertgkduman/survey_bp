@@ -1,0 +1,9 @@
+62172650	regular	0-25	16	-
+62172651	tune	0-5	20	-
+62172652	gb46-binary	26-33	16	--dependency=afterok:62172651_0 --kill-on-invalid-dep=yes
+62172653	toric128-binary	34-43	16	--dependency=afterok:62172651_1 --kill-on-invalid-dep=yes
+62172654	gb126-binary	44-51	16	--dependency=afterok:62172651_2 --kill-on-invalid-dep=yes
+62172655	gb46-joint	52-59	16	--dependency=afterok:62172651_3 --kill-on-invalid-dep=yes
+62172656	toric128-joint	60-69	16	--dependency=afterok:62172651_4 --kill-on-invalid-dep=yes
+62172657	gb126-joint	70-77	16	--dependency=afterok:62172651_5 --kill-on-invalid-dep=yes
+62172658	collect	-	1	--dependency=afterany:62172650:62172651:62172652:62172653:62172654:62172655:62172656:62172657
