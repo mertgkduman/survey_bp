@@ -17,7 +17,7 @@ from bp_registry.css import CssCode
 from bp_registry.compiled_contracts import csr_pointer, integer_vector, immutable_array
 from bp_registry.resolution import BpFloodingPolicy, DEFAULT_BP4_MIN_SUM, round_message
 
-from .algebra import Pauli
+from .algebra import Pauli, _checks
 from .kernel import _priors
 from .numerics import (
     DEFAULT_QBP4_F64, QuaternaryNumericalProfileV3,
@@ -699,12 +699,25 @@ class CompiledBp4Graph:
                   policy: BpFloodingPolicy | None = None) -> "CompiledBp4Graph":
         if not isinstance(code, PauliCode):
             raise TypeError("compiled BP4 prototype needs a validated PauliCode")
-        probabilities = _priors(priors, n=code.n)
-        rows, cols = np.nonzero(code.checks != Pauli.I)
-        labels = np.asarray(code.checks[rows, cols], dtype=np.uint8)
+        return cls.from_working_checks(code.checks, priors, profile=profile, rule=rule, policy=policy)
+
+    @classmethod
+    def from_working_checks(cls, checks: object, priors: object, *,
+                            profile: QuaternaryNumericalProfile = DEFAULT_QBP4_F64,
+                            rule: str | None = None,
+                            policy: BpFloodingPolicy | None = None) -> "CompiledBp4Graph":
+        """Index a decoder graph, including noncommuting virtual aSCED rows.
+
+        The caller must retain the original stabilizer code and certify the
+        working syndrome map. These rows are never treated as stabilizers.
+        """
+        matrix = _checks(checks)
+        probabilities = _priors(priors, n=matrix.shape[1])
+        rows, cols = np.nonzero(matrix != Pauli.I)
+        labels = np.asarray(matrix[rows, cols], dtype=np.uint8)
         variables = np.asarray(cols, dtype=np.int64)
-        row_ptr = np.zeros(code.checks.shape[0] + 1, dtype=np.int64)
-        variable_ptr = np.zeros(code.n + 1, dtype=np.int64)
+        row_ptr = np.zeros(matrix.shape[0] + 1, dtype=np.int64)
+        variable_ptr = np.zeros(matrix.shape[1] + 1, dtype=np.int64)
         for row in rows:
             row_ptr[int(row) + 1] += 1
         for variable in variables:
