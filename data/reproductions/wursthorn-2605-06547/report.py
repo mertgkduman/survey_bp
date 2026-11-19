@@ -44,7 +44,7 @@ def verify_point(root, summary):
 def rows(root, *, completed_only=False, audit=False):
     grid = json.loads((HERE / "grid.json").read_text())
     with (HERE / "paper-points.csv").open(newline="") as handle:
-        paper = {(str(r["figure"]), r["arm"], float(r["p"])): float(r["reported"])
+        paper = {(r["figure"], r["arm"], float(r["p"]), r["metric"]): float(r["reported"])
                  for r in csv.DictReader(handle)}
     author_data = {}
     for index, point in enumerate(grid):
@@ -65,14 +65,14 @@ def rows(root, *, completed_only=False, audit=False):
             verify_point(directory, summary)
         n, failures = summary["shots"], summary["logical_failures"]
         arm = point["arm"].removesuffix(" (strict tie)")
-        reference = paper.get((point["figure"], arm, point["p"]))
+        reference = paper.get((point["figure"], arm, point["p"], "ler"))
         source_path = Path(AUTHOR_CODES[point["code"]]) / AUTHOR_ARMS.get(arm, arm) / "LER.json"
         if source_path not in author_data:
             path = root / "source" / "Results" / source_path
             author_data[source_path] = ({float(p): y for p, y in json.loads(path.read_text()).items()}
                                         if path.is_file() else {})
         cross_code = point["figure"] == "2" and arm == "BP4"
-        fraction = paper.get(("4", arm, point["p"])) if point["code"] == "toric128" else None
+        fraction = paper.get(("4", arm, point["p"], "type_i_fraction")) if point["code"] == "toric128" else None
         low, high = interval(failures, n, stopped_at_target=failures == manifest["target"]) if complete else (None, None)
         yield {**{k: v for k, v in summary.items() if k != "ledger_chunks"},
                "ci95_low": low, "ci95_high": high, "paper_ler_approx": reference,
