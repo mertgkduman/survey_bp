@@ -1,0 +1,17 @@
+stage	code	job_id	cpus_per_task	array	dependency
+screen	gb46	62237235	20	0-6	-
+shortlist	gb46	62237236	1	-	afterok:62237235
+validate	gb46	62237237	20	0-2	afterok:62237236
+select	gb46	62237238	1	-	afterok:62237237
+point	gb46	62237239	20	0-7	afterok:62237238
+screen	toric128	62237240	20	0-6	-
+shortlist	toric128	62237241	1	-	afterok:62237240
+validate	toric128	62237242	20	0-2	afterok:62237241
+select	toric128	62237243	1	-	afterok:62237242
+point	toric128	62237244	20	0-9	afterok:62237243
+screen	gb126	62237245	20	0-6	-
+shortlist	gb126	62237246	1	-	afterok:62237245
+validate	gb126	62237247	20	0-2	afterok:62237246
+select	gb126	62237248	1	-	afterok:62237247
+point	gb126	62237249	20	0-7	afterok:62237248
+collect	all	62237250	1	-	afterany:62237239:62237244:62237249:62171606
