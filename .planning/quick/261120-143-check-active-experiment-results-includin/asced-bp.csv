@@ -1,0 +1,79 @@
+point_id,arm,bp_family,code,delta,iteration_limit,overcomplete,p,paths,seed_point_id,selection_group,status
+0,BP,binary,gb46,0,25,False,0.03,1,1000,,awaiting_results
+1,BP,binary,gb46,0,25,False,0.04,1,1001,,awaiting_results
+2,BP,binary,gb46,0,25,False,0.05,1,1002,,awaiting_results
+3,BP,binary,gb46,0,25,False,0.06,1,1003,,awaiting_results
+4,BP,binary,gb46,0,25,False,0.07,1,1004,,awaiting_results
+5,BP,binary,gb46,0,25,False,0.08,1,1005,,awaiting_results
+6,BP,binary,gb46,0,25,False,0.09,1,1006,,awaiting_results
+7,BP,binary,gb46,0,25,False,0.1,1,1007,,awaiting_results
+8,BP,binary,toric128,0,25,False,0.015,1,1008,,awaiting_results
+9,BP,binary,toric128,0,25,False,0.03,1,1009,,awaiting_results
+10,BP,binary,toric128,0,25,False,0.045,1,1010,,awaiting_results
+11,BP,binary,toric128,0,25,False,0.06,1,1011,,awaiting_results
+12,BP,binary,toric128,0,25,False,0.075,1,1012,,awaiting_results
+13,BP,binary,toric128,0,25,False,0.09,1,1013,,awaiting_results
+14,BP,binary,toric128,0,25,False,0.105,1,1014,,awaiting_results
+15,BP,binary,toric128,0,25,False,0.12,1,1015,,awaiting_results
+16,BP,binary,toric128,0,25,False,0.135,1,1016,,awaiting_results
+17,BP,binary,toric128,0,25,False,0.15,1,1017,,awaiting_results
+18,BP,binary,gb126,0,200,False,0.03,1,1018,,awaiting_results
+19,BP,binary,gb126,0,200,False,0.04,1,1019,,awaiting_results
+20,BP,binary,gb126,0,200,False,0.05,1,1020,,awaiting_results
+21,BP,binary,gb126,0,200,False,0.06,1,1021,,awaiting_results
+22,BP,binary,gb126,0,200,False,0.07,1,1022,,awaiting_results
+23,BP,binary,gb126,0,200,False,0.08,1,1023,,awaiting_results
+24,BP,binary,gb126,0,200,False,0.09,1,1024,,awaiting_results
+25,BP,binary,gb126,0,200,False,0.1,1,1025,,awaiting_results
+26,Tuned BP,binary,gb46,0,25,False,0.03,1,1000,0,awaiting_tuning
+27,Tuned BP,binary,gb46,0,25,False,0.04,1,1001,0,awaiting_tuning
+28,Tuned BP,binary,gb46,0,25,False,0.05,1,1002,0,awaiting_tuning
+29,Tuned BP,binary,gb46,0,25,False,0.06,1,1003,0,awaiting_tuning
+30,Tuned BP,binary,gb46,0,25,False,0.07,1,1004,0,awaiting_tuning
+31,Tuned BP,binary,gb46,0,25,False,0.08,1,1005,0,awaiting_tuning
+32,Tuned BP,binary,gb46,0,25,False,0.09,1,1006,0,awaiting_tuning
+33,Tuned BP,binary,gb46,0,25,False,0.1,1,1007,0,awaiting_tuning
+34,Tuned BP,binary,toric128,0,25,False,0.015,1,1008,1,awaiting_tuning
+35,Tuned BP,binary,toric128,0,25,False,0.03,1,1009,1,awaiting_tuning
+36,Tuned BP,binary,toric128,0,25,False,0.045,1,1010,1,awaiting_tuning
+37,Tuned BP,binary,toric128,0,25,False,0.06,1,1011,1,awaiting_tuning
+38,Tuned BP,binary,toric128,0,25,False,0.075,1,1012,1,awaiting_tuning
+39,Tuned BP,binary,toric128,0,25,False,0.09,1,1013,1,awaiting_tuning
+40,Tuned BP,binary,toric128,0,25,False,0.105,1,1014,1,awaiting_tuning
+41,Tuned BP,binary,toric128,0,25,False,0.12,1,1015,1,awaiting_tuning
+42,Tuned BP,binary,toric128,0,25,False,0.135,1,1016,1,awaiting_tuning
+43,Tuned BP,binary,toric128,0,25,False,0.15,1,1017,1,awaiting_tuning
+44,Tuned BP,binary,gb126,0,200,False,0.03,1,1018,2,awaiting_tuning
+45,Tuned BP,binary,gb126,0,200,False,0.04,1,1019,2,awaiting_tuning
+46,Tuned BP,binary,gb126,0,200,False,0.05,1,1020,2,awaiting_tuning
+47,Tuned BP,binary,gb126,0,200,False,0.06,1,1021,2,awaiting_tuning
+48,Tuned BP,binary,gb126,0,200,False,0.07,1,1022,2,awaiting_tuning
+49,Tuned BP,binary,gb126,0,200,False,0.08,1,1023,2,awaiting_tuning
+50,Tuned BP,binary,gb126,0,200,False,0.09,1,1024,2,awaiting_tuning
+51,Tuned BP,binary,gb126,0,200,False,0.1,1,1025,2,awaiting_tuning
+52,Tuned Q-BP,joint,gb46,0,25,False,0.03,1,1000,3,awaiting_tuning
+53,Tuned Q-BP,joint,gb46,0,25,False,0.04,1,1001,3,awaiting_tuning
+54,Tuned Q-BP,joint,gb46,0,25,False,0.05,1,1002,3,awaiting_tuning
+55,Tuned Q-BP,joint,gb46,0,25,False,0.06,1,1003,3,awaiting_tuning
+56,Tuned Q-BP,joint,gb46,0,25,False,0.07,1,1004,3,awaiting_tuning
+57,Tuned Q-BP,joint,gb46,0,25,False,0.08,1,1005,3,awaiting_tuning
+58,Tuned Q-BP,joint,gb46,0,25,False,0.09,1,1006,3,awaiting_tuning
+59,Tuned Q-BP,joint,gb46,0,25,False,0.1,1,1007,3,awaiting_tuning
+60,Tuned Q-BP,joint,toric128,0,25,False,0.015,1,1008,4,awaiting_tuning
+61,Tuned Q-BP,joint,toric128,0,25,False,0.03,1,1009,4,awaiting_tuning
+62,Tuned Q-BP,joint,toric128,0,25,False,0.045,1,1010,4,awaiting_tuning
+63,Tuned Q-BP,joint,toric128,0,25,False,0.06,1,1011,4,awaiting_tuning
+64,Tuned Q-BP,joint,toric128,0,25,False,0.075,1,1012,4,awaiting_tuning
+65,Tuned Q-BP,joint,toric128,0,25,False,0.09,1,1013,4,awaiting_tuning
+66,Tuned Q-BP,joint,toric128,0,25,False,0.105,1,1014,4,awaiting_tuning
+67,Tuned Q-BP,joint,toric128,0,25,False,0.12,1,1015,4,awaiting_tuning
+68,Tuned Q-BP,joint,toric128,0,25,False,0.135,1,1016,4,awaiting_tuning
+69,Tuned Q-BP,joint,toric128,0,25,False,0.15,1,1017,4,awaiting_tuning
+70,Tuned Q-BP,joint,gb126,0,200,False,0.03,1,1018,5,awaiting_tuning
+71,Tuned Q-BP,joint,gb126,0,200,False,0.04,1,1019,5,awaiting_tuning
+72,Tuned Q-BP,joint,gb126,0,200,False,0.05,1,1020,5,awaiting_tuning
+73,Tuned Q-BP,joint,gb126,0,200,False,0.06,1,1021,5,awaiting_tuning
+74,Tuned Q-BP,joint,gb126,0,200,False,0.07,1,1022,5,awaiting_tuning
+75,Tuned Q-BP,joint,gb126,0,200,False,0.08,1,1023,5,awaiting_tuning
+76,Tuned Q-BP,joint,gb126,0,200,False,0.09,1,1024,5,awaiting_tuning
+77,Tuned Q-BP,joint,gb126,0,200,False,0.1,1,1025,5,awaiting_tuning
