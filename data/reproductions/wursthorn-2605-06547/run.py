@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 from hashlib import sha256
 import json
 import os
@@ -14,6 +15,7 @@ import numpy as np
 from bp_registry.css import gf2_rank
 from bp_registry.quaternary.algebra import to_symplectic
 from bp_registry.quaternary.compiled import CompiledBp4Graph
+from bp_registry.quaternary.numerics import DEFAULT_QBP4_F64
 
 AUTHOR_COMMIT = "816772071486615dfc7d71d1e15df597edc58a26"
 # Author numeric labels are I, X, Z, Y. Convert once at the file boundary.
@@ -138,6 +140,11 @@ def prepare(source, point):
     k, delta, oc = point["paths"], point["delta"], point["overcomplete"]
     iterations = iterations_oc if oc else 25
     p0 = p0_oc if oc else point["p"]
+    profile = DEFAULT_QBP4_F64
+    if "asced_damping" in point:
+        if k <= 1 or not oc or any(point.get(key) for key in ("bp_family", "comparator", "hard_decision")):
+            raise ValueError("aSCED damping requires the canonical overcomplete ensemble")
+        profile = replace(profile, v2c_damping=point["asced_damping"])
     if family := point.get("bp_family"):
         from baselines import standalone_bp
         cap = point["iteration_limit"]
@@ -192,7 +199,7 @@ def prepare(source, point):
                                   hard_decision="strict_pauli", zero_syndrome_shortcut=False,
                                   version="bp-flooding-policy-v2", check_stabilization="exact_unity",
                                   product_epsilon=1e-10)
-    graphs = [(CompiledBp4Graph.from_working_checks(graph, prior, policy=policy), mapping)
+    graphs = [(CompiledBp4Graph.from_working_checks(graph, prior, profile=profile, policy=policy), mapping)
               for graph, mapping in matrices]
     return orig_bits, logical_bits, graphs, iterations, file_hashes
 
@@ -247,6 +254,8 @@ def run(source, output, point_id, point, workers, max_shots, target):
                 "kernel": prepared[2][0][0].effective_numerics,
                 "sampling": "PCG64 SeedSequence([20261119,point_id,start]); retain first target failures or cap",
                 "batch_size": BATCH, "path_validity": "extended_syndrome (implies original)", "ties": "first_minimum"}
+    if "asced_damping" in point and "seed_point_id" in point:
+        manifest["sampling"] = "PCG64 SeedSequence([20261119,seed_point_id,start]); retain first target failures or cap"
     output.mkdir(parents=True, exist_ok=True)
     identity = output / "manifest.json"
     if identity.exists() and json.loads(identity.read_text()) != manifest:

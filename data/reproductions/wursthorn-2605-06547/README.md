@@ -97,3 +97,40 @@ can be read while the arrays run.
 root=/hpc/group/pfisterlab/mg551/storage/asced-standalone-bp-261119
 PYTHONPATH="$root/frozen" .venv/bin/python "$root/frozen/bp_comparison.py" collect --root "$root"
 ```
+
+## Sum-product damping inside aSCED
+
+This follow-up tunes the canonical quaternary flooding sum-product kernel in
+the overcomplete aSCED ensemble. The reproduction's recorded damping is
+`d = 0.1`. The sweep includes `0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8`.
+The coefficient weights the previous variable-to-check message, and
+`1 - d` weights its new proposal. The same graph, assumed prior, sweep cap
+and candidate order are used for each coefficient within a code.
+
+| Code | Ensemble paths | Tuning anchor | Sweeps per path | Confirmation rates |
+| --- | ---: | ---: | ---: | ---: |
+| GB46 | 64 | 0.06 | 12 | 8 |
+| Toric128 | 256 | 0.075 | 12 | 10 |
+| GB126 | 256 | 0.06 | 200 | 8 |
+
+Matched screening uses 8,192 shots per candidate. The control and the top
+two challengers are evaluated on 16,384 fresh matched shots. Selection
+minimizes the block logical failure count, then the total BP sweeps across
+all paths. Exact ties in both use the smaller damping coefficient.
+Each code uses its selected value at every plotted physical rate for its
+chosen ensemble. Confirmation uses the original reproduction's physical
+sample stream, disjoint from tuning, and retains up to 400 failures or
+1,000,000 shots. If the control wins, its existing point ledgers are reused.
+
+The collector writes both estimates, Type I and II counts, pointwise
+intervals, mean BP sweeps and directed edge updates per shot. It verifies
+the common physical shot prefix and reports how many failures the setting
+avoided or added on that prefix. Each simulated trial and confirmation
+point requests 20 CPUs.
+
+```sh
+baseline=/hpc/group/pfisterlab/mg551/storage/asced-2605-06547-261119
+root=/hpc/group/pfisterlab/mg551/storage/asced-spa-damping-261120
+PYTHONPATH="$root/frozen" .venv/bin/python "$root/frozen/asced_damping.py" collect \
+  --root "$root" --baseline "$baseline"
+```

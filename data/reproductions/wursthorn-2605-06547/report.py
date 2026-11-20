@@ -26,6 +26,7 @@ def interval(errors, shots, *, stopped_at_target):
 
 def verify_point(root, summary):
     counts = np.zeros(3, dtype=np.int64)
+    sweeps = 0
     for chunk in summary["ledger_chunks"]:
         path = root / chunk["file"]
         if sha256(path.read_bytes()).hexdigest() != chunk["sha256"]:
@@ -33,12 +34,16 @@ def verify_point(root, summary):
         with np.load(path, allow_pickle=False) as events:
             n = chunk["retained"]
             counts += np.bincount(events["outcome"][:n], minlength=3)
+            sweeps += int(events["path_iterations"][:n].sum())
             weights = np.where(events["path_valid"], events["path_weight"], 255)
             winners = np.where((weights < 255).any(axis=1), weights.argmin(axis=1), -1)
             if len(winners) != chunk["stored"] or np.any(winners != events["winner"]):
                 raise ValueError(f"Path selection disagrees with ledger: {path}")
-    if (int(counts.sum()), *counts[1:]) != (summary["shots"], summary["type_i"], summary["type_ii"]):
+    if (int(counts.sum()), *counts[1:], int(counts[1:].sum())) != (
+            summary["shots"], summary["type_i"], summary["type_ii"], summary["logical_failures"]):
         raise ValueError(f"Incorrect retained count in {root}")
+    if sweeps != summary["iterations"]:
+        raise ValueError(f"Incorrect BP sweep count in {root}")
 
 
 def rows(root, *, completed_only=False, audit=False):
