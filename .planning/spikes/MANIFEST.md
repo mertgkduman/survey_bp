@@ -99,6 +99,10 @@ Infer likely user feedback on results presentation and related controls from ear
 - Do not silently reverse earlier measured-only presentation rules or conflate paper references with local measurements.
 - Forecasts are not approved implementation requirements.
 
+### asced-cuda-replay
+
+Replay the completed CPU aSCED paper grid on CUDA using its frozen observations, graphs and numerical profiles. Compare numerical output, practical GPU parallelism and end-to-end timing while retaining the original CPU evidence.
+
 ## Spikes
 
 | # | Idea | Name | Type | Validates | Verdict | Tags |
@@ -167,6 +171,7 @@ Infer likely user feedback on results presentation and related controls from ear
 | 061 | workbench-feedback-forecast | Recent results and study discovery | standard | History and live behavior support explicitly qualified feedback predictions; no production changes. | PARTIAL | html, workbench, forecast |
 | 062 | workbench-feedback-forecast | Paper comparisons, metrics and work | standard | History and live behavior support explicitly qualified feedback predictions; no production changes. | PARTIAL | html, workbench, forecast |
 | 063 | workbench-feedback-forecast | Controls, defaults and experiment builder | standard | History and live behavior support explicitly qualified feedback predictions; no production changes. | PARTIAL | html, workbench, forecast |
+| 064 | asced-cuda-replay | Hardware aSCED replay | comparison | Complete CPU point ledgers provide matched inputs for CUDA decisions, all-path work, failure outcomes and performance. | PARTIAL | aSCED, CUDA, BP4 |
 
 Ordered closure of D03 → D04 → D01 → D02 → D05: [correction report](CANONICAL-KERNEL-COMPLETENESS-FIXES.md), [combined verification](042-batch-evidence-fix/verification.json), and [execution contracts](../../docs/canonical-kernel-contracts.md). Historical 034–037 verdicts remain as originally observed.
 
