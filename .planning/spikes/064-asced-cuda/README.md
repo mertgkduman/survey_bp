@@ -33,4 +33,22 @@ On the full OBP4-aSCED64 point, GPU execution and transfers took 7.76 seconds an
 
 The Toric128 and strict-tie runs also agreed on every retained field. On Toric128, the CUDA and transfer stage took 1.16 seconds of the 5.61-second warm replay. The time distribution gives a direct reason to consider porting the per-shot syndrome map and candidate validation after the BP kernel.
 
-The 200-sweep GB126 arm retained 320,256 path records. At the path level, 24 iteration counts, 18 validity flags and 1,928 terminal candidate weights differed. The selected corrections and both outcome categories agreed on all 1,251 shots. The device and transfer stage took 8.46 seconds and warm full replay took 9.62 seconds. The matched microbenchmark skipped the fresh four-worker CPU pass for this point. Diagnostic job 62261477 follows sweep messages on two affected sample paths.
+The 200-sweep GB126 arm retained 320,256 path records. At the path level, 24 iteration counts, 18 validity flags and 1,928 terminal candidate weights differed. The selected corrections and both outcome categories agreed on all 1,251 shots. The device and transfer stage took 8.46 seconds and warm full replay took 9.62 seconds. The matched microbenchmark skipped the fresh four-worker CPU pass for this point. A follow-up replay on an allocated H200 traced two affected paths. The first posterior differences were about 1.8e-15 at sweep 1. One path stopped one sweep earlier on CUDA, and the other hit its cap after the CPU path had converged. This establishes accumulation from small numerical differences without attributing the first differing bit to a specific operation.
+
+## Device-side ensemble
+
+Long Toric128 points spent most of their warm replay in per-path host work. A second orchestration keeps the same CUDA BP4 kernel and moves the syndrome maps, original-syndrome validation of each converged path, and first-minimum selection onto the device. The host computes the original observation for each simulated shot, validates the selected correction and evaluates logical outcomes independently. Result transfer is the winner and path evidence once per shot batch.
+
+The hardware check compared 1,024 shots across GB46, Toric128 and GB126, including a 16-virtual-syndrome graph case. The device orchestration matched all CPU fields for the three shorter-sweep samples and reproduced the first GB126 batch's measured CPU/GPU path differences exactly. Those were correctness runs on a GPU already assigned to the study. In the separate hardware timing runs in array 62261831, the first 256 shots of the Toric128 p = 0.15 point took 0.193 seconds with device-side mapping and selection, compared with 0.963 seconds in the warm host-orchestrated sample. All reported fields matched. The qualified device orchestration replaces 36 original groups through job 62262097, covering 136 points. The remaining four groups and the six pilot points retain their original receipts. Both frozen execution variants use the same numerical BP kernel and CPU shot prefix.
+
+## Relative GPU fit
+
+| Decoder | Parallel work | Steps that retain order |
+|---|---|---|
+| aSCED | Each virtual syndrome and initial graph is known before decoding. Both shots and paths are independent throughout flooding. | A final deterministic weight and path-order reduction chooses the winner. |
+| BP-SF | Once the initial oscillation screen selects flip candidates, trial BP paths can run independently. | The screen precedes the trials and the terminal policy still selects a result. |
+| PriorTilt | Circuit graph, base priors and BP sweeps can stay on the device. Parallel reductions can accumulate the statistics per variable. | Each round's offsets depend on earlier posteriors and outgoing messages. |
+| Relay-BP | Independent shots and within-leg BP work can run in parallel on a fixed graph. | The next leg inherits the preceding posterior, and the canonical stopping order matters. |
+| BeamSearch | Siblings of a ready frontier can be batched. | The frontier depends on reliability, fixed variables, candidate ranking and pruning. |
+
+Different circuit fault priors are static device inputs. The controller dependencies determine how much parallel work the accelerator can keep in flight. The MWPM and OSD comparators have their own algorithms and timing requirements.

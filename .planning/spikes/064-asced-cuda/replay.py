@@ -199,6 +199,7 @@ def main():
     parser.add_argument('--threads', type=int, default=64)
     parser.add_argument('--workers', type=int, default=0, help='Matched CPU timing workers. Zero skips fresh CPU timing.')
     parser.add_argument('--chunks', type=int, default=0, help='Use the entire retained point by default.')
+    parser.add_argument('--device-ensemble', action='store_true', help='Map and select paths on the device.')
     options = parser.parse_args()
     root = options.baseline
     folder = root / 'points' / f'{options.point:03d}'
@@ -222,6 +223,12 @@ def main():
     assert cuda.is_available() and not cuda.config.ENABLE_CUDASIM
     start = time.perf_counter()
     gpu = BatchGpu(prepared[2], prepared[3], options.capacity, options.threads)
+    if options.device_ensemble:
+        from device_ensemble import DeviceEnsemble
+        decoder = DeviceEnsemble(gpu, prepared, point, runner, flooding).decode
+    else:
+        def decoder(errors):
+            return gpu_decode(runner, errors, prepared, point, gpu)
     device_upload_seconds = time.perf_counter() - start
     timings = Counter()
     differences = Counter()
@@ -237,7 +244,7 @@ def main():
         tiny = archive['truth'][:8]
         timing_sample = archive['truth']
     cold = time.perf_counter()
-    gpu_decode(runner, tiny, prepared, point, gpu)
+    decoder(tiny)
     warmup_seconds = time.perf_counter() - cold
     cpu_repeats, gpu_repeats = [], []
     if options.workers:
@@ -247,7 +254,7 @@ def main():
             reference = runner.decode(timing_sample, prepared, point, options.workers)
             cpu_repeats.append(time.perf_counter() - start)
             start = time.perf_counter()
-            gpu_result, _ = gpu_decode(runner, timing_sample, prepared, point, gpu)
+            gpu_result, _ = decoder(timing_sample)
             gpu_repeats.append(time.perf_counter() - start)
         matched = {key: bool(np.array_equal(value, gpu_result[key])) for key, value in reference.items()}
         print('timing sample', options.point, matched, 'CPU', cpu_repeats, 'GPU', gpu_repeats, flush=True)
@@ -264,7 +271,7 @@ def main():
         with np.load(path, allow_pickle=False) as archive:
             reference = {key: archive[key][:kept] for key in archive}
         timings['read_hash_load_cpu_ledger'] += time.perf_counter() - start
-        result, elapsed = gpu_decode(runner, reference['truth'], prepared, point, gpu)
+        result, elapsed = decoder(reference['truth'])
         timings.update(elapsed)
         start = time.perf_counter()
         digest = sha256()
@@ -310,6 +317,8 @@ def main():
         assert total == summary['shots'] and cpu_counts[1:].tolist() == [summary['type_i'], summary['type_ii']]
         assert cpu_work == summary['iterations']
     receipt = dict(point_id=options.point, point=point, shots=total, full_point=not options.chunks,
+                   ensemble_executor='cuda' if options.device_ensemble else 'host',
+                   ensemble_executor_sha256=sha256(Path(__file__).with_name('device_ensemble.py').read_bytes()).hexdigest() if options.device_ensemble else None,
                    counts_gpu=counts.tolist(), counts_cpu=cpu_counts.tolist(), work_gpu=gpu_work, work_cpu=cpu_work,
                    differences=dict(differences), first_differences=first_differences, fingerprint= fingerprints,
                    device=cuda.get_current_device().name.decode(), threads=options.threads, capacity=options.capacity,

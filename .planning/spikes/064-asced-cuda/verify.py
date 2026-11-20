@@ -23,6 +23,8 @@ def verify(baseline, receipt_path):
     oracle = json.loads((source / 'summary.json').read_text())
     shots, sweeps, reference_sweeps = 0, 0, 0
     outcomes, reference_outcomes = np.zeros(3, np.int64), np.zeros(3, np.int64)
+    transitions = np.zeros((3, 3), np.int64)
+    changed_corrections = 0
     differences = Counter()
     for i, event in enumerate(receipt['fingerprint']):
         cpu_event = oracle['ledger_chunks'][i]
@@ -60,6 +62,8 @@ def verify(baseline, receipt_path):
         assert np.array_equal(counts[valid], rank[np.flatnonzero(valid), chosen[valid]])
         outcomes += np.bincount(result['outcome'], minlength=3)
         reference_outcomes += np.bincount(reference['outcome'], minlength=3)
+        transitions += np.bincount(3 * reference['outcome'] + result['outcome'], minlength=9).reshape(3, 3)
+        changed_corrections += int(np.count_nonzero(np.any(result['selected'] != reference['selected'], axis=1)))
         sweeps += int(result['path_iterations'].sum())
         reference_sweeps += int(reference['path_iterations'].sum())
         shots += len(result['outcome'])
@@ -75,7 +79,9 @@ def verify(baseline, receipt_path):
     speedup = median(receipt['cpu_seconds']) / median(receipt['gpu_seconds']) if receipt['cpu_seconds'] else None
     return dict(id=identifier, code=oracle['code'], case=oracle['arm'], p=oracle['p'], shots=shots,
                 full_point=receipt['full_point'], device=receipt['device'], cpu_failures=reference_outcomes[1:].tolist(),
-                gpu_failures=outcomes[1:].tolist(), differences=dict(differences), speedup_vs_workers=receipt['cpu_workers'],
+                gpu_failures=outcomes[1:].tolist(), differences=dict(differences), changed_corrections=changed_corrections,
+                cpu_only_failures=int(transitions[1:,0].sum()), gpu_only_failures=int(transitions[0,1:].sum()),
+                speedup_vs_workers=receipt['cpu_workers'],
                 warm_timing_sample_shots=receipt['timing_sample_shots'], median_warm_decode_speedup=speedup,
                 seconds_cuda_with_transfers=cuda, seconds_warm_full_decode=decode,
                 seconds_replay_including_evidence=sum(timing.values()))

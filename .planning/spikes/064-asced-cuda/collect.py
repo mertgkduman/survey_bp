@@ -10,18 +10,22 @@ from pathlib import Path
 from verify import verify
 
 
-def audit_point(root, baseline, kernel, point):
+def audit_point(root, baseline, kernel, alternates, point):
     point_id = point['point_id']
     path = root / 'points' / f'{point_id:03d}.json'
     if not path.is_file():
         return None
     receipt = json.loads(path.read_text())
-    if receipt['kernel_sha256'] != kernel or receipt['point_id'] != point_id or not receipt['full_point']:
+    identity = receipt['kernel_sha256']
+    supported = identity == kernel or (identity in alternates and receipt.get('ensemble_executor') == 'cuda'
+                                       and receipt.get('ensemble_executor_sha256') == alternates[identity])
+    if not supported or receipt['point_id'] != point_id or not receipt['full_point']:
         raise ValueError(f'Wrong CUDA evidence identity for point {point_id}')
     row = verify(baseline, path)
     if row['shots'] != point['shots']:
         raise ValueError(f'Wrong retained sample count for point {point_id}')
     row['figure'] = point['figure']
+    row['ensemble_executor'] = receipt.get('ensemble_executor', 'host')
     for backend in ('cpu', 'gpu'):
         type_i, type_ii = row.pop(f'{backend}_failures')
         failures = type_i + type_ii
@@ -40,7 +44,7 @@ def main():
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     design = json.loads((args.root / 'grid-design.json').read_text())
-    audit = partial(audit_point, args.root, args.baseline, design['kernel_sha256'])
+    audit = partial(audit_point, args.root, args.baseline, design['kernel_sha256'], design.get('alternate_executors', {}))
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(audit, design['selected']))
     pending = [point['point_id'] for point, result in zip(design['selected'], results, strict=True) if result is None]
@@ -48,6 +52,9 @@ def main():
     totals = {'points': len(rows), 'expected_points': len(results), 'pending_point_ids': pending,
               'shots': sum(row['shots'] for row in rows),
               'outcome_differences': sum(row['outcome_differences'] for row in rows),
+              'changed_corrections': sum(row['changed_corrections'] for row in rows),
+              'cpu_only_failures': sum(row['cpu_only_failures'] for row in rows),
+              'gpu_only_failures': sum(row['gpu_only_failures'] for row in rows),
               'points_with_field_differences': [row['id'] for row in rows if any(
                   value for key, value in row.items() if key.endswith('_differences'))]}
     if rows:
