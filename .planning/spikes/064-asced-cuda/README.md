@@ -52,3 +52,17 @@ The hardware check compared 1,024 shots across GB46, Toric128 and GB126, includi
 | BeamSearch | Siblings of a ready frontier can be batched. | The frontier depends on reliability, fixed variables, candidate ranking and pruning. |
 
 Different circuit fault priors are static device inputs. The controller dependencies determine how much parallel work the accelerator can keep in flight. The MWPM and OSD comparators have their own algorithms and timing requirements.
+
+## Completed grid audit
+
+Collector 62261249 completed with all 146 frozen points and all 19,186,596 retained shots reconstructed from their hash-bound event ledgers. The device-side ensemble ran 136 points. The host-orchestrated ensemble ran 10. All replays used H200 hardware.
+
+| Code | Points | Matched shots | Changed outcome categories | Points with a different block LER |
+|---|---:|---:|---:|---:|
+| GB46 | 68 | 8,350,742 | 0 | 0 |
+| Toric128 | 49 | 8,245,218 | 0 | 0 |
+| GB126 | 29 | 2,590,636 | 31 | 11 |
+
+Across GB126, the audit found 33 differing selected corrections. Eleven shots failed only on CPU, 16 failed only on GPU, and four changed failure category while failing on both. At the largest absolute pointwise difference, GB126 OBP4 at p = 0.08, the CPU counted 400 failures and the GPU counted 398 on the same 2,037 shots. The absolute block LER difference is approximately 0.000982. This paired comparison uses the original CPU stopping prefixes.
+
+The [full comparison](../../../../asced-cuda-261120/comparison.csv) includes Type I fractions for Fig. 4, the CPU and GPU failure counts, field difference counts, timing and execution variants. It lives beside `coverage.json`, `grid-design.json`, the event receipts and the Slurm logs in `/hpc/group/pfisterlab/mg551/storage/asced-cuda-261120`.
