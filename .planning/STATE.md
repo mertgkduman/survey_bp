@@ -6,10 +6,10 @@ current_phase_name: Quaternary Reproduction and Comparisons
 current_plan: 17
 status: executing
 stopped_at: Advanced BP kernel tuning running. Confirmation jobs and collector 62150056 depend on training.
-last_updated: "2026-11-20T21:17:51.234Z"
+last_updated: "2026-11-21T04:50:56.770Z"
 last_activity: 2026-11-19
 last_activity_desc: Launched 11 advanced decoder anchor pairs at 20 CPUs per point. XZ PriorTilt, RelayBP-1 and BeamSearch on BB144/.003 and BB70, GB102/.001, plus XYZ PriorTilt and RelayBP-5 on BB144/.003. Original 18060/18080 XZ and 36060/36080 XYZ caps and Beam340 per-path cap and width32 verified. Screen difficult syndromes using neutral BP40, then nine damping settings, scale/offset refinement, held-out selection and unfiltered confirmation. Passed 72 neutral equivalence checks, non-neutral trace audits, range guard, end-to-end pilot and 95 regressions. Screen 62150027/28/30/31, tuning arrays 62150032/36/48/52, collector 62150056. Verified running screens and tuning tasks. Original XYZ/XZ and ordinary follow-up runs preserved.
-state_head: d358c8ed72036f16d3aee867ae44442c056dc60b
+state_head: 4a0c7d1c062f23835733d9cc0c8af237eb4c181e
 progress:
   total_phases: 15
   completed_phases: 9
@@ -488,6 +488,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 | 261120-hj6 | Check all active decoding experiment results and status | 2026-11-20 | 4bb92d8c | — | [261120-hj6-check-all-active-decoding-experiment-res](./quick/261120-hj6-check-all-active-decoding-experiment-res/) |
 | 261120-lrb | Refresh active decoding experiment results and status | 2026-11-20 | 0b675bf6 | — | [261120-lrb-refresh-active-decoding-experiment-resul](./quick/261120-lrb-refresh-active-decoding-experiment-resul/) |
 | 261120-mja | Compare plain tuned and published aSCED results at all rates | 2026-11-20 | d358c8ed | — | [261120-mja-compare-plain-tuned-and-published-asced-](./quick/261120-mja-compare-plain-tuned-and-published-asced-/) |
+| 261120-x1s | Check all experiment results and active jobs this evening | 2026-11-21 | 4a0c7d1c | — | [261120-x1s-check-all-experiment-results-and-active-](./quick/261120-x1s-check-all-experiment-results-and-active-/) |
 
 ### Roadmap Evolution
 
