@@ -1,0 +1,20 @@
+group,method,shots,errors,directed_edge_updates,screen_completed,family,spec
+xyz-bb144,Plain_Bp40,32,29,1001963520,58,original,"{""alpha"": 1.0, ""beta"": 0.0, ""damping"": 0.1, ""delta"": 2, ""family"": ""original"", ""groups"": 0, ""iterations"": 60, ""redundancy"": 0.0, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xyz-bb144,Best_aSCED,32,0,20693179576,58,xor,"{""alpha"": 0.8, ""beta"": 0.5, ""damping"": 0.35, ""delta"": 2, ""family"": ""xor"", ""groups"": 4, ""iterations"": 80, ""redundancy"": 0.5, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xyz-bb144,priortilt,32,0,5265335088,58,archived-neutral-reference,
+xyz-bb144,relay5,32,0,12126042576,58,archived-neutral-reference,
+xz-bb144,Plain_Bp40,128,87,314081280,47,original,"{""alpha"": 1.0, ""beta"": 0.0, ""damping"": 0.1, ""delta"": 2, ""family"": ""original"", ""groups"": 0, ""iterations"": 60, ""redundancy"": 0.0, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xz-bb144,Best_aSCED,128,1,5276609820,47,xor,"{""alpha"": 0.8, ""beta"": 0.5, ""damping"": 0.35, ""delta"": 2, ""family"": ""xor"", ""groups"": 4, ""iterations"": 80, ""redundancy"": 0.5, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xz-bb144,beam,128,0,1316521602,47,archived-neutral-reference,
+xz-bb144,priortilt,128,0,1825290720,47,archived-neutral-reference,
+xz-bb144,relay,128,0,699260256,47,archived-neutral-reference,
+xz-bb70,Plain_Bp40,128,101,160563200,44,original,"{""alpha"": 1.0, ""beta"": 0.0, ""damping"": 0.1, ""delta"": 2, ""family"": ""original"", ""groups"": 0, ""iterations"": 60, ""redundancy"": 0.0, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xz-bb70,Best_aSCED,128,0,1744239632,44,xor,"{""alpha"": 1.0, ""beta"": 0.0, ""damping"": 0.1, ""delta"": 1, ""family"": ""xor"", ""groups"": 4, ""iterations"": 60, ""redundancy"": 0.5, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xz-bb70,beam,128,0,325735232,44,archived-neutral-reference,
+xz-bb70,priortilt,128,0,516122880,44,archived-neutral-reference,
+xz-bb70,relay,128,0,314760320,44,archived-neutral-reference,
+xz-gb102,Plain_Bp40,128,66,333189120,44,original,"{""alpha"": 1.0, ""beta"": 0.0, ""damping"": 0.1, ""delta"": 2, ""family"": ""original"", ""groups"": 0, ""iterations"": 60, ""redundancy"": 0.0, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xz-gb102,Best_aSCED,128,0,1382297804,44,original,"{""alpha"": 1.0, ""beta"": 0.0, ""damping"": 0.1, ""delta"": 1, ""family"": ""original"", ""groups"": 4, ""iterations"": 60, ""redundancy"": 0.0, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xz-gb102,beam,128,0,489921328,44,archived-neutral-reference,
+xz-gb102,priortilt,128,1,1275099144,44,archived-neutral-reference,
+xz-gb102,relay,128,0,935142120,44,archived-neutral-reference,

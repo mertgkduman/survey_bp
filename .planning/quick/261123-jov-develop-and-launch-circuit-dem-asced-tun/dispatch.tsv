@@ -1,0 +1,12 @@
+stage	backend	job_id	tasks	cpus_per_task	gpus_per_task	dependency
+coarse	cpu	62521362	132	20	0	-
+qualify	cuda	62521363	4	4	1	-
+coarse	cuda	62521364	104	4	1	afterok:62521363
+pick-refine	cpu	62521383	1	1	0	afterok:62521362:62521364
+refine	cuda	62521384	52	4	1	afterok:62521383
+pick-holdout	cpu	62521385	1	1	0	afterok:62521384
+holdout	cuda	62521386	16	4	1	afterok:62521385
+pick-final	cpu	62521387	1	1	0	afterok:62521386
+confirm	cuda	62521388	28	4	1	afterok:62521387
+audit	cpu	62521389	28	4	0	aftercorr:62521388
+collect	cpu	62521390	1	1	0	afterany:62521388:62521389
