@@ -1,0 +1,62 @@
+{
+  "xyz-bb144": {
+    "configuration": {
+      "alpha": 1.0,
+      "beta": 0.0,
+      "damping": 0.55,
+      "delta": 2,
+      "family": "xor",
+      "groups": 4,
+      "iterations": 80,
+      "redundancy": 0.5,
+      "selection": "prior",
+      "split_order": "residual"
+    },
+    "selection_sha256": "83702a952bae140b25d68937b59c1b107ef0ea159387dd3403b4f94b3e4b5ead"
+  },
+  "xz-bb144": {
+    "configuration": {
+      "alpha": 0.8,
+      "beta": 0.5,
+      "damping": 0.35,
+      "delta": 2,
+      "family": "xor",
+      "groups": 8,
+      "iterations": 80,
+      "redundancy": 0.5,
+      "selection": "prior",
+      "split_order": "residual"
+    },
+    "selection_sha256": "3874413e046e492191c5a9f9d40a631e5fa6b1ca151bf5af2ca87041cf7a427f"
+  },
+  "xz-bb70": {
+    "configuration": {
+      "alpha": 0.8,
+      "beta": 0.5,
+      "damping": 0.35,
+      "delta": 2,
+      "family": "xor",
+      "groups": 8,
+      "iterations": 80,
+      "redundancy": 0.5,
+      "selection": "prior",
+      "split_order": "residual"
+    },
+    "selection_sha256": "9afd69c10cef9991f631de4d646491ccd7fd2eccb8c5c699fc8352699761686a"
+  },
+  "xz-gb102": {
+    "configuration": {
+      "alpha": 1.0,
+      "beta": 0.0,
+      "damping": 0.55,
+      "delta": 2,
+      "family": "original",
+      "groups": 4,
+      "iterations": 80,
+      "redundancy": 0.0,
+      "selection": "prior",
+      "split_order": "residual"
+    },
+    "selection_sha256": "1187068311a9d42e6900369c2a7bc5f2584f7e387bf63fa996e761f6dba1cbe2"
+  }
+}

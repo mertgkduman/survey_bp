@@ -26,7 +26,7 @@ The first archived hard-syndrome slice contains BP40 nonconvergences.
 The results below compare the best available aSCED screen with the plain
 probe and the archived neutral reference decoders on the same shots.
 Each best setting was selected on this slice. Held-out and unfiltered
-results are pending.
+results use separate slices and fresh Stim samples respectively.
 
 | Circuit | X/Z shots combined | BP40 errors | Best aSCED errors | PriorTilt | Relay-BP | Beam Search |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -57,3 +57,28 @@ work against the released and local reference results.
 The frozen run directory is `/work/mg551/asced-circuit-261123`.
 [Slurm dispatch](dispatch.tsv) · [Queue snapshot](scheduler.psv) ·
 [Method and metric details](../../../data/reproductions/circuit-asced/README.md)
+
+## Held-out settings and confirmation launch
+
+All 236 coarse trials, 52 refinement trials, and 16 held-out trials
+completed. The held-out candidates were chosen using the prior two
+slices. The table gives observable error counts on the final archived
+slice, conditional on failure to converge in BP40.
+
+| Circuit | Shots | BP40 | Selected aSCED | PriorTilt | Relay-BP | Beam Search |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BB144 XZ | 512 | 370 | 9 | 1 | 4 | 1 |
+| BB70 XZ | 512 | 373 | 5 | 1 | 2 | 1 |
+| GB102 XZ | 512 | 270 | 1 | 1 | 2 | 1 |
+| BB144 XYZ | 128 | 117 | 3 | 0 | 0 | — |
+
+Three groups selected 50% additional XOR checks. GB102 selected affine
+paths on the original checks. BB144 and BB70 XZ selected 32 paths with
+damping 0.35, scaling 0.8 and offset 0.5. GB102 XZ and BB144 XYZ selected
+16 paths and damping 0.55 with unit scaling and zero offset. All four
+selections use 80 sweeps per path. The selected aSCED recipes used more
+BP edge updates than the reference decoders on these hard shots.
+
+The 28 H200 confirmation tasks now use these frozen selections on fresh
+Stim samples. [Held-out comparison](heldout-comparison.csv) ·
+[Selected recipes](selected-configurations.json)
