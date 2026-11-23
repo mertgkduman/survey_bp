@@ -6,10 +6,10 @@ current_phase_name: Quaternary Reproduction and Comparisons
 current_plan: 17
 status: executing
 stopped_at: Advanced BP kernel tuning running. Confirmation jobs and collector 62150056 depend on training.
-last_updated: "2026-11-23T18:32:29.183Z"
+last_updated: "2026-11-23T22:37:47.410Z"
 last_activity: 2026-11-19
 last_activity_desc: Launched 11 advanced decoder anchor pairs at 20 CPUs per point. XZ PriorTilt, RelayBP-1 and BeamSearch on BB144/.003 and BB70, GB102/.001, plus XYZ PriorTilt and RelayBP-5 on BB144/.003. Original 18060/18080 XZ and 36060/36080 XYZ caps and Beam340 per-path cap and width32 verified. Screen difficult syndromes using neutral BP40, then nine damping settings, scale/offset refinement, held-out selection and unfiltered confirmation. Passed 72 neutral equivalence checks, non-neutral trace audits, range guard, end-to-end pilot and 95 regressions. Screen 62150027/28/30/31, tuning arrays 62150032/36/48/52, collector 62150056. Verified running screens and tuning tasks. Original XYZ/XZ and ordinary follow-up runs preserved.
-state_head: bf11038036a3ac9fb9a4ad501b1637f535a5e421
+state_head: 9ffd1ac8d2e46e9c3f8b0e9926926f79fd88d10c
 progress:
   total_phases: 15
   completed_phases: 9
@@ -491,6 +491,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 | 261120-x1s | Check all experiment results and active jobs this evening | 2026-11-21 | 4a0c7d1c | — | [261120-x1s-check-all-experiment-results-and-active-](./quick/261120-x1s-check-all-experiment-results-and-active-/) |
 | 261122-p1v | Check all decoding experiment results and current jobs | 2026-11-22 | 40bd56ce | — | [261122-p1v-check-all-decoding-experiment-results-an](./quick/261122-p1v-check-all-decoding-experiment-results-an/) |
 | 261123-i5e | Check decoding experiment results and Slurm status | 2026-11-23 | bf110380 | — | [261123-i5e-check-decoding-experiment-results-and-sl](./quick/261123-i5e-check-decoding-experiment-results-and-sl/) |
+| 261123-jov | Develop and launch circuit DEM aSCED tuning | 2026-11-23 | 9ffd1ac8 | — | [261123-jov-develop-and-launch-circuit-dem-asced-tun](./quick/261123-jov-develop-and-launch-circuit-dem-asced-tun/) |
 
 ### Roadmap Evolution
 
