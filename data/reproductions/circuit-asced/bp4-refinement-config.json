@@ -1,0 +1,265 @@
+{
+  "cases": [
+    {
+      "code": "BB144",
+      "p": 0.005,
+      "basis": "x"
+    },
+    {
+      "code": "BB144",
+      "p": 0.005,
+      "basis": "z"
+    }
+  ],
+  "arms": {
+    "pilot-xor32": {
+      "kernel": "bp4",
+      "initial_iterations": 30,
+      "iterations": 40,
+      "groups": 8,
+      "delta": 2,
+      "redundancy": "xor",
+      "extra_checks": 24,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "plain60": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 0,
+      "delta": 3,
+      "redundancy": "none",
+      "extra_checks": 0,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "plain100": {
+      "kernel": "bp4",
+      "initial_iterations": 100,
+      "iterations": 60,
+      "groups": 0,
+      "delta": 3,
+      "redundancy": "none",
+      "extra_checks": 0,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "ungrouped48": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85,
+      "regroup": false
+    },
+    "xor48-check48": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 48,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "xor48-check128": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "xor48-check256": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 256,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "xor96-check48": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 4,
+      "redundancy": "xor",
+      "extra_checks": 48,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "xor96-check128": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 4,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "xor96-check256": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 4,
+      "redundancy": "xor",
+      "extra_checks": 256,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "mixed48-check128": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "mixed",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "duplicate48-check128": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "duplicate",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "mixed96-check128": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 4,
+      "redundancy": "mixed",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "duplicate96-check128": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 4,
+      "redundancy": "duplicate",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "xor48-alpha70": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.7
+    },
+    "xor48-alpha100": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 1.0
+    },
+    "xor48-alpha110": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 1.1
+    },
+    "xor48-damp10": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.1,
+      "alpha": 0.85
+    },
+    "xor48-damp40": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.4,
+      "alpha": 0.85
+    },
+    "xor48-damp60": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.6,
+      "alpha": 0.85
+    },
+    "xor48-long": {
+      "kernel": "bp4",
+      "initial_iterations": 100,
+      "iterations": 100,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    },
+    "xor48-short": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 50,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "alpha": 0.85
+    }
+  },
+  "tune_shots": 16,
+  "tune_shards": 4,
+  "holdout_shots": 32,
+  "holdout_shards": 8,
+  "sample_seed": 2026112311,
+  "policy_seed": 2026112312
+}

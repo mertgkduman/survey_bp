@@ -1,0 +1,23 @@
+{
+ "cases": [
+  {"code":"BB144","p":0.005,"basis":"x"}, {"code":"BB144","p":0.005,"basis":"z"},
+  {"code":"BB70","p":0.002,"basis":"x"}, {"code":"BB70","p":0.002,"basis":"z"},
+  {"code":"GB102","p":0.002,"basis":"x"}, {"code":"GB102","p":0.002,"basis":"z"}
+ ],
+ "arms": {
+  "plain": {"kernel":"bp4","groups":0,"redundancy":"none","extra_checks":0},
+  "affine4": {"kernel":"bp4","groups":1,"delta":2,"redundancy":"none","extra_checks":0},
+  "affine16": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"none","extra_checks":0},
+  "xor4": {"kernel":"bp4","groups":1,"delta":2,"redundancy":"xor","extra_checks":24},
+  "xor16": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"xor","extra_checks":24},
+  "xor32": {"kernel":"bp4","groups":8,"delta":2,"redundancy":"xor","extra_checks":24},
+  "duplicate16": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"duplicate","extra_checks":24},
+  "mixed16": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"mixed","extra_checks":24},
+  "xor16-d0": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"xor","extra_checks":24,"damping":0.0},
+  "xor16-d45": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"xor","extra_checks":24,"damping":0.45},
+  "xor16-prior": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"xor","extra_checks":24,"selection":"prior"},
+  "xor16-mass": {"kernel":"bp4","groups":4,"delta":2,"redundancy":"xor","extra_checks":24,"selection":"logical_mass"}
+ },
+ "tune_shots":32,"tune_shards":2,"holdout_shots":64,"holdout_shards":8,
+ "sample_seed":2026112301,"policy_seed":2026112302
+}

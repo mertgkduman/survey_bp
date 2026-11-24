@@ -795,7 +795,9 @@ Plans:
 5. The ledger distinguishes detector fit and observable correctness and explicitly marks static exact/degenerate recovery fields not applicable when undefined; channel dependencies cannot be silently dropped.
 
 **Research focus:** Extraction circuits, detector/fault factorization, exclusive/correlated mechanisms, rounds/windows, observables, and source reference settings.
-**Plans:** TBD
+**Plans:** Initial circuit aSCED integration slice recorded. Broader circuit qualification remains open.
+
+- [x] 12-01-PLAN.md — Exact four-state Stim DEM regrouping and circuit aSCED
 
 ### Phase 13: Circuit Reproduction and Comparisons
 
@@ -811,7 +813,11 @@ Plans:
 4. Circuit-first paper claims deferred during CSS adaptation work, including the original BeamSearch target and pinned reference, are addressed in their original setting; remaining limitations are linked to experiment records and manuscript evidence.
 
 **Research focus:** Circuit paper/figure selection, exact source settings, correlation sensitivity, native/canonical timing comparability, and rare-event precision.
-**Plans:** TBD
+**Plans:** Initial circuit aSCED paired comparisons recorded. Publication qualification remains open.
+
+- [x] 13-01-PLAN.md — Paired CPU pilot, BB144 refinement, and CUDA qualification
+- [x] 13-02-PLAN.md — Independent sparse-parity affine GPU comparisons
+- [x] 13-03-PLAN.md — Detector-gated aSCED and PriorTilt hybrid
 
 ### Phase 14: Completed Mapping Study and Journal Evidence
 

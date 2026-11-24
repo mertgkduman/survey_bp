@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "code": "BB144",
+      "p": 0.005,
+      "basis": "x"
+    },
+    {
+      "code": "BB144",
+      "p": 0.005,
+      "basis": "z"
+    }
+  ],
+  "arms": {
+    "alpha100-weight1": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 1.0,
+      "splitter_weight": 1
+    },
+    "alpha100-weight2": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 1.0,
+      "splitter_weight": 2
+    },
+    "alpha100-weight3": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 1.0,
+      "splitter_weight": 3
+    },
+    "alpha100-weight4": {
+      "kernel": "bp4",
+      "initial_iterations": 60,
+      "iterations": 60,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 1.0,
+      "splitter_weight": 4
+    },
+    "long-weight1": {
+      "kernel": "bp4",
+      "initial_iterations": 100,
+      "iterations": 100,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 0.85,
+      "splitter_weight": 1
+    },
+    "long-weight2": {
+      "kernel": "bp4",
+      "initial_iterations": 100,
+      "iterations": 100,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 0.85,
+      "splitter_weight": 2
+    },
+    "long-weight3": {
+      "kernel": "bp4",
+      "initial_iterations": 100,
+      "iterations": 100,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 0.85,
+      "splitter_weight": 3
+    },
+    "long-weight4": {
+      "kernel": "bp4",
+      "initial_iterations": 100,
+      "iterations": 100,
+      "groups": 6,
+      "delta": 3,
+      "redundancy": "xor",
+      "extra_checks": 128,
+      "damping": 0.2,
+      "split_classes": false,
+      "alpha": 0.85,
+      "splitter_weight": 4
+    }
+  },
+  "tune_shots": 16,
+  "tune_shards": 4,
+  "holdout_shots": 32,
+  "holdout_shards": 8,
+  "sample_seed": 2026112321,
+  "policy_seed": 2026112322
+}

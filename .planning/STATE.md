@@ -209,6 +209,10 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 ## Accumulated Context
 
+### Circuit aSCED evidence
+
+- Phase 12 completed a circuit aSCED integration slice with exact four-state Stim DEM regrouping, affine conditioning, sparse parity splitters, and redundant/XOR/duplicate checks. Phase 13 recorded independently audited paired CPU and GPU holdouts. Standalone aSCED's BB144 deficit was dominated by detector nonconvergence. The detector-gated hybrid used 17% and 7% fewer directed updates on 1,024 fresh BB144 shots per X/Z basis, with 37/31 observable errors against 35/31 for PriorTilt. Broader circuit reproduction and publication gates remain open. [Results and evidence](../data/reproductions/circuit-asced/BP4-RESULTS.md)
+
 ### Decisions
 
 - Shared-policy audit 050–053 required no core mathematical redesign. F01 and F02 are closed in quick task 261109-hhq. Freeze the qualified interface with observation-v2 for new shared Sinter execution and explicit historical v1 replay. Repeated identical observations share randomness under the same policy/model; independent replicas require distinct seeds. Keep source-defined counterparts, explicit backend exclusions, old receipts and scientific result qualifications.
