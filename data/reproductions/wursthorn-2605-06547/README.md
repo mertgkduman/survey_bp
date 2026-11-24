@@ -134,3 +134,9 @@ root=/hpc/group/pfisterlab/mg551/storage/asced-spa-damping-261120
 PYTHONPATH="$root/frozen" .venv/bin/python "$root/frozen/asced_damping.py" collect \
   --root "$root" --baseline "$baseline"
 ```
+
+## Soft virtual affine bits
+
+The code-capacity follow-up infers each virtual bit during BP and fixes the
+affine checks progressively. It compares hard-zero targets, staged-zero
+targets, and released-graph enumeration with paired holdouts. [Virtual-bit results](VIRTUAL-BITS.md)

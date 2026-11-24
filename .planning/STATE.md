@@ -496,6 +496,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 | 261122-p1v | Check all decoding experiment results and current jobs | 2026-11-22 | 40bd56ce | — | [261122-p1v-check-all-decoding-experiment-results-an](./quick/261122-p1v-check-all-decoding-experiment-results-an/) |
 | 261123-i5e | Check decoding experiment results and Slurm status | 2026-11-23 | bf110380 | — | [261123-i5e-check-decoding-experiment-results-and-sl](./quick/261123-i5e-check-decoding-experiment-results-and-sl/) |
 | 261123-jov | Develop and launch circuit DEM aSCED tuning | 2026-11-23 | 9ffd1ac8 | — | [261123-jov-develop-and-launch-circuit-dem-asced-tun](./quick/261123-jov-develop-and-launch-circuit-dem-asced-tun/) |
+| 261124-ona | Test soft virtual-bit aSCED at code capacity | 2026-11-24 | 2419dbcc | verified | [261124-ona-test-soft-virtual-bit-asced-at-code-capa](./quick/261124-ona-test-soft-virtual-bit-asced-at-code-capa/) |
 
 ### Roadmap Evolution
 
