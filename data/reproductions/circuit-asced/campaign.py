@@ -125,8 +125,72 @@ def freeze(root, repo):
             "groups": groups, "cohorts": cohorts, "points": list(points.values()), "references": references,
             "configurations": [asdict(s) for s in specs], "screen": screen,
             "seed": 202611231427, "batch": BLOCK, "target_errors": TRIAL_TARGET, "max_shots": TRIAL_CAP}
-    atomic(root / "plan.json", plan)
-    print(json.dumps({k: len(v) for k, v in screen.items()} | {"basis_points": 2 * len(points), "groups": len(groups)}))
+    return plan
+
+
+def recovery_specs(original):
+    specs = [AscedSpec(groups=0), original]
+    for f, r in (("original", 0.), ("duplicate", .5), ("xor", .5), ("mixed", .5)):
+        base = AscedSpec(f, r, 8, 1, 120, .35, .8, .5, quotient_splits=True, retry=True)
+        for cap, groups, delta in ((120, 4, 1), (120, 8, 1), (160, 4, 2),
+                                   (200, 8, 2), (240, 16, 2), (320, 16, 3)):
+            specs.append(replace(base, iterations=cap, groups=groups, delta=delta))
+        specs.extend([replace(base, damping=d, alpha=a, beta=b)
+                      for d, a, b in ((.55, 1., 0.), (.2, .9, .15), (.65, .9, .25))])
+        specs.append(replace(base, quotient_splits=False))
+        specs.append(replace(base, retry=False))
+    return unique(specs)
+
+
+def extract_recovery_shots(parent, index):
+    directory = parent / "points" / f"{index:03d}"
+    summary = directory / "summary.json"
+    assert read(summary)["complete"] and read(directory / "audit.json")["summary_sha"] == digest(summary)
+    retained = []
+    for marker in sorted(directory.glob("[0-9]*.json")):
+        path = marker.with_suffix(".npz")
+        if read(marker)["sha256"] != digest(path):
+            raise ValueError("source trial chunk changed")
+        with np.load(path, allow_pickle=False) as z:
+            hard = np.any(z["path_stats"][:, :, 1] > 0, axis=1)
+            ids = int(marker.stem) + np.flatnonzero(hard)
+            retained.append((z["detectors"][hard], z["observables"][hard], ids))
+    return tuple(np.concatenate(x) for x in zip(*retained, strict=True))
+
+
+def recovery(root, repo, parent):
+    plan = freeze(root, repo)
+    original_plan = read(parent / "plan.json")
+    plan["recovery"] = {"parent_plan_sha256": digest(parent / "plan.json")}
+    groups, cohorts, points = {}, {}, []
+    screen = dict(cpu=[], cuda=[])
+    original_specs = [read(parent / "selection" / f"xz-{code.lower()}.json")["winner"]["configuration"]
+                      for code in ("BB144", "BB70")]
+    if original_specs[0] != original_specs[1]:
+        raise ValueError("expected the two identical first-wave configurations")
+    specs = recovery_specs(AscedSpec(**original_specs[0]))
+    for code, rate in (("BB144", .003), ("BB70", .002)):
+        group = f"xz-{code.lower()}"
+        index, point = next((i, p) for i, p in enumerate(original_plan["points"])
+                            if (p["mode"], p["code"], p["p"]) == ("xz", code, rate))
+        tape = {basis: extract_recovery_shots(parent, 2 * index + i) for i, basis in enumerate(BASES)}
+        count = min(640, *(len(v[0]) for v in tape.values()))
+        if count < 12:
+            raise ValueError("insufficient recovery examples")
+        split = count // 4
+        cohorts[group] = {"lengths": [split, split, count - 2 * split]}
+        for b, (det, obs, ids) in tape.items():
+            values = np.random.default_rng(plan["seed"] + index * 2 + BASES.index(b)).permutation(len(ids))[:count]
+            path = root / "cohort" / group / f"{b}-cohort.npz"
+            cohorts[group][b] = save(path, dict(detectors=det[values], observables=obs[values], indices=ids[values]))
+        groups[group] = point
+        points.append(point)
+        for i, spec in enumerate(specs):
+            k = "cpu" if spec.paths <= 18 and spec.iterations <= 160 else "cuda"
+            screen[k].append([group, i])
+    plan.update(groups=groups, cohorts=cohorts, points=points, screen=screen, seed=202611231846,
+                configurations=[asdict(s) for s in specs])
+    return plan
 
 
 def circuit_model(root, point, basis):
@@ -216,7 +280,7 @@ def refine_spec(s):
     variants = [s, replace(s, damping=min(.8, s.damping + .15)),
                 replace(s, damping=max(0., s.damping - .15)),
                 replace(s, alpha=max(.65, s.alpha - .1), beta=s.beta + .15),
-                replace(s, iterations=min(200, s.iterations + 60))]
+                replace(s, iterations=min(640, s.iterations + 60))]
     if s.delta:
         variants.append(replace(s, groups=min(32, s.groups * 2)))
     else:
@@ -268,9 +332,10 @@ def verify_ledger(data, model, masks, spec):
             chosen = np.unpackbits(data["candidate"][selected], axis=1, bitorder="little",
                                    count=model.table.variable_count)
             branches = winner[selected]
-            pins = data["splitters"][selected, branches >> spec.delta]
-            bits = ((branches[:, None] >> np.arange(spec.delta)) & 1)
-            if np.any(chosen[np.arange(len(selected))[:, None], pins] != bits):
+            affine = branches < spec.affine_paths
+            pins = data["splitters"][selected[affine], branches[affine] >> spec.delta]
+            bits = ((branches[affine, None] >> np.arange(spec.delta)) & 1)
+            if np.any(chosen[affine][np.arange(len(pins))[:, None], pins] != bits):
                 raise ValueError("winner violates its affine assignment")
             selected_cost = ((chosen * model.prior_llrs).sum(axis=1) if spec.selection == "prior" else chosen.sum(axis=1))
             if not np.array_equal(selected_cost, costs[selected, branches]):
@@ -367,7 +432,8 @@ def qualified(root, plan, sha, index):
         _, model, masks = circuit_model(root, plan["groups"][group], b)
         det, obs, _ = cohort(root, plan, group, b, 0)
         for spec in (AscedSpec(groups=0), AscedSpec(groups=2, delta=1, iterations=20),
-                     AscedSpec("mixed", .25, 2, 1, 20, .3, .9, .2)):
+                     AscedSpec("mixed", .25, 2, 1, 20, .3, .9, .2,
+                               quotient_splits=bool(plan.get("recovery")), retry=bool(plan.get("recovery")))):
             outputs = [evaluate(CircuitAsced(model, spec, backend), det[:4], obs[:4], masks) for backend in ("cpu", "cuda")]
             left, right = outputs
             if any(not np.array_equal(left[0][k], right[0][k]) for k in left[0]):
@@ -429,12 +495,16 @@ def main():
                                     "pick-refine", "pick-holdout", "pick-final", "confirm", "audit", "collect"))
     p.add_argument("root", type=Path)
     p.add_argument("--repo", type=Path)
+    p.add_argument("--parent", type=Path)
     p.add_argument("--index", type=int, default=0)
     p.add_argument("--backend", choices=("cpu", "cuda"), default="cpu")
     args = p.parse_args()
     root = args.root
     if args.mode == "freeze":
-        freeze(root, args.repo)
+        plan = recovery(root, args.repo, args.parent) if args.parent else freeze(root, args.repo)
+        atomic(root / "plan.json", plan)
+        print(json.dumps({k: len(v) for k, v in plan["screen"].items()} |
+                         {"basis_points": 2 * len(plan["points"]), "groups": len(plan["groups"])}))
         return
     path = root / "plan.json"
     plan, sha = read(path), digest(path)

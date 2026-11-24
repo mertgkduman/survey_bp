@@ -54,8 +54,17 @@ audit reruns the original-DEM outcome and work checks over the retained
 chunks. The Slurm arrays have no local concurrency throttle, so the
 scheduler queues requests beyond the simultaneous account allocation.
 
+The convergence follow-up adds unpinned retries on the original and
+working graphs. A rank-aware splitter rule permits any fault coordinate
+whose unit vector is independent modulo the original detector rows and
+the other coordinates in its group. The follow-up verifies its source
+chunks, takes disjoint tuning slices from audited first-wave BP40 failures
+at BB144 XZ p = 0.003 and BB70 XZ p = 0.002, and expands leg lengths
+and widths. Confirmation uses a separate Stim seed.
+
 ```sh
 bash data/reproductions/circuit-asced/launch.sh /work/mg551/asced-circuit-261123
 root=/work/mg551/asced-circuit-261123
 PYTHONPATH="$root/frozen" .venv/bin/python "$root/frozen/campaign.py" collect "$root"
+bash data/reproductions/circuit-asced/launch.sh /work/mg551/asced-circuit-recovery-261123 "$root"
 ```

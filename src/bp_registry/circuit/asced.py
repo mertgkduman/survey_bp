@@ -24,6 +24,8 @@ class AscedSpec:
     beta: float = 0.0
     selection: str = "prior"
     split_order: str = "residual"
+    quotient_splits: bool = False
+    retry: bool = False
 
     def __post_init__(self):
         if self.family not in ("original", "duplicate", "xor", "mixed"):
@@ -35,11 +37,17 @@ class AscedSpec:
             raise ValueError("invalid affine list dimensions")
         if self.selection not in ("prior", "weight") or self.split_order not in ("residual", "posterior"):
             raise ValueError("invalid selection or splitter rule")
+        if self.retry and not self.groups:
+            raise ValueError("retry paths require an ensemble")
         MinSumSpec(self.iterations, self.damping, self.alpha, self.beta)
 
     @property
-    def paths(self):
+    def affine_paths(self):
         return self.groups * (1 << self.delta)
+
+    @property
+    def paths(self):
+        return self.affine_paths + int(self.retry) * (1 if self.family == "original" else 2)
 
 
 def original_matrix(model):
@@ -47,8 +55,7 @@ def original_matrix(model):
     return csr_matrix((np.ones(len(model.variables), np.uint8), model.variables, model.row_ptr), shape=shape)
 
 
-def free_coordinates(model):
-    """Free columns of an echelon form of the original detector constraints."""
+def _echelon(model):
     pivots = {}
     for start, stop in zip(model.row_ptr[:-1], model.row_ptr[1:], strict=True):
         row = 0
@@ -60,10 +67,55 @@ def free_coordinates(model):
                 pivots[key] = row
                 break
             row ^= pivots[key]
+    return pivots
+
+
+def free_coordinates(model):
+    """Free columns of an echelon form of the original detector constraints."""
+    pivots = _echelon(model)
     free = np.ones(model.table.variable_count, dtype=bool)
     free[list(pivots)] = False
     free &= np.bincount(model.variables, minlength=len(free)) > 0
     return free
+
+
+def quotient_signatures(model):
+    """Reduce pivot unit vectors into free coordinates for exact rank checks."""
+    rows = _echelon(model)
+    mask = sum(1 << p for p in rows)
+    signatures = {}
+    for pivot in sorted(rows, reverse=True):
+        value = rows[pivot] ^ (1 << pivot)
+        while remainder := value & mask:
+            bit = remainder & -remainder
+            value ^= bit ^ signatures[bit.bit_length() - 1]
+        signatures[pivot] = value
+    return signatures
+
+
+def independent_assignment_groups(order, signatures, groups, delta):
+    selected = []
+    used = set()
+    for _ in range(groups):
+        basis = {}
+        for v in order:
+            v = int(v)
+            if v in used:
+                continue
+            value = signatures[v] if v in signatures else 1 << v
+            while value:
+                key = (value & -value).bit_length() - 1
+                if key not in basis:
+                    basis[key] = value
+                    selected.append(v)
+                    used.add(v)
+                    break
+                value ^= basis[key]
+            if len(basis) == delta:
+                break
+        else:
+            raise ValueError("insufficient independent affine coordinates")
+    return np.reshape(selected, (groups, delta))
 
 
 class WorkingGraph:
@@ -156,6 +208,8 @@ class CircuitAsced:
         self.spec = spec
         self.source = original_matrix(model)
         self.free = free_coordinates(model)
+        self.signatures = quotient_signatures(model) if spec.quotient_splits else None
+        self.incident = np.bincount(model.variables, minlength=model.table.variable_count) > 0
         self.working = WorkingGraph(model, spec)
         if spec.paths and spec.family != "original" and not len(self.working.pairs):
             raise ValueError("no eligible redundant parity rows for this model")
@@ -177,13 +231,18 @@ class CircuitAsced:
 
     def splitters(self, post, target, candidates):
         spec = self.spec
-        free = np.flatnonzero(self.free)
+        free = np.flatnonzero(self.incident if spec.quotient_splits else self.free)
+        if spec.delta == 0:
+            return np.empty((len(post), spec.groups, 0), np.int64)
         if spec.split_order == "residual":
             residual = target ^ ((self.source @ candidates.T).T & 1)
             incident = (self.source.T @ residual.T.astype(np.int32)).T[:, free] > 0
         else:
             incident = np.zeros((len(post), len(free)), bool)
         order = np.lexsort((np.abs(post[:, free]), ~incident), axis=1)
+        if self.signatures is not None:
+            return np.array([independent_assignment_groups(free[row], self.signatures, spec.groups, spec.delta)
+                             for row in order])
         return free[order[:, :spec.groups * spec.delta]].reshape(len(post), spec.groups, spec.delta)
 
     def _decode(self, observed):
@@ -209,24 +268,26 @@ class CircuitAsced:
                 best = np.full(len(active), np.inf)
                 mapped = self.working.map(target[active])
                 fixed = np.full((len(active), n), -1, np.int8)
-                for group in range(spec.groups):
-                    pins = splits[active, group]
-                    for virtual in range(1 << spec.delta):
-                        path = group * (1 << spec.delta) + virtual
-                        fixed.fill(-1)
+                for path in range(spec.paths):
+                    fixed.fill(-1)
+                    engine, syndrome = self.ensemble, mapped
+                    if path < spec.affine_paths:
+                        group, virtual = divmod(path, 1 << spec.delta)
+                        pins = splits[active, group]
                         fixed[np.arange(len(active))[:, None], pins] = (virtual >> np.arange(spec.delta)) & 1
-                        trial, _, meters = self.ensemble.run(mapped, fixed, spec.iterations,
-                                                             (spec.damping, spec.alpha, spec.beta))
-                        valid = meters[:, 0].astype(bool)
-                        if np.any(valid & np.any(((self.source @ trial.T).T & 1) != target[active], axis=1)):
-                            raise ValueError("working convergence disagrees with original detector equations")
-                        path_stats[active, path] = meters
-                        cost = (trial * model.prior_llrs).sum(axis=1) if spec.selection == "prior" else trial.sum(axis=1)
-                        costs[active[valid], path] = cost[valid]
-                        better = valid & (cost < best)
-                        selected[active[better]] = path
-                        candidates[active[better]] = trial[better]
-                        best[better] = cost[better]
+                    elif path == spec.affine_paths:
+                        engine, syndrome = self.base, target[active]
+                    trial, _, meters = engine.run(syndrome, fixed, spec.iterations, (spec.damping, spec.alpha, spec.beta))
+                    valid = meters[:, 0].astype(bool)
+                    if np.any(valid & np.any(((self.source @ trial.T).T & 1) != target[active], axis=1)):
+                        raise ValueError("working convergence disagrees with original detector equations")
+                    path_stats[active, path] = meters
+                    cost = (trial * model.prior_llrs).sum(axis=1) if spec.selection == "prior" else trial.sum(axis=1)
+                    costs[active[valid], path] = cost[valid]
+                    better = valid & (cost < best)
+                    selected[active[better]] = path
+                    candidates[active[better]] = trial[better]
+                    best[better] = cost[better]
                 stats[active, 0] = selected[active] >= 0
                 stats[active, 1:] += path_stats[active, :, 1:].sum(axis=1)
         return candidates, stats, selected, path_stats, splits, costs

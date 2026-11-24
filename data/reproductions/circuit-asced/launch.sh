@@ -10,8 +10,12 @@ cp -a src/bp_registry "$root/frozen/"
 cp "$here"/{campaign.py,worker.sh} "$root/frozen/"
 export PYTHONPATH="$root/frozen"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+freeze_args=()
+if [[ -n ${2:-} ]]; then
+    freeze_args=(--parent "$(realpath -e "$2")")
+fi
 read -r cpu gpu group point refine holdout < <(
-    .venv/bin/python "$root/frozen/campaign.py" freeze "$root" --repo "$PWD" |
+    .venv/bin/python "$root/frozen/campaign.py" freeze "$root" --repo "$PWD" "${freeze_args[@]}" |
         .venv/bin/python -c 'import json,sys; d=json.load(sys.stdin); print(d["cpu"],d["cuda"],d["groups"],d["basis_points"],13*d["groups"],4*d["groups"])'
 )
 
