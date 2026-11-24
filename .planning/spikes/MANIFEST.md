@@ -177,6 +177,7 @@ Measure matched CPU and CUDA timing for PriorTilt, Relay-BP, BeamSearch and a bo
 | 063 | workbench-feedback-forecast | Controls, defaults and experiment builder | standard | History and live behavior support explicitly qualified feedback predictions; no production changes. | PARTIAL | html, workbench, forecast |
 | 064 | asced-cuda-replay | Hardware aSCED replay | comparison | Complete CPU point ledgers provide matched inputs for CUDA decisions, all-path work, failure outcomes and performance. | VALIDATED | aSCED, CUDA, BP4 |
 | 065 | circuit-controller-cuda | Hardware circuit controller timing | comparison | Paired CPU and CUDA calls on saved BB144 syndromes establish speed, latency, terminal agreement, and speculative work for four controllers. | VALIDATED | circuit, CUDA, throughput |
+| 066 | circuit-cuda-scaling | H200 scaling on six memory circuits | comparison | Run four paired CPU/GPU decoders across three codes, both bases, two noise rates, four batch sizes, and disjoint hard shots. | VALIDATED | circuit, CUDA, throughput, latency |
 
 Ordered closure of D03 → D04 → D01 → D02 → D05: [correction report](CANONICAL-KERNEL-COMPLETENESS-FIXES.md), [combined verification](042-batch-evidence-fix/verification.json), and [execution contracts](../../docs/canonical-kernel-contracts.md). Historical 034–037 verdicts remain as originally observed.
 
