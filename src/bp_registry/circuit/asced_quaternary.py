@@ -30,6 +30,7 @@ class CircuitBp4Spec:
     regroup: bool = True
     split_classes: bool = True
     splitter_weight: int = 1
+    max_affine_paths: int | None = None
 
     def __post_init__(self):
         for value, low, high in (
@@ -45,8 +46,11 @@ class CircuitBp4Spec:
             raise ValueError("unknown circuit redundancy")
         if self.redundancy == "none" and self.extra_checks:
             raise ValueError("extra checks require a redundancy rule")
-        if self.selection not in {"grouped", "prior", "logical_mass"}:
+        if self.selection not in {"grouped", "prior", "logical_mass", "first"}:
             raise ValueError("unknown circuit list selection")
+        if (self.max_affine_paths is not None
+                and (type(self.max_affine_paths) is not int or self.max_affine_paths < 1)):
+            raise ValueError("invalid affine path limit")
         if (self.split_order not in {"residual", "posterior"}
                 or type(self.regroup) is not bool or type(self.split_classes) is not bool):
             raise ValueError("invalid grouping or splitter policy")
@@ -392,9 +396,9 @@ class CircuitBp4Asced:
         base = self._attempts(self.base, self.prior, targets, self.spec.initial_iterations, 0., 1., 0.)
         return tuple(self._finish(target, *result) for target, result in zip(targets, base, strict=True))
 
-    def _affine_batch(self, splitters, mapped):
+    def _affine_batch(self, splitters, mapped, cap=None):
         depth, width = splitters.shape
-        assignments = np.arange(1 << depth)
+        assignments = np.arange((1 << depth) if cap is None else min(1 << depth, cap))
         values = ((assignments[:, None] >> np.arange(depth)) & 1).astype(np.uint8)
         pins = splitters.ravel()
         if width > 1:
@@ -436,7 +440,10 @@ class CircuitBp4Asced:
                                              for a, b in self.row_map], dtype=np.uint8)]
             valid_trials = []
             for splitters in self._pins(beliefs, residual):
-                graph, relative, conditioned, masks, offsets = self._affine_batch(splitters, mapped)
+                cap = None if spec.max_affine_paths is None else spec.max_affine_paths - len(receipts) + 1
+                if cap == 0 or (valid_trials and spec.selection == "first"):
+                    break
+                graph, relative, conditioned, masks, offsets = self._affine_batch(splitters, mapped, cap)
                 attempts = self._attempts(
                     graph, relative, conditioned, spec.iterations, spec.damping, spec.alpha, spec.beta,
                 )
@@ -449,6 +456,8 @@ class CircuitBp4Asced:
                     receipts.append(path)
                     if path.syndrome_valid:
                         valid_trials.append((path.cost, len(receipts) - 1, correction, logical, lifted_state))
+                        if spec.selection == "first" and self.backend == "cpu":
+                            break
             if valid_trials:
                 if spec.selection == "logical_mass":
                     masses = {}
@@ -462,7 +471,8 @@ class CircuitBp4Asced:
                             masses[logical] = float(np.logaddexp(masses.get(logical, -np.inf), -cost))
                     winner = min(masses, key=lambda key: (-masses[key], key))
                     valid_trials = [trial for trial in valid_trials if receipts[trial[1]].observables == winner]
-                _, selected, candidate, prediction, _ = min(valid_trials, key=lambda item: item[:2])
+                winner = valid_trials[0] if spec.selection == "first" else min(valid_trials, key=lambda item: item[:2])
+                _, selected, candidate, prediction, _ = winner
         return CircuitBp4Result(
             immutable_array(candidate, np.uint8), immutable_array(prediction, np.uint8),
             receipts[selected].syndrome_valid, sum(path.iterations for path in receipts),

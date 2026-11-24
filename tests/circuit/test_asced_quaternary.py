@@ -157,3 +157,20 @@ def test_sparse_multi_coordinate_splitters_cover_all_virtual_targets():
                 np.testing.assert_array_equal(decoder.grouped.original @ states & 1, target)
                 parity = states[splitters // 2].sum(axis=1) & 1
                 np.testing.assert_array_equal(parity, (assignment >> np.arange(2)) & 1)
+
+
+def test_bounded_first_valid_prefix_and_detector_gated_fallback():
+    from bp_registry.canonical.prior_tilt import PriorTiltSpec
+    from bp_registry.circuit.asced_hybrid import CircuitAscedPriorTilt
+
+    dem = model("error(0.02) D0 L0\nerror(1) D1")
+    hybrid = CircuitAscedPriorTilt(
+        dem,
+        CircuitBp4Spec(groups=0, redundancy="none", extra_checks=0, selection="first", max_affine_paths=3),
+        PriorTiltSpec(initial=1, round_len=1, rounds=1, phases=((.5, 1., 1., 1.),)),
+    )
+    accepted = hybrid.decode([0, 1], shot=0)
+    assert accepted.syndrome_valid and accepted.fallback is None
+    failed = hybrid.decode([0, 0], shot=1)
+    assert not failed.syndrome_valid and failed.fallback is not None
+    assert failed.directed_updates == failed.asced.directed_updates + failed.fallback.directed_edge_updates
