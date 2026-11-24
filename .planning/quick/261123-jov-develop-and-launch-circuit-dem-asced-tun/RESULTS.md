@@ -82,3 +82,5 @@ BP edge updates than the reference decoders on these hard shots.
 The 28 H200 confirmation tasks now use these frozen selections on fresh
 Stim samples. [Held-out comparison](heldout-comparison.csv) ·
 [Selected recipes](selected-configurations.json)
+
+[First fresh results and convergence follow-up](RECOVERY.md)

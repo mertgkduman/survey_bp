@@ -1,0 +1,3 @@
+group,p,shots,initial_errors,best_errors,completed,recipe
+xz-bb144,0.003,320,10,4,33,"{""alpha"": 0.9, ""beta"": 0.15, ""damping"": 0.2, ""delta"": 1, ""family"": ""xor"", ""groups"": 8, ""iterations"": 120, ""quotient_splits"": true, ""redundancy"": 0.5, ""retry"": true, ""selection"": ""prior"", ""split_order"": ""residual""}"
+xz-bb70,0.002,320,7,4,33,"{""alpha"": 0.9, ""beta"": 0.15, ""damping"": 0.2, ""delta"": 1, ""family"": ""xor"", ""groups"": 8, ""iterations"": 120, ""quotient_splits"": true, ""redundancy"": 0.5, ""retry"": true, ""selection"": ""prior"", ""split_order"": ""residual""}"
