@@ -1,0 +1,6 @@
+{
+  "points":[["gb126",0.03],["gb126",0.04],["gb126",0.05]],
+  "bank_cap":1536,
+  "reason":"The original 768-graph bank capped the runtime search in at least one dimension at these rates.",
+  "sampling":"Unchanged calibration and holdout samples. Extension decision derived solely from calibration runtime."
+}

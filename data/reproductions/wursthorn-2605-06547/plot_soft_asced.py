@@ -50,8 +50,9 @@ def measured(ax, rows, method, metric):
     ax.errorbar(x,y,yerr=(lower,upper), label=name,color=color, marker=marker,
                 linewidth=1.8, markersize=4.5, capsize=2.3, zorder=5)
     if limits:
+        size = {"soft2": 72, "soft4": 39, "hard": 14}[method]
         ax.scatter(*zip(*limits), marker="v", facecolors="none", edgecolors=color,
-                   s=34, linewidths=1., zorder=6)
+                   s=size, linewidths=.9, zorder=6)
 
 
 def curves(results, output):
@@ -65,7 +66,7 @@ def curves(results, output):
     for row in paper_points():
         groups[(row["figure"],row["arm"])].append((row["p"],row["reported"]))
     fig, axes = plt.subplots(2,2,figsize=(15.5,11))
-    fig.suptitle("Soft aSCED at the published aSCED runtime budget",x=.067,ha="left",fontsize=20,fontweight="bold")
+    fig.suptitle("Soft aSCED against the published code-capacity curves",x=.067,ha="left",fontsize=20,fontweight="bold")
     for ax,(number,(code,title,metric)) in zip(axes.flat,figures.items(),strict=True):
         palette = plt.get_cmap("tab20")
         for j,((panel,arm),series) in enumerate((item for item in groups.items() if item[0][0] == number)):
@@ -96,28 +97,31 @@ def curves(results, output):
 
 
 def runtime(results,output):
-    fig,axes=plt.subplots(2,3,figsize=(15.5,8))
+    fig,axes=plt.subplots(3,3,figsize=(15.5,10.5))
     fig.suptitle("Runtime and graph count",x=.06,ha="left",fontweight="bold",fontsize=20)
     for col,code in enumerate(CODES):
         rows=[row for row in results if row["code"]==code]
         x=[row["rate"] for row in rows]
-        top,bottom=axes[:,col]
+        top,middle,bottom=axes[:,col]
         top.axhspan(.9,1.1,color="#E0EEE8",zorder=0)
         top.axhline(1,color="#6A7380",linewidth=1,ls="--")
         for method in ("soft2","soft4"):
             color,marker,label=STYLES[method]
             top.plot(x,[r["arms"][method]["runtime_ratio"] for r in rows],marker=marker,color=color,label=label)
-            bottom.plot(x,[r["arms"][method]["width"] for r in rows],marker=marker,color=color,label=label)
-        top.plot(x,[r["arms"]["equalL4"]["seconds"]/r["arms"]["equalL2"]["seconds"] for r in rows],
-                 marker="x", color="#5E5372", ls=":",label="Δ=4/Δ=2 at equal L")
-        bottom.axhline(rows[0]["arms"]["hard"]["width"],color="#697481",ls="--",linewidth=1.2,label="Exhaustive L")
+            middle.plot(x,[r["arms"][method]["width"] for r in rows],marker=marker,color=color,label=label)
+        middle.axhline(rows[0]["arms"]["hard"]["width"],color="#697481",ls="--",linewidth=1.2,label="Exhaustive L")
+        bottom.axhline(1,color="#697481",ls="--",linewidth=1.2)
+        bottom.plot(x,[r["arms"]["equalL4"]["seconds"]/r["arms"]["equalL2"]["seconds"] for r in rows],
+                    marker="x", color="#5E5372")
         top.set_title(NAMES[code],loc="left",fontweight="bold")
-        top.set_ylabel("Runtime ratio")
-        bottom.set_ylabel("Graphs L")
-        for ax in (top,bottom):
+        top.set_ylabel("Soft / exhaustive time")
+        middle.set_ylabel("Graphs L")
+        bottom.set_ylabel("Δ=4 / Δ=2 time at equal L")
+        for ax in (top,middle,bottom):
             decorate(ax)
+        for ax in (top,middle):
             ax.legend(fontsize=8,frameon=False)
-    fig.text(.06,.02,"Solid time ratios compare soft aSCED with the replayed exhaustive reference on the same holdout observations.",fontsize=9)
+    fig.text(.06,.02,"The first row compares each soft setting with the exhaustive reference on the same holdout observations.",fontsize=9)
     fig.tight_layout(rect=(.015,.05,.985,.92),h_pad=2,w_pad=2)
     for fmt in ("png","pdf"):
         fig.savefig(output/f"soft-asced-runtime.{fmt}",dpi=200)

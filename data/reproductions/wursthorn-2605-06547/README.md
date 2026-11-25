@@ -140,3 +140,8 @@ PYTHONPATH="$root/frozen" .venv/bin/python "$root/frozen/asced_damping.py" colle
 The code-capacity follow-up infers each virtual bit during BP and fixes the
 affine checks progressively. It compares hard-zero targets, staged-zero
 targets, and released-graph enumeration with paired holdouts. [Virtual-bit results](VIRTUAL-BITS.md)
+
+The full-grid follow-up defines soft aSCED and calibrates the number of
+soft trajectories to the strongest exhaustive aSCED runtime at each
+physical rate. It compares every series in Figures 2–5 and measures the
+effect of Δ at equal graph count. [Runtime-matched soft aSCED](SOFT-ASCED.md)

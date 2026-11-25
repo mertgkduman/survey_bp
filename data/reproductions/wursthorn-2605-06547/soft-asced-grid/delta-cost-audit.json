@@ -1,0 +1,80 @@
+{
+  "gb126": {
+    "four-live-early": {
+      "seconds": 115.15274356491864,
+      "shots": 512,
+      "sweeps": 952576,
+      "type_i": 18,
+      "type_ii": 2,
+      "work": 2370074624
+    },
+    "four-live-staged": {
+      "seconds": 60.186904720030725,
+      "shots": 512,
+      "sweeps": 470442,
+      "type_i": 15,
+      "type_ii": 2,
+      "work": 1170721840
+    },
+    "two-live-early": {
+      "seconds": 115.37834087386727,
+      "shots": 512,
+      "sweeps": 952814,
+      "type_i": 18,
+      "type_ii": 2,
+      "work": 2370634000
+    }
+  },
+  "gb46": {
+    "four-live-early": {
+      "seconds": 59.75391057692468,
+      "shots": 512,
+      "sweeps": 46200,
+      "type_i": 0,
+      "type_ii": 3,
+      "work": 987295652
+    },
+    "four-live-staged": {
+      "seconds": 87.7997816298157,
+      "shots": 512,
+      "sweeps": 64883,
+      "type_i": 0,
+      "type_ii": 1,
+      "work": 1376187716
+    },
+    "two-live-early": {
+      "seconds": 60.93523651454598,
+      "shots": 512,
+      "sweeps": 47526,
+      "type_i": 0,
+      "type_ii": 3,
+      "work": 997536996
+    }
+  },
+  "toric128": {
+    "four-live-early": {
+      "seconds": 16.16936780512333,
+      "shots": 512,
+      "sweeps": 64783,
+      "type_i": 1,
+      "type_ii": 9,
+      "work": 264885008
+    },
+    "four-live-staged": {
+      "seconds": 19.21345315221697,
+      "shots": 512,
+      "sweeps": 71266,
+      "type_i": 1,
+      "type_ii": 11,
+      "work": 293576080
+    },
+    "two-live-early": {
+      "seconds": 16.104748010635376,
+      "shots": 512,
+      "sweeps": 64508,
+      "type_i": 1,
+      "type_ii": 9,
+      "work": 263493696
+    }
+  }
+}

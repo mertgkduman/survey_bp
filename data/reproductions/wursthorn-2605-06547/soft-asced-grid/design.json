@@ -1,0 +1,173 @@
+{
+  "points": [
+    [
+      "gb46",
+      0.03
+    ],
+    [
+      "gb46",
+      0.04
+    ],
+    [
+      "gb46",
+      0.045
+    ],
+    [
+      "gb46",
+      0.05
+    ],
+    [
+      "gb46",
+      0.06
+    ],
+    [
+      "gb46",
+      0.07
+    ],
+    [
+      "gb46",
+      0.075
+    ],
+    [
+      "gb46",
+      0.08
+    ],
+    [
+      "gb46",
+      0.09
+    ],
+    [
+      "gb46",
+      0.1
+    ],
+    [
+      "toric128",
+      0.015
+    ],
+    [
+      "toric128",
+      0.03
+    ],
+    [
+      "toric128",
+      0.045
+    ],
+    [
+      "toric128",
+      0.06
+    ],
+    [
+      "toric128",
+      0.075
+    ],
+    [
+      "toric128",
+      0.09
+    ],
+    [
+      "toric128",
+      0.105
+    ],
+    [
+      "toric128",
+      0.12
+    ],
+    [
+      "toric128",
+      0.135
+    ],
+    [
+      "toric128",
+      0.15
+    ],
+    [
+      "gb126",
+      0.03
+    ],
+    [
+      "gb126",
+      0.04
+    ],
+    [
+      "gb126",
+      0.05
+    ],
+    [
+      "gb126",
+      0.06
+    ],
+    [
+      "gb126",
+      0.07
+    ],
+    [
+      "gb126",
+      0.08
+    ],
+    [
+      "gb126",
+      0.09
+    ],
+    [
+      "gb126",
+      0.1
+    ]
+  ],
+  "paper_ordinates": 201,
+  "calibration_shots": 32,
+  "holdout_shots_per_shard": 128,
+  "shards": 16,
+  "hard_widths": {
+    "gb46": 16,
+    "toric128": 64,
+    "gb126": 64
+  },
+  "bank_cap": 768,
+  "schedules": {
+    "gb46": {
+      "2": {
+        "first_sweep": 1,
+        "interval": 0,
+        "decision": "posterior",
+        "order": "reliable"
+      },
+      "4": {
+        "first_sweep": 1,
+        "interval": 2,
+        "decision": "posterior",
+        "order": "reliable"
+      }
+    },
+    "toric128": {
+      "2": {
+        "first_sweep": 2,
+        "interval": 2,
+        "decision": "posterior",
+        "order": "reliable"
+      },
+      "4": {
+        "first_sweep": 2,
+        "interval": 2,
+        "decision": "posterior",
+        "order": "reliable"
+      }
+    },
+    "gb126": {
+      "2": {
+        "first_sweep": 1,
+        "interval": 1,
+        "decision": "posterior",
+        "order": "reliable"
+      },
+      "4": {
+        "first_sweep": 1,
+        "interval": 2,
+        "decision": "posterior",
+        "order": "reliable"
+      }
+    }
+  },
+  "runtime": "same-node warm single-core wall time including syndrome mapping and candidate selection",
+  "width_selection": "closest observed calibration prefix to hard reference elapsed time",
+  "convergence_choice": "minimum Type I count, total failure count, time, and delta on calibration shots"
+}
