@@ -1,0 +1,22 @@
+{
+  "BB144": {
+    "best_inferred_rule": "tilted",
+    "rules": {
+      "history": 20,
+      "history-least": 32,
+      "posterior": 12,
+      "tilted": 38,
+      "zero": 3
+    }
+  },
+  "BB70": {
+    "best_inferred_rule": "tilted",
+    "rules": {
+      "history": 18,
+      "history-least": 27,
+      "posterior": 9,
+      "tilted": 36,
+      "zero": 0
+    }
+  }
+}

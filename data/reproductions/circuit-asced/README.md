@@ -72,3 +72,7 @@ root=/work/mg551/asced-circuit-261123
 PYTHONPATH="$root/frozen" .venv/bin/python "$root/frozen/campaign.py" collect "$root"
 bash data/reproductions/circuit-asced/launch.sh /work/mg551/asced-circuit-recovery-261123 "$root"
 ```
+
+The binary soft-aSCED follow-up uses one affine assignment per graph
+and compares zero targets with four auxiliary-bit scoring policies.
+[Methods, matched timing, and holdout results](SOFT-ASCED.md)

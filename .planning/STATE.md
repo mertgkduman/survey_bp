@@ -507,6 +507,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 | 261124-ona | Test soft virtual-bit aSCED at code capacity | 2026-11-24 | 2419dbcc | verified | [261124-ona-test-soft-virtual-bit-asced-at-code-capa](./quick/261124-ona-test-soft-virtual-bit-asced-at-code-capa/) |
 | 261124-pjc | Benchmark runtime-matched soft aSCED across the paper grid | 2026-11-24 | 92782ca0 | verified | [261124-pjc-benchmark-runtime-matched-soft-asced-acr](./quick/261124-pjc-benchmark-runtime-matched-soft-asced-acr/) |
 | 261125-iuy | Measure matched circuit aSCED and reference decoder runtimes | 2026-11-25 | — | verified | [261125-iuy-measure-matched-circuit-asced-and-refere](./quick/261125-iuy-measure-matched-circuit-asced-and-refere/) |
+| 261125-m5c | Test circuit aSCED single assignments and reliability scores | 2026-11-25 | — | verified | [261125-m5c-test-soft-circuit-asced-affine-rows-and-](./quick/261125-m5c-test-soft-circuit-asced-affine-rows-and-/) |
 
 ### Roadmap Evolution
 
