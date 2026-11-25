@@ -104,8 +104,8 @@ scientifically different runs.
 objects with explicit policies. Supported policies are float64 stable log-domain
 SPA v3 and float64 min-sum v2, including scalar NMS/OMS, damping, all existing
 Pauli decision rules, initial shortcut control, and Pauli fixed-iteration runs.
-Float64 resolution scopes have the same arithmetic; reduced precision and
-arbitrary schedules/controllers/memory chains are rejected.
+The same float64 intermediates implement explicit resolution at the configured
+boundaries. See the admission details for [additional hardware routes](#additional-hardware-routes).
 
 The implementation uses one CUDA block per shot and parallelizes edges, checks
 and variables inside it. Check and variable reductions retain canonical order.
@@ -182,3 +182,34 @@ scalar, a 46.2× improvement on this bounded fixture.
 [Hardware, timing and replay receipts](../.planning/quick/261108-meg-implement-compatible-circuit-policies-an/gpu-final/gpu-qualification.json)
 and the [task summary](../.planning/quick/261108-meg-implement-compatible-circuit-policies-an/SUMMARY.md)
 record the configurations, seeds, runtime, tests and remaining publication scope.
+
+## Additional hardware routes
+
+Phase 13.1 added device-resident guided decimation for binary CSS input, binary
+Stim DEM faults with individual LLRs, and joint-Pauli BP4. Use
+`bp_registry.gpu_decimation.CudaDecimation.from_binary`, `.from_dem`, or
+`.from_pauli`. The circuit entry point accepts the original detector bits and
+applies the DEM's affine syndrome offset. Use the same model's observable matrix
+and offset to project the returned faults. The binary routes preserve persistent
+messages, a magnitude-25 fixation, clipping of outgoing V2C to 25, and a
+full-sweep-block parity check. They admit most-reliable order or explicit
+per-shot random draws for uniform and top-gap selection. The Pauli route admits
+the historical tanh-product v2 Q-BPGD profile. It chooses one of I/X/Y/Z from
+the four-state posterior and retains the previous V2C buffer across fixation.
+Each result includes the selected state, target, round and sweep counts.
+An all-zero normalized syndrome uses zero sweeps on both routes.
+
+`CudaFlooding` also supports float16, float32 and fixed-point int8/int16/int32
+message rounding at the declared canonical boundaries. Coefficients can use the
+same format and intermediate reductions and storage use float64. Fixed-alpha
+flooding MBP4 is available with `CudaFlooding.from_mbp4(graph, spec=...)`. Its
+variable update scales the full anticommuting sum and inhibits the destination
+edge with the unscaled message. `bp_registry.gpu_unicycle.CudaUnicycle` uses
+historical binary SPA on device and applies Construction U's hypothesis order,
+weight comparison and branch certificate on the host.
+
+The GPU guided-decimation routes have separate public entry points. A shared
+Sinter policy or a builder selection continues to resolve through its own CPU
+contract. The [hardware study](../.planning/phases/13.1-cuda-policy-coverage/13.1-02-SUMMARY.md)
+records float64 CPU/GPU differences for some decimation shots and publishes the
+coverage boundary for each policy.

@@ -207,10 +207,11 @@ def _decode_v2(row_ptr: np.ndarray, variables: np.ndarray, n: int,
 def _paper_binary_sweep_into(row_ptr, variables, prior_by_variable, old, syndrome,
                              c2v, beliefs, candidate, new):
     """Yao v2 binary SPA interpretation: clip only outgoing V2C to 25."""
+    factors = tanh_factors(old)
     for check in range(len(row_ptr) - 1):
         start, stop = row_ptr[check], row_ptr[check + 1]
         for edge in range(start, stop):
-            c2v[edge] = _v2_check(old, start, stop, edge, int(syndrome[check]), math.inf, 1e-10)
+            c2v[edge] = _v2_check(factors, start, stop, edge, int(syndrome[check]), math.inf, 1e-10, True)
     beliefs[:] = prior_by_variable
     for edge in range(len(variables)):
         beliefs[variables[edge]] += c2v[edge]
@@ -225,7 +226,15 @@ def _paper_binary_sweep_into(row_ptr, variables, prior_by_variable, old, syndrom
 @njit(cache=True)
 def _paper_binary_run(row_ptr, variables, n, syndrome, prior_llr_value,
                       sweeps_per_round, max_rounds, mode, gap, random_draws):
-    prior = np.full(n, prior_llr_value, dtype=np.float64)
+    return _paper_binary_run_priors(row_ptr, variables, syndrome, np.full(n, prior_llr_value),
+                                    sweeps_per_round, max_rounds, mode, gap, random_draws)
+
+
+@njit(cache=True)
+def _paper_binary_run_priors(row_ptr, variables, syndrome, original_priors,
+                             sweeps_per_round, max_rounds, mode, gap, random_draws, lineage=None):
+    n = len(original_priors)
+    prior = original_priors.copy()
     old = prior[variables].copy()
     new = np.empty_like(old)
     c2v = np.empty(len(variables), dtype=np.float64)
@@ -264,6 +273,8 @@ def _paper_binary_run(row_ptr, variables, n, syndrome, prior_llr_value,
             return candidate, False, sweeps, round_index + 1, fixations
         eligible[target] = 0
         prior[target] = 25.0 if beliefs[target] > 0.0 else -25.0
+        if lineage is not None:
+            lineage[fixations] = 4 * target + int(prior[target] < 0.0)
         fixations += 1
     return candidate, False, sweeps, max_rounds, fixations
 

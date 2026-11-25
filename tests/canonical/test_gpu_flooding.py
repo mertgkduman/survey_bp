@@ -165,7 +165,8 @@ def test_first_sweep_numeric_buffers_match_cpu(family, policy):
     valid, failures = (cuda.device_array(1, np.uint8) for _ in range(2))
     gpu._kernel[1, 128](*gpu._device, cuda.to_device(syndrome[None]), 1, policy.check_rule == "min_sum",
                        *policy.coefficients, policy.product_epsilon, policy.decision_code, False, False,
-                       old, comm, prefix, c2v, beliefs, candidate, iterations, valid, failures)
+                       2, 1, 1, old, comm, prefix, c2v, beliefs, candidate, iterations, valid, failures,
+                       *gpu._special)
     if family == "binary":
         expected = graph.sweep(gpu._prior[graph.variables, 0], syndrome, error_rate=.23)
         np.testing.assert_allclose(beliefs.copy_to_host()[0, :, 0], expected.beliefs, atol=2e-13, rtol=2e-13)

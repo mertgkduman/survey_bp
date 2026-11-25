@@ -24,6 +24,7 @@ Build a provenance-preserving research platform from paper evidence through nati
 - [x] **Phase 11.1: Qualified weighted streaming OSD-CS** — User-scoped successor qualification; preserve the open scientific gates of Phase 11. (completed 2026-11-17)
 - [ ] **Phase 12: Circuit Models and Canonical Integration** — Decode noisy extraction circuits with validated detector/observable semantics.
 - [ ] **Phase 13: Circuit Reproduction and Comparisons** — Qualify source-faithful circuit experiments and controlled policy comparisons.
+- [x] **Phase 13.1: CUDA policy coverage and performance** — Add missing primary CUDA routes and audit matched timing and policy coverage. (completed 2026-11-24)
 - [ ] **Phase 14: Completed Mapping Study and Journal Evidence** — Complete the literature map, reproducible artifacts, documentation, and manuscript.
 
 ## Cross-Phase Contracts
@@ -819,6 +820,15 @@ Plans:
 - [x] 13-02-PLAN.md — Independent sparse-parity affine GPU comparisons
 - [x] 13-03-PLAN.md — Detector-gated aSCED and PriorTilt hybrid
 
+### Phase 13.1: CUDA policy coverage and performance (INSERTED)
+
+**Goal:** Qualify public and study GPU routes and measure primary policy performance on matched shots.
+
+**Execution scope:** User-requested autonomous GPU policy slice. The phase applies the active CPU and circuit contracts and records remaining CUDA coverage explicitly.
+
+- [x] 13.1-01-PLAN.md — Persistent guided decimation, resolved messages, fixed-alpha MBP4 and Construction U on CUDA.
+- [x] 13.1-02-PLAN.md — Matched H200/CPU timing, independent parity audit and coverage inventory.
+
 ### Phase 14: Completed Mapping Study and Journal Evidence
 
 **Goal:** A reader can audit the full literature map and reproduce the paper's evidence across all three regimes from documented, versioned artifacts.
@@ -856,6 +866,7 @@ Plans:
 | 11.1. Qualified weighted streaming OSD-CS | 3/3 | Complete    | 2026-11-17 |
 | 12. Circuit Models and Canonical Integration | 0/TBD | Not started | - |
 | 13. Circuit Reproduction and Comparisons | 0/TBD | Not started | - |
+| 13.1. CUDA policy coverage and performance | 2/2 | Complete scoped qualification | 2026-11-24 |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
 
 ---

@@ -114,7 +114,7 @@ def _sweep_into(
     variables: np.ndarray, labels: np.ndarray, old_v2c: np.ndarray,
     prior_llrs: np.ndarray, syndrome: np.ndarray, limit: float,
     quantized: np.ndarray, c2v: np.ndarray, beliefs: np.ndarray,
-    new_v2c: np.ndarray, candidate: np.ndarray,
+    new_v2c: np.ndarray, candidate: np.ndarray, mbp4_alpha: float = 0.0,
 ) -> None:
     n, edge_count = prior_llrs.shape[0], len(labels)
     for edge in range(edge_count):
@@ -137,7 +137,7 @@ def _sweep_into(
             c2v[edge] = _clip(message, limit)
     for variable in range(n):
         for state in range(3):
-            beliefs[variable, state] = prior_llrs[variable, state]
+            beliefs[variable, state] = 0.0 if mbp4_alpha else prior_llrs[variable, state]
         for position in range(variable_ptr[variable], variable_ptr[variable + 1]):
             edge = variable_edges[position]
             label = labels[edge]
@@ -145,7 +145,10 @@ def _sweep_into(
                 if _anticommutes(label, state):
                     beliefs[variable, state - 1] += c2v[edge]
         for state in range(3):
-            beliefs[variable, state] = _clip(beliefs[variable, state], limit)
+            value = beliefs[variable, state]
+            if mbp4_alpha:
+                value = prior_llrs[variable, state] + value / mbp4_alpha
+            beliefs[variable, state] = _clip(value, limit)
     for edge in range(edge_count):
         variable, label = variables[edge], labels[edge]
         for state in range(1, 4):
@@ -188,9 +191,15 @@ def _decode(
     row_ptr: np.ndarray, variable_ptr: np.ndarray, variable_edges: np.ndarray,
     variables: np.ndarray, labels: np.ndarray, prior_llrs: np.ndarray,
     syndrome: np.ndarray, limit: float, max_iterations: int, stop_on_convergence: bool,
+    mbp4_alpha: float = 0.0,
 ) -> tuple[np.ndarray, int, bool]:
     n, edge_count = prior_llrs.shape[0], len(labels)
     candidate = np.zeros(n, dtype=np.uint8)
+    if mbp4_alpha:
+        for i in range(n):
+            x, y, z = prior_llrs[i]
+            if not (x > 0.0 and y > 0.0 and z > 0.0):
+                candidate[i] = 1 if x <= y and x <= z else 2 if y <= z else 3
     if stop_on_convergence and _candidate_matches(row_ptr, variables, labels, candidate, syndrome):
         return candidate, 0, True
     v2c = np.empty((edge_count, 3), dtype=np.float64)
@@ -203,7 +212,7 @@ def _decode(
             v2c[edge, state] = prior_llrs[variables[edge], state]
     for iteration in range(1, max_iterations + 1):
         _sweep_into(row_ptr, variable_ptr, variable_edges, variables, labels, v2c,
-                    prior_llrs, syndrome, limit, quantized, c2v, beliefs, next_v2c, candidate)
+                    prior_llrs, syndrome, limit, quantized, c2v, beliefs, next_v2c, candidate, mbp4_alpha)
         if stop_on_convergence and _candidate_matches(row_ptr, variables, labels, candidate, syndrome):
             return candidate, iteration, True
         v2c, next_v2c = next_v2c, v2c
@@ -472,7 +481,7 @@ class CompiledQbpgdResult:
 @njit(cache=True)
 def _decode_qbpgd_v2(
     row_ptr, variable_ptr, variable_edges, variables, labels, original_priors,
-    syndrome, iterations_per_round, epsilon_fix, max_rounds, cap, product_epsilon, damping,
+    syndrome, iterations_per_round, epsilon_fix, max_rounds, cap, product_epsilon, damping, lineage=None,
 ):
     """Algorithm 3 blocks with the same persistent V2C and prior-update order as QbpgdController."""
     n, edge_count = original_priors.shape[0], len(labels)
@@ -518,6 +527,8 @@ def _decode_qbpgd_v2(
             probability = (1.0 - epsilon_fix if state == pauli else epsilon_fix) / total
             identity = (1.0 - epsilon_fix if pauli == 0 else epsilon_fix) / total
             priors[target, state - 1] = math.log(identity / probability)
+        if lineage is not None:
+            lineage[fixations] = 4 * target + pauli
         fixations += 1
     return candidate, sweeps, max_rounds, fixations, False
 
@@ -847,6 +858,19 @@ class CompiledBp4Graph:
             )
         candidate.setflags(write=False)
         return CompiledBp4Result(candidate, int(iterations), bool(converged))
+
+    def run_mbp4(self, syndrome, *, spec):
+        """Fixed-alpha flooding with the canonical MBP4 variable recurrence."""
+        from .mbp4 import Mbp4Spec
+
+        if (not isinstance(spec, Mbp4Spec) or spec.schedule != "qbp_flooding" or
+                self.policy is not None or type(self.profile) is not QuaternaryNumericalProfile):
+            raise ValueError("compiled MBP4 requires a v1 Pauli graph and fixed-alpha flooding")
+        candidate, steps, converged = _decode(
+            self.row_ptr, self.variable_ptr, self.variable_edges, self.variables, self.labels,
+            self.prior_llrs, self._syndrome(syndrome), self.profile.saturation, spec.max_iterations, True, spec.alpha,
+        )
+        return CompiledBp4Result(immutable_array(candidate, np.uint8), int(steps), bool(converged))
 
     def run_qbpgd(self, syndrome: np.ndarray, *, iterations_per_round: int = 10,
                   epsilon: float = 1e-10, round_limit: int | None = None) -> CompiledQbpgdResult:

@@ -11,7 +11,7 @@ def capability_inventory():
     from bp_registry.canonical.policy_decoder import BinaryPolicy
     shared = lambda field: list(get_args(BinaryPolicy.model_fields[field].annotation))
     return {
-        "version": "policy-capabilities-v2",
+        "version": "policy-capabilities-v3",
         "scope": "existing_or_source_defined_counterparts_only",
         "admission": "BinaryPolicy plus BinaryPolicyDecoder graph admission; existing Pauli and GPU constructors",
         "shared_binary_and_circuit": {
@@ -46,10 +46,23 @@ def capability_inventory():
         },
         "gpu": {
             "entry_point": "gpu.CudaFlooding",
-            "existing": ["binary_flooding", "pauli_flooding", "float64_spa_v3", "ms_nms_oms", "damping", "shot_batching"],
-            "excluded": ["serial_and_residual_schedules", "branching_controllers", "general_memory_histories",
-                         "generated_or_indexed_assignments", "non_float64_message_formats", "shared_sinter_transport"],
-            "reason": "retain the hardware-qualified subset; no new GPU implementation or implicit host fallback",
+            "entry_points": ["gpu.CudaFlooding", "gpu_decimation.CudaDecimation", "gpu_unicycle.CudaUnicycle",
+                             "circuit.asced_cuda.CudaSegment"],
+            "existing": ["binary_flooding", "pauli_flooding", "float64_spa_v3", "ms_nms_oms",
+                         "damping", "shot_batching", "six_message_formats", "coefficient_rounding",
+                         "historical_binary_spa", "paper_binary_guided_decimation", "dem_guided_decimation",
+                         "tanh_product_v2_qbpgd", "fixed_alpha_flooding_mbp4", "unicycle_two_hypotheses"],
+            "study_routes": {
+                "circuit_spike_065_066": ["prior_tilt", "relay_disordered_memory", "beam_search",
+                                          "bounded_bpsf_min_sum"],
+                "phase_13_1": ["uniform_gamma_dynamic_relay"],
+                "asced": ["code_capacity_bp4_aSCED_replay", "masked_circuit_aSCED_sweeps"],
+            },
+            "excluded": ["serial_and_residual_schedules", "layered", "group_shuffled",
+                         "general_memory_histories", "generated_or_indexed_assignments",
+                         "impulse", "freezing", "sign_flip", "restart_belief", "mbbp",
+                         "arbitrary_controller_compositions", "shared_sinter_transport"],
+            "reason": "explicit hardware-benchmarked routes with source-specific policy admission",
         },
         "required_operands_and_exclusions": {
             "layered": "explicit conflict-free partition covering all original checks",

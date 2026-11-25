@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import platform
 import time
@@ -83,7 +84,7 @@ class CudaFlooding:
     """Reusable device graph; bounded workspace and no implicit CPU fallback.
 
     Construct with from_binary(graph, error_rate=...) or from_pauli(graph).
-    Graphs must carry an explicit v2 min-sum or v3 stable-SPA float64 policy.
+    Graphs must carry an explicit v2/v3 min-sum or v3 stable-SPA policy.
     """
     @classmethod
     def from_binary(cls, graph, *, error_rate, allow_simulator=False):
@@ -100,7 +101,34 @@ class CudaFlooding:
             raise ValueError("expected a validated CompiledBp4Graph")
         return cls(graph, graph.prior_llrs, None, allow_simulator)
 
-    def __init__(self, graph, priors, error_rate, allow_simulator):
+    @classmethod
+    def from_mbp4(cls, graph, *, spec, allow_simulator=False):
+        """Fixed-alpha flooding MBP4 with the bounded base BP4 profile."""
+        from .quaternary.compiled import CompiledBp4Graph
+        from .quaternary.mbp4 import Mbp4Spec
+        from .quaternary.numerics import QuaternaryNumericalProfile
+
+        if (not isinstance(graph, CompiledBp4Graph) or graph.policy is not None or
+                type(graph.profile) is not QuaternaryNumericalProfile or
+                not isinstance(spec, Mbp4Spec) or spec.schedule != "qbp_flooding"):
+            raise ValueError("CUDA MBP4 requires a v1 Pauli graph and a fixed-alpha flooding spec")
+        return cls(graph, graph.prior_llrs, None, allow_simulator, mbp4_spec=spec)
+
+    @classmethod
+    def from_historical_binary_spa(cls, graph, *, error_rate, allow_simulator=False):
+        """Exact-unity binary tanh-product SPA for existing source-study routes."""
+        from .canonical.compiled import CompiledBinaryFlooding
+        from .canonical.numerics import BinaryNumericalProfileV2
+
+        if (not isinstance(graph, CompiledBinaryFlooding) or graph.policy is not None or
+                type(graph.profile) is not BinaryNumericalProfileV2 or graph.rule != "spa" or
+                not 0.0 < error_rate < 0.5):
+            raise ValueError("historical CUDA SPA requires a v2 binary SPA graph and p in (0, 0.5)")
+        _, prior = graph._inputs(np.zeros(graph.table.check_count, np.uint8), error_rate)
+        return cls(graph, np.full((graph.table.variable_count, 1), prior), error_rate,
+                   allow_simulator, historical=True)
+
+    def __init__(self, graph, priors, error_rate, allow_simulator, *, mbp4_spec=None, historical=False):
         from .canonical.compiled import CompiledBinaryFlooding
         from .quaternary.compiled import CompiledBp4Graph
         from numba import cuda, config
@@ -118,10 +146,41 @@ class CudaFlooding:
         if not np.array_equal(priors, expected_prior):
             raise ValueError("CUDA priors must match the bound canonical graph")
         policy = graph.policy
-        if (policy is None or policy.resolution.format != "float64" or
-                policy.version == "bp-flooding-policy-v1" or
-                (policy.check_rule == "sum_product" and policy.check_stabilization != "log_domain")):
-            raise ValueError("CUDA requires explicit float64 stable SPA v3 or min-sum v2/v3 policy")
+        if mbp4_spec is not None:
+            from .quaternary.mbp4 import Mbp4Spec
+            from .quaternary.numerics import QuaternaryNumericalProfile
+
+            if (not isinstance(mbp4_spec, Mbp4Spec) or mbp4_spec.schedule != "qbp_flooding" or
+                    not isinstance(graph, CompiledBp4Graph) or policy is not None or
+                    type(graph.profile) is not QuaternaryNumericalProfile or historical):
+                raise ValueError("invalid CUDA MBP4 graph or specification")
+            self._config = mbp4_spec.as_evidence() | {"profile": graph.profile.as_evidence()}
+            self._controls = (False, 0.0, 1.0, 1.0, 0.0, 1e-10, 0, True, 2, 1, 1)
+            self._special = (3, graph.profile.saturation, mbp4_spec.alpha)
+        elif historical:
+            from .canonical.numerics import BinaryNumericalProfileV2
+
+            if (not isinstance(graph, CompiledBinaryFlooding) or type(graph.profile) is not BinaryNumericalProfileV2 or
+                    policy is not None or graph.rule != "spa" or not 0 < error_rate < 0.5):
+                raise ValueError("invalid historical CUDA SPA graph")
+            profile = graph.profile
+            cap = math.inf if profile.check_cap is None else profile.check_cap
+            damping = profile.v2c_damping
+            self._config = profile.as_evidence()
+            self._controls = (False, damping, 1 - damping, 1.0, 0.0, profile.product_epsilon, 0, False, 2, 1, 1)
+            self._special = (2, cap, 0.0)
+        elif (policy is None or policy.version == "bp-flooding-policy-v1" or
+              (policy.check_rule == "sum_product" and policy.check_stabilization != "log_domain")):
+            raise ValueError("CUDA requires explicit float64 or resolved stable SPA v3 or min-sum v2/v3 policy")
+        else:
+            self._config = policy.as_spec()
+            resolution = policy.resolution
+            scope = {"scalar_edges": 0, "all_messages": 1, "all_state": 2}[resolution.scope]
+            self._controls = (policy.check_rule == "min_sum", *policy.coefficients, policy.product_epsilon,
+                              policy.decision_code, policy.zero_syndrome_shortcut,
+                              resolution.format_code, resolution.fixed_scale, scope)
+            self._special = (-1, math.inf, 0.0)
+        self._mbp4 = mbp4_spec
         simulated = bool(config.ENABLE_CUDASIM)
         if simulated and not allow_simulator:
             raise RuntimeError("CUDA simulator is active; explicit allow_simulator=True is required")
@@ -157,6 +216,8 @@ class CudaFlooding:
             raise ValueError("invalid CUDA iteration, stopping, or workspace request")
         if self._family == "binary" and not stop_on_convergence:
             raise ValueError("binary CPU contract requires stop_on_convergence=True")
+        if self._mbp4 is not None and (not stop_on_convergence or max_iterations != self._mbp4.max_iterations):
+            raise ValueError("MBP4 requires stopping at convergence or the spec's iteration cap")
         s = np.asarray(syndromes)
         m, n, states, edges = len(self._host[0]) - 1, *self._prior.shape, len(self._host[3])
         if (s.ndim != 2 or s.shape[1] != m or not np.issubdtype(s.dtype, np.integer) or
@@ -169,7 +230,7 @@ class CudaFlooding:
         chunk_size = max(1, min(65535, workspace_bytes // max(1, per_shot)))
         candidates = np.empty((len(s), n), np.uint8)
         valid, iterations = np.empty(len(s), bool), np.empty(len(s), np.int64)
-        cuda, policy = self._cuda, self._policy
+        cuda = self._cuda
         started = time.perf_counter()
         capacity = min(len(s), chunk_size)
         if capacity:
@@ -183,17 +244,17 @@ class CudaFlooding:
             end = min(len(s), begin + chunk_size)
             count = end - begin
             ds = cuda.to_device(s[begin:end])
-            self._kernel[count, 128](*self._device, ds, max_iterations, policy.check_rule == "min_sum",
-                                    *policy.coefficients, policy.product_epsilon, policy.decision_code,
-                                    policy.zero_syndrome_shortcut, stop_on_convergence,
-                                    old, comm, prefix, c2v, beliefs, dc, di, dv, df)
+            rule, a, b, alpha, beta, eps, decision, shortcut, fmt, scale, scope = self._controls
+            self._kernel[count, 128](*self._device, ds, max_iterations, rule, a, b, alpha, beta, eps, decision,
+                                    shortcut, stop_on_convergence, fmt, scale, scope,
+                                    old, comm, prefix, c2v, beliefs, dc, di, dv, df, *self._special)
             if np.any(df[:count].copy_to_host()):
                 raise FloatingPointError("nonfinite CUDA BP state; entire batch rejected")
             candidates[begin:end], iterations[begin:end], valid[begin:end] = (
                 dc[:count].copy_to_host(), di[:count].copy_to_host(), dv[:count].copy_to_host())
         seconds = time.perf_counter() - started
         header = {"schema": "gpu-flooding-ledger-v1", "runtime": self._runtime, "family": self._family,
-                  "graph_prior_sha256": self._identity, "policy": policy.as_spec(),
+                  "graph_prior_sha256": self._identity, "policy": self._config,
                   "syndromes_sha256": _digest(s), "shape": list(s.shape),
                   "max_iterations": max_iterations, "stop_on_convergence": stop_on_convergence,
                   "variable_count": n, "edge_count": edges, "state_coordinates": states,
@@ -208,7 +269,7 @@ class CudaFlooding:
             raise ValueError("empty CUDA ledger")
         header = rows[0]
         if (header.get("schema") != "gpu-flooding-ledger-v1" or header.get("family") != self._family or
-                header.get("graph_prior_sha256") != self._identity or header.get("policy") != self._policy.as_spec() or
+                header.get("graph_prior_sha256") != self._identity or header.get("policy") != self._config or
                 header.get("variable_count") != self._prior.shape[0] or
                 header.get("state_coordinates") != self._prior.shape[1] or
                 header.get("edge_count") != len(self._host[3]) or
@@ -226,7 +287,10 @@ class CudaFlooding:
         for i, (s, row) in enumerate(zip(syndromes, rows[1:])):
             kwargs = ({"error_rate": self._error_rate} if self._family == "binary" else
                       {"stop_on_convergence": header["stop_on_convergence"]})
-            cpu = self._graph.run(s, max_iterations=header["max_iterations"], **kwargs)
+            if self._mbp4 is None:
+                cpu = self._graph.run(s, max_iterations=header["max_iterations"], **kwargs)
+            else:
+                cpu = self._graph.run_mbp4(s, spec=self._mbp4)
             k = cpu.iterations
             expected = {"shot": i, "syndrome": s.tolist(), "candidate": cpu.candidate.tolist(),
                         "converged": cpu.converged, "iterations": k,
