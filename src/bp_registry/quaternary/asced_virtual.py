@@ -8,7 +8,7 @@ from numba import njit, prange
 from bp_registry.compiled_contracts import immutable_array
 from bp_registry.css import gf2_rank
 
-from .compiled import CompiledBp4Graph, _candidate_matches, _map_pauli, _v2_sweep_into
+from .compiled import CompiledBp4Graph, _candidate_matches, _decode_v2, _map_pauli, _v2_sweep_into
 from .numerics import QuaternaryNumericalProfileV3
 
 
@@ -28,43 +28,48 @@ class VirtualFixSchedule:
             raise ValueError("unknown virtual-bit decision or fixing order")
 
 
-def _graph_masks(graph, virtual_map):
-    """Pack CSR subsets and stable full-graph edge identities for exact elimination."""
+def _augmented_graph(graph, virtual_map):
+    """Insert virtual edges after physical edges in each ordered CSR row."""
     checks, delta = virtual_map.shape
     physical = len(graph.prior_llrs)
-    auxiliary_degree = virtual_map.sum(axis=1, dtype=np.int64)
-    full_ptr = graph.row_ptr + np.r_[0, np.cumsum(auxiliary_degree)]
-    max_edges = int(full_ptr[-1])
-    mask_count = 1 << delta
-    row_ptr = np.empty((mask_count, checks + 1), np.int64)
-    var_ptr = np.empty((mask_count, physical + delta + 1), np.int64)
-    var_edges = np.zeros((mask_count, max_edges), np.int64)
-    variables = np.zeros_like(var_edges)
-    labels = np.zeros((mask_count, max_edges), np.uint8)
-    edge_ids = np.zeros_like(var_edges)
-    local = np.full_like(var_edges, -1)
-    for mask in range(mask_count):
-        end = 0
-        row_ptr[mask, 0] = 0
-        for row, (start, stop) in enumerate(zip(graph.row_ptr[:-1], graph.row_ptr[1:], strict=True)):
-            size = stop - start
-            to = end + size
-            variables[mask, end:to], labels[mask, end:to] = graph.variables[start:stop], graph.labels[start:stop]
-            edge_ids[mask, end:to] = full_ptr[row] + np.arange(size, dtype=np.int64)
-            for number, variable in enumerate(np.flatnonzero(virtual_map[row])):
-                if (mask >> int(variable)) & 1:
-                    variables[mask, to] = physical + variable
-                    # For a Y-labelled edge, the virtual bit is 1 in X/Z and 0 in I/Y.
-                    labels[mask, to] = 2
-                    edge_ids[mask, to] = full_ptr[row] + size + number
-                    to += 1
-            end = to
-            row_ptr[mask, row + 1] = end
-        var_ptr[mask] = np.r_[0, np.cumsum(np.bincount(variables[mask, :end], minlength=physical + delta))]
-        var_edges[mask, :end] = np.argsort(variables[mask, :end], kind="stable")
-        local[mask, edge_ids[mask, :end]] = np.arange(end)
+    row, virtual = np.nonzero(virtual_map)
+    all_rows = np.r_[np.repeat(np.arange(checks), np.diff(graph.row_ptr)), row]
+    order = np.argsort(all_rows, kind="stable")
+    variables = np.r_[graph.variables, physical + virtual][order]
+    # A Y-labelled edge sees X/Z as bit one and I/Y as bit zero.
+    labels = np.r_[graph.labels, np.full(len(virtual), 2, dtype=np.uint8)][order]
+    rows = np.r_[0, np.cumsum(np.bincount(all_rows, minlength=checks))]
+    var_ptr = np.r_[0, np.cumsum(np.bincount(variables, minlength=physical + delta))]
+    incidence = np.argsort(variables, kind="stable")
     return tuple(immutable_array(array, array.dtype)
-                 for array in (row_ptr, var_ptr, var_edges, variables, labels, edge_ids, local))
+                 for array in (rows, var_ptr, incidence, variables, labels))
+
+
+@njit(cache=True)
+def _substitute(rows, variables, labels, old, physical, live,
+                next_rows, next_ptr, next_incidence, next_variables, next_labels, next_old, offsets):
+    """Keep edge order and messages and rebuild adjacency for the surviving graph."""
+    edge_count = 0
+    next_ptr[:] = 0
+    for check in range(len(rows) - 1):
+        for edge in range(rows[check], rows[check + 1]):
+            variable = variables[edge]
+            if variable >= physical and not live & (1 << (variable - physical)):
+                continue
+            next_variables[edge_count] = variable
+            next_labels[edge_count] = labels[edge]
+            next_old[edge_count] = old[edge]
+            next_ptr[variable + 1] += 1
+            edge_count += 1
+        next_rows[check + 1] = edge_count
+    for variable in range(len(next_ptr) - 1):
+        next_ptr[variable + 1] += next_ptr[variable]
+        offsets[variable] = next_ptr[variable]
+    for edge in range(edge_count):
+        variable = next_variables[edge]
+        next_incidence[offsets[variable]] = edge
+        offsets[variable] += 1
+    return edge_count
 
 
 @njit(cache=True)
@@ -82,7 +87,7 @@ def _pick(mask, beliefs, physical, delta, order):
 @njit(cache=True)
 def _decode_virtual(graphs, prior, observed, virtual_map, initial_assignment,
                     first, interval, posterior, order, max_iterations, check_cap, epsilon, damping):
-    rows, ptrs, incidence, variables, labels, identities, local = graphs
+    base, augmented = graphs
     delta, physical = virtual_map.shape[1], len(prior) - virtual_map.shape[1]
     mask = (1 << delta) - 1 if initial_assignment < 0 else 0
     target = observed.copy()
@@ -95,22 +100,34 @@ def _decode_virtual(graphs, prior, observed, virtual_map, initial_assignment,
                 target ^= virtual_map[:, bit]
                 fixed[bit] = 1
             fix_time[bit] = 0
-    edge_count = rows[mask, -1]
-    old = np.empty((rows[-1, -1], 3), np.float64)
-    old[:edge_count] = prior[variables[mask, :edge_count]]
+        rows, ptr, incidence, variables, labels = base
+        candidate, sweeps, ready = _decode_v2(
+            rows, ptr[:physical + 1], incidence, variables, labels,
+            prior[:physical], target, max_iterations, check_cap, epsilon, damping, True, True,
+        )
+        return candidate, sweeps, 2 * len(labels) * sweeps, ready, fixed, fix_time, reliabilities
+    initial = augmented
+    rows, ptr, incidence, variables, labels = (initial[0].copy(), initial[1].copy(),
+                                               initial[2].copy(), initial[3].copy(), initial[4].copy())
+    edge_count = len(variables)
+    old = prior[variables].copy()
     new = np.empty_like(old)
     comm, c2v = np.empty(len(old)), np.empty(len(old))
     beliefs = prior.copy()
     candidate = np.empty(len(prior), np.uint8)
     for variable in range(len(prior)):
         candidate[variable] = _map_pauli(prior[variable, 0], prior[variable, 1], prior[variable, 2])
+    scratch_size = edge_count
+    next_rows, next_ptr = np.zeros_like(rows), np.empty_like(ptr)
+    next_incidence = np.empty(scratch_size, np.int64)
+    next_variables = np.empty(scratch_size, np.int64)
+    next_labels = np.empty(scratch_size, np.uint8)
+    offsets = np.empty(len(prior), np.int64)
     next_fix, directed_work = first, 0
     for done in range(max_iterations + 1):
         if mask and done == next_fix:
-            before = mask
             while mask:
                 bit = _pick(mask, beliefs, physical, delta, order)
-                # The I/Y and X/Z pairs have identical costs within each pair.
                 signed_llr = beliefs[physical + bit, 0]
                 fix_time[bit], reliabilities[bit] = done, signed_llr
                 if posterior and signed_llr < 0.:
@@ -120,18 +137,25 @@ def _decode_virtual(graphs, prior, observed, virtual_map, initial_assignment,
                 if interval:
                     next_fix += interval
                     break
-            edge_count = rows[mask, -1]
-            for edge in range(edge_count):
-                new[edge] = old[local[before, identities[mask, edge]]]
+            edge_count = _substitute(
+                rows, variables, labels, old, physical, mask, next_rows, next_ptr,
+                next_incidence, next_variables, next_labels, new, offsets,
+            )
+            rows, next_rows = next_rows, rows
+            ptr, next_ptr = next_ptr, ptr
+            incidence, next_incidence = next_incidence, incidence
+            variables, next_variables = next_variables, variables
+            labels, next_labels = next_labels, labels
             old, new = new, old
         if done and mask == 0 and _candidate_matches(
-                rows[0], variables[0, :edge_count], labels[0, :edge_count], candidate, target):
+                rows, variables[:edge_count], labels[:edge_count], candidate, target):
             return candidate[:physical], done, directed_work, True, fixed, fix_time, reliabilities
+
         if done == max_iterations:
             break
         _v2_sweep_into(
-            rows[mask], ptrs[mask], incidence[mask, :edge_count], variables[mask, :edge_count],
-            labels[mask, :edge_count], old, prior, target, check_cap, epsilon, damping,
+            rows, ptr, incidence[:edge_count], variables[:edge_count],
+            labels[:edge_count], old, prior, target, check_cap, epsilon, damping,
             comm[:edge_count], c2v[:edge_count], beliefs, new, candidate, True,
         )
         directed_work += 2 * edge_count
@@ -140,7 +164,9 @@ def _decode_virtual(graphs, prior, observed, virtual_map, initial_assignment,
 
 
 @njit(cache=True, parallel=True)
-def _virtual_batch(graphs, prior, syndromes, virtual_map, initial_assignment,
+def _virtual_batch(base_rows, base_ptr, base_incidence, base_variables, base_labels,
+                   full_rows, full_ptr, full_incidence, full_variables, full_labels,
+                   prior, syndromes, virtual_map, initial_assignment,
                    first, interval, posterior, order, iterations, check_cap, epsilon, damping):
     count, delta = len(syndromes), virtual_map.shape[1]
     candidates = np.empty((count, len(prior) - delta), np.uint8)
@@ -149,8 +175,10 @@ def _virtual_batch(graphs, prior, syndromes, virtual_map, initial_assignment,
     fixed, times = np.empty((count, delta), np.uint8), np.empty((count, delta), np.int64)
     llrs = np.empty((count, delta))
     for shot in prange(count):
+        base = (base_rows, base_ptr, base_incidence, base_variables, base_labels)
+        augmented = (full_rows, full_ptr, full_incidence, full_variables, full_labels)
         result = _decode_virtual(
-            graphs, prior, syndromes[shot], virtual_map, initial_assignment, first, interval,
+            (base, augmented), prior, syndromes[shot], virtual_map, initial_assignment, first, interval,
             posterior, order, iterations, check_cap, epsilon, damping,
         )
         candidate, used, directed, converged, assignment, schedule, margins = result
@@ -180,13 +208,16 @@ class VirtualAscedGraph:
             raise ValueError("virtual bits require canonical BP4 v3 sum-product")
         column_map = np.asarray(virtual_map)
         if (column_map.ndim != 2 or column_map.shape[0] + 1 != len(graph.row_ptr)
-                or not 1 <= column_map.shape[1] <= 4 or column_map.dtype.kind not in "biu"
+                or not 1 <= column_map.shape[1] <= 8 or column_map.dtype.kind not in "biu"
                 or np.any((column_map != 0) & (column_map != 1)) or gf2_rank(column_map) != column_map.shape[1]):
-            raise ValueError("expected one to four independent binary virtual syndrome columns")
+            raise ValueError("expected one to eight independent binary virtual syndrome columns")
         delta = column_map.shape[1]
         self.profile = graph.profile
         self.virtual_map = immutable_array(column_map, np.uint8)
-        self.graphs = _graph_masks(graph, column_map)
+        base = (graph.row_ptr, immutable_array(np.r_[graph.variable_ptr, np.repeat(len(graph.labels), delta)], np.int64),
+                graph.variable_edges, graph.variables, graph.labels)
+        self.graphs = (base, _augmented_graph(graph, column_map))
+        self.physical_edges = len(graph.labels)
         self.prior = immutable_array(np.vstack((graph.prior_llrs, np.zeros((delta, 3)))), np.float64)
 
     def run_batch(self, measured_targets, *, max_iterations: int, schedule=VirtualFixSchedule(),
@@ -205,7 +236,8 @@ class VirtualAscedGraph:
         elif type(fixed_assignment) is not int or not 0 <= fixed_assignment < 1 << delta:
             raise ValueError("fixed assignment does not fit the affine dimension")
         return VirtualBatchResult(*_virtual_batch(
-            self.graphs, self.prior, np.ascontiguousarray(targets, dtype=np.uint8), self.virtual_map,
+            *self.graphs[0], *self.graphs[1], self.prior,
+            np.ascontiguousarray(targets, dtype=np.uint8), self.virtual_map,
             -1 if fixed_assignment is None else fixed_assignment, schedule.first_sweep, schedule.interval,
             schedule.decision == "posterior", ("reliable", "least", "index").index(schedule.order),
             max_iterations, np.inf if self.profile.check_cap is None else self.profile.check_cap,

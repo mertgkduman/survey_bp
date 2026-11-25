@@ -53,3 +53,17 @@ def test_fixing_frequency_limits_are_checked():
         augmented.run_batch([[0, 1]], max_iterations=4, schedule=VirtualFixSchedule(3, 2))
     result = augmented.run_batch([[0, 1]], max_iterations=4, schedule=VirtualFixSchedule(1, 2))
     np.testing.assert_array_equal(np.sort(result.fix_sweeps[0]), [1, 3])
+
+
+def test_six_virtual_bits_are_substituted_without_enumerating_assignments():
+    size = 6
+    graph = CompiledBp4Graph.from_working_checks(
+        np.eye(size, dtype=np.uint8)*3, np.tile([.85, .05, .05, .05], (size, 1)),
+    )
+    virtual = VirtualAscedGraph(graph, np.eye(size, dtype=np.uint8))
+    run = virtual.run_batch(np.zeros((1, size), dtype=np.uint8), max_iterations=8,
+                            schedule=VirtualFixSchedule(1, 1, order="index"))
+    assert run.converged[0] and run.sweeps[0] == size
+    np.testing.assert_array_equal(run.fix_sweeps[0], np.arange(1, size+1))
+    np.testing.assert_array_equal(run.fixed_bits[0], np.zeros(size))
+    assert run.directed_updates[0] == 2 * (size * size + size * (size + 1) // 2)

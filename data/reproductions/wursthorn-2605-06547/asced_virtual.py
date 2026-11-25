@@ -183,7 +183,7 @@ def verify_ledger(ledger, prep, row, sample):
     i = 0
     for graph, _ in prep[2]:
         for _ in range(1 << graph.virtual_map.shape[1] if row["arm"] == "enumerated" else 1):
-            physical = int(graph.graphs[0][0, -1])
+            physical = graph.physical_edges
             sweeps = ledger["path_sweeps"][:, i]
             times = ledger["fix_times"][:, i]
             work = 2 * (physical * sweeps + times @ graph.virtual_map.sum(axis=0, dtype=np.int64))
