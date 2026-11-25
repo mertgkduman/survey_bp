@@ -217,6 +217,10 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 - Phase 13.1 added persistent BPGD for CSS and DEM inputs, historical v2 Q-BPGD, message and coefficient resolution, flooding MBP4, and Construction U routes. Paired H200 and CPU evidence covers 32 trials, 144 timing rows and 33,607 distinct method–shot pairs. Guided-decimation decision differences and remaining CPU placements are documented. [Results and GPU coverage](phases/13.1-cuda-policy-coverage/13.1-02-SUMMARY.md)
 
+### Paper policy companion campaign
+
+- Phase 13.2 has dispatched 13,874 policy settings across 381 budgeted comparisons from 377 retained graph and noise points. Adaptive proposals, independent confirmation and paired CPU/GPU timing use the comparison's hard sweep cap. Controlled comparisons with missing source limits use labelled local budgets. The initial Slurm ledgers are preserved in shared scratch. The main H200 arrays completed their initial pass. CPU replays, standalone aSCED inputs and remaining CPU policy work are running or queued. [Campaign protocol](../data/reproductions/paper-policy-companions/README.md)
+
 ### Decisions
 
 - Shared-policy audit 050–053 required no core mathematical redesign. F01 and F02 are closed in quick task 261109-hhq. Freeze the qualified interface with observation-v2 for new shared Sinter execution and explicit historical v1 replay. Repeated identical observations share randomness under the same policy/model; independent replicas require distinct seeds. Keep source-defined counterparts, explicit backend exclusions, old receipts and scientific result qualifications.

@@ -33,6 +33,8 @@ function plotValue(card,p){return card.metric==='rate'&&bound(p)&&p.y===0?p.ci_h
 function addPlot(){const card={id:S.cards.length?Math.max(...S.cards.map(c=>c.id))+1:1,input:S.cards.length?'b2':'a5',decoder:'',hidden:new Set(),metric:'rate'};const initial=series().find(s=>s.code_id===card.input&&s.source_decoder_id==='bp4_v2'&&s.dataset_id==='yao-vanilla-a5-b2');card.decoder=initial?curveIdentity(initial):curveIdentity(series().find(s=>s.code_id===card.input)||{})||'';S.cards.push(card);renderCards();}
 function inputChoices(){const view=activeView();return [...new Map([...view.codes.map(x=>[x.code_id,x.label]),...view.circuits.map(x=>[x.circuit_id,x.comparison_label||`${x.label} · circuit`])]).entries()];}
 function figureViews(){return S.figureViews||(S.figureViews=ResearchFigures.views(S.catalog,S.display));}
+const retainedPaper={paper_id:'wursthorn-2026-asced',title:'Affine Subcode Ensemble Decoding for Degeneracy-Aware Quantum Error Correction',source_url:'https://arxiv.org/abs/2605.06547v2'};
+function paperIds(){return new Set([...figureViews().map(f=>f.paper_id),retainedPaper.paper_id]);}
 function figureFor(card){return card.figureId?figureViews().find(f=>f.figure_id===card.figureId):null;}
 function cardInputs(card){
  const figure=figureFor(card);
@@ -46,7 +48,7 @@ function paperCard(figure,id){return {id,figureId:figure.figure_id,input:'__figu
  known:new Set(figure.curves.map(s=>s.series_id))};}
 function reconcilePapers(){
  if(!S.paperIds.length)return;
- const availablePapers=new Set(figureViews().map(figure=>figure.paper_id));
+ const availablePapers=paperIds();
  S.paperIds=S.paperIds.filter(id=>availablePapers.has(id));
  if(!S.paperIds.length){S.cards=S.customCards;S.addingPaper=false;return;}
  const figures=S.paperIds.flatMap(id=>figureViews().filter(f=>f.paper_id===id));
@@ -107,8 +109,8 @@ function paperSearch(target,choices,select){
  label.append(input);wrap.append(label,list);target.append(wrap);
 }
 function renderPapers(){
- const ids=new Set(figureViews().map(f=>f.paper_id));
- const papers=S.catalog.papers.filter(p=>ids.has(p.paper_id));
+ const ids=paperIds();
+ const papers=[...S.catalog.papers.filter(p=>ids.has(p.paper_id)&&p.paper_id!==retainedPaper.paper_id),retainedPaper];
  const remaining=papers.filter(p=>!S.paperIds.includes(p.paper_id));
  const select=$('select-paper'),additional=$('select-additional-paper');
  const choices=items=>items.map(p=>[p.paper_id,p.title]);
@@ -126,9 +128,71 @@ function renderPapers(){
   paperSearch($('additional-paper-search'),remaining,id=>{openPaper(id,true);$('add-paper').focus();});
  }
 }
+let companionData;
+function paperCompanions(id){
+ const names={spa:'Sum-product BP','min-sum':'Min-sum BP',damped:'Damped sum-product BP',scaled:'Normalized min-sum',
+  offset:'Offset min-sum','joint-min-sum':'Jointly tuned min-sum',resolution:'Message and coefficient resolution',
+  bpgd:'BPGD','tuned-bpgd':'BPGD · tuned min-sum',qbpgd:'Q-BPGD','tuned-qbpgd':'Q-BPGD · tuned min-sum',
+  priortilt:'PriorTilt','tuned-priortilt':'PriorTilt · tuned kernel',relay:'RelayBP','tuned-relay':'RelayBP · tuned kernel',
+  'bp4-spa':'BP4 · sum-product','bp4-min-sum':'BP4 · min-sum','bp4-resolution':'BP4 · message resolution',
+  'bp4-variable-serial':'BP4 · variable-serial','mbp4-variable-serial':'MBP4 · variable-serial',
+  mbp4:'MBP4',beam:'BeamSearch',bpsf:'BP-SF',mbbp:'Multiple-bases BP',unicycle:'Construction U',
+  'uniform-memory':'Uniform posterior memory',layered:'Layered check schedule','check-serial':'Check-node serial',
+  'variable-serial':'Variable-node serial','group-shuffled':'Group-shuffled',residual:'Residual schedule',
+  pdbp:'PDBP field mixing',pdprime:'PD-prime delta mixing',momentum:'Posterior momentum',impulse:'Impulse decoding',
+  freezing:'Temporary freezing','sign-flip':'Posterior sign flipping',restart:'Restart belief'};
+ const details=el('details',{class:'paper-companions'}),box=el('div',{class:'run-details'});
+ details.append(el('summary',{},'Tuned policy comparisons'),box);
+ details.addEventListener('toggle',async()=>{
+  if(!details.open||box.dataset.ready)return;
+  try{
+   companionData||=readJSON('policy-companions.json').catch(()=>null);
+   const report=await companionData,points=report?.papers?.[id]||[];
+   if(!points.length){box.append(el('p',{class:'muted'},'Companion results are pending.'));return;}
+   const select=el('select',{'aria-label':'Code or circuit and noise rate'});
+   const inputLabels={gb126:'GB126',toric128:'Toric128','priortilt-bb144-xyz-memory':'BB144 XYZ circuit memories'};
+   for(const point of points){
+    const input=record('codes',point.code)||record('circuits',point.code);
+    select.append(el('option',{value:point.id},`${input?.comparison_label||input?.label||inputLabels[point.code]||point.code} · ${point.channel.replaceAll('_',' ')} · p = ${fmt(point.p)}`));
+   }
+   const status=el('p',{class:'muted'}),wrap=el('div',{class:'table-wrap'});
+   box.append(select,status,wrap);
+   const build=()=>{
+    const point=points.find(p=>p.id===select.value),table=el('table',{class:'results-table'});
+    const config=point.budget_status.startsWith('local')?'Declared local comparison':
+     point.budget_status==='source-bp-stage'?'Paper BP-stage':'Paper-derived';
+    status.textContent=`${config} ceiling of ${count(point.budget)} BP sweeps. Time per iteration is amortized decode wall time divided by executed sweeps.`;
+    status.title=point.budget_source;
+    const head=el('tr');
+    for(const label of ['Policy','Device','Failures / shots','Mean time / shot','Mean time / iteration','Total iterations','Total BP operations','Total decode time','Evidence'])head.append(el('th',{scope:'col'},label));
+    const thead=el('thead'),body=el('tbody');thead.append(head);table.append(thead,body);
+    for(const arm of point.arms){
+     const devices=Object.entries(arm.backends);
+     if(!devices.length)devices.push(['—',{status:arm.reason}]);
+     for(const [device,v] of devices){
+      const row=el('tr');
+      const values=[names[arm.policy]||arm.policy,device.toUpperCase(),v.shots?`${count(v.failures)} / ${count(v.shots)}`:'—',
+       known(v.mean_time_s)?`${fmt(v.mean_time_s*1000)} ms`:'—',
+       known(v.mean_time_per_iteration_s)?`${fmt(v.mean_time_per_iteration_s*1e6)} µs`:'—',
+       known(v.total_iterations)?count(v.total_iterations):'—',known(v.total_basic_operations)?count(v.total_basic_operations):'—',
+       known(v.total_time_s)?`${fmt(v.total_time_s)} s`:'—',v.status.replaceAll('_',' ')];
+      for(const [index,value]of values.entries()){
+       const title=index===0&&v.controls?JSON.stringify(v.controls):index===1&&v.hardware?v.hardware:index===8&&v.reason?v.reason:value;
+       row.append(el('td',{title},value));
+      }
+      body.append(row);
+     }
+    }
+    wrap.replaceChildren(table);
+   };
+   select.onchange=build;build();
+  }finally{box.dataset.ready='true';}
+ });
+ return details;
+}
 function paperSections(grid){
  return new Map(S.paperIds.map(id=>{
-  const paper=record('papers',id),section=el('section',{class:'paper-section','data-paper':id,'aria-labelledby':'paper-'+id});
+  const paper=id===retainedPaper.paper_id?retainedPaper:record('papers',id),section=el('section',{class:'paper-section','data-paper':id,'aria-labelledby':'paper-'+id});
   const heading=el('div',{class:'section-head paper-heading'}),title=el('h3',{id:'paper-'+id},paper.title);
   if(paper.source_url)title.replaceChildren(el('a',{href:paper.source_url,target:'_blank',rel:'noopener'},paper.title));
   heading.append(title);
@@ -145,6 +209,7 @@ function paperSections(grid){
    aside.append(el('h4',{id:label},'Experiments still needed'),el('p',{},coverage.summary),list);
    section.append(aside);
   }
+  section.append(paperCompanions(id));
   grid.append(section);return[id,section];
  }));
 }

@@ -68,3 +68,4 @@ At GB126 rates 0.030, 0.040, and 0.050, the initial 768-graph bank constrained c
 - [Paired results and timings](soft-asced-grid/results.csv)
 - [Comparisons for every published point](soft-asced-grid/paper-curve-comparison.csv)
 - [Audited result and shot archive index](/hpc/group/pfisterlab/mg551/storage/soft-asced-paper-grid-261124/recovered-final/results.json)
+- [Budget-matched BP policy companions for the same grid](../paper-policy-companions/README.md)

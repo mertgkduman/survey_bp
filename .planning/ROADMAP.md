@@ -25,6 +25,7 @@ Build a provenance-preserving research platform from paper evidence through nati
 - [ ] **Phase 12: Circuit Models and Canonical Integration** — Decode noisy extraction circuits with validated detector/observable semantics.
 - [ ] **Phase 13: Circuit Reproduction and Comparisons** — Qualify source-faithful circuit experiments and controlled policy comparisons.
 - [x] **Phase 13.1: CUDA policy coverage and performance** — Add missing primary CUDA routes and audit matched timing and policy coverage. (completed 2026-11-24)
+- [ ] **Phase 13.2: Budget-matched paper policy companions** — Adaptive CPU/GPU campaigns with independently verified work and latency.
 - [ ] **Phase 14: Completed Mapping Study and Journal Evidence** — Complete the literature map, reproducible artifacts, documentation, and manuscript.
 
 ## Cross-Phase Contracts
@@ -829,6 +830,13 @@ Plans:
 - [x] 13.1-01-PLAN.md — Persistent guided decimation, resolved messages, fixed-alpha MBP4 and Construction U on CUDA.
 - [x] 13.1-02-PLAN.md — Matched H200/CPU timing, independent parity audit and coverage inventory.
 
+### Phase 13.2: Budget-matched paper policy companions (INSERTED)
+
+**Goal:** Add tuned compatible policies to retained paper and controlled comparisons under the largest reference decoder's budget.
+
+- [x] 13.2-01-PLAN.md — Freeze the matrix, validate adapters, dispatch adaptive tuning and confirmation.
+- [ ] 13.2-02-PLAN.md — Verify device-separated metrics and publish completed companion results.
+
 ### Phase 14: Completed Mapping Study and Journal Evidence
 
 **Goal:** A reader can audit the full literature map and reproduce the paper's evidence across all three regimes from documented, versioned artifacts.
@@ -867,6 +875,7 @@ Plans:
 | 12. Circuit Models and Canonical Integration | 0/TBD | Not started | - |
 | 13. Circuit Reproduction and Comparisons | 0/TBD | Not started | - |
 | 13.1. CUDA policy coverage and performance | 2/2 | Complete scoped qualification | 2026-11-24 |
+| 13.2. Budget-matched paper policy companions | 1/2 | Running | — |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
 
 ---

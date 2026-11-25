@@ -26,6 +26,10 @@ The initial probe is the fallback when every path fails. This transfers
 the affine and overcomplete construction to binary DEM fault variables.
 [aSCED code-capacity paper](https://arxiv.org/pdf/2605.06547v2)
 
+The [paper policy campaign](../paper-policy-companions/README.md) compares
+the compatible BP policies at the same circuit and noise points, including
+the separate BB144 XYZ memory pair.
+
 CPU paths call the canonical masked min-sum segment. CUDA accumulates each
 variable's incoming messages in the same declared edge order and uses
 separate rounded operations for the damping blend. The hardware gate
