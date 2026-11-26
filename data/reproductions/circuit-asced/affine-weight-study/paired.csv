@@ -1,0 +1,10 @@
+arm,against,basis,shots,rescued,lost,p_exact
+uniform,singleton,x,131072,0,0,1.0
+uniform,singleton,z,131072,0,0,1.0
+uniform,singleton,pooled,262144,0,0,1.0
+mixed,singleton,x,131072,10,11,1.0
+mixed,singleton,z,131072,4,11,0.11846923828124999
+mixed,singleton,pooled,262144,14,22,0.24298495403490966
+mixed,uniform,x,131072,10,11,1.0
+mixed,uniform,z,131072,4,11,0.11846923828124999
+mixed,uniform,pooled,262144,14,22,0.24298495403490966

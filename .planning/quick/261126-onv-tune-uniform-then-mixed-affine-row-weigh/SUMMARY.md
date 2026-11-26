@@ -1,0 +1,7 @@
+# BB70 affine weight study complete
+
+For the binary BB70 recovery decoder at p=.002, uniform weight one won the eight-arm matched-path screen. It yielded four observable failures in 1,024 BP40 stalls. The heavier uniform settings yielded nine to eleven. The independent mixed and fraction screens evaluated nine and 18 layouts on separate 1,024-stall cohorts. The best final mixture used weight eight on 75% of affine rows and weight one on 25%. It had three versus seven control failures on the fraction screen.
+
+The fixed fresh confirmation used 131,072 X shots and 131,072 Z shots per distinct layout. Uniform weight one recorded 50 observable failures, and the selected mixed layout recorded 58. Their LERs per cycle were 4.239e-5 and 4.917e-5. The mixed layout rescued 14 and lost 22 paired shots (exact p=.243) and used 9.3% more directed updates. The original weight-one setting remains preferred within this search.
+
+The H200 qualification checked 128 weighted CUDA trajectories against the canonical CPU segment and exactly reproduced 64 archived recovery events. Eighteen CPU and four CUDA regressions passed. All 128 final decode shards and the independent collector completed with exit status zero. Recovered staging failures are retained in the Slurm log. The complete evidence is under [affine weight study](../../../data/reproductions/circuit-asced/affine-weight-study/README.md) and `/work/mg551/asced-bb70-weight-261126`.

@@ -76,3 +76,7 @@ bash data/reproductions/circuit-asced/launch.sh /work/mg551/asced-circuit-recove
 The binary soft-aSCED follow-up uses one affine assignment per graph
 and compares zero targets with four auxiliary-bit scoring policies.
 [Methods, matched timing, and holdout results](SOFT-ASCED.md)
+
+The BB70 recovery weight study tunes uniform affine weights first, then
+varies the weights and their frequencies across groups at the same
+enumeration budget. [Paired affine weight study](affine-weight-study/README.md)

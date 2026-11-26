@@ -1,0 +1,39 @@
+{
+  "archived_recovery_events_exactly_replayed": 64,
+  "basis": [
+    "x",
+    "z"
+  ],
+  "campaign": "/work/mg551/asced-bb70-weight-261126",
+  "canonical_cpu_regressions": 18,
+  "code": "BB70",
+  "cuda_regressions": 4,
+  "cycles": 9,
+  "fresh_shots_per_basis_per_arm": 131072,
+  "gpu": "NVIDIA H200",
+  "p": 0.002,
+  "qualification": {
+    "x": {
+      "singleton_shots": 16,
+      "weighted_paths": 64
+    },
+    "z": {
+      "singleton_shots": 16,
+      "weighted_paths": 64
+    }
+  },
+  "sha256": {
+    "choice.json": "d9957103aec94bf864432e561f9576bb4a0c02f9d76421a9635a634c211651f9",
+    "fraction-x.json": "948057f32890002f684d02ac0ce2655458c81edb599dd3e430379b5a14b01e07",
+    "fraction-z.json": "98c48d02cb2369bb7328336f20567f692dae1bb288c44ba6271ddfad0a4e998c",
+    "frozen.sha256": "77a5ff116b5d08c0e70e8277790c01fa067c71e03f8daa69a81e859a0e5cb8ee",
+    "plan.json": "304fac210a7fc5914da2741c950641c04eb6c53136cc9c4df94556d628d637a0",
+    "qualified-x.json": "f6b122c0d6d07ff1677fe4229208478e0603e9f0e33d8f7f6df250a82c111325",
+    "qualified-z.json": "f6b122c0d6d07ff1677fe4229208478e0603e9f0e33d8f7f6df250a82c111325",
+    "refined.sha256": "a953680b7840e51ba56b1e8339dfafbee3653bc45821f45421545c7131c7d3ea",
+    "training-x.json": "b95122963d639e47e7b008c77ea4715952f72a67d0718392d9b0968276e5566d",
+    "training-z.json": "81cba824118dfc5cbce8999dd929c0ba95f352f8621500d17f792e7018a404ea",
+    "xz-bb70.json": "19975d852af8f821b98e31cad8e7871b06509171bf991477b2bc6822e1a8a7e4"
+  },
+  "tuning_bp40_stalls_per_basis_per_stage": 512
+}
