@@ -145,3 +145,7 @@ The full-grid follow-up defines soft aSCED and calibrates the number of
 soft trajectories to the strongest exhaustive aSCED runtime at each
 physical rate. It compares every series in Figures 2–5 and measures the
 effect of Δ at equal graph count. [Runtime-matched soft aSCED](SOFT-ASCED.md)
+
+The all-zero follow-up uses as many distinct zero-affine graphs as the
+strongest published aSCED ensemble has trajectories. It stopped on the
+tenth logical failure at each rate. [Matched-K results](ALL-ZERO.md)
