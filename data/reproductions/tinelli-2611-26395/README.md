@@ -39,6 +39,8 @@ detector inconsistency or observable failure, consistent with the paper.
 The ledger retains these outcomes separately. The OSD arm keeps
 detector-consistent output and counts observable failures.
 
+[Qualified models, latency and pilot results](RESULTS.md)
+
 ## Reference and execution
 
 The three input circuits and native exporter come from

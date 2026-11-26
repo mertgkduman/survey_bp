@@ -842,7 +842,7 @@ Plans:
 
 **Goal:** Reproduce the non-binary DEM paper with a canonical mixed-alphabet BP engine, qualified circuit preprocessing, and matched LER and latency.
 
-- [ ] 13.3-01-PLAN.md — Qualify model identity and the canonical kernel.
+- [x] 13.3-01-PLAN.md — Qualify model identity and the canonical kernel.
 - [ ] 13.3-02-PLAN.md — Benchmark preprocessors and reproduce all Figure 3 arms.
 
 ### Phase 14: Completed Mapping Study and Journal Evidence
@@ -884,7 +884,7 @@ Plans:
 | 13. Circuit Reproduction and Comparisons | 0/TBD | Not started | - |
 | 13.1. CUDA policy coverage and performance | 2/2 | Complete scoped qualification | 2026-11-24 |
 | 13.2. Budget-matched paper policy companions | 1/2 | Running | — |
-| 13.3. Non-binary detector model reproduction | 0/2 | In progress | — |
+| 13.3. Non-binary detector model reproduction | 1/2 | Production queued | — |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
 
 ### Phase 15: Research Evidence Storage and GitHub Publication

@@ -219,7 +219,7 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 ### Non-binary detector model reproduction
 
-- Phase 13.3 adds an independent circuit producer and the canonical mixed-alphabet BP route. The source grid and authors' exporter are pinned. Workloads and evidence are retained in the study directory and shared scratch. [Study protocol](../data/reproductions/tinelli-2611-26395/README.md)
+- Phase 13.3 qualified the independent producer and the mixed-alphabet BP kernel against the ordered native model at all 14 rates. The 56-row pilot and isolated CPU latency have passed audit. The production array and collector are queued. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
 
 ### Paper policy companion campaign
 

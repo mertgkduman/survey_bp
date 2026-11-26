@@ -1,0 +1,240 @@
+[
+  {
+    "code": "bb72",
+    "p": 0.0003,
+    "graph": {
+      "variables": 2016,
+      "edges": 17352,
+      "four_cycles": 199332,
+      "ranks": [
+        36,
+        432,
+        0,
+        1548
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 8.881784197001252e-16
+  },
+  {
+    "code": "bb72",
+    "p": 0.0005,
+    "graph": {
+      "variables": 2016,
+      "edges": 17352,
+      "four_cycles": 199332,
+      "ranks": [
+        36,
+        432,
+        0,
+        1548
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 5.551115123125783e-16
+  },
+  {
+    "code": "bb72",
+    "p": 0.001,
+    "graph": {
+      "variables": 2016,
+      "edges": 17352,
+      "four_cycles": 199332,
+      "ranks": [
+        36,
+        432,
+        0,
+        1548
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 1.1102230246251565e-15
+  },
+  {
+    "code": "bb72",
+    "p": 0.002,
+    "graph": {
+      "variables": 2016,
+      "edges": 17352,
+      "four_cycles": 199332,
+      "ranks": [
+        36,
+        432,
+        0,
+        1548
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 1.5543122344752192e-15
+  },
+  {
+    "code": "color",
+    "p": 0.00025,
+    "graph": {
+      "variables": 327,
+      "edges": 1908,
+      "four_cycles": 21089,
+      "ranks": [
+        72,
+        59,
+        0,
+        196
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 6.661338147750939e-16
+  },
+  {
+    "code": "color",
+    "p": 0.0005,
+    "graph": {
+      "variables": 327,
+      "edges": 1908,
+      "four_cycles": 21089,
+      "ranks": [
+        72,
+        59,
+        0,
+        196
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 7.771561172376096e-16
+  },
+  {
+    "code": "color",
+    "p": 0.001,
+    "graph": {
+      "variables": 327,
+      "edges": 1908,
+      "four_cycles": 21089,
+      "ranks": [
+        72,
+        59,
+        0,
+        196
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 8.881784197001252e-16
+  },
+  {
+    "code": "color",
+    "p": 0.002,
+    "graph": {
+      "variables": 327,
+      "edges": 1908,
+      "four_cycles": 21089,
+      "ranks": [
+        72,
+        59,
+        0,
+        196
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 1.4432899320127035e-15
+  },
+  {
+    "code": "color",
+    "p": 0.004,
+    "graph": {
+      "variables": 327,
+      "edges": 1908,
+      "four_cycles": 21089,
+      "ranks": [
+        72,
+        59,
+        0,
+        196
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 7.771561172376096e-16
+  },
+  {
+    "code": "surface",
+    "p": 0.00025,
+    "graph": {
+      "variables": 284,
+      "edges": 1156,
+      "four_cycles": 2672,
+      "ranks": [
+        39,
+        97,
+        28,
+        120
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 4.440892098500626e-16
+  },
+  {
+    "code": "surface",
+    "p": 0.0005,
+    "graph": {
+      "variables": 284,
+      "edges": 1156,
+      "four_cycles": 2672,
+      "ranks": [
+        39,
+        97,
+        28,
+        120
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 6.661338147750939e-16
+  },
+  {
+    "code": "surface",
+    "p": 0.001,
+    "graph": {
+      "variables": 284,
+      "edges": 1156,
+      "four_cycles": 2672,
+      "ranks": [
+        39,
+        97,
+        28,
+        120
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 8.881784197001252e-16
+  },
+  {
+    "code": "surface",
+    "p": 0.002,
+    "graph": {
+      "variables": 284,
+      "edges": 1156,
+      "four_cycles": 2672,
+      "ranks": [
+        39,
+        97,
+        28,
+        120
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 1.5543122344752192e-15
+  },
+  {
+    "code": "surface",
+    "p": 0.004,
+    "graph": {
+      "variables": 284,
+      "edges": 1156,
+      "four_cycles": 2672,
+      "ranks": [
+        39,
+        97,
+        28,
+        120
+      ]
+    },
+    "same_ordered_basis": true,
+    "maximum_probability_difference": 8.881784197001252e-16
+  }
+]
