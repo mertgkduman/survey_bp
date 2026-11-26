@@ -1,0 +1,21 @@
+{
+  "arms": {
+    "incumbent": 6.5,
+    "tuned": 10.0,
+    "zero": null
+  },
+  "best": {
+    "actual_paths": 9045788,
+    "bias": 10.0,
+    "estimated_ler": 0.0001657633611610221,
+    "estimated_type_i": 0.00011179421250570912,
+    "estimated_type_ii": 5.3969148655312985e-05,
+    "lost_vs_incumbent": 31,
+    "rescued_vs_incumbent": 31,
+    "seconds": 64.23085975460708,
+    "shots": 37377,
+    "weighted_delta_vs_incumbent": -2.3810218159816402e-06,
+    "weighted_nonzero_affine": 0.20558371722708602
+  },
+  "omitted_mass": 4.887614342153363e-08
+}

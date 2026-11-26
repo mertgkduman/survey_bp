@@ -1,0 +1,3 @@
+cohort,both_valid,finite_only,zero_only,finite_faster,equal,zero_faster,mean_sweep_delta,zero_mean_sweeps,finite_mean_sweeps,finite_nonzero_winner_paths,nonzero_winner_zero_capped,nonzero_common_finite_faster,nonzero_common_equal,nonzero_common_zero_faster,same_physical_correction,finite_rescued,finite_lost,fastest_path_finite,fastest_path_equal,fastest_path_zero
+original,44073,22778,3,2,44068,3,-0.0013613777142468177,3.819277108433735,3.817915730719488,88,88,0,0,0,282,0,0,2,280,0
+fresh,164195,82988,75,106,163984,105,-0.003648101342915436,4.082316757513931,4.078668656171017,341,341,0,0,0,1022,2,0,8,1016,0

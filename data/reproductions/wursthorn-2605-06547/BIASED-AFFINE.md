@@ -47,5 +47,6 @@ All 28 regular GPU tasks, 13 tuning tasks, and eight biased holdouts finished on
 - [28-rate paired results](bias-grid/paired-paper-grid.csv)
 - [All eight GB126 holdouts](bias-grid/gb126-biased.csv)
 - [Bias sweep](bias-grid/bias-screen.csv) and [frozen choices](bias-grid/selection.json)
+- [GB126 bias refinement and paired GPU convergence replay](gb126-bias-refinement/README.md)
 - [Comparison curves](bias-grid/paired-paper-grid.pdf)
 - [Drivers and audit](bias_grid.py) and [raw ledgers](/work/mg551/asced-bias-match-261126)

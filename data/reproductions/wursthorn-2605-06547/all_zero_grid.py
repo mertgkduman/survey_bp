@@ -125,7 +125,7 @@ class CudaScan:
             shifts = (AFFINE_BITS @ mapping[:, m:].T) & 1 if branches > 1 else np.zeros((1, len(mapping)), np.uint8)
             self.maps.append(tuple(map(cuda.to_device, (*_csr(mapping[:, :m]), shifts))))
 
-    def __call__(self, syndrome, begin, end):
+    def __call__(self, syndrome, begin, end, *, diagnostics=False):
         from device_ensemble import _map_syndromes, _record_paths
         from replay import flooding
 
@@ -159,6 +159,8 @@ class CudaScan:
             raise ValueError("GPU returned nonfinite BP state or a detector-inconsistent candidate")
         selected, weight, winner = (value.copy_to_host() for value in outputs[:3])
         winner[winner >= 0] += begin
+        if diagnostics:
+            return selected, winner, weight, *(value.copy_to_host() for value in outputs[3:6])
         return selected, winner, weight
 
 
