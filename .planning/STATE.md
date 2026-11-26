@@ -509,6 +509,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 | 261125-iuy | Measure matched circuit aSCED and reference decoder runtimes | 2026-11-25 | — | verified | [261125-iuy-measure-matched-circuit-asced-and-refere](./quick/261125-iuy-measure-matched-circuit-asced-and-refere/) |
 | 261125-m5c | Test circuit aSCED single assignments and reliability scores | 2026-11-25 | — | verified | [261125-m5c-test-soft-circuit-asced-affine-rows-and-](./quick/261125-m5c-test-soft-circuit-asced-affine-rows-and-/) |
 | 261125-syq | Run paper-grid all-zero aSCED at matched K to ten logical errors | 2026-11-25 | — | verified | [261125-syq-run-paper-grid-all-zero-asced-at-matched](./quick/261125-syq-run-paper-grid-all-zero-asced-at-matched/) |
+| 261126-flt | Tune finite zero bias on GB126 and compare regular aSCED on the full grid | 2026-11-26 | — | verified | [261126-flt-tune-finite-zero-bias-for-gb126-and-comp](./quick/261126-flt-tune-finite-zero-bias-for-gb126-and-comp/) |
 
 ### Roadmap Evolution
 

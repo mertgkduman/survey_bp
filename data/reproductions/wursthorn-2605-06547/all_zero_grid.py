@@ -24,6 +24,7 @@ TARGET = 10
 WIDTH = {"gb46": 64, "toric128": 256, "gb126": 256}
 CAPACITY = 4096
 CACHE_LIMIT = 120_000
+AFFINE_BITS = ((np.arange(4)[:, None] >> np.arange(2)) & 1).astype(np.uint8)
 
 
 def digest(path):
@@ -79,38 +80,50 @@ class ParityTable:
 
 
 class CpuScan:
-    def __init__(self, graphs, cap):
+    def __init__(self, graphs, cap, physical=None, branches=1):
         self.graphs, self.cap = graphs, cap
+        self.n = len(graphs[0][0].prior_llrs) if physical is None else physical
+        self.branches = branches
 
     def __call__(self, syndrome, begin, end):
         nshots = len(syndrome)
-        n = len(self.graphs[0][0].prior_llrs)
+        n = self.n
         candidate = np.zeros((nshots, n), np.uint8)
         winner = np.full(nshots, -1, np.int16)
         weight = np.full(nshots, n + 1, np.int16)
         for index in range(begin, end):
-            graph, mapping = self.graphs[index]
-            result = graph.run_batch((syndrome @ mapping.T) & 1, max_iterations=self.cap)
-            size = np.count_nonzero(result.candidates, axis=1)
+            group, assignment = divmod(index, self.branches)
+            graph, mapping = self.graphs[group]
+            m = syndrome.shape[1]
+            targets = (syndrome @ mapping[:, :m].T) & 1
+            if self.branches > 1:
+                targets ^= (AFFINE_BITS[assignment] @ mapping[:, m:].T) & 1
+            result = graph.run_batch(targets, max_iterations=self.cap)
+            physical = result.candidates[:, :n]
+            size = np.count_nonzero(physical, axis=1)
             better = result.converged & (size < weight)
-            candidate[better], winner[better], weight[better] = result.candidates[better], index, size[better]
+            candidate[better], winner[better], weight[better] = physical[better], index, size[better]
         return candidate, winner, weight
 
 
 class CudaScan:
-    """Reuse the qualified CUDA BP4 and selection kernels on zero-affine targets."""
+    """Reuse the qualified CUDA BP4 and selection kernels on affine targets."""
 
-    def __init__(self, graphs, cap, original):
+    def __init__(self, graphs, cap, original, branches=1):
         from device_ensemble import _csr
         from replay import BatchGpu
 
         self.base = BatchGpu(graphs, cap, CAPACITY, 64)
         self.n = original.shape[1] // 2
+        self.branches = branches
         x, z = np.split(original, 2, axis=1)
         labels = x + 3 * z - 2 * (x & z)
         self.original = tuple(map(cuda.to_device, (*_csr(labels), labels[labels != 0])))
-        self.maps = [tuple(map(cuda.to_device, (*_csr(mapping), np.zeros((1, len(mapping)), np.uint8))))
-                     for _, mapping in graphs]
+        m = len(original)
+        self.maps = []
+        for _, mapping in graphs:
+            shifts = (AFFINE_BITS @ mapping[:, m:].T) & 1 if branches > 1 else np.zeros((1, len(mapping)), np.uint8)
+            self.maps.append(tuple(map(cuda.to_device, (*_csr(mapping[:, :m]), shifts))))
 
     def __call__(self, syndrome, begin, end):
         from device_ensemble import _map_syndromes, _record_paths
@@ -125,13 +138,23 @@ class CudaScan:
             cuda.device_array((n, width), np.uint8),
             cuda.device_array((n, width), np.bool_),
             cuda.to_device(np.zeros(1, np.int32)))
-        for index in range(begin, end):
-            graph, mapping, parameters = self.base.graphs[index]
-            size = n * mapping.shape[0]
-            _map_syndromes[(size + 127) // 128, 128](device_syndrome, *self.maps[index], 0, 1, self.base.input)
-            flooding[n, self.base.threads](*graph, self.base.input, self.base.cap, *parameters, *self.base.buffers)
-            _record_paths[(n + 127) // 128, 128](*self.base.buffers[4:], device_syndrome, *self.original,
-                                                  0, 1, index - begin, *outputs)
+        branches = self.branches
+        per_call = CAPACITY // n
+        for group in range(begin // branches, (end - 1) // branches + 1):
+            offset = group * branches
+            graph, mapping, parameters = self.base.graphs[group]
+            start, stop = max(0, begin-offset), min(branches, end-offset)
+            for assignment in range(start, stop, per_call):
+                count = min(per_call, stop-assignment)
+                slots = n * count
+                size = slots * mapping.shape[0]
+                _map_syndromes[(size + 127) // 128, 128](
+                    device_syndrome, *self.maps[group], assignment, count, self.base.input)
+                flooding[slots, self.base.threads](
+                    *graph, self.base.input, self.base.cap, *parameters, *self.base.buffers)
+                _record_paths[(n + 127) // 128, 128](
+                    *self.base.buffers[4:], device_syndrome, *self.original,
+                    assignment, count, offset-begin, *outputs)
         if outputs[-1].copy_to_host()[0]:
             raise ValueError("GPU returned nonfinite BP state or a detector-inconsistent candidate")
         selected, weight, winner = (value.copy_to_host() for value in outputs[:3])
@@ -139,17 +162,38 @@ class CudaScan:
         return selected, winner, weight
 
 
+def auxiliary_graph(matrix, virtual_columns, prior, bias):
+    """Represent one binary variable by duplicate states in each commutation class."""
+    if not np.isfinite(bias) or not 0 <= bias <= 24.:
+        raise ValueError("auxiliary zero log odds must be finite and in [0, 24]")
+    one = 1. / (1. + np.exp(bias))
+    # Y-labelled edges distinguish the {I,Y} and {X,Z} classes.
+    probabilities = np.tile([.5*(1.-one), .5*one, .5*(1.-one), .5*one], (virtual_columns.shape[1], 1))
+    augmented = np.column_stack((matrix, 2 * virtual_columns))
+    return CompiledBp4Graph.from_working_checks(augmented, np.vstack((prior, probabilities)))
+
+
 class Ensemble:
-    def __init__(self, root, code, backend):
+    def __init__(self, root, code, backend, mode="zero", bias=None):
+        if mode not in ("zero", "regular", "bias") or (mode == "bias") != (bias is not None):
+            raise ValueError("invalid affine mode or missing finite bias")
         mats, maps, self.splitters, self.original, self.logical, self.meta = recipe(root, code)
         self.n = mats.shape[-1]
         self.width = WIDTH[code]
+        branches = 4 if mode == "regular" else 1
         _, _, _, p0, cap = CODES[code]
         priors = np.broadcast_to([1 - p0, p0 / 3, p0 / 3, p0 / 3], (self.n, 4))
-        graphs = [(CompiledBp4Graph.from_working_checks(h, priors), mapping[:, :len(self.original)])
-                  for h, mapping in zip(mats, maps, strict=True)]
-        self.cpu = CpuScan(graphs, cap)
-        self.scan = self.cpu if backend == "cpu" else CudaScan(graphs, cap, self.original)
+        graph_count = self.width // branches
+        self.splitters = self.splitters[:graph_count]
+        m = len(self.original)
+        if mode == "bias":
+            graphs = [(auxiliary_graph(h, mapping[:, m:], priors, bias), mapping[:, :m])
+                      for h, mapping in zip(mats, maps, strict=True)]
+        else:
+            graphs = [(CompiledBp4Graph.from_working_checks(h, priors), mapping if branches > 1 else mapping[:, :m])
+                      for h, mapping in zip(mats[:graph_count], maps[:graph_count], strict=True)]
+        self.cpu = CpuScan(graphs, cap, self.n, branches)
+        self.scan = self.cpu if backend == "cpu" else CudaScan(graphs, cap, self.original, branches)
         self.lower = WeightBound(self.original)
         self.cache = OrderedDict()
 
@@ -253,15 +297,17 @@ def point_records(folder):
     return receipts
 
 
-def run(root, index, backend, seconds):
+def run(root, index, backend, seconds, mode="zero", bias=None):
     code, rate = points()[index]
     folder = root / "points" / point_id(code, rate)
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        implementation = Ensemble(root, code, backend)
+        implementation = Ensemble(root, code, backend, mode, bias)
         manifest = dict(code=code, rate=rate, K=WIDTH[code], delta=2, target=TARGET,
                         backend=backend, bank_sha256=implementation.meta["sha256"])
+        if mode != "zero":
+            manifest.update(mode=mode, bias=bias)
         manifest_path = folder / "manifest.json"
         if manifest_path.exists():
             if read(manifest_path) != manifest:
@@ -317,6 +363,8 @@ def audit_point(root, code, rate):
     if manifest["bank_sha256"] != bank_sha or manifest["K"] != width or manifest["target"] != TARGET:
         raise ValueError("run manifest differs from the experiment")
     counts = np.zeros(3, np.int64)
+    mode = manifest.get("mode", "zero")
+    nonzero_affine = 0
     receipts = point_records(folder)
     for receipt in receipts:
         block = receipt["block"]
@@ -344,8 +392,12 @@ def audit_point(root, code, rate):
                 raise ValueError("candidate, outcome, or minimum-weight pruning certificate is invalid")
             for i in np.unique(winner[ok]):
                 same = winner == i
-                if np.any(affine[i](candidate[same])):
-                    raise ValueError("selected path violates its all-zero affine constraints")
+                group = i // 4 if mode == "regular" else i
+                assigned = affine[group](candidate[same])
+                if (mode == "zero" and np.any(assigned)) or (
+                        mode == "regular" and not np.all(assigned == AFFINE_BITS[i % 4])):
+                    raise ValueError("selected path violates its affine constraints")
+                nonzero_affine += int(np.any(assigned != 0, axis=1).sum())
         tally = np.bincount(result, minlength=3)
         if (tally[1], tally[2]) != (receipt["type_i"], receipt["type_ii"]):
             raise ValueError("receipt has incorrect error counts")
@@ -369,6 +421,7 @@ def audit_point(root, code, rate):
                 ratio_to_paper=error/n/reference if reference else None,
                 warm_seconds=sum(row["seconds"] for row in receipts),
                 actual_paths=sum(row["actual_paths"] for row in receipts),
+                nonzero_affine_winners=nonzero_affine,
                 cpu_replay_differences=read(folder/"qualification.json")["cpu_candidate_or_winner_differences"])
 
 
@@ -421,9 +474,11 @@ if __name__ == "__main__":
     parser.add_argument("--task", type=int, choices=range(len(points())), default=0)
     parser.add_argument("--backend", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--seconds", type=float, default=12_000.)
+    parser.add_argument("--mode", choices=("zero", "regular", "bias"), default="zero")
+    parser.add_argument("--bias", type=float)
     args = parser.parse_args()
     if args.stage == "run":
-        run(args.root, args.task, args.backend, args.seconds)
+        run(args.root, args.task, args.backend, args.seconds, args.mode, args.bias)
     elif args.stage == "collect":
         collect(args.root)
     else:

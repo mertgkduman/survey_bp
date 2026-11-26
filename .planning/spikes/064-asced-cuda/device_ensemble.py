@@ -40,8 +40,9 @@ def _record_paths(results, counts, valid, bad, original, row_ptr, columns, label
         path = first_path + begin + virtual
         if bad[i]:
             cuda.atomic.max(status, 0, 2)
+        # The output width is the physical correction width, including when BP has virtual bits.
         weight = 0
-        for v in range(results.shape[1]):
+        for v in range(selected.shape[1]):
             weight += int(results[i, v] != 0)
         path_iters[shot, path] = counts[i]
         path_weights[shot, path] = weight
@@ -57,7 +58,7 @@ def _record_paths(results, counts, valid, bad, original, row_ptr, columns, label
                 cuda.atomic.max(status, 0, 1)
         if weight < best_weight[shot]:
             best_weight[shot], winner[shot] = weight, path
-            for v in range(results.shape[1]):
+            for v in range(selected.shape[1]):
                 selected[shot, v] = results[i, v]
 
 

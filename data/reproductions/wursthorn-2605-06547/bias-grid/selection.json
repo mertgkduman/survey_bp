@@ -1,0 +1,82 @@
+{
+  "gb126-030": {
+    "estimated_ler": 0.00011185591677510953,
+    "estimated_type_i": 8.08644983326531e-05,
+    "estimated_type_ii": 3.099141844245642e-05,
+    "log_odds": 6.5,
+    "mode": "bias",
+    "omitted_tail": 1.0650079788706906e-16,
+    "p": 0.03,
+    "screen_nonzero_winners": 2002
+  },
+  "gb126-040": {
+    "estimated_ler": 0.0010738428585818003,
+    "estimated_type_i": 0.0008885154011392395,
+    "estimated_type_ii": 0.0001853274574425608,
+    "log_odds": 6.5,
+    "mode": "bias",
+    "omitted_tail": 1.2656539907462055e-13,
+    "p": 0.04,
+    "screen_nonzero_winners": 2002
+  },
+  "gb126-050": {
+    "estimated_ler": 0.0058091352187366815,
+    "estimated_type_i": 0.005122035614712916,
+    "estimated_type_ii": 0.000687099604023766,
+    "log_odds": 6.5,
+    "mode": "bias",
+    "omitted_tail": 2.448592519192636e-11,
+    "p": 0.05,
+    "screen_nonzero_winners": 2002
+  },
+  "gb126-060": {
+    "estimated_ler": 0.021086444486809266,
+    "estimated_type_i": 0.019253446119198134,
+    "estimated_type_ii": 0.0018329983676111327,
+    "log_odds": 14.0,
+    "mode": "bias",
+    "omitted_tail": 1.4981829384689674e-09,
+    "p": 0.06,
+    "screen_nonzero_winners": 1999
+  },
+  "gb126-070": {
+    "estimated_ler": 0.05687552962577209,
+    "estimated_type_i": 0.05308928106621423,
+    "estimated_type_ii": 0.0037862485595578604,
+    "log_odds": 14.0,
+    "mode": "bias",
+    "omitted_tail": 4.1316270353390415e-08,
+    "p": 0.07,
+    "screen_nonzero_winners": 1999
+  },
+  "gb126-080": {
+    "estimated_ler": 0.12220798573989905,
+    "estimated_type_i": 0.11588689422300365,
+    "estimated_type_ii": 0.006321091516895401,
+    "log_odds": 14.0,
+    "mode": "bias",
+    "omitted_tail": 6.345257402809363e-07,
+    "p": 0.08,
+    "screen_nonzero_winners": 1999
+  },
+  "gb126-090": {
+    "estimated_ler": 0.21966523104687585,
+    "estimated_type_i": 0.21081678584458324,
+    "estimated_type_ii": 0.008848445202292598,
+    "log_odds": 14.0,
+    "mode": "bias",
+    "omitted_tail": 6.220611004918366e-06,
+    "p": 0.09,
+    "screen_nonzero_winners": 1999
+  },
+  "gb126-100": {
+    "estimated_ler": 0.3427090363053204,
+    "estimated_type_i": 0.3320015774806323,
+    "estimated_type_ii": 0.010707458824688086,
+    "log_odds": 14.0,
+    "mode": "bias",
+    "omitted_tail": 4.273548060684019e-05,
+    "p": 0.1,
+    "screen_nonzero_winners": 1999
+  }
+}

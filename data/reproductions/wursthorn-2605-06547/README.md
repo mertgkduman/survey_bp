@@ -149,3 +149,6 @@ effect of Δ at equal graph count. [Runtime-matched soft aSCED](SOFT-ASCED.md)
 The all-zero follow-up uses as many distinct zero-affine graphs as the
 strongest published aSCED ensemble has trajectories. It stopped on the
 tenth logical failure at each rate. [Matched-K results](ALL-ZERO.md)
+
+The next comparison replays regular aSCED on the same 28 sampled streams
+and tunes finite auxiliary zero priors on GB126. [Paired and biased results](BIASED-AFFINE.md)
