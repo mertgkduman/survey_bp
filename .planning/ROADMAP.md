@@ -26,6 +26,7 @@ Build a provenance-preserving research platform from paper evidence through nati
 - [ ] **Phase 13: Circuit Reproduction and Comparisons** — Qualify source-faithful circuit experiments and controlled policy comparisons.
 - [x] **Phase 13.1: CUDA policy coverage and performance** — Add missing primary CUDA routes and audit matched timing and policy coverage. (completed 2026-11-24)
 - [ ] **Phase 13.2: Budget-matched paper policy companions** — Adaptive CPU/GPU campaigns with independently verified work and latency.
+- [ ] **Phase 13.3: Non-binary detector model reproduction** — Canonical mixed-alphabet BP, optimized model construction, and matched circuit benchmarks.
 - [ ] **Phase 14: Completed Mapping Study and Journal Evidence** — Complete the literature map, reproducible artifacts, documentation, and manuscript.
 
 ## Cross-Phase Contracts
@@ -837,6 +838,13 @@ Plans:
 - [x] 13.2-01-PLAN.md — Freeze the matrix, validate adapters, dispatch adaptive tuning and confirmation.
 - [ ] 13.2-02-PLAN.md — Verify device-separated metrics and publish completed companion results.
 
+### Phase 13.3: Non-binary detector model reproduction (INSERTED)
+
+**Goal:** Reproduce the non-binary DEM paper with a canonical mixed-alphabet BP engine, qualified circuit preprocessing, and matched LER and latency.
+
+- [ ] 13.3-01-PLAN.md — Qualify model identity and the canonical kernel.
+- [ ] 13.3-02-PLAN.md — Benchmark preprocessors and reproduce all Figure 3 arms.
+
 ### Phase 14: Completed Mapping Study and Journal Evidence
 
 **Goal:** A reader can audit the full literature map and reproduce the paper's evidence across all three regimes from documented, versioned artifacts.
@@ -876,6 +884,7 @@ Plans:
 | 13. Circuit Reproduction and Comparisons | 0/TBD | Not started | - |
 | 13.1. CUDA policy coverage and performance | 2/2 | Complete scoped qualification | 2026-11-24 |
 | 13.2. Budget-matched paper policy companions | 1/2 | Running | — |
+| 13.3. Non-binary detector model reproduction | 0/2 | In progress | — |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
 
 ### Phase 15: Research Evidence Storage and GitHub Publication

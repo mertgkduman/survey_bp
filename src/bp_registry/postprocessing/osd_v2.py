@@ -365,6 +365,22 @@ class OsdResult:
         return np.unpackbits(raw.reshape(len(raw), -1), axis=1, bitorder='little')[:, :len(self.candidate)]
 
 
+@njit(cache=True)
+def _group_cost(words, starts, ranks, cost):
+    scores = np.empty(len(words), np.float64)
+    for row in range(len(words)):
+        total = 0.0
+        for group in range(len(starts)):
+            pos, rank = starts[group], ranks[group]
+            mask = (np.uint64(1) << np.uint64(rank)) - np.uint64(1)
+            state = words[row, pos // 64] >> np.uint64(pos % 64)
+            if pos % 64 + rank > 64:
+                state |= words[row, pos // 64 + 1] << np.uint64(64 - pos % 64)
+            total += cost[group, int(state & mask)]
+        scores[row] = total
+    return scores
+
+
 class Osd:
     """Fixed-matrix OSD with cached per-bit priors, explicit scoring/evidence.
 
@@ -376,7 +392,7 @@ class Osd:
     def __init__(self, check_matrix, *, method, order, channel_probabilities,
                  score=SCORE_SOURCE, matrix_storage='auto', cache=None,
                  affine_reuse=True, response_method='set_bits', packed_scoring=True,
-                 block_size=512, candidate_representation='packed'):
+                 block_size=512, candidate_representation='packed', group_probabilities=None):
         started = perf_counter_ns()
         if method not in ('OSD_0', 'OSD_CS') or type(order) is not int or order < 0:
             raise ValueError('explicit OSD_0/OSD_CS method and integer order required')
@@ -444,6 +460,22 @@ class Osd:
             raise ValueError('channel score overflows float64 under the selected convention')
         self.bit_weights = immutable_snapshot(weights)
         self.uniform = bool(np.all(probabilities == probabilities[0]) and weights[0] > 0)
+        self.group_cost = None
+        if group_probabilities is not None:
+            if not packed_scoring or candidate_representation != 'packed':
+                raise ValueError('grouped scoring requires the packed candidate route')
+            arrays = [np.asarray(group, dtype=np.float64) for group in group_probabilities]
+            if not arrays or any(a.shape not in ((2,), (4,), (8,), (16,)) for a in arrays):
+                raise ValueError('one probability vector per rank-one to rank-four group is required')
+            ranks = np.asarray([len(a).bit_length() - 1 for a in arrays], np.int64)
+            if (sum(ranks) != n or any(np.any(a <= 0) or
+                    not np.isclose(a.sum(), 1.0, rtol=0.0, atol=2e-12) for a in arrays)):
+                raise ValueError('positive group probabilities must cover the binary image')
+            table = np.zeros((len(arrays), 16))
+            for group, mass in enumerate(arrays):
+                table[group, :len(mass)] = -np.log(mass)
+            self.group_cost = (np.r_[0, np.cumsum(ranks)[:-1]], ranks, table)
+            self.uniform = False
         self.score = score
         self.channel_sha256 = _digest(probabilities, '<f8')
         self.method, self.order, self.cache = method, order, cache
@@ -528,6 +560,8 @@ class Osd:
             else:
                 block, scores = _block(start, stop, base, directions, a, b, pivots, free, self.order,
                                        affine or not cs, self.uniform, self.bit_weights, self.n, self.packed_scoring, counters)
+            if self.group_cost is not None:
+                scores = _group_cost(block, *self.group_cost)
             weights[start:stop] = scores
             local = int(np.argmin(scores))
             if best < 0 or scores[local] < weights[best]:
@@ -586,6 +620,11 @@ class Osd:
                         digest_encoding='candidate-major-original-column-le-u64-then-all-le-weights-v1',
                         count=count, selected_index=best, selected_sha256=_digest(output, 'u1'),
                         weights_sha256=weights_digest, candidate_set_sha256=digest)
+        if self.group_cost is not None:
+            starts, ranks, cost = self.group_cost
+            semantic.update(score='grouped_prior', group_ranks_sha256=_digest(ranks, '<i8'),
+                            group_cost_sha256=_digest(cost, '<f8'))
+            work['group_candidate_evaluations'] = count * len(starts)
         ledger = dict(semantic=semantic, semantic_sha256=_json_digest(semantic),
                       evidence_mode=evidence_mode, validation_scope='all' if evidence_mode == 'full' else 'winner',
                       materialized=materialize_candidates, work=work,

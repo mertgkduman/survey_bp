@@ -1,0 +1,77 @@
+# Non-Binary Detector Error Models
+
+This reproduction follows Tinelli, Lázaro and García Herrero, arXiv
+2611.26395v1. It covers Table II and the three Z-memory circuit families
+in Figure 3. The 14 source rates have 54 plotted ordinates. At the lowest
+surface-code rate Figure 3 omits both OSD ordinates. The comparison CSV
+retains blank paper cells there. [Paper](https://arxiv.org/html/2611.26395v1)
+
+## Canonical model and decoder
+
+The producer traverses the circuit backward to propagate a compact
+detector/observable signature for each Pauli axis. It splits the
+depolarizing channels, merges identical joint signatures by XOR
+probability, and assigns each merged signature to the highest-rank
+contributing circuit location, with ties in circuit order. Each group
+prefers the location's native axes in their original order and completes
+its basis by binary row reduction. An XOR convolution gives the prior
+over the group's states. The released source circuits require Pauli
+flips, one- and two-qubit depolarization, Clifford basis changes and
+CNOT gates, resets and Pauli measurements, detectors and logical includes.
+The producer reports unsupported operations with an error.
+
+The mixed graph variable is the fault-group coordinate $u_j$. Its
+detector contribution is $b_{ij}(u_j)=h_{ij}\cdot u_j$ over $\mathbb F_2$.
+The variable update forms the log posterior
+$T_j(u)=\log\pi_j(u)-\sum_i m_{i\to j}b_{ij}(u)$.
+The outgoing LLR is the difference of the log-sums of $T_j$ for parity
+zero and parity one, with the incoming $m_{i\to j}$ removed. The shared
+binary check relation gives the sum-product check update. The detector
+and observable maps preserve their original row indices. The decoder
+uses a zero-syndrome shortcut and validates convergence on the original
+detector projection. Its scope includes 2-, 4-, 8- and 16-state variables.
+
+The four arms use flooded sum-product with a 100-sweep cap. Optional
+OSD-CS of depth seven starts only on BP nonconvergence. It reuses the
+canonical OSD elimination and list generation. The mixed prior scores
+each candidate after reconstructing the grouped states. Plain BP counts
+detector inconsistency or observable failure, consistent with the paper.
+The ledger retains these outcomes separately. The OSD arm keeps
+detector-consistent output and counts observable failures.
+
+## Reference and execution
+
+The three input circuits and native exporter come from
+[nbdem](https://github.com/s-tinelli/nbdem/tree/3615988e595d7aee61f41a3f5748a7c5ba11cdcb),
+using the authors' Stim revision
+`ffe0d043598ed5df0851a3e6b4920359a23fafbd`. The native CLI is an
+independent reference for construction. The canonical BP and OSD paths
+consume the repository producer's checked model.
+
+Build the producer with a C++20 compiler from the repository root.
+
+```bash
+c++ -std=c++20 -O3 -DNDEBUG \
+  src/bp_registry/circuit/native/nonbinary_dem.cc -o /tmp/nonbinary-dem
+/tmp/nonbinary-dem path/to/paper-circuit.stim
+```
+
+[Source points](paper-figure-3.csv) come from the vector paths in the
+arXiv source PDF. [Digitizer](digitize.py) retains the plot coordinates'
+conversion and source digest. [Reference comparison](reference.py)
+certifies every grouped joint distribution and ordered basis. For
+construction-only timing, save the unmodified authors' CLI before
+building its [instrumented copy](instrument_native.py). The timer wraps
+the same construction after parsing and before serialization. Full CLI
+timing includes parsing and JSON output. The author JSON carries
+additional binary-part provenance. All timings record repeated readings.
+
+Each study point shares the same fresh Stim samples across all four
+arms. The manifest binds the circuit, random streams, compilation
+inputs and controls. The [collector](report.py) regenerates the samples
+and checks original parity and observable outcomes against every sealed
+candidate. Results include mean BP and OSD time, mean time per BP
+iteration, total iterations, scalar message updates, OSD candidate
+counts and total time. Confidence bounds use a beta-binomial mixture
+sequence. The paper ordinates are point estimates with vector-extracted
+pointwise error bars.
