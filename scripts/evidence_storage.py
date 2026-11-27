@@ -2,10 +2,13 @@
 """Seal research evidence and prepare checksum-verified Globus transfers."""
 
 import argparse
+from collections import Counter
 from hashlib import file_digest
 import json
+import os
 from pathlib import Path, PurePosixPath
 import shlex
+import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -71,9 +74,46 @@ def create_release(dest, release_id, archives, objects, sources):
         raise ValueError("release ID must be one path component")
     doc = {"schema": "survey-bp-evidence-v1", "release": release_id,
            "archives": archives, "objects": objects}
-    write_json(dest / "manifest.json", doc)
     write_json(dest / "local-sources.json", sources)
+    write_json(dest / "manifest.json", doc)
     catalog(dest / "manifest.json")
+
+
+def inventory(args):
+    repo = args.repo.resolve()
+    roots = sorted({relative(p) for p in args.paths}, key=str)
+    device = repo.stat().st_dev
+    counted_links = set()
+    for root in roots:
+        if any(other in root.parents for other in roots):
+            raise ValueError(f"inventory roots overlap: {root}")
+        if (repo / root).parent.resolve() != (repo / root).parent:
+            raise ValueError(f"inventory root traverses a link: {root}")
+        paths = [repo / root]
+        totals = Counter()
+        while paths:
+            path = paths.pop()
+            info = path.lstat()
+            if info.st_dev != device:
+                totals["other_mounts"] += 1
+                continue
+            if stat.S_ISDIR(info.st_mode):
+                totals["directories"] += 1
+                with os.scandir(path) as children:
+                    paths.extend(Path(child.path) for child in children)
+            elif stat.S_ISREG(info.st_mode):
+                totals["file_paths"] += 1
+                if info.st_nlink > 1:
+                    if info.st_ino in counted_links:
+                        continue
+                    counted_links.add(info.st_ino)
+                totals["unique_file_bytes"] += info.st_size
+            elif stat.S_ISLNK(info.st_mode):
+                totals["symlinks"] += 1
+            else:
+                totals["special_entries"] += 1
+            totals["allocated_bytes"] += info.st_blocks * 512
+        print(json.dumps({"root": str(root), **totals}, sort_keys=True))
 
 
 def adopt_cold(args):
@@ -91,19 +131,24 @@ def adopt_cold(args):
             raise ValueError("invalid existing archive name")
         archive_key = f"bundles/{name}.tar.zst"
         manifest_key = f"manifests/{name}.jsonl"
+        receipt_key = f"receipts/{name}.json"
         source = cold / archive_key
         if not source.is_file() or source.stat().st_size != row["archive_bytes"]:
             raise ValueError(f"missing or incomplete bundle: {name}")
         if sha256(cold / manifest_key) != row["manifest_sha256"]:
             raise ValueError(f"changed original inventory: {name}")
-        receipt = read_json(cold / "receipts" / f"{name}.json")
+        receipt = read_json(cold / receipt_key)
         if (receipt | {"campaign": campaign}) != row:
             raise ValueError(f"individual archive receipt disagrees: {name}")
         objects.append(entry(source, archive_key, row["archive_sha256"]))
         objects.append(entry(cold / manifest_key, manifest_key, row["manifest_sha256"]))
-        sources.update({archive_key: str(source), manifest_key: str(cold / manifest_key)})
+        objects.append(entry(cold / receipt_key, receipt_key))
+        sources.update({key: str(cold / key) for key in (archive_key, manifest_key, receipt_key)})
         archives.append({"campaign": campaign, "object": archive_key,
                          "restore_root": f"data/reproductions/{campaign}/results"})
+    for key in ("archive-index.json", "migration-receipt.json"):
+        objects.append(entry(cold / key, key))
+        sources[key] = str(cold / key)
     args.output.mkdir()
     create_release(args.output, args.release, archives, objects, sources)
 
@@ -142,6 +187,27 @@ def pack(args):
         create_release(staging, args.release, records, [entry(archive, key)],
                        {key: str(args.output.resolve() / key)})
         staging.rename(args.output)
+
+
+def combine(args):
+    archives, objects, sources = [], [], {}
+    labels = set()
+    for path in args.manifests:
+        doc = catalog(path)
+        label = doc["release"]
+        if label in labels:
+            raise ValueError(f"duplicate release ID: {label}")
+        labels.add(label)
+        local = read_json(path.with_name("local-sources.json"))
+        for obj in doc["objects"]:
+            key = obj["path"]
+            qualified = f"{label}/{key}"
+            sources[qualified] = local[key]
+            objects.append(obj | {"path": qualified})
+        for archive in doc["archives"]:
+            archives.append(archive | {"object": f"{label}/{archive['object']}"})
+    args.output.mkdir()
+    create_release(args.output, args.release, archives, objects, sources)
 
 
 def batch(args):
@@ -197,13 +263,17 @@ def restore(args):
             dest.mkdir(exist_ok=True, parents=True)
             subprocess.run(["tar", "--extract", "--use-compress-program=zstd", "--file",
                             str(source.resolve()), "--directory", str(dest), "--no-same-owner",
-                            "--touch"], check=True)
+                            "--touch", "--keep-old-files"], check=True)
         staging.rename(args.output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True)
+    measure = sub.add_parser("inventory")
+    measure.add_argument("repo", type=Path)
+    measure.add_argument("paths", nargs="+")
+    measure.set_defaults(run=inventory)
     adopt = sub.add_parser("adopt-cold")
     adopt.add_argument("cold", type=Path)
     adopt.add_argument("output", type=Path)
@@ -216,6 +286,11 @@ def main():
     create.add_argument("--campaign", required=True)
     create.add_argument("paths", nargs="+")
     create.set_defaults(run=pack)
+    bundle = sub.add_parser("combine")
+    bundle.add_argument("output", type=Path)
+    bundle.add_argument("--release", required=True)
+    bundle.add_argument("manifests", type=Path, nargs="+")
+    bundle.set_defaults(run=combine)
     pairs = sub.add_parser("batch")
     pairs.add_argument("direction", choices=("upload", "download"))
     pairs.add_argument("manifest", type=Path)

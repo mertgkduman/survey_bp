@@ -17,28 +17,44 @@ Use Python 3.11 or newer, GNU tar and Zstandard. Run from a DCC compute allocati
 ```bash
 stage="/work/$USER/survey-bp-evidence"
 mkdir -p "$stage"
+python scripts/evidence_storage.py inventory "$PWD" data/reproductions/example/results
 python scripts/evidence_storage.py pack "$PWD" "$stage/example-r1" \
   --release example-r1 --campaign example data/reproductions/example/results
 ```
 
-The packer compares the archive with the original files and seals its SHA-256 manifest. The original files remain in place. Keep each `manifest.json` with the archive and record its SHA-256 next to the GitHub summary revision. `local-sources.json` is a machine-local transfer map.
+The inventory shows file lengths and allocated space separately and counts hardlinked payload once. The packer compares the archive with the original files and seals its SHA-256 manifest. The original files remain in place. Keep each `manifest.json` with the archive and record its SHA-256 next to the GitHub summary revision. `local-sources.json` is a machine-local transfer map.
 
-The existing PriorTilt Figure 1 and Roffe fast OSD archives already have full restore receipts. Their bundles and per-file manifests can be indexed in place.
+Combine independently sealed shards with distinct release IDs for a single campaign transfer. The combined manifest refers to the original bundles in place.
+
+```bash
+python scripts/evidence_storage.py combine "$stage/campaign-r1" --release campaign-r1 \
+  "$stage/campaign-shard-01/manifest.json" "$stage/campaign-shard-02/manifest.json"
+```
+
+The existing PriorTilt Figure 1 and Roffe fast OSD archives already have full restore receipts. Their bundles, per-file manifests and original audit receipts can be indexed in place.
 
 ```bash
 python scripts/evidence_storage.py adopt-cold \
   /hpc/group/pfisterlab/mg551/storage/survey-bp-cold-archives-261126 \
-  "$stage/completed-261126" --release completed-261126
+  "$stage/completed-261126-r2" --release completed-261126-r2
 ```
 
 ## Transfer and verify
 
 Use the authorized source and destination collection IDs. The DCC collection uses Duke authentication, and the destination must allow the project's users to write and read. Supply the same versioned destination prefix for upload and download. [DCC Globus access](https://oit-rc.pages.oit.duke.edu/rcsupportdocs/storage/globus/) · [Globus CLI transfer](https://docs.globus.org/cli/reference/transfer/)
 
+Install the CLI in a separate environment if the cluster has no `globus` command.
+
+```bash
+python -m venv "$stage/globus-env"
+"$stage/globus-env/bin/python" -m pip install globus-cli
+export PATH="$stage/globus-env/bin:$PATH"
+```
+
 ```bash
 globus login
-release="$stage/completed-261126"
-archive_path="/survey-bp/evidence/completed-261126"
+release="$stage/completed-261126-r2"
+archive_path="/survey-bp/evidence/completed-261126-r2"
 python scripts/evidence_storage.py batch upload "$release/manifest.json" "$archive_path" \
   > "$release/upload.batch"
 globus transfer "$dcc_collection" "$archive_collection" --batch "$release/upload.batch" \
@@ -49,7 +65,7 @@ Record the task ID and wait for completion. Use the original local manifest as t
 
 ```bash
 globus task wait "$upload_task_id"
-readback="$stage/readback-completed-261126"
+readback="$stage/readback-completed-261126-r2"
 python scripts/evidence_storage.py batch download "$release/manifest.json" "$archive_path" \
   --destination "$readback" > "$release/download.batch"
 globus transfer "$archive_collection" "$dcc_collection" --batch "$release/download.batch" \
@@ -83,4 +99,4 @@ PATTERNS
 git -C survey-bp-prep checkout main
 ```
 
-Inspect a published file with `git show origin/main:path/to/summary.csv` from the prep checkout. For HTML viewing, fetch the published `web/research` tree and its registered inputs, or use a full checkout of the published revision. Review and commit newly audited summaries explicitly. Keep temporary experiment output under ignored campaign output paths or external scratch.
+Inspect a published file on GitHub or use `git show origin/main:path/to/summary.csv` from the prep checkout. Git may cache the fetched blob. To read a pinned text summary without adding a local Git object, open its GitHub raw URL. For HTML viewing, fetch the published `web/research` tree and its registered inputs, or use a full checkout of the published revision. Review and commit newly audited summaries explicitly. Keep temporary experiment output under ignored campaign output paths or external scratch.
