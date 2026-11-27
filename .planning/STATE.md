@@ -219,7 +219,7 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 ### Non-binary detector model reproduction
 
-- Phase 13.3 qualified the independent producer and the mixed-alphabet BP kernel against the ordered native model at all 14 rates. The 56-row pilot and isolated CPU latency have passed audit. The production array and collector are queued. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
+- Phase 13.3 qualified the producer and mixed-alphabet BP against all 14 ordered native models. Production jobs 62738614 and 62738615 passed audit on 917,504 paired shots. The shared archive passed a 29,267-file restore check. Fresh OSD confirmation runs as 62791494 with independent audit 62791495. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
 
 ### Paper policy companion campaign
 

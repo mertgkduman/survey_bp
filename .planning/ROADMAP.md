@@ -884,7 +884,7 @@ Plans:
 | 13. Circuit Reproduction and Comparisons | 0/TBD | Not started | - |
 | 13.1. CUDA policy coverage and performance | 2/2 | Complete scoped qualification | 2026-11-24 |
 | 13.2. Budget-matched paper policy companions | 1/2 | Running | — |
-| 13.3. Non-binary detector model reproduction | 1/2 | Production queued | — |
+| 13.3. Non-binary detector model reproduction | 1/2 | Production audited, confirmation running | — |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
 
 ### Phase 15: Research Evidence Storage and GitHub Publication

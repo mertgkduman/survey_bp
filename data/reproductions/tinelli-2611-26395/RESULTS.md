@@ -54,12 +54,59 @@ of the 28 OSD rows had zero failures. At 256 draws, their confidence
 sequence upper bound is about 0.0245, so the pilot has little resolving
 power for the smallest published OSD probabilities.
 
-The larger campaign is array `62738614` with collector `62738615`.
-It specifies 65,536 shots per rate across four independent shards.
-The low-rate OSD points can still be count-limited at that cap.
-The run directory contains the immutable driver, inputs, configuration,
-Slurm receipts and sealed evidence.
-
 - [Audited full-grid pilot](pilot-audited.csv)
 - [Pilot overlay](figure-3-pilot.png)
-- [Production run directory](/work/mg551/nbdem-reproduction-261126/campaign-v1)
+
+## Completed production grid
+
+Slurm array 62738614 and collector 62738615 completed successfully.
+The audit regenerated 917,504 paired Stim shots across all 14 rates
+and rescored the stored candidates against the detector and observable
+maps. It found 56 complete rows and 65,536 shots per circuit/rate.
+
+Mixed DEM plain BP reduced logical block failures at every rate.
+Across the four BB72 rates, the failure count decreased by
+3.38–6.52×. At $p=0.002$, binary BP+OSD had 1,145 failures and
+mixed BP+OSD had 101, a reduction of 11.34×. The paper's two rates at
+that point give an 11.26× reduction. The two lowest BB72 rates each
+had zero mixed BP+OSD failures. At $p=0.0003$, both arms had zero.
+
+Surface BP+OSD failure counts were close. On color d5, mixed BP+OSD
+had more failures at four of five rates. At $p=0.001$ and $0.002$,
+the binary/mixed counts were 90/113 and 369/415. The corresponding
+binary-only and mixed-only counts were 47/70 and 207/253. The three highest
+mixed color BP+OSD points exceeded the paper's point estimates
+and their local intervals exclude those point estimates.
+
+The local pointwise 95% confidence sequences cover 46 of 54 published
+point estimates. All 54 local intervals overlap the corresponding
+published pointwise intervals. That overlap leaves room for
+implementation differences and for small effects that the sample
+cannot resolve.
+
+CPU BP+OSD mean latency speedups across the production rates were
+2.78–3.48× for surface, 2.58–3.97× for color, and 5.83–7.51× for BB72.
+Each ratio compares the paired binary and mixed arms in the same
+Slurm tasks. The isolated measurements above are the reference
+for absolute latency on one CPU.
+
+[Figure 3 production overlay](figure-3-grid-v1.png) ·
+[Audited LER, timings and work](grid-v1-audited.csv) ·
+[Paired OSD outcomes](grid-v1-paired-osd.csv) ·
+[Paper, Section V](https://arxiv.org/html/2611.26395v1#S5)
+
+## Fresh confirmation
+
+The fixed confirmation grid contains 13,500,416 fresh paired shots at
+12 rates, with a different seed from the production run. It allocates
+6,291,456 shots to BB72 at $p=0.0003$, 2,097,152 to BB72 at $p=0.0005$,
+and more shots to the small or inconsistent surface and color OSD
+effects. At the lowest BB72 point, the published mixed BP+OSD LER
+implies about 3.2 expected failures at this cap. A zero count or a
+few events will leave substantial uncertainty at that point.
+
+The collector requires every planned lane and shot block, replays the
+stimulus and original-problem outcomes, and reports whether only the
+binary arm, only the mixed arm, or both failed each shot. The prior
+and confirmation grids retain separate seed and timing identities.
+[Fixed budgets](confirmation-plan.csv) · [Slurm jobs](confirmation-jobs.tsv)

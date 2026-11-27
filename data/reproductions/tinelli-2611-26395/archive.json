@@ -1,0 +1,22 @@
+{
+  "manifest_sha256": "4c390a6ad66e6a18e355f8c2af0056f5b6de288f9f43e97389aabd88ac8e01bb",
+  "objects": [
+    {
+      "bytes": 58525571,
+      "path": "bundles/evidence.tar.zst",
+      "sha256": "0c1ba92ff4f914e0545f9cd674c8bc6f23a8f1e27b1bbab1e1a262137c2cb353"
+    },
+    {
+      "bytes": 6082156,
+      "path": "members.jsonl",
+      "sha256": "db7fa286c2a125dfd0dccdd65cdac94134e3dbec64e45d569453a5c202338a77"
+    }
+  ],
+  "production_jobs": {
+    "audit": 62738615,
+    "worker_array": 62738614
+  },
+  "release": "tinelli-2611-26395-grid-v1",
+  "restored_files_verified": 29267,
+  "shared_group_directory": "/hpc/group/pfisterlab/mg551/storage/survey-bp-cold-archives-261126/releases/tinelli-2611-26395-grid-v1"
+}

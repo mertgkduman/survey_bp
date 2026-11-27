@@ -77,3 +77,24 @@ iteration, total iterations, scalar message updates, OSD candidate
 counts and total time. Confidence bounds use a beta-binomial mixture
 sequence. The paper ordinates are point estimates with vector-extracted
 pointwise error bars.
+
+## Evidence storage
+
+The repository tracks the audited tables, plots, protocols and archive
+checksum. The raw production ledger, pilot, isolated latency shots,
+frozen source and exact producer used by the jobs are sealed in a
+group-readable Zstandard archive. A fresh local restoration verified
+every file against its original SHA-256. The manifest and member
+inventory allow retrieval after scratch expires. [Archive locator](archive.json)
+
+To restore the completed evidence into a fresh directory on a compute
+allocation, use the shared group path in the archive locator.
+
+```sh
+python scripts/evidence_storage.py restore \
+  "$archive/manifest.json" "$archive" tinelli-2611-26395 "$restore_dir"
+```
+
+The restore directory contains `data/reproductions/tinelli-2611-26395/results/`.
+The active confirmation jobs write and resume shot blocks on scratch.
+Their fixed budget and Slurm receipts are tracked with the results.
