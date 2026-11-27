@@ -367,6 +367,7 @@ None outside the roadmap.
 
 ### Blockers/Concerns
 
+- Phase 15 plan 01 published the audited summaries and prepared verified archive manifests. Plan 02 awaits an authorized storage collection and Globus sign-in. See the [storage phase summary](phases/15-research-evidence-storage-and-github-publication/15-01-SUMMARY.md).
 - F01/F02 are closed and qualified; no open correction from audit 050–053 blocks HTML integration over the documented supported subset. See spikes/CANONICAL-KERNEL-SHARED-POLICY-FIXES.md. Existing scientific/publication gates remain separate.
 
 - Prior circuit/CUDA audit findings E03/E01/E02 remain closed with 257 regression passes and 12/12 audit groups. Shared-policy F01/F02 are now closed as well. Scientific publication gates below remain separate; see spikes/CANONICAL-KERNEL-CIRCUIT-CUDA-FIXES.md and CANONICAL-KERNEL-SHARED-POLICY-FIXES.md.

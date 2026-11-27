@@ -886,6 +886,7 @@ Plans:
 | 13.2. Budget-matched paper policy companions | 1/2 | Running | — |
 | 13.3. Non-binary detector model reproduction | 1/2 | Production audited, confirmation running | — |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
+| 15. Research Evidence Storage and GitHub Publication | 1/2 | GitHub published, archive destination pending | - |
 
 ### Phase 15: Research Evidence Storage and GitHub Publication
 
@@ -894,7 +895,7 @@ Plans:
 
 Plans:
 
-- [ ] 15-01-PLAN.md — Inventory storage, prepare sealed transfers, and publish code and summaries.
+- [x] 15-01-PLAN.md — Inventory storage, prepare sealed transfers, and publish code and summaries.
 - [ ] 15-02-PLAN.md — Verify the archive collection, transfer completed evidence, and retire redundant local copies.
 
 ---
