@@ -6,10 +6,10 @@ current_phase_name: Quaternary Reproduction and Comparisons
 current_plan: 17
 status: executing
 stopped_at: Advanced BP kernel tuning running. Confirmation jobs and collector 62150056 depend on training.
-last_updated: "2026-11-23T22:37:47.410Z"
+last_updated: "2026-11-27T07:15:15.522Z"
 last_activity: 2026-11-19
 last_activity_desc: Launched 11 advanced decoder anchor pairs at 20 CPUs per point. XZ PriorTilt, RelayBP-1 and BeamSearch on BB144/.003 and BB70, GB102/.001, plus XYZ PriorTilt and RelayBP-5 on BB144/.003. Original 18060/18080 XZ and 36060/36080 XYZ caps and Beam340 per-path cap and width32 verified. Screen difficult syndromes using neutral BP40, then nine damping settings, scale/offset refinement, held-out selection and unfiltered confirmation. Passed 72 neutral equivalence checks, non-neutral trace audits, range guard, end-to-end pilot and 95 regressions. Screen 62150027/28/30/31, tuning arrays 62150032/36/48/52, collector 62150056. Verified running screens and tuning tasks. Original XYZ/XZ and ordinary follow-up runs preserved.
-state_head: 9ffd1ac8d2e46e9c3f8b0e9926926f79fd88d10c
+state_head: 82e2a1e5ed105d463c9cb4d45b2112096f7bfb13
 progress:
   total_phases: 15
   completed_phases: 9
@@ -512,6 +512,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 | 261126-flt | Tune finite zero bias on GB126 and compare regular aSCED on the full grid | 2026-11-26 | — | verified | [261126-flt-tune-finite-zero-bias-for-gb126-and-comp](./quick/261126-flt-tune-finite-zero-bias-for-gb126-and-comp/) |
 | 261126-gul | Refine GB126 finite bias and measure paired convergence on H200 | 2026-11-26 | — | verified | [261126-gul-refine-gb126-finite-bias-at-p-0-03-and-t](./quick/261126-gul-refine-gb126-finite-bias-at-p-0-03-and-t/) |
 | 261126-onv | Tune uniform and mixed BB70 circuit affine row weights | 2026-11-26 | — | verified | [261126-onv-tune-uniform-then-mixed-affine-row-weigh](./quick/261126-onv-tune-uniform-then-mixed-affine-row-weigh/) |
+| 261126-x2a | Archive completed PriorTilt Figure 1 and Roffe fast OSD ledgers | 2026-11-27 | 82e2a1e5 | verified | [261126-x2a-move-completed-priortilt-and-roffe-fast-](./quick/261126-x2a-move-completed-priortilt-and-roffe-fast-/) |
 
 ### Roadmap Evolution
 
