@@ -1,6 +1,6 @@
 # Roffe: canonical BP with OSD-0 and CS-10
 
-Audited 212/218 points. Status: partial; missing points remain unavailable. No new sampling is performed by this report.
+Audited 218/218 points. Status: complete. No new sampling is performed by this report.
 
 All new curves use X-only noise, canonical undamped flooding min-sum, alpha_t=1-2^-t, float64 and T=n. OSD activates only after original-syndrome nonconvergence; a converged BP output is kept even if independent evaluation later identifies a logical error. Both methods share the previous confirmation physical stream and preserve 20-failure/1e8-shot stopping without pooling.
 
@@ -73,7 +73,7 @@ BP sweeps and directed edge updates exclude OSD work. Separate invocation rate, 
 
 | X rate p | BP d=0 | BP d=.5 | OSD-0 | CS-10 | Paper CS-60≈ | Q-BP d=.3, depolarizing 1.5p |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.01 | 0.09346 | 0.06173 | pending | pending | $2.3\times10^{-9}$ | 0.01322 |
+| 0.01 | 0.09346 | 0.06173 | $1\times10^{-8}$ | $1\times10^{-8}$ | $2.3\times10^{-9}$ | 0.01322 |
 | 0.02 | 0.274 | 0.2299 | $1.377\times10^{-6}$ | $1.377\times10^{-6}$ | $1.004\times10^{-6}$ | 0.01144 |
 | 0.03 | 0.5556 | 0.5128 | $4.256\times10^{-5}$ | $3.632\times10^{-5}$ | $2.994\times10^{-5}$ | 0.01166 |
 | 0.04 | 0.625 | 0.4651 | $6.924\times10^{-4}$ | $5.778\times10^{-4}$ | $3.457\times10^{-4}$ | 0.04357 |
@@ -106,8 +106,8 @@ BP sweeps and directed edge updates exclude OSD work. Separate invocation rate, 
 
 | X rate p | BP d=0 | BP d=.5 | OSD-0 | CS-10 | Paper CS-60≈ | Q-BP d=.3, depolarizing 1.5p |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.01 | 0.1307 | 0.1136 | pending | pending | not plotted | 0.01175 |
-| 0.02 | 0.3077 | 0.2326 | pending | pending | $1.946\times10^{-7}$ | 0.01326 |
+| 0.01 | 0.1307 | 0.1136 | ≤ $3.689\times10^{-8}$ | ≤ $3.689\times10^{-8}$ | not plotted | 0.01175 |
+| 0.02 | 0.3077 | 0.2326 | $2.369\times10^{-7}$ | $2.359\times10^{-7}$ | $1.946\times10^{-7}$ | 0.01326 |
 | 0.03 | 0.6897 | 0.5556 | $1.364\times10^{-5}$ | $1.116\times10^{-5}$ | $9.853\times10^{-6}$ | 0.02006 |
 | 0.04 | 0.8 | 0.7692 | $2.713\times10^{-4}$ | $2.713\times10^{-4}$ | $1.498\times10^{-4}$ | 0.06667 |
 | 0.05 | 1 | 0.7407 | 0.001653 | 0.002376 | 0.001188 | 0.1227 |

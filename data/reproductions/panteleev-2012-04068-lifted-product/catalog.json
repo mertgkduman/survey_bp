@@ -158,6 +158,38 @@
           "y": 0.1724137931034483
         },
         {
+          "ci_high": 1.819159023447887e-06,
+          "ci_low": 7.490112245629907e-07,
+          "failures": 20,
+          "iteration_unit": "all component and search sweeps",
+          "mean_directed_edge_updates": 31912.06421944944,
+          "mean_iterations": 2.144627971737193,
+          "mean_seconds": 0.0012792564307704645,
+          "mean_work": 2.144627971737193,
+          "metadata": {
+            "cohort_kind": "lp1054_fresh_confirmation",
+            "denominator_definition": "all iid shots; original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0011673707057442274,
+              "0.95": 0.0019780697492701445,
+              "0.99": 0.0027469258488757634
+            },
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111603,
+            "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/tuned_qbp-p0200/confirmation/3acf6e73891e8c3138121d35/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "feeadb16c2c946bdfbb22cef9a6e5c5abdfb159962059703cbbb3f1279391fcb",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 16310199,
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.2262266082713031e-06
+        },
+        {
           "ci_high": 0.00020736908881792337,
           "ci_low": 8.538565816998727e-05,
           "failures": 20,
@@ -572,6 +604,38 @@
           "work_unit": "iterations",
           "x": 0.02,
           "y": 7.351868128071013e-06
+        },
+        {
+          "ci_high": 8.832484574514493e-06,
+          "ci_low": 3.636648630075623e-06,
+          "failures": 20,
+          "iteration_unit": "all component and search sweeps",
+          "mean_directed_edge_updates": 30696.21466783239,
+          "mean_iterations": 4.125837269441128,
+          "mean_seconds": 0.0007518252036124971,
+          "mean_work": 4.125837269441128,
+          "metadata": {
+            "cohort_kind": "lp1054_fresh_confirmation",
+            "denominator_definition": "all iid shots; original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0007240738268061598,
+              "0.95": 0.001025724978623713,
+              "0.99": 0.0012515794026424962
+            },
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111603,
+            "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/beam128-p0200/confirmation/5e68c1099a79880588541401/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "47cdae9451acc016483336763d0364bf80266b205666d2922bf81dfb3bbce514",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 3359283,
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 5.9536514190676994e-06
         },
         {
           "ci_high": 0.015410605841877466,
@@ -2315,6 +2379,39 @@
       },
       "configuration": {
         "effective_configuration": {
+          "alpha": 1.0,
+          "alpha_schedule": "constant",
+          "beta": 0.2,
+          "check_rule": "min_sum",
+          "execution_backend": "lp1054-canonical-stack-v1",
+          "family": "bp4",
+          "max_iterations": 32,
+          "noise_model": "depolarizing",
+          "precision": "float64",
+          "study_controls": {
+            "alpha": 1.0,
+            "beta": 0.2,
+            "cap": 32,
+            "damping": 0.5,
+            "family": "qbp"
+          },
+          "v2c_damping": 0.5
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/panteleev-2012-04068-lifted-product/plan.json"
+      },
+      "decoder_id": "panteleev-lp1054-full-stack:3acf6e73891e8c313812",
+      "evidence_status": "canonical_adaptation",
+      "label": "Q-BP, MS, d=0.5, alpha=1, beta=0.2, T=32"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen LP1054 stack",
+        "path": "data/reproductions/panteleev-2012-04068-lifted-product/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
           "alpha": 0.625,
           "alpha_schedule": "constant",
           "beta": 0.0,
@@ -3546,6 +3643,7 @@
       ],
       "decoder_ids": [
         "panteleev-lp1054-full-stack:30dca643b8a39cdfadd4",
+        "panteleev-lp1054-full-stack:3acf6e73891e8c313812",
         "panteleev-lp1054-full-stack:43f20595d88e232668f7",
         "panteleev-lp1054-full-stack:491fae0e387314942f89",
         "panteleev-lp1054-full-stack:4c1927fb3af77b80b904",
@@ -3728,6 +3826,49 @@
       ],
       "series_id": "panteleev-lp1054-full-stack:30dca643b8a39cdfadd4",
       "source_decoder_id": "panteleev-lp1054-full-stack:30dca643b8a39cdfadd4"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "panteleev-lp1054-full-stack",
+      "decoder_id": "panteleev-lp1054-full-stack:3acf6e73891e8c313812",
+      "label": "Q-BP, MS, d=0.5, alpha=1, beta=0.2, T=32",
+      "points": [
+        {
+          "ci_high": 1.819159023447887e-06,
+          "ci_low": 7.490112245629907e-07,
+          "failures": 20,
+          "iteration_unit": "all component and search sweeps",
+          "mean_directed_edge_updates": 31912.06421944944,
+          "mean_iterations": 2.144627971737193,
+          "mean_seconds": 0.0012792564307704645,
+          "mean_work": 2.144627971737193,
+          "metadata": {
+            "cohort_kind": "lp1054_fresh_confirmation",
+            "denominator_definition": "all iid shots; original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0011673707057442274,
+              "0.95": 0.0019780697492701445,
+              "0.99": 0.0027469258488757634
+            },
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111603,
+            "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/tuned_qbp-p0200/confirmation/3acf6e73891e8c3138121d35/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "feeadb16c2c946bdfbb22cef9a6e5c5abdfb159962059703cbbb3f1279391fcb",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 16310199,
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.2262266082713031e-06
+        }
+      ],
+      "series_id": "panteleev-lp1054-full-stack:3acf6e73891e8c313812",
+      "source_decoder_id": "panteleev-lp1054-full-stack:3acf6e73891e8c313812"
     },
     {
       "channel_kind": "depolarizing",
@@ -4207,6 +4348,38 @@
       "decoder_id": "panteleev-lp1054-full-stack:5e68c1099a7988058854",
       "label": "Beam search, MS, d=0.3, alpha=0.8, beta=0.2, T=128",
       "points": [
+        {
+          "ci_high": 8.832484574514493e-06,
+          "ci_low": 3.636648630075623e-06,
+          "failures": 20,
+          "iteration_unit": "all component and search sweeps",
+          "mean_directed_edge_updates": 30696.21466783239,
+          "mean_iterations": 4.125837269441128,
+          "mean_seconds": 0.0007518252036124971,
+          "mean_work": 4.125837269441128,
+          "metadata": {
+            "cohort_kind": "lp1054_fresh_confirmation",
+            "denominator_definition": "all iid shots; original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0007240738268061598,
+              "0.95": 0.001025724978623713,
+              "0.99": 0.0012515794026424962
+            },
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111603,
+            "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/beam128-p0200/confirmation/5e68c1099a79880588541401/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "47cdae9451acc016483336763d0364bf80266b205666d2922bf81dfb3bbce514",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 3359283,
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 5.9536514190676994e-06
+        },
         {
           "ci_high": 0.015410605841877466,
           "ci_low": 0.006370730682217597,

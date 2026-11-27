@@ -1,0 +1,86 @@
+# Research evidence storage
+
+GitHub carries the decoder code, registered inputs, audited tables, provenance receipts and the HTML workbench. Detailed event ledgers, shared shot samples and restart checkpoints belong in versioned archive bundles. Keep active preparations and requested restores in scratch while they are in use. Once a result is published, observers can read its summary at the GitHub commit without downloading a ledger.
+
+## Archive destination
+
+Duke Data Attic is the primary option for lab storage. Duke documents a 2 TB faculty allocation and a 500 GB PhD allocation, with a faculty data steward for student-created attics. A lab-owned collection gives the project continuity and sufficient headroom. Data Attic does not provide backups. For evidence intended for public citation and preservation, coordinate a DOI deposit with the Duke Research Data Repository. The repository's no-cost limit is 300 GB per deposit and larger submissions require consultation. [Data Attic](https://rescomp.pages.oit.duke.edu/rthelp/about/storage/dataattic/) · [Research Data Repository policy](https://research.repository.duke.edu/pages/?ln=en&page=policies)
+
+Use the public deposit for the exact code revision, noise and circuit specifications, seeds, audited summaries, archived checksums and the detailed records needed to replay published figures. The lab archive can also retain exploratory runs and checkpoints. A public Globus download depends on the collection's sharing and HTTPS settings. Verify that access independently before listing it in a paper. [Duke Data Attic sharing](https://rescomp.pages.oit.duke.edu/rthelp/services/storage/dataattic/basics/) · [Globus HTTPS access](https://docs.globus.org/globus-connect-server/v5/https-access-collections/)
+
+If the full evidence collection needs a public DOI and exceeds Duke's standard deposit size, Harvard Dataverse documents free support up to 1 TB for non-Harvard users. Its stated 2.5 GB standard file limit would require smaller objects or a consultation about large-data services. [Harvard Dataverse for researchers](https://support.dataverse.harvard.edu/researchers) · [Large data support](https://support.dataverse.harvard.edu/large-data-support)
+
+## Prepare a release
+
+Use Python 3.11 or newer, GNU tar and Zstandard. Run from a DCC compute allocation, using an absolute staging path outside the checkout. Select a completed campaign or immutable subtree. Name each release for the campaign and revision. Use separate releases for independently restorable subtrees of large campaigns.
+
+```bash
+stage="/work/$USER/survey-bp-evidence"
+mkdir -p "$stage"
+python scripts/evidence_storage.py pack "$PWD" "$stage/example-r1" \
+  --release example-r1 --campaign example data/reproductions/example/results
+```
+
+The packer compares the archive with the original files and seals its SHA-256 manifest. The original files remain in place. Keep each `manifest.json` with the archive and record its SHA-256 next to the GitHub summary revision. `local-sources.json` is a machine-local transfer map.
+
+The existing PriorTilt Figure 1 and Roffe fast OSD archives already have full restore receipts. Their bundles and per-file manifests can be indexed in place.
+
+```bash
+python scripts/evidence_storage.py adopt-cold \
+  /hpc/group/pfisterlab/mg551/storage/survey-bp-cold-archives-261126 \
+  "$stage/completed-261126" --release completed-261126
+```
+
+## Transfer and verify
+
+Use the authorized source and destination collection IDs. The DCC collection uses Duke authentication, and the destination must allow the project's users to write and read. Supply the same versioned destination prefix for upload and download. [DCC Globus access](https://oit-rc.pages.oit.duke.edu/rcsupportdocs/storage/globus/) · [Globus CLI transfer](https://docs.globus.org/cli/reference/transfer/)
+
+```bash
+globus login
+release="$stage/completed-261126"
+archive_path="/survey-bp/evidence/completed-261126"
+python scripts/evidence_storage.py batch upload "$release/manifest.json" "$archive_path" \
+  > "$release/upload.batch"
+globus transfer "$dcc_collection" "$archive_collection" --batch "$release/upload.batch" \
+  --verify-checksum --sync-level checksum --fail-on-quota-errors
+```
+
+Record the task ID and wait for completion. Use the original local manifest as the trust anchor for a read-back. The read-back directory may be deleted after verification.
+
+```bash
+globus task wait "$upload_task_id"
+readback="$stage/readback-completed-261126"
+python scripts/evidence_storage.py batch download "$release/manifest.json" "$archive_path" \
+  --destination "$readback" > "$release/download.batch"
+globus transfer "$archive_collection" "$dcc_collection" --batch "$release/download.batch" \
+  --verify-checksum --sync-level checksum --fail-on-quota-errors
+globus task wait "$download_task_id"
+python scripts/evidence_storage.py verify "$release/manifest.json" "$readback"
+python scripts/evidence_storage.py restore "$release/manifest.json" "$readback" \
+  priortilt-2611-13373 "$stage/restored-priortilt"
+```
+
+Record the verified collection and prefix, manifest SHA-256, GitHub summary commit and download task ID together. Before retiring a loose source, confirm that no job is writing there, compare the frozen source and archive coverage, and check that the corresponding summary is published. The verified manifests for the two earlier archives describe their original paths and hardlinks.
+
+## Working checkout
+
+A fresh sparse partial clone can keep code on disk while avoiding published result payloads and older ledger blobs. Use it as the prep checkout once the bulk sources have passed archive verification. The current Git history includes some historical ledgers. Their commits continue to preserve them and are fetched on demand.
+
+```bash
+git clone --filter=blob:none --no-checkout \
+  git@github.com:mertgkduman/survey_bp.git survey-bp-prep
+git -C survey-bp-prep sparse-checkout set --no-cone --stdin <<'PATTERNS'
+/*
+!/data/results/
+!/data/reproductions/**/results/
+!/data/reproductions/**/RESULTS.md
+!/data/reproductions/**/comparison.csv
+!/data/reproductions/**/results-table.csv
+!/data/reproductions/**/verified.json
+!/data/reproductions/**/verified.json.gz
+!/web/research/
+PATTERNS
+git -C survey-bp-prep checkout main
+```
+
+Inspect a published file with `git show origin/main:path/to/summary.csv` from the prep checkout. For HTML viewing, fetch the published `web/research` tree and its registered inputs, or use a full checkout of the published revision. Review and commit newly audited summaries explicitly. Keep temporary experiment output under ignored campaign output paths or external scratch.

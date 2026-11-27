@@ -1,6 +1,6 @@
 # Lifted-product [[1054,140]] full decoder stack
 
-70/72 arm/rate workers independently audited. Fresh confirmation only below.
+72/72 arm/rate workers independently audited. Fresh confirmation only below.
 
 Original LP paper provides no LER plot/rate grid/numeric iteration cap for1054. Controlled prospective depolarizing grid0.02,0.04,0.06,0.08,0.10,0.12. Budget32 and scale0.625 borrowed from cited BP-OSD paper, whose schedule is layered; this study uses canonical flooding. No original LP paper curve ordinates exist to compare. Original LP Example4, depolarizing code capacity. Q-BP, tuning, Relay and beam are canonical adaptations. Search128 is explicitly4x the documented BP cap. No native runtime or statistical paper agreement is claimed before confirmation.
 
@@ -8,6 +8,7 @@ Noise: independent I/X/Y/Z, probabilities1-p,p/3,p/3,p/3. Both X/Z residuals cou
 
 | Arm | p | Shots | Block LER | 95% CI | Word error rate | Mean sweeps | Mean edge updates | Mean µs |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| beam128 | 0.02 | 3359283 | 5.95365e-06 | [3.63665e-06, 8.83248e-06] | 4.25262e-08 | 4.126 | 30696.2 | 751.83 |
 | beam32 | 0.02 | 2720397 | 7.35187e-06 | [4.49072e-06, 1.09068e-05] | 5.25135e-08 | 4.146 | 30847.4 | 755.68 |
 | bp | 0.02 | 14765 | 0.00135455 | [0.000827587, 0.00200895] | 9.6819e-06 | 4.239 | 31541.8 | 294.74 |
 | cs10 | 0.02 | 360278 | 5.55127e-05 | [3.39089e-05, 8.23544e-05] | 3.9653e-07 | 4.241 | 31550.2 | 325.24 |
@@ -18,6 +19,7 @@ Noise: independent I/X/Y/Z, probabilities1-p,p/3,p/3,p/3. Both X/Z residuals cou
 | relay128 | 0.02 | 1339641 | 1.49294e-05 | [9.11927e-06, 2.21483e-05] | 1.06639e-07 | 4.127 | 30702.0 | 769.66 |
 | relay32 | 0.02 | 147567 | 0.000135532 | [8.27882e-05, 0.000201061] | 9.68148e-07 | 4.134 | 30760.1 | 753.02 |
 | tuned_bp | 0.02 | 1669781 | 1.19776e-05 | [7.31626e-06, 1.77693e-05] | 8.55549e-08 | 4.125 | 30692.3 | 329.63 |
+| tuned_qbp | 0.02 | 16310199 | 1.22623e-06 | [7.49011e-07, 1.81916e-06] | 8.75877e-09 | 2.145 | 31912.1 | 1279.26 |
 | beam128 | 0.04 | 17601 | 0.0011363 | [0.000694215, 0.00168533] | 8.121e-06 | 7.224 | 53739.1 | 910.68 |
 | beam32 | 0.04 | 17108 | 0.00116904 | [0.000714224, 0.00173389] | 8.35516e-06 | 7.263 | 54034.3 | 927.16 |
 | bp | 0.04 | 1144 | 0.0174825 | [0.0107106, 0.0258375] | 0.000125972 | 8.509 | 63305.0 | 565.56 |

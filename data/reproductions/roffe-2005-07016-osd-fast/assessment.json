@@ -1,10 +1,10 @@
 {
-  "complete": false,
-  "failures": 4207,
+  "complete": true,
+  "failures": 4249,
   "paper_source_sha256": "808710d8412833e123687b38cacafab9842c621212c9132b4e85a5c0db5b1fb7",
   "planned_points": 218,
-  "points": 212,
+  "points": 218,
   "schema": "canonical-bp-osd-report-v1",
-  "shots": 318346784,
-  "verified_sha256": "17d90c8099ff06f1867318139bcbc98bcf47aba9f27de83fcec066b79e0f1d77"
+  "shots": 887564675,
+  "verified_sha256": "45ebca5c2b0aa9f9ff0c5d85bc22fff9426e388ca6b01fa12c82e8ef6de05ea8"
 }

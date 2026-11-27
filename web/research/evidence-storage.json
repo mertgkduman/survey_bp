@@ -1,0 +1,14 @@
+{
+  "roffe-canonical-bp-osd-fast": {
+    "status": "Verified group archive",
+    "release": "completed-261126",
+    "campaign": "roffe-2005-07016-osd-fast",
+    "manifest_sha256": "70b5544ba80c139935207883f1557f781b391af360f14136d66aa8803e180b69"
+  },
+  "priortilt-figure-1-canonical": {
+    "status": "Verified group archive",
+    "release": "completed-261126",
+    "campaign": "priortilt-2611-13373",
+    "manifest_sha256": "70b5544ba80c139935207883f1557f781b391af360f14136d66aa8803e180b69"
+  }
+}

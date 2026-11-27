@@ -586,6 +586,12 @@ function runDetails(card,box){const details=el('details',{class:'run-details'});
    const config=el('details');config.append(el('summary',{},'Exact decoder settings'),el('pre',{},JSON.stringify(decoder.configuration||decoder,null,2)));evidence.append(config);
    const links=el('p'),assets=[...(d.assets||[]),decoder.asset,...s.points.map(p=>p.raw_asset).filter(Boolean)];const seen=new Set();for(const a of assets){if(!a||seen.has(a.path||a.url))continue;seen.add(a.path||a.url);const url=sourceURL(a);if(url)links.append(el('a',{href:url,target:'_blank',rel:'noopener'},a.label||a.path));else links.append(el('span',{class:'muted'},`${a.label||a.kind}: ${a.availability||'unavailable'}. `));}evidence.append(links);
    if(member.evidence_paths?.length)evidence.append(el('pre',{},member.evidence_paths.join('\n')));
+   const archive=S.evidenceStorage?.[member.dataset_id];
+   if(archive){
+    const access=el('p',{class:'small'},`${archive.status} · ${archive.release} / ${archive.campaign} · `);
+    access.append(el('a',{href:archive.url||'../../docs/research-evidence-storage.md'},'Evidence access'));
+    evidence.append(access);
+   }
    const actions=el('div',{class:'actions'}),adapt=el('button',{type:'button',class:'secondary'},'Adapt this decoder');adapt.onclick=()=>useSaved(decoder,s.code_id);actions.append(adapt);if(exp?.reproduction_recipe?.kind==='registered_study'){const original=el('button',{type:'button',class:'secondary'},'Download original experiment');original.onclick=()=>downloadOriginal(exp).catch(error);actions.append(original);}evidence.append(actions);
    if(exp?.reproduction_recipe){const recipe=el('details');recipe.append(el('summary',{},'Original run / analysis commands'),el('pre',{},JSON.stringify(exp.reproduction_recipe,null,2)));evidence.append(recipe);}section.append(evidence);
   }details.append(section);
@@ -948,6 +954,6 @@ function wire(){
  };
  $('upload-results').onchange=event=>uploadResults(event.target.files);
 }
-async function load(){try{[S.catalog,S.contract,S.template,S.policy]=await Promise.all([readJSON('catalog.json'),readJSON('contract.json'),readJSON('package-template.json'),readJSON('policies.json')]);const stored=JSON.parse(localStorage.getItem('bp-research-v2-results')||'[]');for(const item of stored){const previous=S.catalog;S.catalog=copy(S.catalog);try{mergeExtension(item.extension);S.imports.push(item);}catch(e){S.catalog=previous;$('upload-feedback').className='error';$('upload-feedback').textContent='A saved browser import could not be loaded: '+e.message;}}ResearchBuilderPolicies.mount(S.contract);fillSavedChoices();wire();syncBuilder();loadMatrix();preview();policies();addPlot();$('catalog-status').textContent=`${series().length} measured result curves · v2`;route(location.hash.slice(1)||'getting-started');}catch(e){error(e);}}
+async function load(){try{[S.catalog,S.contract,S.template,S.policy,S.evidenceStorage]=await Promise.all([readJSON('catalog.json'),readJSON('contract.json'),readJSON('package-template.json'),readJSON('policies.json'),readJSON('evidence-storage.json').catch(()=>({}))]);const stored=JSON.parse(localStorage.getItem('bp-research-v2-results')||'[]');for(const item of stored){const previous=S.catalog;S.catalog=copy(S.catalog);try{mergeExtension(item.extension);S.imports.push(item);}catch(e){S.catalog=previous;$('upload-feedback').className='error';$('upload-feedback').textContent='A saved browser import could not be loaded: '+e.message;}}ResearchBuilderPolicies.mount(S.contract);fillSavedChoices();wire();syncBuilder();loadMatrix();preview();policies();addPlot();$('catalog-status').textContent=`${series().length} measured result curves · v2`;route(location.hash.slice(1)||'getting-started');}catch(e){error(e);}}
 load();
 })();

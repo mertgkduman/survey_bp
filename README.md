@@ -37,7 +37,8 @@ remains available at `web/research/v1/`. After installation with `.[performance,
 start it with `.venv/bin/python -m bp_registry.research.cli serve --port 8765`
 and open **http://127.0.0.1:8765/web/research/**. New simulations execute locally
 after download. The browser and terminal exporter share the catalog and strict
-experiment contract; historical evidence remains in its original directories.
+experiment contract. See the [research evidence guide](docs/research-evidence-storage.md)
+for archive access and restoration.
 
 The package requires **Python 3.12 or newer**. Exact runtime dependency versions
 are declared in [pyproject.toml](pyproject.toml). From a fresh checkout, create a

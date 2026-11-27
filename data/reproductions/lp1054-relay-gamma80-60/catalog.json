@@ -111,6 +111,86 @@
           "y": 0.6666666666666666
         },
         {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 1997268.0,
+          "mean_iterations": 268.45,
+          "mean_seconds": 0.0141792663,
+          "mean_work": 268.45,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014910097355432875,
+              "0.95": 0.015059198328987205,
+              "0.99": 0.015059198328987205
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 282946.3,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/0f259459ecabb6e97afc72d5/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "d571cfa318303aefb5e9ba34da530e9ec85778255778240a44a22e226e4af2a5",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
+          "ci_high": 0.001242740732621368,
+          "ci_low": 0.000511845164782543,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 56013.34171170039,
+          "mean_iterations": 7.5286749612500525,
+          "mean_seconds": 0.0005119517420300783,
+          "mean_work": 7.5286749612500525,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00048151134509014494,
+              "0.95": 0.0007098067118970294,
+              "0.99": 0.0009567122067264276
+            },
+            "mean_disorder_draws": 1.810313769846257,
+            "mean_gamma_bias_updates": 7935.223409157556,
+            "memory_clips": 1422404,
+            "memory_seed": 2026515274,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/196c975c0ad56001ff4f2c32/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "3ddf0d50cd3fab427e764455909d0d1a10f64ab6ae4123896170015674c55f1b",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 23871,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0008378367056260735
+        },
+        {
           "ci_high": 0.2755060414622239,
           "ci_low": 0.12282893122170677,
           "failures": 20,
@@ -191,6 +271,127 @@
           "y": 0.8
         },
         {
+          "ci_high": 2.017353148059826e-05,
+          "ci_low": 8.306186293304989e-06,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30702.89361337579,
+          "mean_iterations": 4.126733012550509,
+          "mean_seconds": 0.0003420072692848746,
+          "mean_work": 4.126733012550509,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00032664269238997455,
+              "0.95": 0.0004581415230466453,
+              "0.99": 0.0005817181657435083
+            },
+            "mean_disorder_draws": 0.014332560272563414,
+            "mean_gamma_bias_updates": 4349.576595228236,
+            "memory_clips": 1126226,
+            "memory_seed": 2026313474,
+            "roles": [
+              "gamma_selected",
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/273b202528f302a001f809c9/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e303a22f02a1607a50c38c1ddf28c213c7023f6528bf6ffabd80d5388759c3fd",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1470777,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.359825452804878e-05
+        },
+        {
+          "ci_high": 1.8856507944384572e-05,
+          "ci_low": 7.763916508999424e-06,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30701.939557789214,
+          "mean_iterations": 4.126604779272744,
+          "mean_seconds": 0.00024695421998051484,
+          "mean_work": 4.126604779272744,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00023994425684337818,
+              "0.95": 0.00035020517801870717,
+              "0.99": 0.0004230860100560705
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/2a6d007d1f60e209afe609ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "feb3a9b9c1c8acf34a0f9ab6740a93600508af5290e67559651c7d1c05a89e46",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1573503,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.2710493720062816e-05
+        },
+        {
+          "ci_high": 0.0009695617051401035,
+          "ci_low": 0.0003993030295596445,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 52474.1512517158,
+          "mean_iterations": 7.052977318779005,
+          "mean_seconds": 0.0003854812080528139,
+          "mean_work": 7.052977318779005,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00036442491256903056,
+              "0.95": 0.0005646099205411896,
+              "0.99": 0.0007313145650742213
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/2a6d007d1f60e209afe609ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "7c4df2f537185596d3150ba7cf5459ae1b583497f3d5d27c81c3acd17a7197e9",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 30598,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0006536374926465783
+        },
+        {
           "ci_high": 0.028383174447541,
           "ci_low": 0.011773882551682924,
           "failures": 20,
@@ -229,6 +430,46 @@
           "work_unit": "iterations",
           "x": 0.06,
           "y": 0.01921229586935639
+        },
+        {
+          "ci_high": 3.8871132198033025e-05,
+          "ci_low": 1.6004755439366076e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30971.702731135098,
+          "mean_iterations": 4.162863270313857,
+          "mean_seconds": 0.0003311576293388392,
+          "mean_work": 4.162863270313857,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031703617912626946,
+              "0.95": 0.00044911432511189614,
+              "0.99": 0.0005817181657435083
+            },
+            "mean_disorder_draws": 0.1049430833384645,
+            "mean_gamma_bias_updates": 4387.657886910805,
+            "memory_clips": 4493955,
+            "memory_seed": 2026313474,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/394be89af78a5be81569b121/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e9d90833b8712d390f6405d562149a40864673e5d647a3575bdc3b95a3489259",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 763309,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 2.620170861341868e-05
         },
         {
           "ci_high": 0.16434823209235103,
@@ -311,6 +552,46 @@
           "y": 0.6666666666666666
         },
         {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 1997268.0,
+          "mean_iterations": 268.45,
+          "mean_seconds": 0.01327935295,
+          "mean_work": 268.45,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.013906917000853355,
+              "0.95": 0.014186446032570507,
+              "0.99": 0.014186446032570507
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/3e3b48b78794789c6e626282/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "01c06d70d2368f2dc24b7c56574ffa925ba66ca549d0b918cb6066591c15aec8",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
           "ci_high": 0.8206163507648881,
           "ci_low": 0.47187995521011944,
           "failures": 20,
@@ -390,6 +671,167 @@
           "work_unit": "iterations",
           "x": 0.08,
           "y": 0.0975609756097561
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2026656.0,
+          "mean_iterations": 272.4,
+          "mean_seconds": 0.01408382875,
+          "mean_work": 272.4,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014471593597825174,
+              "0.95": 0.014616309533803428,
+              "0.99": 0.014762472629141462
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 287109.6,
+            "memory_clips": 62558,
+            "memory_seed": 2027322474,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/4fa6511c9a4b18473fa4fa8a/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "ff0706cabace608e9d223f32ec1b8e773335edb74acff089f005d9d1f68a8019",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
+          "ci_high": 0.0008490404616416713,
+          "ci_low": 0.000349656735989366,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 52530.97361341652,
+          "mean_iterations": 7.0606147329860915,
+          "mean_seconds": 0.0005086735408963424,
+          "mean_work": 7.0606147329860915,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0004911897231264569,
+              "0.95": 0.0007098067118970294,
+              "0.99": 0.0009102788376147304
+            },
+            "mean_disorder_draws": 0.7842710777860454,
+            "mean_gamma_bias_updates": 7441.88792856734,
+            "memory_clips": 23536,
+            "memory_seed": 2026515274,
+            "roles": [
+              "gamma_selected",
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/758141204ed72511a958e529/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "343532dfe4fe248799f4a7ba504948fbbdd0d2a2295ceaa31446412657d3f6bc",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 34942,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0005723770820216359
+        },
+        {
+          "ci_high": 0.00010793587815602857,
+          "ci_low": 4.444219420937806e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 31814.187981330648,
+          "mean_iterations": 4.276100535125087,
+          "mean_seconds": 0.00025067533263972003,
+          "mean_work": 4.276100535125087,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0002328875317440031,
+              "0.95": 0.0003572443020968832,
+              "0.99": 0.0004673501676598829
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/778e3835c325d1632c5ce0ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e1fab1c522d452f8fe3a460475b224578ec0afa03c4784cfd8e5f9c23121d859",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 274889,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 7.27566399528537e-05
+        },
+        {
+          "ci_high": 0.0031110201519994863,
+          "ci_low": 0.0012819542123850974,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 64663.144865205075,
+          "mean_iterations": 8.69128291198993,
+          "mean_seconds": 0.00044308118902758835,
+          "mean_work": 8.69128291198993,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0003792220253632326,
+              "0.95": 0.0006490045442002405,
+              "0.99": 0.0019780697492701445
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/778e3835c325d1632c5ce0ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "be25a444c15657ed7e5df21cafea89bcce116a1dd15ac83557eee99b419cf5ae",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 9533,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0020979754536871917
         },
         {
           "ci_high": 0.06320901283745224,
@@ -512,6 +954,126 @@
           "y": 0.7692307692307693
         },
         {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2057904.0,
+          "mean_iterations": 276.6,
+          "mean_seconds": 0.0126045582,
+          "mean_work": 276.6,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.012842804526742108,
+              "0.95": 0.01336427389017399,
+              "0.99": 0.013632895795366489
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/778e3835c325d1632c5ce0ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "7c1aa7a479c4d305f7208f15fa311d749c84ebba43a148e1e72fa660a77ecf86",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
+          "ci_high": 2.7202889499368447e-05,
+          "ci_low": 1.1200452521794248e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30965.5962300132,
+          "mean_iterations": 4.162042504034033,
+          "mean_seconds": 0.00033030905131106064,
+          "mean_work": 4.162042504034033,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031389720705571236,
+              "0.95": 0.0004536054683630151,
+              "0.99": 0.0005875353474009434
+            },
+            "mean_disorder_draws": 0.09953241895261845,
+            "mean_gamma_bias_updates": 4386.792799251871,
+            "memory_clips": 6011740,
+            "memory_seed": 2026313474,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/7b34e8e6383349a1034ae7e8/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "996e8c5cda383151d6afc525112443a4c6528db6ff8df45e973486dd8b7f9176",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1090720,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.8336511662021415e-05
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2022936.0,
+          "mean_iterations": 271.9,
+          "mean_seconds": 0.01404527285,
+          "mean_work": 271.9,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014471593597825174,
+              "0.95": 0.014616309533803428,
+              "0.99": 0.014762472629141462
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 286582.6,
+            "memory_clips": 64356,
+            "memory_seed": 2027322474,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/831ebbc437e63f61824f99a6/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "d7fe692a0d638df74f1bd2101ac8834f90ea8e3400bd025736f703dcd60725dc",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
           "ci_high": 0.03721052824132324,
           "ci_low": 0.015471967435415058,
           "failures": 20,
@@ -593,6 +1155,46 @@
           "y": 0.10869565217391304
         },
         {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 1997268.0,
+          "mean_iterations": 268.45,
+          "mean_seconds": 0.0141748682,
+          "mean_work": 268.45,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014910097355432875,
+              "0.95": 0.015059198328987205,
+              "0.99": 0.015059198328987205
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 282946.3,
+            "memory_clips": 1796,
+            "memory_seed": 2027322474,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/8e8624ce6391a2ec91b8513a/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "16cb7beace99a40896c2753bed62200bd159faf56f86abc9a28b969a5655b776",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
           "ci_high": 0.2888614651201928,
           "ci_low": 0.12934216094386652,
           "failures": 20,
@@ -631,6 +1233,166 @@
           "work_unit": "iterations",
           "x": 0.08,
           "y": 0.20408163265306123
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2057904.0,
+          "mean_iterations": 276.6,
+          "mean_seconds": 0.01367432645,
+          "mean_work": 276.6,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.013906917000853355,
+              "0.95": 0.014186446032570507,
+              "0.99": 0.014328310492896212
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 291536.4,
+            "memory_clips": 611,
+            "memory_seed": 2027322474,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/be043cf5572055920125e529/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "6458cc86e78efe3fb591b79f1cf884e1119c01d75f17d044db14ff5ad859ac68",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2005452.0,
+          "mean_iterations": 269.55,
+          "mean_seconds": 0.01323740325,
+          "mean_work": 269.55,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.013769224753320155,
+              "0.95": 0.014045986170861889,
+              "0.99": 0.014186446032570507
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 284105.7,
+            "memory_clips": 19017,
+            "memory_seed": 2027322474,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/be819cf25f1335544f179d54/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "90ea60bbacaad0f37a421c12d3481722b22aeeb281a5a2877bdbbd0d92a905b1",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
+          "ci_high": 0.0003739646333810674,
+          "ci_low": 0.00015398920936890242,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 31893.33703064144,
+          "mean_iterations": 4.286738848204495,
+          "mean_seconds": 0.00033562826853800876,
+          "mean_work": 4.286738848204495,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031389720705571236,
+              "0.95": 0.0004536054683630151,
+              "0.99": 0.0006113916385221648
+            },
+            "mean_disorder_draws": 0.2657020053694997,
+            "mean_gamma_bias_updates": 4518.222746007537,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/c20f734b83841f0847ec73dc/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e10550371c7122b6379d867ec8301060c9d49845e78352a978f8f1ab1bc87014",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 79337,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 0.0002520891891551231
+        },
+        {
+          "ci_high": 0.00487258868527147,
+          "ci_low": 0.0020087653867121025,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 64649.13722267872,
+          "mean_iterations": 8.689400164338537,
+          "mean_seconds": 0.0005743689270336894,
+          "mean_work": 8.689400164338537,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0005010626365612987,
+              "0.95": 0.0008078262492164571,
+              "0.99": 0.0021850196106503956
+            },
+            "mean_disorder_draws": 3.4642563681183236,
+            "mean_gamma_bias_updates": 9158.627773212818,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/c20f734b83841f0847ec73dc/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "690b5b59e3cf2c8b1397684f4facc51c32c90e5b766786f0ee5e2712ca6546e2",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 6085,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.003286770747740345
         },
         {
           "ci_high": 0.06320901283745224,
@@ -754,6 +1516,46 @@
           "y": 0.7692307692307693
         },
         {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2057904.0,
+          "mean_iterations": 276.6,
+          "mean_seconds": 0.0137407324,
+          "mean_work": 276.6,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014045986170861889,
+              "0.95": 0.014471593597825174,
+              "0.99": 0.014616309533803428
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 291536.4,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/c20f734b83841f0847ec73dc/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "5af0ea9ee7c76bdebf017c7f1032f7e51049042417fd5a28d6906c6edb794f65",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        },
+        {
           "ci_high": 0.026365529294602143,
           "ci_low": 0.01093107158272717,
           "failures": 20,
@@ -793,6 +1595,46 @@
           "work_unit": "iterations",
           "x": 0.06,
           "y": 0.01784121320249777
+        },
+        {
+          "ci_high": 0.001503971338336844,
+          "ci_low": 0.0006194798791176913,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 56033.490164266885,
+          "mean_iterations": 7.531383086595011,
+          "mean_seconds": 0.0005123249961975259,
+          "mean_work": 7.531383086595011,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00048151134509014494,
+              "0.95": 0.0007169047790159998,
+              "0.99": 0.0009567122067264276
+            },
+            "mean_disorder_draws": 1.6565605353883595,
+            "mean_gamma_bias_updates": 7938.077773271142,
+            "memory_clips": 1099942,
+            "memory_seed": 2026515274,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/da05577f09efe796819504c7/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "c3461af79b798913581a45b22114663dfa3e3e9a884ac97bd137abe03eb9da0d",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 19724,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.001013993104846887
         },
         {
           "ci_high": 0.9504923546942066,
@@ -835,6 +1677,86 @@
           "y": 0.8333333333333334
         },
         {
+          "ci_high": 0.0001316555191814831,
+          "ci_low": 5.420900259399964e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 31811.9812036581,
+          "mean_iterations": 4.275803925222863,
+          "mean_seconds": 0.0003368451176235673,
+          "mean_work": 4.275803925222863,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031389720705571236,
+              "0.95": 0.0004673501676598829,
+              "0.99": 0.0006236806104564603
+            },
+            "mean_disorder_draws": 0.24319875046036837,
+            "mean_gamma_bias_updates": 4506.697337184897,
+            "memory_clips": 1786,
+            "memory_seed": 2026313474,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/dff1d5e76a4e5836f4f92659/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "888dbc08efb2c878ada29470e476effe4dea1dac788883c5b8916c7cd6b06ac5",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 225363,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 8.874571247276616e-05
+        },
+        {
+          "ci_high": 0.002977106665008878,
+          "ci_low": 0.001226729777395115,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 64909.92973298534,
+          "mean_iterations": 8.72445292110018,
+          "mean_seconds": 0.0005807232411162417,
+          "mean_work": 8.72445292110018,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0005060732629269117,
+              "0.95": 0.0008159045117086217,
+              "0.99": 0.0024867561364961773
+            },
+            "mean_disorder_draws": 3.9146757679180886,
+            "mean_gamma_bias_updates": 9195.57337883959,
+            "memory_clips": 8808,
+            "memory_seed": 2026515274,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/dff1d5e76a4e5836f4f92659/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "f09fd7be31360d66902fd816b81ba2a3c576046b158cae66715d91c9fee7981e",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 9962,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.002007628990162618
+        },
+        {
           "ci_high": 0.9064355606682571,
           "ci_low": 0.5635249030586136,
           "failures": 20,
@@ -873,6 +1795,88 @@
           "work_unit": "iterations",
           "x": 0.1,
           "y": 0.7692307692307693
+        },
+        {
+          "ci_high": 2.017353148059826e-05,
+          "ci_low": 8.306186293304989e-06,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30702.89361337579,
+          "mean_iterations": 4.126733012550509,
+          "mean_seconds": 0.00034650010123968484,
+          "mean_work": 4.126733012550509,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00033320821050701306,
+              "0.95": 0.00046272293827711176,
+              "0.99": 0.0005759585799440676
+            },
+            "mean_disorder_draws": 0.014332560272563414,
+            "mean_gamma_bias_updates": 4349.576595228236,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "uniform_phase_only",
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/e29536acaf6bdc9a2529a600/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "9f506eb21a5166f1a4e0b8620d49c3ac0ae2ce1348b04245b7a60c5f6803af20",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1470777,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.359825452804878e-05
+        },
+        {
+          "ci_high": 0.000971943738215794,
+          "ci_low": 0.0004002842914373343,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 52446.11342266488,
+          "mean_iterations": 7.049208793368935,
+          "mean_seconds": 0.0005096486114733153,
+          "mean_work": 7.049208793368935,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0004911897231264569,
+              "0.95": 0.0007169047790159998,
+              "0.99": 0.0009193816259908778
+            },
+            "mean_disorder_draws": 0.6906267404907774,
+            "mean_gamma_bias_updates": 7429.8660682108575,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "uniform_phase_only",
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/e29536acaf6bdc9a2529a600/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "7ab03c4ebcdaaccd68d043982ba8ac0fca2844e0d541bd228459911386d0082f",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 30523,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0006552435868033942
         },
         {
           "ci_high": 0.028383174447541,
@@ -914,6 +1918,46 @@
           "work_unit": "iterations",
           "x": 0.06,
           "y": 0.01921229586935639
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2005452.0,
+          "mean_iterations": 269.55,
+          "mean_seconds": 0.0133494825,
+          "mean_work": 269.55,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014045986170861889,
+              "0.95": 0.014328310492896212,
+              "0.99": 0.014471593597825174
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 284105.7,
+            "memory_clips": 17329,
+            "memory_seed": 2027322474,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/fb29f45df6f1030e96f50089/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "aeac6103528853371f5c816d94fe7544fbfa0330b4b5e16d35fd7b66d4b83bad",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
         },
         {
           "ci_high": 0.27050185840821844,
@@ -1110,6 +2154,51 @@
           "message_resolution": "float64",
           "noise_model": "depolarizing",
           "prior": "2p/3",
+          "search": {
+            "alpha": 0.8,
+            "beta": 0.2,
+            "damping": 0.3,
+            "first_gamma": 0.0,
+            "gamma_high": 0.5,
+            "gamma_low": 0.375,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.3
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:273b202528f302a001f8",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0.2"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.8,
+          "alpha_schedule": "constant",
+          "beta": 0.2,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
           "v2c_damping": 0.3
         },
         "settings_status": "exact_campaign_arm",
@@ -1118,6 +2207,51 @@
       "decoder_id": "lp1054-relay-gamma80-60:2a6d007d1f60e209afe6",
       "evidence_status": "canonical_adaptation",
       "label": "Continuous BP140, d=0.3, alpha=0.8, beta=0.2"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.625,
+          "alpha_schedule": "constant",
+          "beta": 0.0,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.625,
+            "beta": 0.0,
+            "damping": 0.0,
+            "first_gamma": 0.4375,
+            "gamma_high": 0.125,
+            "gamma_low": -0.125,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.0
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:394be89af78a5be81569",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0"
     },
     {
       "asset": {
@@ -1246,6 +2380,96 @@
       },
       "configuration": {
         "effective_configuration": {
+          "alpha": 0.8,
+          "alpha_schedule": "constant",
+          "beta": 0.0,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.8,
+            "beta": 0.0,
+            "damping": 0.3,
+            "first_gamma": 0.125,
+            "gamma_high": 0.0,
+            "gamma_low": 0.0,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.3
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:4fa6511c9a4b18473fa4",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.8,
+          "alpha_schedule": "constant",
+          "beta": 0.2,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.8,
+            "beta": 0.2,
+            "damping": 0.3,
+            "first_gamma": 0.0,
+            "gamma_high": 0.125,
+            "gamma_low": -0.5,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.3
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:758141204ed72511a958",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0.2"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
           "alpha": 0.625,
           "alpha_schedule": "constant",
           "beta": 0.0,
@@ -1266,6 +2490,96 @@
       "decoder_id": "lp1054-relay-gamma80-60:778e3835c325d1632c5c",
       "evidence_status": "canonical_adaptation",
       "label": "Continuous BP140, d=0, alpha=0.625, beta=0"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.625,
+          "alpha_schedule": "constant",
+          "beta": 0.0,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.625,
+            "beta": 0.0,
+            "damping": 0.0,
+            "first_gamma": 0.4375,
+            "gamma_high": 0.0,
+            "gamma_low": 0.0,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.0
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:7b34e8e6383349a1034a",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.8,
+          "alpha_schedule": "constant",
+          "beta": 0.0,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.8,
+            "beta": 0.0,
+            "damping": 0.3,
+            "first_gamma": 0.125,
+            "gamma_high": 0.125,
+            "gamma_low": -0.125,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.3
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:831ebbc437e63f61824f",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0"
     },
     {
       "asset": {
@@ -1399,6 +2713,96 @@
         "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
       },
       "decoder_id": "lp1054-relay-gamma80-60:b38e6c3502205abb06b1",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.625,
+          "alpha_schedule": "constant",
+          "beta": 0.0,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.625,
+            "beta": 0.0,
+            "damping": 0.0,
+            "first_gamma": 0.0,
+            "gamma_high": 0.66,
+            "gamma_low": -0.24,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.0
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:be043cf5572055920125",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.625,
+          "alpha_schedule": "constant",
+          "beta": 0.0,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.625,
+            "beta": 0.0,
+            "damping": 0.0,
+            "first_gamma": 0.0625,
+            "gamma_high": 0.66,
+            "gamma_low": -0.24,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.0
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:be819cf25f1335544f17",
       "evidence_status": "canonical_adaptation",
       "label": "RelayBP80/60, d=0, alpha=0.625, beta=0"
     },
@@ -1651,6 +3055,51 @@
             "alpha": 0.625,
             "beta": 0.0,
             "damping": 0.0,
+            "first_gamma": 0.0625,
+            "gamma_high": 0.0,
+            "gamma_low": 0.0,
+            "initial": 80,
+            "method": "relay",
+            "paper_scale": false,
+            "per_unit": 60,
+            "rounds": 1,
+            "solutions": 1,
+            "units": 1,
+            "width": 1
+          },
+          "v2c_damping": 0.0
+        },
+        "settings_status": "exact_campaign_arm",
+        "source_path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "decoder_id": "lp1054-relay-gamma80-60:fb29f45df6f1030e96f5",
+      "evidence_status": "canonical_adaptation",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0"
+    },
+    {
+      "asset": {
+        "kind": "decoder_source",
+        "label": "Frozen80/60 gamma protocol",
+        "path": "data/reproductions/lp1054-relay-gamma80-60/plan.json"
+      },
+      "configuration": {
+        "effective_configuration": {
+          "alpha": 0.625,
+          "alpha_schedule": "constant",
+          "beta": 0.0,
+          "check_cap": null,
+          "check_rule": "min_sum",
+          "decoding_scope": "separate_xz",
+          "execution_backend": "lp1054-relay-gamma80-60-v1",
+          "family": "binary_css",
+          "max_iterations": 140,
+          "message_resolution": "float64",
+          "noise_model": "depolarizing",
+          "prior": "2p/3",
+          "search": {
+            "alpha": 0.625,
+            "beta": 0.0,
+            "damping": 0.0,
             "first_gamma": 0.125,
             "gamma_high": 0.25,
             "gamma_low": -0.125,
@@ -1730,19 +3179,28 @@
       "decoder_ids": [
         "lp1054-relay-gamma80-60:0f259459ecabb6e97afc",
         "lp1054-relay-gamma80-60:196c975c0ad56001ff4f",
+        "lp1054-relay-gamma80-60:273b202528f302a001f8",
         "lp1054-relay-gamma80-60:2a6d007d1f60e209afe6",
+        "lp1054-relay-gamma80-60:394be89af78a5be81569",
         "lp1054-relay-gamma80-60:3e3b48b78794789c6e62",
         "lp1054-relay-gamma80-60:4f4f8e8fdf5e7e03a7c6",
         "lp1054-relay-gamma80-60:4f6e0011dd36dabcb097",
+        "lp1054-relay-gamma80-60:4fa6511c9a4b18473fa4",
+        "lp1054-relay-gamma80-60:758141204ed72511a958",
         "lp1054-relay-gamma80-60:778e3835c325d1632c5c",
+        "lp1054-relay-gamma80-60:7b34e8e6383349a1034a",
+        "lp1054-relay-gamma80-60:831ebbc437e63f61824f",
         "lp1054-relay-gamma80-60:8c8ae6cdc52b7cc2ab69",
         "lp1054-relay-gamma80-60:8e8624ce6391a2ec91b8",
         "lp1054-relay-gamma80-60:b38e6c3502205abb06b1",
+        "lp1054-relay-gamma80-60:be043cf5572055920125",
+        "lp1054-relay-gamma80-60:be819cf25f1335544f17",
         "lp1054-relay-gamma80-60:c20f734b83841f0847ec",
         "lp1054-relay-gamma80-60:cf7bc33890ae43694aec",
         "lp1054-relay-gamma80-60:da05577f09efe7968195",
         "lp1054-relay-gamma80-60:dff1d5e76a4e5836f4f9",
         "lp1054-relay-gamma80-60:e29536acaf6bdc9a2529",
+        "lp1054-relay-gamma80-60:fb29f45df6f1030e96f5",
         "lp1054-relay-gamma80-60:fb783273c4f722e02999",
         "lp1054-relay-gamma80-60:fdb191e99e373bdb6ead"
       ],
@@ -1853,6 +3311,46 @@
           "work_unit": "iterations",
           "x": 0.1,
           "y": 0.6666666666666666
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 1997268.0,
+          "mean_iterations": 268.45,
+          "mean_seconds": 0.0141792663,
+          "mean_work": 268.45,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014910097355432875,
+              "0.95": 0.015059198328987205,
+              "0.99": 0.015059198328987205
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 282946.3,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/0f259459ecabb6e97afc72d5/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "d571cfa318303aefb5e9ba34da530e9ec85778255778240a44a22e226e4af2a5",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
         }
       ],
       "series_id": "lp1054-relay-gamma80-60:0f259459ecabb6e97afc",
@@ -1865,6 +3363,46 @@
       "decoder_id": "lp1054-relay-gamma80-60:196c975c0ad56001ff4f",
       "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
       "points": [
+        {
+          "ci_high": 0.001242740732621368,
+          "ci_low": 0.000511845164782543,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 56013.34171170039,
+          "mean_iterations": 7.5286749612500525,
+          "mean_seconds": 0.0005119517420300783,
+          "mean_work": 7.5286749612500525,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00048151134509014494,
+              "0.95": 0.0007098067118970294,
+              "0.99": 0.0009567122067264276
+            },
+            "mean_disorder_draws": 1.810313769846257,
+            "mean_gamma_bias_updates": 7935.223409157556,
+            "memory_clips": 1422404,
+            "memory_seed": 2026515274,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/196c975c0ad56001ff4f2c32/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "3ddf0d50cd3fab427e764455909d0d1a10f64ab6ae4123896170015674c55f1b",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 23871,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0008378367056260735
+        },
         {
           "ci_high": 0.2755060414622239,
           "ci_low": 0.12282893122170677,
@@ -1953,9 +3491,141 @@
       "channel_kind": "depolarizing",
       "code_id": "lp1054",
       "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:273b202528f302a001f8",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0.2",
+      "points": [
+        {
+          "ci_high": 2.017353148059826e-05,
+          "ci_low": 8.306186293304989e-06,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30702.89361337579,
+          "mean_iterations": 4.126733012550509,
+          "mean_seconds": 0.0003420072692848746,
+          "mean_work": 4.126733012550509,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00032664269238997455,
+              "0.95": 0.0004581415230466453,
+              "0.99": 0.0005817181657435083
+            },
+            "mean_disorder_draws": 0.014332560272563414,
+            "mean_gamma_bias_updates": 4349.576595228236,
+            "memory_clips": 1126226,
+            "memory_seed": 2026313474,
+            "roles": [
+              "gamma_selected",
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/273b202528f302a001f809c9/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e303a22f02a1607a50c38c1ddf28c213c7023f6528bf6ffabd80d5388759c3fd",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1470777,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.359825452804878e-05
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:273b202528f302a001f8",
+      "source_decoder_id": "lp1054-relay-gamma80-60:273b202528f302a001f8"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
       "decoder_id": "lp1054-relay-gamma80-60:2a6d007d1f60e209afe6",
       "label": "Continuous BP140, d=0.3, alpha=0.8, beta=0.2",
       "points": [
+        {
+          "ci_high": 1.8856507944384572e-05,
+          "ci_low": 7.763916508999424e-06,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30701.939557789214,
+          "mean_iterations": 4.126604779272744,
+          "mean_seconds": 0.00024695421998051484,
+          "mean_work": 4.126604779272744,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00023994425684337818,
+              "0.95": 0.00035020517801870717,
+              "0.99": 0.0004230860100560705
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/2a6d007d1f60e209afe609ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "feb3a9b9c1c8acf34a0f9ab6740a93600508af5290e67559651c7d1c05a89e46",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1573503,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.2710493720062816e-05
+        },
+        {
+          "ci_high": 0.0009695617051401035,
+          "ci_low": 0.0003993030295596445,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 52474.1512517158,
+          "mean_iterations": 7.052977318779005,
+          "mean_seconds": 0.0003854812080528139,
+          "mean_work": 7.052977318779005,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00036442491256903056,
+              "0.95": 0.0005646099205411896,
+              "0.99": 0.0007313145650742213
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/2a6d007d1f60e209afe609ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "7c4df2f537185596d3150ba7cf5459ae1b583497f3d5d27c81c3acd17a7197e9",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 30598,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0006536374926465783
+        },
         {
           "ci_high": 0.028383174447541,
           "ci_low": 0.011773882551682924,
@@ -1999,6 +3669,57 @@
       ],
       "series_id": "lp1054-relay-gamma80-60:2a6d007d1f60e209afe6",
       "source_decoder_id": "lp1054-relay-gamma80-60:2a6d007d1f60e209afe6"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:394be89af78a5be81569",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
+      "points": [
+        {
+          "ci_high": 3.8871132198033025e-05,
+          "ci_low": 1.6004755439366076e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30971.702731135098,
+          "mean_iterations": 4.162863270313857,
+          "mean_seconds": 0.0003311576293388392,
+          "mean_work": 4.162863270313857,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031703617912626946,
+              "0.95": 0.00044911432511189614,
+              "0.99": 0.0005817181657435083
+            },
+            "mean_disorder_draws": 0.1049430833384645,
+            "mean_gamma_bias_updates": 4387.657886910805,
+            "memory_clips": 4493955,
+            "memory_seed": 2026313474,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/394be89af78a5be81569b121/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e9d90833b8712d390f6405d562149a40864673e5d647a3575bdc3b95a3489259",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 763309,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 2.620170861341868e-05
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:394be89af78a5be81569",
+      "source_decoder_id": "lp1054-relay-gamma80-60:394be89af78a5be81569"
     },
     {
       "channel_kind": "depolarizing",
@@ -2086,6 +3807,46 @@
           "work_unit": "iterations",
           "x": 0.1,
           "y": 0.6666666666666666
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 1997268.0,
+          "mean_iterations": 268.45,
+          "mean_seconds": 0.01327935295,
+          "mean_work": 268.45,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.013906917000853355,
+              "0.95": 0.014186446032570507,
+              "0.99": 0.014186446032570507
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/3e3b48b78794789c6e626282/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "01c06d70d2368f2dc24b7c56574ffa925ba66ca549d0b918cb6066591c15aec8",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
         }
       ],
       "series_id": "lp1054-relay-gamma80-60:3e3b48b78794789c6e62",
@@ -2198,9 +3959,192 @@
       "channel_kind": "depolarizing",
       "code_id": "lp1054",
       "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:4fa6511c9a4b18473fa4",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0",
+      "points": [
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2026656.0,
+          "mean_iterations": 272.4,
+          "mean_seconds": 0.01408382875,
+          "mean_work": 272.4,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014471593597825174,
+              "0.95": 0.014616309533803428,
+              "0.99": 0.014762472629141462
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 287109.6,
+            "memory_clips": 62558,
+            "memory_seed": 2027322474,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/4fa6511c9a4b18473fa4fa8a/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "ff0706cabace608e9d223f32ec1b8e773335edb74acff089f005d9d1f68a8019",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:4fa6511c9a4b18473fa4",
+      "source_decoder_id": "lp1054-relay-gamma80-60:4fa6511c9a4b18473fa4"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:758141204ed72511a958",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0.2",
+      "points": [
+        {
+          "ci_high": 0.0008490404616416713,
+          "ci_low": 0.000349656735989366,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 52530.97361341652,
+          "mean_iterations": 7.0606147329860915,
+          "mean_seconds": 0.0005086735408963424,
+          "mean_work": 7.0606147329860915,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0004911897231264569,
+              "0.95": 0.0007098067118970294,
+              "0.99": 0.0009102788376147304
+            },
+            "mean_disorder_draws": 0.7842710777860454,
+            "mean_gamma_bias_updates": 7441.88792856734,
+            "memory_clips": 23536,
+            "memory_seed": 2026515274,
+            "roles": [
+              "gamma_selected",
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/758141204ed72511a958e529/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "343532dfe4fe248799f4a7ba504948fbbdd0d2a2295ceaa31446412657d3f6bc",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 34942,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0005723770820216359
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:758141204ed72511a958",
+      "source_decoder_id": "lp1054-relay-gamma80-60:758141204ed72511a958"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
       "decoder_id": "lp1054-relay-gamma80-60:778e3835c325d1632c5c",
       "label": "Continuous BP140, d=0, alpha=0.625, beta=0",
       "points": [
+        {
+          "ci_high": 0.00010793587815602857,
+          "ci_low": 4.444219420937806e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 31814.187981330648,
+          "mean_iterations": 4.276100535125087,
+          "mean_seconds": 0.00025067533263972003,
+          "mean_work": 4.276100535125087,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0002328875317440031,
+              "0.95": 0.0003572443020968832,
+              "0.99": 0.0004673501676598829
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/778e3835c325d1632c5ce0ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e1fab1c522d452f8fe3a460475b224578ec0afa03c4784cfd8e5f9c23121d859",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 274889,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 7.27566399528537e-05
+        },
+        {
+          "ci_high": 0.0031110201519994863,
+          "ci_low": 0.0012819542123850974,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 64663.144865205075,
+          "mean_iterations": 8.69128291198993,
+          "mean_seconds": 0.00044308118902758835,
+          "mean_work": 8.69128291198993,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0003792220253632326,
+              "0.95": 0.0006490045442002405,
+              "0.99": 0.0019780697492701445
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/778e3835c325d1632c5ce0ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "be25a444c15657ed7e5df21cafea89bcce116a1dd15ac83557eee99b419cf5ae",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 9533,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0020979754536871917
+        },
         {
           "ci_high": 0.06320901283745224,
           "ci_low": 0.026466868223661018,
@@ -2320,10 +4264,152 @@
           "work_unit": "iterations",
           "x": 0.1,
           "y": 0.7692307692307693
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2057904.0,
+          "mean_iterations": 276.6,
+          "mean_seconds": 0.0126045582,
+          "mean_work": 276.6,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.012842804526742108,
+              "0.95": 0.01336427389017399,
+              "0.99": 0.013632895795366489
+            },
+            "mean_disorder_draws": 0.0,
+            "mean_gamma_bias_updates": 0.0,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "continuous_bp140"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/778e3835c325d1632c5ce0ac/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "7c1aa7a479c4d305f7208f15fa311d749c84ebba43a148e1e72fa660a77ecf86",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
         }
       ],
       "series_id": "lp1054-relay-gamma80-60:778e3835c325d1632c5c",
       "source_decoder_id": "lp1054-relay-gamma80-60:778e3835c325d1632c5c"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:7b34e8e6383349a1034a",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
+      "points": [
+        {
+          "ci_high": 2.7202889499368447e-05,
+          "ci_low": 1.1200452521794248e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30965.5962300132,
+          "mean_iterations": 4.162042504034033,
+          "mean_seconds": 0.00033030905131106064,
+          "mean_work": 4.162042504034033,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031389720705571236,
+              "0.95": 0.0004536054683630151,
+              "0.99": 0.0005875353474009434
+            },
+            "mean_disorder_draws": 0.09953241895261845,
+            "mean_gamma_bias_updates": 4386.792799251871,
+            "memory_clips": 6011740,
+            "memory_seed": 2026313474,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/7b34e8e6383349a1034ae7e8/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "996e8c5cda383151d6afc525112443a4c6528db6ff8df45e973486dd8b7f9176",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1090720,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.8336511662021415e-05
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:7b34e8e6383349a1034a",
+      "source_decoder_id": "lp1054-relay-gamma80-60:7b34e8e6383349a1034a"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:831ebbc437e63f61824f",
+      "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0",
+      "points": [
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2022936.0,
+          "mean_iterations": 271.9,
+          "mean_seconds": 0.01404527285,
+          "mean_work": 271.9,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014471593597825174,
+              "0.95": 0.014616309533803428,
+              "0.99": 0.014762472629141462
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 286582.6,
+            "memory_clips": 64356,
+            "memory_seed": 2027322474,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/831ebbc437e63f61824f99a6/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "d7fe692a0d638df74f1bd2101ac8834f90ea8e3400bd025736f703dcd60725dc",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:831ebbc437e63f61824f",
+      "source_decoder_id": "lp1054-relay-gamma80-60:831ebbc437e63f61824f"
     },
     {
       "channel_kind": "depolarizing",
@@ -2423,6 +4509,46 @@
           "work_unit": "iterations",
           "x": 0.08,
           "y": 0.10869565217391304
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 1997268.0,
+          "mean_iterations": 268.45,
+          "mean_seconds": 0.0141748682,
+          "mean_work": 268.45,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014910097355432875,
+              "0.95": 0.015059198328987205,
+              "0.99": 0.015059198328987205
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 282946.3,
+            "memory_clips": 1796,
+            "memory_seed": 2027322474,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p1200/confirmation/8e8624ce6391a2ec91b8513a/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "16cb7beace99a40896c2753bed62200bd159faf56f86abc9a28b969a5655b776",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
         }
       ],
       "series_id": "lp1054-relay-gamma80-60:8e8624ce6391a2ec91b8",
@@ -2483,9 +4609,191 @@
       "channel_kind": "depolarizing",
       "code_id": "lp1054",
       "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:be043cf5572055920125",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
+      "points": [
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2057904.0,
+          "mean_iterations": 276.6,
+          "mean_seconds": 0.01367432645,
+          "mean_work": 276.6,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.013906917000853355,
+              "0.95": 0.014186446032570507,
+              "0.99": 0.014328310492896212
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 291536.4,
+            "memory_clips": 611,
+            "memory_seed": 2027322474,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/be043cf5572055920125e529/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "6458cc86e78efe3fb591b79f1cf884e1119c01d75f17d044db14ff5ad859ac68",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:be043cf5572055920125",
+      "source_decoder_id": "lp1054-relay-gamma80-60:be043cf5572055920125"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:be819cf25f1335544f17",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
+      "points": [
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2005452.0,
+          "mean_iterations": 269.55,
+          "mean_seconds": 0.01323740325,
+          "mean_work": 269.55,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.013769224753320155,
+              "0.95": 0.014045986170861889,
+              "0.99": 0.014186446032570507
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 284105.7,
+            "memory_clips": 19017,
+            "memory_seed": 2027322474,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/be819cf25f1335544f179d54/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "90ea60bbacaad0f37a421c12d3481722b22aeeb281a5a2877bdbbd0d92a905b1",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:be819cf25f1335544f17",
+      "source_decoder_id": "lp1054-relay-gamma80-60:be819cf25f1335544f17"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
       "decoder_id": "lp1054-relay-gamma80-60:c20f734b83841f0847ec",
       "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
       "points": [
+        {
+          "ci_high": 0.0003739646333810674,
+          "ci_low": 0.00015398920936890242,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 31893.33703064144,
+          "mean_iterations": 4.286738848204495,
+          "mean_seconds": 0.00033562826853800876,
+          "mean_work": 4.286738848204495,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031389720705571236,
+              "0.95": 0.0004536054683630151,
+              "0.99": 0.0006113916385221648
+            },
+            "mean_disorder_draws": 0.2657020053694997,
+            "mean_gamma_bias_updates": 4518.222746007537,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/c20f734b83841f0847ec73dc/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "e10550371c7122b6379d867ec8301060c9d49845e78352a978f8f1ab1bc87014",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 79337,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 0.0002520891891551231
+        },
+        {
+          "ci_high": 0.00487258868527147,
+          "ci_low": 0.0020087653867121025,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 64649.13722267872,
+          "mean_iterations": 8.689400164338537,
+          "mean_seconds": 0.0005743689270336894,
+          "mean_work": 8.689400164338537,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0005010626365612987,
+              "0.95": 0.0008078262492164571,
+              "0.99": 0.0021850196106503956
+            },
+            "mean_disorder_draws": 3.4642563681183236,
+            "mean_gamma_bias_updates": 9158.627773212818,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/c20f734b83841f0847ec73dc/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "690b5b59e3cf2c8b1397684f4facc51c32c90e5b766786f0ee5e2712ca6546e2",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 6085,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.003286770747740345
+        },
         {
           "ci_high": 0.06320901283745224,
           "ci_low": 0.026466868223661018,
@@ -2606,6 +4914,46 @@
           "work_unit": "iterations",
           "x": 0.1,
           "y": 0.7692307692307693
+        },
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2057904.0,
+          "mean_iterations": 276.6,
+          "mean_seconds": 0.0137407324,
+          "mean_work": 276.6,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014045986170861889,
+              "0.95": 0.014471593597825174,
+              "0.99": 0.014616309533803428
+            },
+            "mean_disorder_draws": 2055.3,
+            "mean_gamma_bias_updates": 291536.4,
+            "memory_clips": 0,
+            "memory_seed": 2027322474,
+            "roles": [
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/c20f734b83841f0847ec73dc/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "5af0ea9ee7c76bdebf017c7f1032f7e51049042417fd5a28d6906c6edb794f65",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
         }
       ],
       "series_id": "lp1054-relay-gamma80-60:c20f734b83841f0847ec",
@@ -2671,6 +5019,46 @@
       "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
       "points": [
         {
+          "ci_high": 0.001503971338336844,
+          "ci_low": 0.0006194798791176913,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 56033.490164266885,
+          "mean_iterations": 7.531383086595011,
+          "mean_seconds": 0.0005123249961975259,
+          "mean_work": 7.531383086595011,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00048151134509014494,
+              "0.95": 0.0007169047790159998,
+              "0.99": 0.0009567122067264276
+            },
+            "mean_disorder_draws": 1.6565605353883595,
+            "mean_gamma_bias_updates": 7938.077773271142,
+            "memory_clips": 1099942,
+            "memory_seed": 2026515274,
+            "roles": [
+              "gamma_selected"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/da05577f09efe796819504c7/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "c3461af79b798913581a45b22114663dfa3e3e9a884ac97bd137abe03eb9da0d",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 19724,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.001013993104846887
+        },
+        {
           "ci_high": 0.9504923546942066,
           "ci_low": 0.6261582865113173,
           "failures": 20,
@@ -2721,6 +5109,86 @@
       "decoder_id": "lp1054-relay-gamma80-60:dff1d5e76a4e5836f4f9",
       "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
       "points": [
+        {
+          "ci_high": 0.0001316555191814831,
+          "ci_low": 5.420900259399964e-05,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 31811.9812036581,
+          "mean_iterations": 4.275803925222863,
+          "mean_seconds": 0.0003368451176235673,
+          "mean_work": 4.275803925222863,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00031389720705571236,
+              "0.95": 0.0004673501676598829,
+              "0.99": 0.0006236806104564603
+            },
+            "mean_disorder_draws": 0.24319875046036837,
+            "mean_gamma_bias_updates": 4506.697337184897,
+            "memory_clips": 1786,
+            "memory_seed": 2026313474,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0200/confirmation/dff1d5e76a4e5836f4f92659/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "888dbc08efb2c878ada29470e476effe4dea1dac788883c5b8916c7cd6b06ac5",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 225363,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 8.874571247276616e-05
+        },
+        {
+          "ci_high": 0.002977106665008878,
+          "ci_low": 0.001226729777395115,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 64909.92973298534,
+          "mean_iterations": 8.72445292110018,
+          "mean_seconds": 0.0005807232411162417,
+          "mean_work": 8.72445292110018,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0005060732629269117,
+              "0.95": 0.0008159045117086217,
+              "0.99": 0.0024867561364961773
+            },
+            "mean_disorder_draws": 3.9146757679180886,
+            "mean_gamma_bias_updates": 9195.57337883959,
+            "memory_clips": 8808,
+            "memory_seed": 2026515274,
+            "roles": [
+              "disordered_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p0400/confirmation/dff1d5e76a4e5836f4f92659/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "f09fd7be31360d66902fd816b81ba2a3c576046b158cae66715d91c9fee7981e",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 9962,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.002007628990162618
+        },
         {
           "ci_high": 0.9064355606682571,
           "ci_low": 0.5635249030586136,
@@ -2773,6 +5241,88 @@
       "label": "RelayBP80/60, d=0.3, alpha=0.8, beta=0.2",
       "points": [
         {
+          "ci_high": 2.017353148059826e-05,
+          "ci_low": 8.306186293304989e-06,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 30702.89361337579,
+          "mean_iterations": 4.126733012550509,
+          "mean_seconds": 0.00034650010123968484,
+          "mean_work": 4.126733012550509,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.00033320821050701306,
+              "0.95": 0.00046272293827711176,
+              "0.99": 0.0005759585799440676
+            },
+            "mean_disorder_draws": 0.014332560272563414,
+            "mean_gamma_bias_updates": 4349.576595228236,
+            "memory_clips": 0,
+            "memory_seed": 2026313474,
+            "roles": [
+              "uniform_phase_only",
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/e29536acaf6bdc9a2529a600/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "9f506eb21a5166f1a4e0b8620d49c3ac0ae2ce1348b04245b7a60c5f6803af20",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 1470777,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.02,
+          "y": 1.359825452804878e-05
+        },
+        {
+          "ci_high": 0.000971943738215794,
+          "ci_low": 0.0004002842914373343,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 52446.11342266488,
+          "mean_iterations": 7.049208793368935,
+          "mean_seconds": 0.0005096486114733153,
+          "mean_work": 7.049208793368935,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.0004911897231264569,
+              "0.95": 0.0007169047790159998,
+              "0.99": 0.0009193816259908778
+            },
+            "mean_disorder_draws": 0.6906267404907774,
+            "mean_gamma_bias_updates": 7429.8660682108575,
+            "memory_clips": 0,
+            "memory_seed": 2026515274,
+            "roles": [
+              "uniform_phase_only",
+              "reset_zero_gamma"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/e29536acaf6bdc9a2529a600/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "7ab03c4ebcdaaccd68d043982ba8ac0fca2844e0d541bd228459911386d0082f",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 30523,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.04,
+          "y": 0.0006552435868033942
+        },
+        {
           "ci_high": 0.028383174447541,
           "ci_low": 0.011773882551682924,
           "failures": 20,
@@ -2816,6 +5366,57 @@
       ],
       "series_id": "lp1054-relay-gamma80-60:e29536acaf6bdc9a2529",
       "source_decoder_id": "lp1054-relay-gamma80-60:e29536acaf6bdc9a2529"
+    },
+    {
+      "channel_kind": "depolarizing",
+      "code_id": "lp1054",
+      "dataset_id": "lp1054-relay-gamma80-60",
+      "decoder_id": "lp1054-relay-gamma80-60:fb29f45df6f1030e96f5",
+      "label": "RelayBP80/60, d=0, alpha=0.625, beta=0",
+      "points": [
+        {
+          "ci_high": 1.0,
+          "ci_low": 0.8315665290169146,
+          "failures": 20,
+          "iteration_unit": "all component/relay sweeps",
+          "mean_directed_edge_updates": 2005452.0,
+          "mean_iterations": 269.55,
+          "mean_seconds": 0.0133494825,
+          "mean_work": 269.55,
+          "metadata": {
+            "cohort_kind": "relay_gamma_fresh_confirmation",
+            "denominator_definition": "all iid shots; either original syndrome mismatch or either nontrivial logical residual",
+            "latency_quantiles_seconds": {
+              "0.5": 0.014045986170861889,
+              "0.95": 0.014328310492896212,
+              "0.99": 0.014471593597825174
+            },
+            "mean_disorder_draws": 2002.6,
+            "mean_gamma_bias_updates": 284105.7,
+            "memory_clips": 17329,
+            "memory_seed": 2027322474,
+            "roles": [
+              "uniform_phase_only"
+            ],
+            "sampling_method": "iid_failure_target_or_shot_cap",
+            "seed": 2026111664,
+            "source_evidence_path": "data/reproductions/lp1054-relay-gamma80-60/results/source_numerics-p1200/confirmation/fb29f45df6f1030e96f50089/summary.json",
+            "stop_reason": "target_failures",
+            "summary_sha256": "aeac6103528853371f5c816d94fe7544fbfa0330b4b5e16d35fd7b66d4b83bad",
+            "uncertainty_method": "exact_negative_binomial_interval"
+          },
+          "n": 20,
+          "runtime_scope": "warm complete controller; includes gamma draws and solver path-state storage; excludes external hashing/serialization/sampling/evaluation",
+          "status": "complete",
+          "type_i": 20,
+          "type_ii": 0,
+          "work_unit": "iterations",
+          "x": 0.12,
+          "y": 1.0
+        }
+      ],
+      "series_id": "lp1054-relay-gamma80-60:fb29f45df6f1030e96f5",
+      "source_decoder_id": "lp1054-relay-gamma80-60:fb29f45df6f1030e96f5"
     },
     {
       "channel_kind": "depolarizing",

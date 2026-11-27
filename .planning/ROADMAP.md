@@ -878,5 +878,15 @@ Plans:
 | 13.2. Budget-matched paper policy companions | 1/2 | Running | — |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
 
+### Phase 15: Research Evidence Storage and GitHub Publication
+
+**Goal:** Publish code and the workbench's audited summaries on GitHub and move detailed evidence to a checksum-verified research archive.
+**Depends on:** Existing audited campaign outputs and an authorized archive collection.
+
+Plans:
+
+- [ ] 15-01-PLAN.md — Inventory storage, prepare sealed transfers, and publish code and summaries.
+- [ ] 15-02-PLAN.md — Verify the archive collection, transfer completed evidence, and retire redundant local copies.
+
 ---
 *Created: 2026-09-21 in approved autonomous mode. 84 requirements assigned to 14 phases; status reconciled 2026-10-24.*
