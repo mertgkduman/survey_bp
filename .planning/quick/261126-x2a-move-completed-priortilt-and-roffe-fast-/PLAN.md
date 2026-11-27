@@ -1,0 +1,5 @@
+# Archive the two completed campaign result trees
+
+Pack the ignored PriorTilt Figure 1 and Roffe fast OSD result trees into lossless Zstandard tar shards. Preserve the paths and original file bytes, including shared PriorTilt stimuli and receipts. Verify every extracted file and its hardlinks in the scratch mirror before copying the corresponding archive to persistent group storage.
+
+Use a rolling transfer to work within the available group storage. Before retiring a loose shard, revalidate source identity, take existing run locks, verify the whole archive on a separate filesystem, and check each redirected legacy path. For bundles larger than the available group quota, use a verified temporary transfer copy on a third filesystem. Keep all lab-readable compressed copies under the sibling group archive directory and provide a checksum-verifying restore helper. The compatibility mirror is temporary scratch storage. Report measured group-space recovery and archive and restoration locations.
