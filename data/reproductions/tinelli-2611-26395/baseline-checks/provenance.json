@@ -1,4 +1,5 @@
 {
+  "color_sensitivity_sha256": "e52627eb42b01d3a7d95d67e39396a1b55c8d1dda527613bb0107b38f6176b20",
   "confirmation_jobs": {
     "audit": 62791495,
     "workers": 62791494
@@ -13,6 +14,15 @@
   "latest_public_source_checked": "ae9b90c48c7e7badb64d8ecb25406a2089413ba7",
   "paired_campaign": "/work/mg551/nbdem-reproduction-261126/confirmation-v2",
   "paper": "https://arxiv.org/html/2611.26395v1",
+  "posterior_order_jobs": {
+    "confirmation": 62797736,
+    "confirmation_audit": 62797795,
+    "confirmation_ready": 62797920,
+    "initial": 62797734,
+    "initial_audit": 62797735,
+    "source_report": 62797852
+  },
+  "posterior_order_replay": "/work/mg551/nbdem-reproduction-261126/paper-order-replay",
   "reference_osd_commit": "d3429964cd4ffe1abfc041c6ec8b8425cb174f40",
   "sha256": {
     "assess.py": "adbe78509686eb0210983530c635c6508fc0c8df7f44eba16c2f127e2e7107b9",

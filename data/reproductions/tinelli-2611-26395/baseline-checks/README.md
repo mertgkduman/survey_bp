@@ -30,3 +30,20 @@ The run paths, exact code identity, and scheduler IDs are listed in
 [provenance.json](provenance.json). Slurm job 62796817 writes the final
 pointwise assessment under the confirmation root's source-assessment
 directory.
+
+The completed color sensitivity kept the binary arm and exact same stimuli.
+For the mixed OSD arm, stable boxplus preserved every failure outcome.
+Taking the posterior before the final check update reduced failures from
+1,628 to 959 and 3,323 to 2,528 at the two rates. This corresponds to
+99 effective check updates. We retain both posterior conventions and
+keep the original paper timing measurements tied to their unchanged
+implementation. [Color sensitivity](color-sensitivity.csv)
+
+The replay freezes the variable-first interpretation for all 14 rates
+and uses the same original sampled shots. The LDPC binary comparator
+takes its hard decision after the check update. The warm performance
+benchmark remains in the main results. Replay runtimes include startup
+effects and are diagnostic. The replay writes a separate ledger
+and checks every source input hash, detector output and observable
+outcome. Its final comparison uses the confirmation cohorts where
+planned. [Replay jobs](posterior-order/jobs.tsv)

@@ -136,3 +136,14 @@ Figure 3, so the difference from the paper remains open.
 The completed confirmation audit feeds source assessment job 62796817.
 BP tuning follows the baseline reproduction, with mixed-DEM aSCED
 after the tuned BP comparison. [Diagnostic data and code](baseline-checks/README.md)
+
+The completed schedule check uses the same shots and fault models.
+Stable log-domain parity arithmetic preserved all BP+OSD logical
+failure outcomes. Taking the mixed posterior one check update earlier
+reduced the color failures from 1,628 to 959 out of 262,144 at p = 0.002
+and from 3,323 to 2,528 out of 131,072 at p = 0.004. Binary BP+OSD had
+1,430 and 3,121 failures on those samples. The earlier mixed posterior
+restores the direction of the advantage in the paper at these two rates.
+The full-grid replay keeps both interpretations and their recorded
+denominators. [Color sensitivity](baseline-checks/color-sensitivity.csv) ·
+[Full-grid replay jobs](baseline-checks/posterior-order/jobs.tsv)
