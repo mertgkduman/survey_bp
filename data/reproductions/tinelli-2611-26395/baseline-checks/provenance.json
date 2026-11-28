@@ -1,0 +1,36 @@
+{
+  "confirmation_jobs": {
+    "audit": 62791495,
+    "workers": 62791494
+  },
+  "decoder_commit": "076bcece4f7190352c061fd84cb4d694c6036f82",
+  "diagnostic_jobs": {
+    "audit": 62796732,
+    "source_assessment": 62796817,
+    "worker": 62796731
+  },
+  "diagnostic_run": "/work/mg551/nbdem-reproduction-261126/confirmation-v2/paper-schedule-check.dmRY1N",
+  "latest_public_source_checked": "ae9b90c48c7e7badb64d8ecb25406a2089413ba7",
+  "paired_campaign": "/work/mg551/nbdem-reproduction-261126/confirmation-v2",
+  "paper": "https://arxiv.org/html/2611.26395v1",
+  "reference_osd_commit": "d3429964cd4ffe1abfc041c6ec8b8425cb174f40",
+  "sha256": {
+    "assess.py": "adbe78509686eb0210983530c635c6508fc0c8df7f44eba16c2f127e2e7107b9",
+    "assess.sh": "a00995526ef860292f6dddc84b43645c813af6648c66ae61648a7aa8ab49fb40",
+    "branch-audit.py": "caf0ae7637b4dd8d64f3a92fb9fd7f9672530f1be58bb7171bfde408785c56ed",
+    "color-branch-audit.csv": "d6c413b47824ecb5e9d21383988188b21c6b2a1be8674e728d6294f9e2401db5",
+    "confirmation-paired-osd-interim.csv": "4647371a7008da272ea2c78a19d154d1297234a059c61c1e8f539073d03e022d",
+    "cross-list.csv": "128eddeb17856bdbea2fd8fb29c44e7ee1a3a65d34290c3bab52b82e980f8ce3",
+    "cross-list.py": "1297e14afa81d6530b5dea9eca24c7fad1a483b70adc428f8d7ac8c3aae9a696",
+    "equation-oracle.csv": "6057e6819837b3a87510d69b25775fdece98f85e343561da44ee3fc63b7036d2",
+    "equation-oracle.py": "1e0dc4fead4fd51332c30070c6b58ce9016dc0a9497bf10d5a6e55f9d6a556a2",
+    "jobs.tsv": "52364d839d068d8d96df2d0adab1a5d87486a83854eaa2ffe4001280b07514e1",
+    "lanes.txt": "fe1c5da7825297fccbde405637c76de24de8c1489ec90eaf864b5372bc8ea112",
+    "native-osd-check.py": "81d76ee69f6f964d944ded41a089ccdf4dcf3fda4c6c91ad21e0e8894321e173",
+    "native-osd-replay.csv": "44f85dc771dd57316547d601cd55fc8d0c1737ba5ec65ecde3a894c8f20aa66d",
+    "resource-amendment.tsv": "f9b92e55c13b4a41a6c320f0689145912e6bad721f2eab37d707cd1b4a8cd098",
+    "sensitivity.py": "7593f7ef719e1943399b3618f78d6db03669f3de0856e05e1b6d207df94154ea",
+    "worker.sh": "3dbce8c79d55a9468ea5e13d9d40598033776c8b3782f514ce90e5eb1d40807e"
+  },
+  "source_dem_commit": "3615988e595d7aee61f41a3f5748a7c5ba11cdcb"
+}

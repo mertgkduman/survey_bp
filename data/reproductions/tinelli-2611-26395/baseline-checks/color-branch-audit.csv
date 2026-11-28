@@ -1,0 +1,9 @@
+p,binary_converged,mixed_converged,shots,binary_errors,mixed_errors,binary_only,mixed_only,both_errors,mixed_minus_binary
+0.002,False,False,42582,1208,1489,698,979,510,281
+0.002,False,True,22610,136,55,98,17,38,-81
+0.002,True,False,764,12,13,4,5,8,1
+0.002,True,True,196188,74,71,5,2,69,-3
+0.004,False,False,45453,2829,3104,1433,1708,1396,275
+0.004,False,True,13915,150,80,79,9,71,-70
+0.004,True,False,768,20,20,7,7,13,0
+0.004,True,True,70936,122,119,5,2,117,-3

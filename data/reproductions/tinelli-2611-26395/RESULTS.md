@@ -110,3 +110,29 @@ stimulus and original-problem outcomes, and reports whether only the
 binary arm, only the mixed arm, or both failed each shot. The prior
 and confirmation grids retain separate seed and timing identities.
 [Fixed budgets](confirmation-plan.csv) · [Slurm jobs](confirmation-jobs.tsv)
+
+## Baseline discrepancy checks
+
+An interim audit independently replayed 3,014,656 fresh paired shots at
+five color and three surface rates. At color p = 0.002 and 0.004,
+mixed BP+OSD had 198 and 202 more failures. The subsets where both BP
+decoders invoked OSD accounted for 281 and 275 excess failures.
+The mixed decoder's more frequent convergence offset part of this gap.
+
+The equation oracle reproduced BP convergence, hard decisions, and the
+final correction on all 64 traced disagreements. The pinned LDPC
+reference and our OSD produced the same 125 ordered candidate lists
+when applied to the same posterior. Independently computed costs
+verified the winners.
+
+The projected binary correction was absent from the mixed OSD list
+in 63 of 64 examined jointly unconverged shots where the mixed decoder
+failed and the binary decoder succeeded. In 55 cases the missing
+correction had a lower mixed-model joint prior cost. This identifies
+a list-coverage limitation among the traced failures. The authors'
+public exporter does not include the implementation used to generate
+Figure 3, so the difference from the paper remains open.
+
+The completed confirmation audit feeds source assessment job 62796817.
+BP tuning follows the baseline reproduction, with mixed-DEM aSCED
+after the tuned BP comparison. [Diagnostic data and code](baseline-checks/README.md)
