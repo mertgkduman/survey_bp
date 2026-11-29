@@ -37,5 +37,21 @@ total sweeps, directed scalar updates and total decode time. OSD work
 and time are separate, with timing after warmup. GPU fields are empty
 because this mixed-alphabet kernel executes on CPU.
 
+[Production results](RESULTS.md) · [Frozen settings](selection.csv) ·
+[Restorable evidence archive](archive.json)
+
+The archive locator records the shared group directory and its checksum.
+Set `archive` to that directory and restore into a new target directory.
+
+```sh
+python scripts/evidence_storage.py restore "$archive/manifest.json" "$archive" \
+  tinelli-2611-26395-followup-261129 "$restore_dir"
+```
+
+The restored evidence is under `data/reproductions/tinelli-2611-26395/followup/results/`.
+It contains the exact source snapshot, producer, circuits, selections,
+paired shot ledgers, audit receipts, and Slurm records. An independent
+restoration verified all 4,312 files.
+
 [aSCED source method](https://arxiv.org/html/2605.06547v2) ·
 [Audited source baseline](../RESULTS.md)

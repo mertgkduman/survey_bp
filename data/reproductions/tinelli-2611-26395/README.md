@@ -41,6 +41,10 @@ detector-consistent output and counts observable failures.
 
 [Qualified models, latency and pilot results](RESULTS.md)
 
+The controlled follow-up tunes canonical BP and applies aSCED to the
+same 14 circuit and noise-rate pairs, with separate paired validation
+cohorts. [Tuned BP and aSCED results](followup/RESULTS.md)
+
 ## Reference and execution
 
 The three input circuits and native exporter come from

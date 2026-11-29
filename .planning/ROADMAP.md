@@ -27,7 +27,7 @@ Build a provenance-preserving research platform from paper evidence through nati
 - [x] **Phase 13.1: CUDA policy coverage and performance** — Add missing primary CUDA routes and audit matched timing and policy coverage. (completed 2026-11-24)
 - [ ] **Phase 13.2: Budget-matched paper policy companions** — Adaptive CPU/GPU campaigns with independently verified work and latency.
 - [ ] **Phase 13.3: Non-binary detector model reproduction** — Canonical mixed-alphabet BP, optimized model construction, and matched circuit benchmarks.
-- [ ] **Phase 13.4: Tuned BP and aSCED on mixed-alphabet DEMs** — Paired tuning and affine-subcode comparisons.
+- [x] **Phase 13.4: Tuned BP and aSCED on mixed-alphabet DEMs** — Paired tuning and affine-subcode comparisons.
 - [ ] **Phase 14: Completed Mapping Study and Journal Evidence** — Complete the literature map, reproducible artifacts, documentation, and manuscript.
 
 ## Cross-Phase Contracts
@@ -851,8 +851,8 @@ Plans:
 **Goal:** Compare adaptively tuned canonical BP and aSCED on the same 14 qualified non-binary circuit inputs.
 **Depends on:** Phase 13.3 audited baseline evidence.
 
-- [ ] 13.4-01-PLAN.md — Qualify numerical controls, tune and independently confirm.
-- [ ] 13.4-02-PLAN.md — Qualify and audit mixed-alphabet aSCED at the same total sweep ceiling.
+- [x] 13.4-01-PLAN.md — Qualify numerical controls, tune and independently confirm.
+- [x] 13.4-02-PLAN.md — Qualify and audit mixed-alphabet aSCED at the same total sweep ceiling.
 
 ### Phase 14: Completed Mapping Study and Journal Evidence
 
@@ -894,7 +894,7 @@ Plans:
 | 13.1. CUDA policy coverage and performance | 2/2 | Complete scoped qualification | 2026-11-24 |
 | 13.2. Budget-matched paper policy companions | 1/2 | Running | — |
 | 13.3. Non-binary detector model reproduction | 1/2 | All data audited, two source differences remain | — |
-| 13.4. Tuned BP and aSCED on mixed-alphabet DEMs | 0/2 | Qualified pilot, production dispatch | — |
+| 13.4. Tuned BP and aSCED on mixed-alphabet DEMs | 2/2 | Complete, both holdouts independently audited | 2026-11-29 |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
 | 15. Research Evidence Storage and GitHub Publication | 1/2 | GitHub published, archive destination pending | - |
 

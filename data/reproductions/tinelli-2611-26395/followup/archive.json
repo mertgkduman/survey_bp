@@ -1,0 +1,26 @@
+{
+  "archive_campaign": "tinelli-2611-26395-followup-261129",
+  "implementation_commit": "08888ee391b7f317286373607c533a95edfef1b9",
+  "manifest_sha256": "9d169a8748e709f5f494b88c29df202ad34beb38ebbb112e23c6dd020dc8c6e8",
+  "member_inventory_sha256": "04e977db3189197a669458f35114975e2d60378671397dcc105c41f6ec90ea24",
+  "objects": [
+    {
+      "bytes": 16070457,
+      "path": "bundles/evidence.tar.zst",
+      "sha256": "6312e52c0b4abd6c8d147de22ab89c01f90784217708f2b7f1a26178e08d601a"
+    }
+  ],
+  "production_jobs": {
+    "asced": 62948092,
+    "asced-audit": 62948094,
+    "osd-pairs": 62948257,
+    "report": 62948095,
+    "train": 62948075,
+    "tuned": 62948089,
+    "tuned-audit": 62948091,
+    "tuned-ready": 62954338
+  },
+  "release": "tinelli-2611-26395-followup-261129",
+  "restored_files_verified": 4312,
+  "shared_group_directory": "/hpc/group/pfisterlab/mg551/storage/survey-bp-cold-archives-261126/releases/tinelli-2611-26395-followup-261129"
+}

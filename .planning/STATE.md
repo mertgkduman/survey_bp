@@ -219,7 +219,8 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 ### Non-binary detector model reproduction
 
-- Phase 13.3 retained 13,500,416 audited paired shots and the two complete posterior replays. The consistent earlier posterior yields 52 of 54 pointwise interval overlaps with Figure 3. Phase 13.4 proceeds with the user-approved controlled tuning and aSCED follow-up. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
+- Phase 13.3 retained 13,500,416 audited paired shots and the two complete posterior replays. The consistent earlier posterior yields 52 of 54 pointwise interval overlaps with Figure 3. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
+- Phase 13.4 independently audited 57,344 tuned-BP and 57,344 aSCED confirmation shots. Tuned BP reduced block failures and CPU time at all 14 points. aSCED reduced failures at several color and surface rates at higher CPU cost and increased them at all BB72 rates. [Follow-up results](../data/reproductions/tinelli-2611-26395/followup/RESULTS.md)
 
 ### Paper policy companion campaign
 
