@@ -4,11 +4,13 @@ GitHub carries the decoder code, registered inputs, audited tables, provenance r
 
 ## Archive destination
 
-Duke Data Attic is the primary option for lab storage. Duke documents a 2 TB faculty allocation and a 500 GB PhD allocation, with a faculty data steward for student-created attics. A lab-owned collection gives the project continuity and sufficient headroom. Data Attic does not provide backups. For evidence intended for public citation and preservation, coordinate a DOI deposit with the Duke Research Data Repository. The repository's no-cost limit is 300 GB per deposit and larger submissions require consultation. [Data Attic](https://rescomp.pages.oit.duke.edu/rthelp/about/storage/dataattic/) · [Research Data Repository policy](https://research.repository.duke.edu/pages/?ln=en&page=policies)
+The project-wide deposit is staged in the Harvard Dataverse draft with DOI `10.7910/DVN/PORHKZ`. The deposit preserves original evidence bytes, including exploratory runs and tuning records. Larger bundles are split into parts of at most 2.4 GB. The release's transport index lists each part in order with its file ID, byte length and SHA-256. The original release manifest records the archive's SHA-256 and restore root. [Harvard Dataverse draft](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/PORHKZ&version=DRAFT)
+
+Duke Data Attic is available for lab storage. Duke documents a 2 TB faculty allocation and a 500 GB PhD allocation, with a faculty data steward for student-created attics. A lab-owned collection gives the project continuity and sufficient headroom. Data Attic does not provide backups. The Duke Research Data Repository offers DOI deposits with a no-cost limit of 300 GB per deposit. Larger submissions require consultation. [Data Attic](https://rescomp.pages.oit.duke.edu/rthelp/about/storage/dataattic/) · [Research Data Repository policy](https://research.repository.duke.edu/pages/?ln=en&page=policies)
 
 Use the public deposit for the exact code revision, noise and circuit specifications, seeds, audited summaries, archived checksums and the detailed records needed to replay published figures. The lab archive can also retain exploratory runs and checkpoints. A public Globus download depends on the collection's sharing and HTTPS settings. Verify that access independently before listing it in a paper. [Duke Data Attic sharing](https://rescomp.pages.oit.duke.edu/rthelp/services/storage/dataattic/basics/) · [Globus HTTPS access](https://docs.globus.org/globus-connect-server/v5/https-access-collections/)
 
-If the full evidence collection needs a public DOI and exceeds Duke's standard deposit size, Harvard Dataverse documents free support up to 1 TB for non-Harvard users. Its stated 2.5 GB standard file limit would require smaller objects or a consultation about large-data services. [Harvard Dataverse for researchers](https://support.dataverse.harvard.edu/researchers) · [Large data support](https://support.dataverse.harvard.edu/large-data-support)
+Harvard Dataverse documents free support up to 1 TB for non-Harvard researchers and a standard 2.5 GB limit for each deposited file. [Harvard Dataverse for researchers](https://support.dataverse.harvard.edu/researchers) · [Large data support](https://support.dataverse.harvard.edu/large-data-support)
 
 ## Prepare a release
 
@@ -39,7 +41,20 @@ python scripts/evidence_storage.py adopt-cold \
   "$stage/completed-261126-r2" --release completed-261126-r2
 ```
 
-## Transfer and verify
+## Fetch from Harvard Dataverse
+
+Open the dataset and download the transport index for the release from its `evidence` folder. The downloader fetches files by Dataverse file ID, reassembles the original objects, and checks both the part and whole-object SHA-256. To fetch selected objects, repeat `--object` with their original paths from the index. To read from the draft, pass `--token-file` with a private Dataverse credential file. Published public files can be fetched without credentials.
+
+```bash
+release="completed-261126-r2"
+objects="/work/$USER/survey-bp-readback/$release"
+python scripts/evidence_dataverse.py "$release-transport.json" "$objects"
+python scripts/evidence_storage.py verify "$objects/manifest.json" "$objects"
+python scripts/evidence_storage.py restore "$objects/manifest.json" "$objects" \
+  priortilt-2611-13373 "/work/$USER/survey-bp-readback/restored-priortilt"
+```
+
+## Transfer over Globus
 
 Use the authorized source and destination collection IDs. The DCC collection uses Duke authentication, and the destination must allow the project's users to write and read. Supply the same versioned destination prefix for upload and download. [DCC Globus access](https://oit-rc.pages.oit.duke.edu/rcsupportdocs/storage/globus/) · [Globus CLI transfer](https://docs.globus.org/cli/reference/transfer/)
 
