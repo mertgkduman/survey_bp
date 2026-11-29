@@ -1,0 +1,163 @@
+{
+  "source_points": 54,
+  "nonoverlap": 3,
+  "paper_estimates_covered": 42,
+  "zero_failure_rows": 0,
+  "confirmation_paired_shots": 13500416,
+  "paired_OSD": [
+    {
+      "code": "bb72",
+      "p": 0.0003,
+      "shots": 6291456,
+      "binary_only": 101,
+      "mixed_only": 4,
+      "both": 2,
+      "paper_mixed_minus_binary": -2.0493512426442416e-05,
+      "measured_mixed_minus_binary": -1.5417734781901043e-05,
+      "paired_pvalue": 2.4520045187848927e-25
+    },
+    {
+      "code": "bb72",
+      "p": 0.0005,
+      "shots": 2097152,
+      "binary_only": 223,
+      "mixed_only": 3,
+      "both": 3,
+      "paper_mixed_minus_binary": -8.220809261207729e-05,
+      "measured_mixed_minus_binary": -0.0001049041748046875,
+      "paired_pvalue": 3.5683527563212177e-62
+    },
+    {
+      "code": "bb72",
+      "p": 0.001,
+      "shots": 524288,
+      "binary_only": 739,
+      "mixed_only": 21,
+      "both": 14,
+      "paper_mixed_minus_binary": -0.0013199717362916367,
+      "measured_mixed_minus_binary": -0.001369476318359375,
+      "paired_pvalue": 1.57893193534611e-188
+    },
+    {
+      "code": "bb72",
+      "p": 0.002,
+      "shots": 65536,
+      "binary_only": 1088,
+      "mixed_only": 44,
+      "both": 57,
+      "paper_mixed_minus_binary": -0.015898429836616646,
+      "measured_mixed_minus_binary": -0.01593017578125,
+      "paired_pvalue": 1.3487650637233356e-261
+    },
+    {
+      "code": "color",
+      "p": 0.00025,
+      "shots": 524288,
+      "binary_only": 40,
+      "mixed_only": 28,
+      "both": 10,
+      "paper_mixed_minus_binary": -4.100196147304439e-05,
+      "measured_mixed_minus_binary": -2.288818359375e-05,
+      "paired_pvalue": 0.1818100545355934
+    },
+    {
+      "code": "color",
+      "p": 0.0005,
+      "shots": 262144,
+      "binary_only": 77,
+      "mixed_only": 65,
+      "both": 28,
+      "paper_mixed_minus_binary": -9.897780172129106e-05,
+      "measured_mixed_minus_binary": -4.57763671875e-05,
+      "paired_pvalue": 0.35599982591510787
+    },
+    {
+      "code": "color",
+      "p": 0.001,
+      "shots": 524288,
+      "binary_only": 445,
+      "mixed_only": 490,
+      "both": 256,
+      "paper_mixed_minus_binary": -0.00046992477991015494,
+      "measured_mixed_minus_binary": 8.58306884765625e-05,
+      "paired_pvalue": 0.15012470791974206
+    },
+    {
+      "code": "color",
+      "p": 0.002,
+      "shots": 262144,
+      "binary_only": 805,
+      "mixed_only": 1003,
+      "both": 625,
+      "paper_mixed_minus_binary": -0.0008498556052054049,
+      "measured_mixed_minus_binary": 0.00075531005859375,
+      "paired_pvalue": 3.527520838492456e-06
+    },
+    {
+      "code": "color",
+      "p": 0.004,
+      "shots": 131072,
+      "binary_only": 1524,
+      "mixed_only": 1726,
+      "both": 1597,
+      "paper_mixed_minus_binary": -0.002499902502995862,
+      "measured_mixed_minus_binary": 0.0015411376953125,
+      "paired_pvalue": 0.000420601520197748
+    },
+    {
+      "code": "surface",
+      "p": 0.00025,
+      "shots": 65536,
+      "binary_only": 0,
+      "mixed_only": 0,
+      "both": 0,
+      "paper_mixed_minus_binary": null,
+      "measured_mixed_minus_binary": 0.0,
+      "paired_pvalue": 1.0
+    },
+    {
+      "code": "surface",
+      "p": 0.0005,
+      "shots": 1572864,
+      "binary_only": 18,
+      "mixed_only": 22,
+      "both": 11,
+      "paper_mixed_minus_binary": -1.6499277450118624e-05,
+      "measured_mixed_minus_binary": 2.5431315104166665e-06,
+      "paired_pvalue": 0.6358280026288412
+    },
+    {
+      "code": "surface",
+      "p": 0.001,
+      "shots": 786432,
+      "binary_only": 58,
+      "mixed_only": 49,
+      "both": 65,
+      "paper_mixed_minus_binary": -2.9998596522205146e-05,
+      "measured_mixed_minus_binary": -1.1444091796875e-05,
+      "paired_pvalue": 0.43944010177908255
+    },
+    {
+      "code": "surface",
+      "p": 0.002,
+      "shots": 262144,
+      "binary_only": 85,
+      "mixed_only": 104,
+      "both": 103,
+      "paper_mixed_minus_binary": -0.00024006352677124522,
+      "measured_mixed_minus_binary": 7.2479248046875e-05,
+      "paired_pvalue": 0.19029148414591088
+    },
+    {
+      "code": "surface",
+      "p": 0.004,
+      "shots": 262144,
+      "binary_only": 437,
+      "mixed_only": 478,
+      "both": 1067,
+      "paper_mixed_minus_binary": -0.0005497448458421893,
+      "measured_mixed_minus_binary": 0.000156402587890625,
+      "paired_pvalue": 0.1860185904721719
+    }
+  ]
+}

@@ -219,7 +219,7 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 ### Non-binary detector model reproduction
 
-- Phase 13.3 qualified the producer and mixed-alphabet BP against all 14 ordered native models. Production jobs 62738614 and 62738615 passed audit on 917,504 paired shots. The shared archive passed a 29,267-file restore check. Fresh OSD confirmation runs as 62791494 with independent audit 62791495. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
+- Phase 13.3 retained 13,500,416 audited paired shots and the two complete posterior replays. The consistent earlier posterior yields 52 of 54 pointwise interval overlaps with Figure 3. Phase 13.4 proceeds with the user-approved controlled tuning and aSCED follow-up. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
 
 ### Paper policy companion campaign
 

@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "paper_estimate_in_local_interval": 20,
+    "intervals_overlap": 25
+  },
+  "last_posterior_before_final_check": {
+    "paper_estimate_in_local_interval": 18,
+    "intervals_overlap": 26
+  }
+}

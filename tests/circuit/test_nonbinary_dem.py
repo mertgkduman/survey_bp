@@ -4,7 +4,8 @@ from itertools import product
 import numpy as np
 import pytest
 
-from bp_registry.canonical.nonbinary import CompiledNonbinaryBP
+from bp_registry.canonical.nonbinary import CompiledNonbinaryBP, NonbinaryBpControls, _minsum_check
+from bp_registry.circuit.asced_nonbinary import MixedDemAsced, affine_bank
 from bp_registry.circuit.nonbinary_dem import FaultGroup, NonbinaryDem
 from bp_registry.postprocessing.osd_v2 import Osd
 
@@ -54,3 +55,34 @@ def test_grouped_osd_scores_the_canonical_candidate_list():
 def test_reject_dependent_axes():
     with pytest.raises(ValueError, match="dependent"):
         FaultGroup(((0,), (0,)), (0.25,) * 4)
+
+
+def test_offset_check_excludes_the_destination_and_preserves_unary_checks():
+    old = np.array([-2., 2., 4., -1.])
+    result = np.empty_like(old)
+    _minsum_check(old, np.array([0, 3, 4]), np.array([1, 1]), 25., .8, .1, result)
+    np.testing.assert_allclose(result, [-1.5, 1.5, 1.5, -25.])
+
+
+def test_affine_hypotheses_preserve_every_joint_class_and_budget():
+    mixed = FaultGroup(((0,), (2,)), (.7, .1, .15, .05))
+    binary = tuple(FaultGroup((support,), (.84 + i*.01, .16 - i*.01))
+                   for i, support in enumerate(((0,), (0,), (0, 1), (1,), (1,), (0,), (1,), (0, 2))))
+    model = NonbinaryDem(2, 1, (mixed, *binary))
+    h, l = model.binary_image()
+    _, _, graph = affine_bank(model, extra_checks=0)
+    h_aug, l_aug = graph.model.binary_image()
+    assert (h != h_aug[:2]).nnz == (l != l_aug).nnz == 0
+    issued = {}
+    for bits in product((0, 1), repeat=h.shape[1]):
+        bits = np.asarray(bits, np.uint8)
+        key = tuple((h @ bits) & 1) + tuple((l @ bits) & 1)
+        issued.setdefault(key, set()).add(tuple((h_aug[-2:] @ bits) & 1))
+    assert all(len(v) == 4 for v in issued.values())
+    decoder = MixedDemAsced(graph, NonbinaryBpControls("min-sum", .15, .8, .1), budget=17)
+    for syndrome in product((0, 1), repeat=2):
+        states, paths, winner = decoder.decode(syndrome)
+        assert sum(path.iterations for path in paths) <= 17
+        if winner >= 0:
+            np.testing.assert_array_equal((h @ decoder.bp.expand(states)) & 1, syndrome)
+    assert decoder.decode([0, 0])[1][0].iterations == 0

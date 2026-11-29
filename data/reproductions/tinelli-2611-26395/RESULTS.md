@@ -147,3 +147,19 @@ restores the direction of the advantage in the paper at these two rates.
 The full-grid replay keeps both interpretations and their recorded
 denominators. [Color sensitivity](baseline-checks/color-sensitivity.csv) ·
 [Full-grid replay jobs](baseline-checks/posterior-order/jobs.tsv)
+
+## Final source assessment
+
+All 228 workers and both posterior replays completed. The independent
+confirmation audited 13,500,416 paired shots. Original mixed plain BP
+reduced failures at all 14 rates. Earlier-posterior mixed BP+OSD reduced
+failures at all 13 published rates.
+The original posterior intervals overlap 51 of 54 published intervals.
+The consistently earlier posterior overlaps 52 of 54. Surface binary BP
+and earlier-posterior mixed BB72 BP+OSD at p = 0.002 remain discrepant.
+BP tuning and aSCED follow as controlled adaptations on the same inputs.
+
+[Confirmation audit](baseline-checks/final/confirmation-audited.csv) ·
+[Pointwise source assessment](baseline-checks/final/source-point-assessment.csv) ·
+[Posterior timing comparison](baseline-checks/final/order-assessment.csv) ·
+[Tuned BP and aSCED study](followup/README.md)

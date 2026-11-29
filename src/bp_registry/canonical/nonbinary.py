@@ -6,7 +6,7 @@ import math
 import numpy as np
 from numba import njit
 
-from bp_registry.check_numerics import stabilized_log_ratio
+from bp_registry.check_numerics import minsum_summary, stabilized_log_ratio
 from bp_registry.compiled_contracts import immutable_array
 
 _PARITY = np.asarray([i.bit_count() % 2 for i in range(16)], np.uint8)
@@ -63,6 +63,19 @@ def _check_update(outgoing, row_ptr, syndrome, epsilon, check, factor, prefix):
         for edge in range(end - 1, start - 1, -1):
             check[edge] = stabilized_log_ratio(prefix[edge] * suffix, epsilon)
             suffix *= factor[edge]
+
+
+@njit(cache=True)
+def _minsum_check(outgoing, row_ptr, syndrome, limit, alpha, beta, check):
+    for row in range(len(syndrome)):
+        start, end = row_ptr[row], row_ptr[row + 1]
+        first, second, minimum_edge, negatives = minsum_summary(outgoing, start, end)
+        for edge in range(start, end):
+            value = outgoing[edge]
+            excluded_minimum = second if edge == minimum_edge else first
+            magnitude = limit if end - start == 1 else max(0., alpha * excluded_minimum - beta)
+            negative = (negatives - int(value < 0.0) + int(syndrome[row])) % 2
+            check[edge] = -magnitude if negative else magnitude
 
 
 @njit(cache=True)
@@ -134,7 +147,8 @@ def _matches(row_ptr, variables, labels, target, states):
 
 @njit(cache=True, nogil=True)
 def _decode(row_ptr, variables, labels, vptr, vedge, sizes, priors,
-            syndrome, max_iterations, epsilon, initial, posterior_on_failure):
+            syndrome, max_iterations, epsilon, initial, posterior_on_failure,
+            minsum, damping, alpha, beta):
     candidate = np.zeros(len(sizes), np.uint8)
     posterior = np.zeros((len(sizes), 4), np.float64)
     if not np.any(syndrome):
@@ -143,12 +157,22 @@ def _decode(row_ptr, variables, labels, vptr, vedge, sizes, priors,
     check = np.empty(len(labels), np.float64)
     factors, prefix = np.empty_like(check), np.empty_like(check)
     limit = math.log1p(1.0 - epsilon) - math.log(epsilon)
+    previous = np.empty_like(outgoing) if damping else np.empty(0, np.float64)
     for it in range(1, max_iterations + 1):
-        _check_update(outgoing, row_ptr, syndrome, epsilon, check, factors, prefix)
+        if minsum:
+            _minsum_check(outgoing, row_ptr, syndrome, limit, alpha, beta, check)
+        else:
+            _check_update(outgoing, row_ptr, syndrome, epsilon, check, factors, prefix)
+        project = it < max_iterations
+        if damping and project:
+            previous[:] = outgoing
         _variables(vptr, vedge, labels, sizes, priors, check, candidate,
-                   outgoing, posterior, limit, it < max_iterations, False)
+                   outgoing, posterior, limit, project, False)
         if _matches(row_ptr, variables, labels, syndrome, candidate):
             return candidate, it, True, posterior
+        if damping and project:
+            for edge in range(len(outgoing)):
+                outgoing[edge] = (1. - damping) * outgoing[edge] + damping * previous[edge]
     if posterior_on_failure:
         _variables(vptr, vedge, labels, sizes, priors, check, candidate,
                    outgoing, posterior, limit, False, True)
@@ -165,13 +189,36 @@ class NonbinaryBpResult:
     variable_messages: int
 
 
-class CompiledNonbinaryBP:
-    """Mixed 2/4/8/16-state flooded sum-product with a fixed circuit graph."""
+@dataclass(frozen=True, slots=True)
+class NonbinaryBpControls:
+    """Check rule and V2C damping for the shared mixed-alphabet sweep."""
 
-    def __init__(self, model, *, epsilon=1e-12):
+    rule: str = "sum-product"
+    damping: float = 0.0
+    alpha: float = 1.0
+    beta: float = 0.0
+
+    def __post_init__(self):
+        if self.rule not in {"sum-product", "min-sum"}:
+            raise ValueError("unknown mixed-alphabet check rule")
+        if not all(math.isfinite(v) for v in (self.damping, self.alpha, self.beta)):
+            raise ValueError("finite BP controls required")
+        if not (0 <= self.damping < 1 and 0 < self.alpha <= 2 and 0 <= self.beta <= 25):
+            raise ValueError("BP controls outside supported bounds")
+        if self.rule == "sum-product" and (self.alpha != 1 or self.beta != 0):
+            raise ValueError("scale and offset require min-sum")
+
+
+class CompiledNonbinaryBP:
+    """Mixed 2/4/8/16-state scalar-message flooding on a fixed circuit graph."""
+
+    def __init__(self, model, *, epsilon=1e-12, controls=NonbinaryBpControls()):
         if not 0 < epsilon < 0.5:
             raise ValueError("invalid unary check convention")
+        if not isinstance(controls, NonbinaryBpControls):
+            raise TypeError("explicit mixed-alphabet BP controls required")
         self.model, self.epsilon = model, float(epsilon)
+        self.controls = controls
         self.ranks = np.asarray([c.rank for c in model.columns], np.int64)
         sizes = 1 << self.ranks
         variables, detectors = len(sizes), model.detector_count
@@ -217,7 +264,9 @@ class CompiledNonbinaryBP:
         candidate, sweeps, valid, posterior = _decode(
             self._row_ptr, self._variables, self._labels, self._vptr, self._vedge,
             self._sizes, self._log_mass, np.ascontiguousarray(s, dtype=np.uint8),
-            max_iterations, self.epsilon, self._initial, posterior_on_failure)
+            max_iterations, self.epsilon, self._initial, posterior_on_failure,
+            self.controls.rule == "min-sum", self.controls.damping,
+            self.controls.alpha, self.controls.beta)
         prior_messages = int(sweeps > 0)
         variable_updates = min(sweeps, max_iterations - 1) if sweeps else 0
         return NonbinaryBpResult(candidate, sweeps, valid,
