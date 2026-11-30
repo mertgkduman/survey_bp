@@ -37,4 +37,8 @@ audit array 62988914 and report job 62988915. The full `RESULTS.md` and
 final audit. Snapshot jobs 62988912 and 62988913 write separate interim
 tables under `snapshot/`.
 
+The 12 completed points in the [audited interim table](deep-400-interim.csv)
+each reached the target in all eight arms. The two lowest BB72 rates
+continue sampling.
+
 [100-sweep follow-up](RESULTS.md) · [Frozen controls](selection.csv)

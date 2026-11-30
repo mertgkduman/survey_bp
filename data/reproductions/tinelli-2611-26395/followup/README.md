@@ -40,6 +40,9 @@ because this mixed-alphabet kernel executes on CPU.
 [Production results](RESULTS.md) · [Frozen settings](selection.csv) ·
 [Restorable evidence archive](archive.json)
 
+The longer-budget study uses 400 aggregate sweeps and separate
+logical-error and nonconvergence counters. [Study protocol](DEEP-400.md)
+
 The archive locator records the shared group directory and its checksum.
 Set `archive` to that directory and restore into a new target directory.
 
