@@ -3,6 +3,7 @@
 import argparse
 from contextlib import contextmanager
 import csv
+import errno
 import fcntl
 import json
 from pathlib import Path
@@ -44,6 +45,14 @@ def lock(path):
 
 
 def load(path):
+    # Network filesystems can briefly return ESTALE during an atomic replacement.
+    for _ in range(20):
+        try:
+            return json.loads(path.read_text())
+        except OSError as error:
+            if error.errno not in (errno.ESTALE, errno.ENOENT):
+                raise
+            time.sleep(0.025)
     return json.loads(path.read_text())
 
 
@@ -111,9 +120,9 @@ def run_block(dem, decoder_bank, osd, syndromes, truth):
     return evidence
 
 
-def score(dem, evidence):
+def score(dem, evidence, maps=None):
     """Score the emitted candidate even when the controller did not converge."""
-    h, logical = dem.binary_image()
+    h, logical = dem.binary_image() if maps is None else maps
     n = len(evidence["truth"])
     wrong = np.empty((n, len(NAMES)), bool)
     invalid = np.empty_like(wrong)

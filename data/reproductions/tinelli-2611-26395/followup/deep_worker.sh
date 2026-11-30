@@ -15,7 +15,7 @@ case "$mode" in
         exec "$python_exe" "$study/deep.py" "$root" "$case_index" "$slot" "$lanes"
         ;;
     audit)
-        exec "$python_exe" "$study/deep_audit.py" "$root" "$SLURM_ARRAY_TASK_ID"
+        exec "$python_exe" "$study/deep_audit.py" "$root" "$SLURM_ARRAY_TASK_ID" --workers "${SLURM_CPUS_PER_TASK:-1}"
         ;;
     report)
         exec "$python_exe" "$study/deep_report.py" "$root"

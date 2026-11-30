@@ -9,11 +9,11 @@ sha256sum --quiet -c inputs.sha256
 worker="$root/frozen/data/reproductions/tinelli-2611-26395/followup/deep_worker.sh"
 touch jobs.tsv
 submit() {
-    local mode="$1" hours="$2" dependency="$3" id
-    shift 3
+    local mode="$1" hours="$2" dependency="$3" cpus="$4" memory="$5" id
+    shift 5
     local options=(--parsable -A pfisterlab -p common,scavenger --chdir "$root" --time="$hours"
                    --job-name "nbdem-deep-$mode" --output "$root/logs/$mode-%A_%a.log"
-                   --cpus-per-task=1 --mem=3G --requeue)
+                   --cpus-per-task="$cpus" --mem="$memory" --requeue)
     id=$(awk -v mode="$mode" '$1==mode {print $2}' jobs.tsv)
     if [ -z "$id" ]; then
         if [ -n "$dependency" ]; then
@@ -26,7 +26,7 @@ submit() {
     printf '%s\n' "$id"
 }
 slots=$(wc -l < slots.tsv)
-workers=$(submit run 2-00:00:00 '' --array="0-$((slots - 1))%$slots")
-audit=$(submit audit 1-00:00:00 "$workers" --array=0-13)
-submit report 00:30:00 "$audit" >/dev/null
+workers=$(submit run 2-00:00:00 '' 1 3G --array="0-$((slots - 1))%$slots")
+audit=$(submit audit 2-00:00:00 "$workers" 12 6G --array=0-13)
+submit report 00:30:00 "$audit" 1 3G >/dev/null
 cat jobs.tsv

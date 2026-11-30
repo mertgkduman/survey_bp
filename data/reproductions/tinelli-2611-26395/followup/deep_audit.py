@@ -1,7 +1,9 @@
 """Independently score sealed long-budget DEM observations and work."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import csv
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -16,9 +18,9 @@ COUNTERS = ("logical_errors", "detector_nonconvergence", "logical_when_nonconver
             "osd_calls", "osd_candidates", "osd_group_scores")
 
 
-def audit_paths(dem, evidence, graphs):
-    h, logical = dem.binary_image()
-    nonzero = evidence["syndromes"].any(axis=1)
+def path_specs(dem, maps, graphs):
+    h, logical = maps
+    specs = []
     for arm, count in enumerate(PATHS):
         graph = graphs[arm - 2] if arm >= 2 else None
         if graph:
@@ -32,6 +34,17 @@ def audit_paths(dem, evidence, graphs):
         else:
             checks = h
             edges = dem.graph_statistics()["edges"]
+        specs.append((graph, checks, edges, count))
+    prior = np.full((len(dem.columns), 16), np.inf)
+    with np.errstate(divide="ignore"):
+        for i, group in enumerate(dem.columns):
+            prior[i, :len(group.probabilities)] = -np.log(group.probabilities)
+    return specs, prior
+
+
+def audit_paths(dem, evidence, specs, prior):
+    nonzero = evidence["syndromes"].any(axis=1)
+    for arm, (graph, checks, edges, count) in enumerate(specs):
         limit = BUDGET // count
         work = evidence["path_work"][arm]
         sweeps = work[:, :, 0]
@@ -56,9 +69,8 @@ def audit_paths(dem, evidence, graphs):
             if not np.array_equal(valid, admitted[live, path]):
                 raise ValueError("reported path convergence differs from parity")
             if graph and valid.any():
-                with np.errstate(divide="ignore"):
-                    values = sum(-np.log(group.probabilities)[states[:, i]]
-                                 for i, group in enumerate(dem.columns))
+                # Accumulate in the same order as the decoder, including ties.
+                values = np.add.accumulate(prior[np.arange(len(dem.columns)), states], axis=1)[:, -1]
                 scores[live, path] = np.where(valid, values, np.inf)
         has_solution = admitted.any(axis=1)
         if (not np.array_equal(chosen >= 0, has_solution)
@@ -73,7 +85,61 @@ def audit_paths(dem, evidence, graphs):
             raise ValueError("OSD must run exactly on controller nonconvergence")
 
 
-def audit(root, case, partial=False, smoke=False):
+def init_block_audit(state):
+    global _BLOCK_AUDIT
+    _BLOCK_AUDIT = state
+
+
+def check_block(index):
+    point, case, circuit, dem, maps, specs, prior, manifest_sha, full_size, last, final_size = _BLOCK_AUDIT
+    path = block_path(point, index)
+    receipt = load(path.with_suffix(".json"))
+    if (receipt["block"] != index or receipt["manifest_sha256"] != manifest_sha
+            or receipt["ledger_sha256"] != digest(path)):
+        raise ValueError("unverified block")
+    with np.load(path, allow_pickle=False) as sealed:
+        event = {key: sealed[key] for key in sealed.files}
+    syndrome, logical = sample(circuit, case, index, full_size)
+    if not np.array_equal(syndrome, event["syndromes"]) or not np.array_equal(logical, event["truth"]):
+        raise ValueError("Stim observations do not reproduce")
+    audit_paths(dem, event, specs, prior)
+    wrong, invalid, controller = score(dem, event, maps)
+    if not np.array_equal(wrong, event["logical_wrong"]) or wrong.sum(axis=0).tolist() != receipt["logical_wrong"]:
+        raise ValueError("logical observations changed")
+    cut = final_size if index == last else full_size
+    rows = np.zeros((len(NAMES), len(COUNTERS)), np.int64)
+    for j in range(len(NAMES)):
+        arm, with_osd = divmod(j, 2)
+        logical_err, nonconv = wrong[:cut, j], invalid[:cut, j]
+        sweeps, check, variable, _ = event["path_work"][arm, :cut].sum(axis=(0, 1))
+        bp_ns, osd_ns, osd_candidates, osd_group_scores = event["meters"][arm, :cut].sum(axis=0)
+        rows[j] = (
+            logical_err.sum(), nonconv.sum(), (logical_err & nonconv).sum(), (logical_err & ~nonconv).sum(),
+            controller[:cut, arm].sum(), (logical_err | nonconv).sum(), sweeps, check, variable, bp_ns,
+            osd_ns if with_osd else 0, controller[:cut, arm].sum() if with_osd else 0,
+            osd_candidates if with_osd else 0, osd_group_scores if with_osd else 0,
+        )
+    return rows, cut, receipt["cpu"], wrong[cut - 1]
+
+
+def collect_blocks(results, done, blocks, target):
+    counts = np.zeros((len(NAMES), len(COUNTERS)), np.int64)
+    total = 0
+    hardware = set()
+    for index, (rows, cut, cpu, last_wrong) in enumerate(results):
+        counts += rows
+        total += cut
+        hardware.add(cpu)
+        eligible = bool(np.all(counts[:, 0] >= target))
+        terminal = done is not None and index == blocks - 1
+        if eligible != terminal or (terminal and np.all(counts[:, 0] - last_wrong >= target)):
+            raise ValueError("terminal receipt does not select the first eligible prefix")
+    if done and counts[:, 0].tolist() != done["logical_wrong"]:
+        raise ValueError("terminal logical totals differ")
+    return counts, total, hardware
+
+
+def audit(root, case, partial=False, smoke=False, workers=1):
     point, circuit, dem, _, graphs, manifest = open_point(root, case, smoke)
     identity = point / "manifest.json"
     if load(identity) != manifest:
@@ -88,52 +154,25 @@ def audit(root, case, partial=False, smoke=False):
     progress = point / "progress.json"
     full_size = manifest["shots_per_block"]
     blocks = done["blocks"] if done else (load(progress)["next"] if progress.exists() else 0)
-    counts = {name: np.zeros(len(COUNTERS), np.int64) for name in NAMES}
-    total = 0
-    hardware = set()
-    for i in range(blocks):
-        path = block_path(point, i)
-        receipt = load(path.with_suffix(".json"))
-        if receipt["block"] != i or receipt["manifest_sha256"] != identity_hash or receipt["ledger_sha256"] != digest(path):
-            raise ValueError("unverified block")
-        hardware.add(receipt["cpu"])
-        with np.load(path, allow_pickle=False) as sealed:
-            event = {key: sealed[key] for key in sealed.files}
-        syndrome, logical = sample(circuit, case, i, full_size)
-        if not np.array_equal(syndrome, event["syndromes"]) or not np.array_equal(logical, event["truth"]):
-            raise ValueError("Stim observations do not reproduce")
-        audit_paths(dem, event, graphs)
-        wrong, invalid, controller = score(dem, event)
-        if not np.array_equal(wrong, event["logical_wrong"]) or wrong.sum(axis=0).tolist() != receipt["logical_wrong"]:
-            raise ValueError("logical observations changed")
-        before = np.asarray([counts[name][0] for name in NAMES])
-        hits = np.flatnonzero(np.all(before + wrong.cumsum(axis=0) >= manifest["target"], axis=1))
-        cut = full_size
-        if hits.size:
-            cut = int(hits[0]) + 1
-            if not done or i != blocks - 1 or cut != done["final_block_shots"]:
-                raise ValueError("terminal receipt does not select the first eligible prefix")
-        elif done and i == blocks - 1:
-            raise ValueError("terminal prefix misses the logical-error target")
-        total += cut
-        for j, name in enumerate(NAMES):
-            arm, with_osd = divmod(j, 2)
-            logical_err, nonconv = wrong[:cut, j], invalid[:cut, j]
-            sweeps, check, variable, _ = event["path_work"][arm, :cut].sum(axis=(0, 1))
-            bp_ns, osd_ns, osd_candidates, osd_group_scores = event["meters"][arm, :cut].sum(axis=0)
-            counts[name] += (
-                logical_err.sum(), nonconv.sum(), (logical_err & nonconv).sum(), (logical_err & ~nonconv).sum(),
-                controller[:cut, arm].sum(), (logical_err | nonconv).sum(), sweeps, check, variable, bp_ns,
-                osd_ns if with_osd else 0, controller[:cut, arm].sum() if with_osd else 0,
-                osd_candidates if with_osd else 0, osd_group_scores if with_osd else 0,
-            )
-    if done and [int(counts[name][0]) for name in NAMES] != done["logical_wrong"]:
-        raise ValueError("terminal logical totals differ")
+    if done and (blocks < 1 or not 1 <= done["final_block_shots"] <= full_size):
+        raise ValueError("invalid terminal denominator")
+    maps = dem.binary_image()
+    specs, prior = path_specs(dem, maps, graphs)
+    state = (point, case, circuit, dem, maps, specs, prior, identity_hash, full_size,
+             blocks - 1 if done else -1, done["final_block_shots"] if done else full_size)
+    if workers < 2 or blocks < 32:
+        init_block_audit(state)
+        counts, total, hardware = collect_blocks(map(check_block, range(blocks)), done, blocks, manifest["target"])
+    else:
+        with ProcessPoolExecutor(workers, mp_context=get_context("fork"),
+                                 initializer=init_block_audit, initargs=(state,)) as pool:
+            counts, total, hardware = collect_blocks(pool.map(check_block, range(blocks), chunksize=16),
+                                                     done, blocks, manifest["target"])
     if not total:
         return []
     rows = []
-    for name in NAMES:
-        numbers = dict(zip(COUNTERS, map(int, counts[name]), strict=True))
+    for name, values in zip(NAMES, counts, strict=True):
+        numbers = dict(zip(COUNTERS, map(int, values), strict=True))
         failures, sweeps = numbers["logical_errors"], numbers["iterations"]
         bp_ns, osd_ns = numbers["bp_ns"], numbers["osd_ns"]
         lo, hi = interval(failures, total)
@@ -150,11 +189,11 @@ def audit(root, case, partial=False, smoke=False):
     return rows
 
 
-def publish(root, case, partial, smoke):
-    rows = audit(root, case, partial, smoke)
+def publish(root, case, partial, smoke, workers, output):
+    rows = audit(root, case, partial, smoke, workers)
     if rows:
-        directory = root / "audits"
-        directory.mkdir(exist_ok=True)
+        directory = output or root / "audits"
+        directory.mkdir(parents=True, exist_ok=True)
         path = directory / f"{case:02d}.csv"
         tmp = path.with_suffix(".tmp")
         with tmp.open("w", newline="") as file:
@@ -174,5 +213,7 @@ if __name__ == "__main__":
     parser.add_argument("case", type=int, choices=range(len(cases())))
     parser.add_argument("--partial", action="store_true")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    publish(args.root, args.case, args.partial, args.smoke)
+    publish(args.root, args.case, args.partial, args.smoke, args.workers, args.output)
