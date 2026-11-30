@@ -6,9 +6,9 @@ current_phase_name: Quaternary Reproduction and Comparisons
 current_plan: 17
 status: executing
 stopped_at: Advanced BP kernel tuning running. Confirmation jobs and collector 62150056 depend on training.
-last_updated: "2026-11-27T07:15:15.522Z"
-last_activity: 2026-11-19
-last_activity_desc: Launched 11 advanced decoder anchor pairs at 20 CPUs per point. XZ PriorTilt, RelayBP-1 and BeamSearch on BB144/.003 and BB70, GB102/.001, plus XYZ PriorTilt and RelayBP-5 on BB144/.003. Original 18060/18080 XZ and 36060/36080 XYZ caps and Beam340 per-path cap and width32 verified. Screen difficult syndromes using neutral BP40, then nine damping settings, scale/offset refinement, held-out selection and unfiltered confirmation. Passed 72 neutral equivalence checks, non-neutral trace audits, range guard, end-to-end pilot and 95 regressions. Screen 62150027/28/30/31, tuning arrays 62150032/36/48/52, collector 62150056. Verified running screens and tuning tasks. Original XYZ/XZ and ordinary follow-up runs preserved.
+last_updated: "2026-11-30T06:22:46.200430+00:00"
+last_activity: 2026-11-29
+last_activity_desc: "Completed quick 261129-wcy: root GitHub Pages redirect opens the prepared workbench; browser verified 462 curves, chart loading and query/fragment preservation."
 state_head: 82e2a1e5ed105d463c9cb4d45b2112096f7bfb13
 progress:
   total_phases: 15
@@ -34,7 +34,10 @@ Total Phases: 15
 Current Plan: 17
 Total Plans in Phase: 25
 Status: Executing Phase 11
-Last activity: 2026-11-19 — quick 261119-ibq launches advanced decoder kernel tuning
+Last activity: 2026-11-29 — completed quick 261129-wcy: GitHub Pages root redirect
+Last Activity Description: Completed quick 261129-wcy: root GitHub Pages redirect opens the prepared workbench; browser verified 462 curves, chart loading and query/fragment preservation. Research phase progress and running campaigns remain unchanged.
+
+Prior advanced decoder activity (2026-11-19):
 Last Activity Description: Launched 11 advanced decoder anchor pairs at 20 CPUs per point. XZ PriorTilt, RelayBP-1 and BeamSearch on BB144/.003 and BB70, GB102/.001, plus XYZ PriorTilt and RelayBP-5 on BB144/.003. Original 18060/18080 XZ and 36060/36080 XYZ caps and Beam340 per-path cap and width32 verified. Screen difficult syndromes using neutral BP40, then nine damping settings, scale/offset refinement, held-out selection and unfiltered confirmation. Passed 72 neutral equivalence checks, non-neutral trace audits, range guard, end-to-end pilot and 95 regressions. Screen 62150027/28/30/31, tuning arrays 62150032/36/48/52, collector 62150056. Verified running screens and tuning tasks. Original XYZ/XZ and ordinary follow-up runs preserved.
 
 Previous source-scoring audit:
@@ -396,6 +399,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261129-wcy | Open research HTML from GitHub Pages root | 2026-11-29 | 08e8005 | Verified live redirect, query/fragment preservation, catalog and chart | [261129-wcy](./quick/261129-wcy-redirect-the-github-pages-root-to-the-pr/) |
 | 261117-htb | Compare PriorTilt and Relay Rust provenance | 2026-11-17 | fdc677b3 | Verified no direct Relay dependency; historical derivation remains unproven | [261117-htb](./quick/261117-htb-compare-priortilt-and-relaybp-rust-imple/) |
 | 261117-h97 | Audit PriorTilt syndrome and observable scoring | 2026-11-17 | b5012500 | Verified public source and native/Sinter counterexample; campaign unchanged | [261117-h97](./quick/261117-h97-audit-priortilt-source-syndrome-consiste/) |
 | 261117-guy | Check ten-CPU progress and first parallel result | 2026-11-17 | 967f3b99 | Verified24/39; PriorTilt7/13;15 ten-CPU jobs continue | [261117-guy](./quick/261117-guy-check-priortilt-ten-cpu-progress-and-new/) |
