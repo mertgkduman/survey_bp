@@ -97,12 +97,14 @@ class MixedDemAsced:
         with np.errstate(divide="ignore"):
             self.cost = [-np.log(group.probabilities) for group in graph.model.columns]
 
-    def decode(self, syndrome):
+    def decode(self, syndrome, *, posterior_on_failure=False):
+        """Keep assignment zero's terminal posterior when requested for OSD."""
         target = self.graph.target(syndrome, 0)
         if not np.any(syndrome):
             result = self.bp.decode(target, max_iterations=1)
             return result.candidate, (result,), 0
-        results = tuple(self.bp.decode(self.graph.target(syndrome, assignment), max_iterations=cap)
+        results = tuple(self.bp.decode(self.graph.target(syndrome, assignment), max_iterations=cap,
+                                       posterior_on_failure=posterior_on_failure and assignment == 0)
                         for assignment, cap in enumerate(self.path_budgets))
         valid = [i for i, result in enumerate(results) if result.converged]
         if not valid:
