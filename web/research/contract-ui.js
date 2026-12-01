@@ -55,7 +55,7 @@ const known=v=>typeof v==="number"&&Number.isFinite(v);
 
     check(spec.schema === contract.schema, "Unsupported experiment schema."); check(typeof spec.id === "string" && spec.id.length > 0, "Supply an experiment label.");
     check(d.schedule === "flooding", "This execution backend supports flooding only; other schedules require a registered study route.");
-    check(["binary_css", "bp4", "circuit_dem_bp"].includes(d.family), "Unsupported decoder family.");
+    check(["binary_css", "bp4", "circuit_dem_bp", "circuit_mixed_dem_bp"].includes(d.family), "Unsupported decoder family.");
     check(Array.isArray(spec.rate_points) && spec.rate_points.length > 0, "Supply at least one rate point.");
     check(contract.profiles[d.family]?.includes(d.numerical_profile), "The numerical profile does not belong to this decoder family.");
     check(["canonical_adaptation", "development_fixture"].includes(spec.provenance.relation), "A custom experiment cannot inherit a source-faithful result claim.");
@@ -113,7 +113,7 @@ const known=v=>typeof v==="number"&&Number.isFinite(v);
       else check(spec.rate_points.length===1,'A circuit sweep needs its declared source noise probability.');
       for(const p of spec.rate_points){closed(p,sweep?['label','physical_p']:contract.field_sets.circuit_rate_point,'circuit rate point');check(typeof p.label==='string'&&p.label.length>0,'Circuit settings need a label.');if(sweep)check(known(p.physical_p)&&p.physical_p>=0&&p.physical_p<=1,'Circuit noise rates must lie in [0,1].');}
       if(sweep&&spec.problem.circuit?.kind==='inline_stim')for(const point of spec.rate_points)try{sweepStim(spec.problem.circuit.text,sweep.source_probability,point.physical_p,contract);}catch(e){errors.push(e.message);}
-      check(d.family === "circuit_dem_bp" && (d.implementation === "canonical_sinter" || portable) && contract.rules_by_family.circuit_dem_bp.includes(d.rule) && d.numerical_profile === contract.circuit_rule_profiles[d.rule], "The detector-kernel rule and profile do not agree.");
+      check((d.family === "circuit_mixed_dem_bp" && d.implementation === "compiled_nonbinary" && d.rule === "spa" && d.numerical_profile === "mixed-dem-spa-f64-v1" && d.tie_break === "zero" && d.max_iterations > 0) || (d.family === "circuit_dem_bp" && (d.implementation === "canonical_sinter" || portable) && contract.rules_by_family.circuit_dem_bp.includes(d.rule) && d.numerical_profile === contract.circuit_rule_profiles[d.rule]), "The detector-kernel rule and profile do not agree.");
       check(!("policy" in d) && !["damping", "resolution", "variant"].some(k => k in d), "Circuit damping, resolution overlays, and interventions are unsupported.");
       check(spec.channel.kind === "embedded_circuit" && spec.problem.dem?.decompose_errors === false, "Circuit noise comes from Stim text and requires decompose_errors=false.");
       check(spec.problem.circuit?.kind === "registered" || (spec.problem.circuit?.kind === "inline_stim" && typeof spec.problem.circuit.text === "string" && spec.problem.circuit.text.trim().length > 0), "Supply Stim text or a registered circuit.");

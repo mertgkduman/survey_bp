@@ -358,6 +358,9 @@ def _bp4_rows(spec: Mapping[str, object], code: CssCode, *, emit=None, collect: 
 
 
 def _circuit_rows(spec: Mapping[str, object], repository: Mapping[str, object] | object | None, *, emit=None) -> tuple[list[dict[str, object]], dict[str, object]]:
+    if spec["decoder"]["family"] == "circuit_mixed_dem_bp":
+        from .mixed_runner import mixed_circuit_rows
+        return mixed_circuit_rows(spec, repository, emit=emit)
     started_all = time.perf_counter()
     problem, decoder, sampling = (spec[key] for key in ("problem", "decoder", "sampling"))
     assert isinstance(problem, Mapping) and isinstance(decoder, Mapping) and isinstance(sampling, Mapping)
@@ -494,7 +497,7 @@ def _provenance(repository: Mapping[str, object] | object | None) -> dict[str, o
         except PackageNotFoundError: packages[name] = None
     package_root = Path(__file__).resolve().parents[1]
     sources = {path.relative_to(package_root).as_posix(): sha256(path.read_bytes()).hexdigest()
-               for path in sorted(package_root.rglob("*.py"))}
+               for path in sorted([*package_root.rglob("*.py"), *package_root.rglob("*.cc")])}
     implementation_sha256 = sha256(_canonical({"sources": sources, "packages": packages,
                                                "python": platform.python_version()})).hexdigest()
     return {"repository_root": str(repo_root), "implementation_source_root": str(package_root),
@@ -510,11 +513,15 @@ def _provenance(repository: Mapping[str, object] | object | None) -> dict[str, o
 
 def _summary_rows(event_path: Path, *, points: list[object], kind: str, sampling: Mapping[str, object], budgets: Mapping[str, object]) -> list[dict[str, object]]:
     """Aggregate the durable JSONL ledger in one pass without retaining shot rows."""
-    buckets = [{"n": 0, "failures": 0, "invalid": 0, "logical": 0, "exact": 0, "equivalent": 0, "circuit_type_i": 0, "circuit_type_ii": 0, "extended": False, "iterations": 0.0, "decode_seconds": 0.0, "timed": 0, "converged": 0, "terminations": {}, "sampling_termination": None} for _ in points]
+    buckets = [{"n": 0, "failures": 0, "invalid": 0, "logical": 0, "exact": 0, "equivalent": 0, "circuit_type_i": 0, "circuit_type_ii": 0, "extended": False, "iterations": 0.0, "decode_seconds": 0.0, "timed": 0, "converged": 0, "terminations": {}, "sampling_termination": None, "mixed": False, "detector_inconsistent": 0, "block_failures": 0} for _ in points]
     with event_path.open(encoding="utf-8") as handle:
         for line in handle:
             row = json.loads(line); bucket = buckets[row["rate_index"]]
             bucket["n"] += 1
+            if row.get("family") == "circuit_mixed_dem_bp":
+                bucket["mixed"] = True
+                bucket["detector_inconsistent"] += bool(row["detector_inconsistent"])
+                bucket["block_failures"] += bool(row["block_failure"])
             outcome = row["outcome"]
             bucket["failures"] += outcome not in {"exact", "stabilizer_equivalent", "observable_success"}
             bucket["invalid"] += outcome == "invalid_syndrome"; bucket["logical"] += outcome == "logical_failure"
@@ -538,6 +545,9 @@ def _summary_rows(event_path: Path, *, points: list[object], kind: str, sampling
         rate = bucket["failures"] / bucket["n"] if bucket["n"] else None
         result.append({"rate_index": index, "p": point.get("physical_p"), "decoder_p0": point.get("decoder_p0"), "n": bucket["n"], "failures": bucket["failures"], "failure_rate": rate, "ler": rate if kind != "circuit" else None, "ci_low": None if adaptive else low, "ci_high": None if adaptive else high, "ci_method": "unavailable_optional_stopping" if adaptive else "wilson_score_95", "ci_status": "not_reported_optional_stopping" if adaptive else ("zero_failures_upper_bound" if bucket["failures"] == 0 else "two_sided"), "sampling_mode": "adaptive_stopping" if adaptive else "fixed_shots", "sampling_stop_mode": limits["stop_mode"], "sampling_stop_semantics": "all configured targets" if limits["stop_mode"] == "all" else "first configured target", "sampling_termination_reason": bucket["sampling_termination"] or "shots_cap", "type_i": bucket["invalid"] if kind != "circuit" else bucket["circuit_type_i"], "type_ii": bucket["logical"] if kind != "circuit" else bucket["circuit_type_ii"], "exact_successes": bucket["exact"] if kind != "circuit" else None, "stabilizer_equivalent_successes": bucket["equivalent"] if kind != "circuit" else None, "observable_successes": bucket["n"] - bucket["failures"] if kind == "circuit" else None, "converged_shots": bucket["converged"], "unconverged_shots": bucket["n"] - bucket["converged"], "convergence_rate": bucket["converged"] / bucket["n"] if bucket["n"] else None, "termination_reason_counts": bucket["terminations"], "mean_iterations": bucket["iterations"] / bucket["n"] if bucket["n"] else None, "work_unit": unit, "mean_decode_seconds": bucket["decode_seconds"] / bucket["timed"] if bucket["timed"] else None, "requested_shots_per_point": limits["shots"], "total_max_shots": budgets["max_shots"]})
         result[-1]["setting_label"] = point.get("label")
+        if bucket["mixed"]:
+            result[-1]["detector_inconsistent_shots"] = bucket["detector_inconsistent"]
+            result[-1]["block_failures"] = bucket["block_failures"]
         if not bucket["extended"]:
             # Replaying a manifest-bound v1 ledger must regenerate its original
             # summary shape.  New runs always write the extension marker.
@@ -568,6 +578,13 @@ def run_experiment(spec: object, *, output: str | Path, repository: Mapping[str,
     if destination.exists():
         raise FileExistsError("portable experiment output must not already exist")
     provenance = _provenance(repository)
+    if normalized["decoder"]["family"] == "circuit_mixed_dem_bp":
+        try:
+            compiler = subprocess.run(["c++", "--version"], check=True, capture_output=True, text=True).stdout.splitlines()[0]
+        except (OSError, subprocess.CalledProcessError, IndexError) as error:
+            raise RuntimeError("Mixed DEM execution requires a working C++20 compiler named c++") from error
+        provenance["packages"]["c++"] = compiler
+        provenance["implementation_sha256"] = sha256(_canonical({"sources": provenance["implementation_sources"], "packages": provenance["packages"], "python": provenance["python"]})).hexdigest()
     configuration_sha256 = sha256(_canonical(normalized)).hexdigest()
     experiment_id = sha256(_canonical({"configuration_sha256": configuration_sha256, "implementation_sha256": provenance["implementation_sha256"]})).hexdigest()
     destination.mkdir(parents=True)
@@ -598,7 +615,7 @@ def run_experiment(spec: object, *, output: str | Path, repository: Mapping[str,
         rows = _summary_rows(event_path, points=normalized["rate_points"], kind=kind, sampling=normalized["sampling"], budgets=normalized["budgets"])
         summary: dict[str, object] = {"schema": "research-run-summary-v1", "experiment_id": experiment_id, "user_label": normalized["id"], "configuration_sha256": configuration_sha256, "input_identity": input_identity, "rows": rows,
             "effective_configuration": effective, "timing_note": "decode wall time measures decoder invocation, includes lazy Numba JIT compilation when not warmed; see timing_boundaries for exact per-shot setup and audit scope", "provenance": provenance,
-            "timing_boundaries": timing_boundaries(kind)}
+            "timing_boundaries": timing_boundaries(kind, normalized["decoder"]["family"])}
         (destination / "effective-spec.json").write_bytes(_canonical({"schema": "research-effective-spec-v1",
             "experiment": normalized, "numerical_settings": effective, "input_identity": input_identity,
             "implementation_sha256": provenance["implementation_sha256"]}))

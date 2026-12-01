@@ -15,9 +15,22 @@ def verify(output,url):
         browser=p.chromium.launch()
         page=browser.new_page(accept_downloads=True,viewport={'width':1500,'height':1100})
         page.on('pageerror',lambda e:errors.append(str(e)))
-        app=(ROOT/'web/research/app.js').read_text().replace('\nload();','\nwindow.testRefreshCatalog=c=>{S.catalog=c;fillSavedChoices();renderCards();};\nload();')
+        app=(ROOT/'web/research/app.js').read_text().replace('\nwire();', '\nwindow.testRefreshCatalog=c=>{S.catalog=c;fillSavedChoices();renderCards();};\nwire();')
         page.route('**/app.js',lambda r:r.fulfill(body=app,content_type='text/javascript'))
         page.goto(url+'#results');page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
+        page.locator('#select-paper').select_option('tinelli-2611-26395-v1')
+        figure = page.locator('[data-figure=tinelli-figure-3]')
+        deep = page.locator('[data-figure=tinelli-deep-400]')
+        assert figure.count() == deep.count() == 1
+        assert figure.locator('.figure-panel').count() == 3
+        assert figure.locator('.paper-star').count() == 54
+        assert deep.locator('.paper-star').count() == 0
+        assert 'Logical observation error rate' in deep.inner_text()
+        assert 'interim' in deep.inner_text().lower()
+        assert 'Block failure rate' in figure.inner_text()
+        assert page.locator('.paper-heading a').first.get_attribute('href') == 'https://arxiv.org/abs/2611.26395v1'
+        page.locator('#select-paper').select_option('')
+        checks.append('Tinelli paper selector shows 54 source points, three circuit panels and a separately labelled 400-sweep interim view')
         custom_input=page.locator('[data-plot]').first.locator('[data-select=input]').input_value()
         page.locator('#select-paper').select_option('yao-2312-10950-v2')
         assert page.locator('[data-figure]').count()==7
@@ -179,7 +192,7 @@ def verify(output,url):
         caption=prior.locator('[data-figure=priortilt-figure-1] .card-heading q').text_content()
         assert caption=='Logical error rates of PriorTilt, Relay-BP, and beam search decoders for the three benchmark codes.'
         assert 'Table 4' in prior.locator('.paper-coverage').inner_text()
-        assert prior.locator('.paper-coverage').evaluate('node => node.nextElementSibling.matches("[data-figure]")')
+        assert prior.locator('.paper-coverage').evaluate('node => !!(node.compareDocumentPosition(node.parentNode.querySelector("[data-figure]")) & Node.DOCUMENT_POSITION_FOLLOWING)')
         page.locator('#add-paper').click()
         page.locator('#select-additional-paper').select_option('relaybp-2506-01779-v2')
         assert page.locator('[data-figure=relay-priortilt-figure-1] tbody tr').count()==13
@@ -231,7 +244,7 @@ def verify(output,url):
             for point in s['points']:point['x']=.06
         page.evaluate('c=>testRefreshCatalog(c)',empty)
         assert page.locator('[data-figure]').count()==0
-        assert page.locator('#select-paper option').count()==1
+        assert set(page.locator('#select-paper option').evaluate_all('items => items.map(item => item.value)')) == {'', 'wursthorn-2026-asced'}
         assert page.locator('#build-code option').count()>1
         assert page.locator('[data-plot] tbody tr').count()==0
         checks.append('Custom plots survive switching; new imports stay additional; empty refresh removes stale paper/figure/input selections')

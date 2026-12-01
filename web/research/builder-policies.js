@@ -62,7 +62,7 @@ function mount(contract){
 }
 
 function selection(contract,family){
- const bp4=family==='bp4',circuit=family==='circuit_dem_bp';
+ const bp4=family==='bp4',circuit=family==='circuit_dem_bp'||family==='circuit_mixed_dem_bp';
  const guided=value('build-variant')==='guided_decimation';
  const controllers=Object.keys(controllerDefinitions).filter(key=>
   byId('build-controller-'+key)&&toggle('build-controller-'+key)&&

@@ -82,7 +82,7 @@ def build_interface(repository: str | Path | None = None) -> dict[str, Any]:
 
     The browser applies its shared projection after merging imported results;
     pruning here would discard provenance and prevent later cohorts from being
-    evaluated under the same rules. The archived v1 snapshot is never rebuilt.
+    evaluated under the same rules.
     """
     from .catalog import build_catalog
     from .contracts import interface_contract

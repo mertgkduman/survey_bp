@@ -169,9 +169,13 @@ summary; it is not an across-machine speed comparison.
 Code-capacity logical failure includes syndrome-inconsistent outputs and
 syndrome-consistent nontrivial logical residuals. Exact and stabilizer-equivalent
 recoveries succeed. Circuit experiments instead evaluate observable prediction
-errors; a detector fit alone is not a logical-success test. The circuit adapter
-uses the independent-mechanism Stim detector error model and its explicit
-historical numerical profile. Unsupported policies fail validation.
+errors; a detector fit alone is not a logical-success test. The binary circuit adapter uses an independent-mechanism Stim detector error
+model. The mixed-alphabet family instead builds categorical fault groups with
+the repository producer and requires a C++20 compiler named `c++`. Only the
+producer-supported Stim operations are accepted; unsupported circuits fail.
+Mixed BP reports observable failure as its primary rate, and separately records
+detector inconsistency and the composite block failure used in the Tinelli study.
+Unsupported policies fail validation.
 
 This exported experiment is a new canonical experiment unless its complete
 identity is explicitly registered. A link to a paper or a parent specification

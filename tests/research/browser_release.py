@@ -50,6 +50,10 @@ def check_release(url, output):
         expect(page.locator("#builder-form")).to_be_visible()
         page.locator("#validate-spec").click()
         expect(page.locator("#request-results")).to_be_enabled()
+        page.goto(url + "?paper=tinelli-2611-26395-v1#results")
+        expect(page.locator("#select-paper")).to_have_value("tinelli-2611-26395-v1", timeout=30000)
+        expect(page.locator("[data-figure=tinelli-figure-3] .paper-star")).to_have_count(54)
+        assert page.request.get(url + "v1/index.html").status == 404
         assert not errors, errors
         browser.close()
 

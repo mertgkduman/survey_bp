@@ -1,5 +1,9 @@
 """Validate request preparation without sending issues or running simulations."""
 import argparse
+import base64
+import gzip
+import random
+import re
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -44,7 +48,9 @@ def verify(output, url):
         assert query['template'] == ['experiment-request.yml']
         assert query['title'][0].startswith('Experiment results: ')
         assert query['question'][0] and query['budget'][0]
-        assert 'Attach the downloaded file:' in query['configuration'][0]
+        payload = query['configuration'][0]
+        assert 'gzip+base64' in payload
+        assert 'prefilled' in page.locator('#request-instructions').inner_text()
         with page.expect_download() as d:
             page.locator('#download-request').click()
         spec_path = output / 'requested-experiment.json'
@@ -54,7 +60,23 @@ def verify(output, url):
         assert spec['problem']['code']['kind'] == 'embedded_css'
         assert len(spec['problem']['code']['hx'][0]) == 72
         assert [row['physical_p'] for row in spec['rate_points']] == [.05, .08]
-        assert sha256(content).hexdigest() in query['configuration'][0]
+        assert sha256(content).hexdigest() in payload
+        assert gzip.decompress(base64.b64decode(re.search(r'```text\n([^\n]+)\n```', payload).group(1))) == content
+        assert page.locator('#request-payload').input_value() == payload
+        page.evaluate('window.savedCompression = window.CompressionStream; window.CompressionStream = undefined')
+        request.click()
+        page.wait_for_function("document.querySelector('#request-payload').value.includes('as base64')")
+        fallback = page.locator('#request-payload').input_value()
+        assert base64.b64decode(re.search(r'```text\n([^\n]+)\n```', fallback).group(1)) == content
+        page.evaluate('() => { window.CompressionStream = window.savedCompression; }')
+        request.click()
+        page.wait_for_function("document.querySelector('#request-payload').value.includes('gzip+base64')")
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async text => {window.copiedRequest = text}} , configurable: true})")
+        page.locator('#copy-request').click()
+        assert page.evaluate('window.copiedRequest') == payload
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async () => {throw Error('denied')}} , configurable: true})")
+        page.locator('#copy-request').click()
+        assert 'Select and copy' in page.locator('#request-copy-status').inner_text()
         validate_experiment(spec, repository=ROOT)  # algebra/input validation, no sampling
         with page.expect_popup() as opened:
             page.locator('#open-request').click()
@@ -92,7 +114,8 @@ def verify(output, url):
         checks.append('Edits and invalid configurations clear/disable requests; delayed matrix materialization cannot resurrect a stale draft')
 
         page.locator('#build-regime').select_option('circuit')
-        stim = '# full custom Stim input\n' + '# retained input detail\n' * 3000 + 'R 0\nX_ERROR(0.1) 0\nM 0\nDETECTOR rec[-1]\nOBSERVABLE_INCLUDE(0) rec[-1]\n'
+        rng = random.Random(42)
+        stim = '# ' + ''.join(rng.choices('abcdefghijklmnopqrstuvwxyz0123456789', k=12000)) + '\nR 0\nX_ERROR(0.1) 0\nM 0\nDETECTOR rec[-1]\nOBSERVABLE_INCLUDE(0) rec[-1]\n'
         page.locator('#stim-file').set_input_files(
             {'name': 'custom.stim', 'mimeType': 'text/plain', 'buffer': stim.encode()})
         page.wait_for_function("n => document.querySelector('#build-stim').value.length === n",
@@ -103,16 +126,35 @@ def verify(output, url):
         assert request.is_enabled(), page.locator('#builder-feedback').inner_text()
         request.click()
         page.wait_for_function("!document.querySelector('#experiment-request').hidden")
-        assert len(page.locator('#open-request').get_attribute('href')) < 3000
+        assert len(page.locator('#open-request').get_attribute('href')) < 7000
+        assert 'replace the placeholder' in page.locator('#request-instructions').inner_text()
+        circuit_payload = page.locator('#request-payload').input_value()
         with page.expect_download() as d:
             page.locator('#download-request').click()
         circuit_path = output / 'requested-circuit.json'
         d.value.save_as(circuit_path)
+        assert gzip.decompress(base64.b64decode(re.search(r'```text\n([^\n]+)\n```', circuit_payload).group(1))) == circuit_path.read_bytes()
         circuit = json.loads(circuit_path.read_bytes())
         assert circuit['problem']['circuit']['text'] == stim
         assert circuit['sampling']['seed'] == 123
         validate_experiment(circuit, repository=ROOT)
-        checks.append('Long custom Stim stays complete in the downloadable specification while the GitHub draft URL stays short')
+        checks.append('Medium custom Stim is copied as complete recoverable bytes while the GitHub draft URL stays short')
+
+        stim_large = '# ' + ''.join(rng.choices('abcdefghijklmnopqrstuvwxyz0123456789', k=90000)) + '\nR 0\nX_ERROR(0.1) 0\nM 0\nDETECTOR rec[-1]\nOBSERVABLE_INCLUDE(0) rec[-1]\n'
+        page.locator('#stim-file').set_input_files({'name': 'large.stim', 'mimeType': 'text/plain', 'buffer': stim_large.encode()})
+        page.wait_for_function("n => document.querySelector('#build-stim').value.length === n", arg=len(stim_large))
+        page.locator('#validate-spec').click()
+        request.click()
+        page.wait_for_function("!document.querySelector('#experiment-request').hidden")
+        assert 'exceeds the GitHub issue body size' in page.locator('#request-instructions').inner_text()
+        assert 'Attach' in parse_qs(urlparse(page.locator('#open-request').get_attribute('href')).query)['configuration'][0]
+        large_payload = page.locator('#request-payload').input_value()
+        with page.expect_download() as d:
+            page.locator('#download-request').click()
+        large_path = output / 'large.json'
+        d.value.save_as(large_path)
+        assert gzip.decompress(base64.b64decode(re.search(r'```text\n([^\n]+)\n```', large_payload).group(1))) == large_path.read_bytes()
+        checks.append('Oversize payload requires attachment and preserves complete recoverable content')
 
         page.locator('#custom-spec').evaluate("n=>n.closest('details').open=true")
         page.locator('#custom-spec').fill(json.dumps(spec))

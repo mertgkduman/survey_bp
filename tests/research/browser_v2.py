@@ -146,21 +146,9 @@ def verify(root: Path, output: Path, url: str):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),section
             page.screenshot(path=str(output/f'mobile-{section}.png'))
         checks.append("Five mobile views fit at 390px with independent plot cards stacked")
-        page.goto(url+'v1/')
-        page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('retained')")
-        assert page.locator('.paper-card').count()>0
-        response = page.request.get(url+'v1/../../../data/artifacts/project-three-qubit-css-fixture.json')
-        assert response.ok
-        page.locator('[data-nav="builder"]').click()
-        page.locator('#validate-experiment').click()
-        with page.expect_download() as download:
-            page.locator('#download-package').click()
-        archived_zip=output/'archived-v1.zip';download.value.save_as(archived_zip)
-        archived=output/'archived v1 package'
-        with zipfile.ZipFile(archived_zip) as archive: archive.extractall(archived)
-        validated=subprocess.run([sys.executable,str(archived/'run.py'),'--repo',str(root),'--validate-only'],capture_output=True,text=True,cwd=output)
-        assert validated.returncode==0,validated.stderr
-        checks.append("Archived v1 stays browsable; repository assets and its exported ZIP still validate")
+        assert page.request.get(url+'v1/').status == 404
+        assert page.request.get(url+'v1/catalog.json').status == 404
+        checks.append("The retired interface and its catalog are no longer served")
         assert not errors,errors
         browser.close()
     report={'checks':checks,'errors':errors,'smoke_rows':summary['rows']}

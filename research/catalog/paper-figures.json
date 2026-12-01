@@ -293,6 +293,97 @@
       "source_path": "research/catalog/sources.json",
       "reproduction_rules": [],
       "source_figure": null
+    },
+    {
+      "figure_id": "tinelli-figure-3",
+      "paper_id": "tinelli-2611-26395-v1",
+      "guest_paper_id": "tinelli-2611-26395-v1",
+      "label": "Figure 3 · Z-memory circuit comparisons",
+      "code_ids": [
+        "tinelli-surface-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-bb72-memory-z"
+      ],
+      "source_figure": "3",
+      "source_path": "data/reproductions/tinelli-2611-26395/paper-figure-3.csv",
+      "note": "Audited source controls use 100 sweeps and OSD-CS-7. The 100-sweep tuned and aSCED follow-ups use separate cohorts and are additional curves. Source OSD ordinates at the lowest surface rate were not plotted.",
+      "reproduction_rules": [
+        {
+          "dataset_id": "tinelli-grid",
+          "source_decoder_ids": [
+            "binary_bp",
+            "mixed_bp",
+            "binary_osd",
+            "mixed_osd"
+          ],
+          "source_figure": "3"
+        }
+      ],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-grid",
+          "source_decoder_ids": [
+            "binary_bp",
+            "mixed_bp",
+            "binary_osd",
+            "mixed_osd"
+          ]
+        },
+        {
+          "dataset_id": "tinelli-tuned",
+          "source_decoder_ids": [
+            "source_100",
+            "source_99",
+            "tuned",
+            "source_100_osd",
+            "source_99_osd",
+            "tuned_osd"
+          ]
+        },
+        {
+          "dataset_id": "tinelli-asced",
+          "source_decoder_ids": [
+            "tuned",
+            "overcomplete",
+            "asced_2x50",
+            "asced_4x25"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "tinelli-deep-400",
+      "paper_id": "tinelli-2611-26395-v1",
+      "guest_paper_id": "tinelli-2611-26395-v1",
+      "label": "400-sweep follow-up · interim",
+      "code_ids": [
+        "tinelli-surface-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-bb72-memory-z"
+      ],
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/deep-400-interim.csv",
+      "note": "Audited interim snapshot; campaign incomplete. These rates count wrong logical observations, distinct from Figure 3 block failures. No paper reproduction is claimed.",
+      "reproduction_rules": [],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-deep",
+          "source_decoder_ids": [
+            "untuned_bp",
+            "untuned_bp_osd",
+            "tuned_bp",
+            "tuned_bp_osd",
+            "asced_2x200",
+            "asced_4x100",
+            "asced_8x50",
+            "overcomplete",
+            "asced_2x50",
+            "asced_4x25",
+            "asced_2x200_osd",
+            "asced_4x100_osd"
+          ]
+        }
+      ]
     }
   ],
   "paper_views": {
@@ -381,9 +472,18 @@
         "summary": "All 39 XZ logical-error-rate points in Figure 1 have audited canonical runs.",
         "remaining_experiments": [
           "Standard BP comparison · Match the BB144 min-sum baseline at p = 0.001 with the paper’s 18,060-iteration cap.",
-        "Tables 2–3 · Reproduce mean and 99th-percentile Z-memory times at p = 0.001 for all three benchmark codes on a comparable single-core setup.",
+          "Tables 2–3 · Reproduce mean and 99th-percentile Z-memory times at p = 0.001 for all three benchmark codes on a comparable single-core setup.",
           "Table 4 · Complete the BB144 XYZ logical-error and timing comparison at p = 0.003.",
           "Table 5 · Measure the fraction of nodes eligible for a prior offset on the source X/Z shot cohorts at p = 0.001 and 0.002."
+        ]
+      }
+    },
+    "tinelli-2611-26395-v1": {
+      "coverage": {
+        "summary": "Figure 3 source controls and separate 100-sweep follow-ups are shown alongside a 400-sweep interim snapshot.",
+        "remaining_experiments": [
+          "Complete the 400-sweep follow-up, including the two lowest BB72 rates.",
+          "Investigate discrepancies between source controls and the published points; reproduce the remaining paper experiments."
         ]
       }
     }
@@ -391,9 +491,34 @@
   "source_panels": {
     "priortilt-2611-13373-v1": {
       "1": [
-        {"input_id": "priortilt-bb144-memory-x", "label": "BB144 [[144,12,12]] · 12 cycles"},
-        {"input_id": "priortilt-bb70-memory-x", "label": "BB70 [[70,6,9]] · 9 cycles"},
-        {"input_id": "priortilt-gb102-memory-x", "label": "GB102 [[102,22,9]] · 9 cycles"}
+        {
+          "input_id": "priortilt-bb144-memory-x",
+          "label": "BB144 [[144,12,12]] · 12 cycles"
+        },
+        {
+          "input_id": "priortilt-bb70-memory-x",
+          "label": "BB70 [[70,6,9]] · 9 cycles"
+        },
+        {
+          "input_id": "priortilt-gb102-memory-x",
+          "label": "GB102 [[102,22,9]] · 9 cycles"
+        }
+      ]
+    },
+    "tinelli-2611-26395-v1": {
+      "3": [
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface · Z memory"
+        },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color · Z memory"
+        },
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        }
       ]
     }
   },

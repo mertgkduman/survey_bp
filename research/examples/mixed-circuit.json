@@ -1,0 +1,45 @@
+{
+  "schema": "research-experiment-v1",
+  "id": "mixed-surface-memory-example",
+  "problem": {
+    "kind": "circuit",
+    "circuit": {
+      "kind": "inline_stim",
+      "text": "QUBIT_COORDS(1, 1) 1\nQUBIT_COORDS(2, 0) 2\nQUBIT_COORDS(3, 1) 3\nQUBIT_COORDS(5, 1) 5\nQUBIT_COORDS(1, 3) 8\nQUBIT_COORDS(2, 2) 9\nQUBIT_COORDS(3, 3) 10\nQUBIT_COORDS(4, 2) 11\nQUBIT_COORDS(5, 3) 12\nQUBIT_COORDS(6, 2) 13\nQUBIT_COORDS(0, 4) 14\nQUBIT_COORDS(1, 5) 15\nQUBIT_COORDS(2, 4) 16\nQUBIT_COORDS(3, 5) 17\nQUBIT_COORDS(4, 4) 18\nQUBIT_COORDS(5, 5) 19\nQUBIT_COORDS(4, 6) 25\nR 1 3 5 8 10 12 15 17 19\nX_ERROR(0.01) 1 3 5 8 10 12 15 17 19\nR 2 9 11 13 14 16 18 25\nX_ERROR(0.01) 2 9 11 13 14 16 18 25\nTICK\nH 2 11 16 25\nDEPOLARIZE1(0.01) 2 11 16 25\nTICK\nCX 2 3 16 17 11 12 15 14 10 9 19 18\nDEPOLARIZE2(0.01) 2 3 16 17 11 12 15 14 10 9 19 18\nTICK\nCX 2 1 16 15 11 10 8 14 3 9 12 18\nDEPOLARIZE2(0.01) 2 1 16 15 11 10 8 14 3 9 12 18\nTICK\nCX 16 10 11 5 25 19 8 9 17 18 12 13\nDEPOLARIZE2(0.01) 16 10 11 5 25 19 8 9 17 18 12 13\nTICK\nCX 16 8 11 3 25 17 1 9 10 18 5 13\nDEPOLARIZE2(0.01) 16 8 11 3 25 17 1 9 10 18 5 13\nTICK\nH 2 11 16 25\nDEPOLARIZE1(0.01) 2 11 16 25\nTICK\nX_ERROR(0.01) 2 9 11 13 14 16 18 25\nMR 2 9 11 13 14 16 18 25\nX_ERROR(0.01) 2 9 11 13 14 16 18 25\nDETECTOR(0, 4, 0) rec[-4]\nDETECTOR(2, 2, 0) rec[-7]\nDETECTOR(4, 4, 0) rec[-2]\nDETECTOR(6, 2, 0) rec[-5]\nREPEAT 2 {\n    TICK\n    H 2 11 16 25\n    DEPOLARIZE1(0.01) 2 11 16 25\n    TICK\n    CX 2 3 16 17 11 12 15 14 10 9 19 18\n    DEPOLARIZE2(0.01) 2 3 16 17 11 12 15 14 10 9 19 18\n    TICK\n    CX 2 1 16 15 11 10 8 14 3 9 12 18\n    DEPOLARIZE2(0.01) 2 1 16 15 11 10 8 14 3 9 12 18\n    TICK\n    CX 16 10 11 5 25 19 8 9 17 18 12 13\n    DEPOLARIZE2(0.01) 16 10 11 5 25 19 8 9 17 18 12 13\n    TICK\n    CX 16 8 11 3 25 17 1 9 10 18 5 13\n    DEPOLARIZE2(0.01) 16 8 11 3 25 17 1 9 10 18 5 13\n    TICK\n    H 2 11 16 25\n    DEPOLARIZE1(0.01) 2 11 16 25\n    TICK\n    X_ERROR(0.01) 2 9 11 13 14 16 18 25\n    MR 2 9 11 13 14 16 18 25\n    X_ERROR(0.01) 2 9 11 13 14 16 18 25\n    SHIFT_COORDS(0, 0, 1)\n    DETECTOR(2, 0, 0) rec[-8] rec[-16]\n    DETECTOR(2, 2, 0) rec[-7] rec[-15]\n    DETECTOR(4, 2, 0) rec[-6] rec[-14]\n    DETECTOR(6, 2, 0) rec[-5] rec[-13]\n    DETECTOR(0, 4, 0) rec[-4] rec[-12]\n    DETECTOR(2, 4, 0) rec[-3] rec[-11]\n    DETECTOR(4, 4, 0) rec[-2] rec[-10]\n    DETECTOR(4, 6, 0) rec[-1] rec[-9]\n}\nX_ERROR(0.01) 1 3 5 8 10 12 15 17 19\nM 1 3 5 8 10 12 15 17 19\nDETECTOR(0, 4, 1) rec[-3] rec[-6] rec[-13]\nDETECTOR(2, 2, 1) rec[-5] rec[-6] rec[-8] rec[-9] rec[-16]\nDETECTOR(4, 4, 1) rec[-1] rec[-2] rec[-4] rec[-5] rec[-11]\nDETECTOR(6, 2, 1) rec[-4] rec[-7] rec[-14]\nOBSERVABLE_INCLUDE(0) rec[-7] rec[-8] rec[-9]"
+    },
+    "dem": {
+      "decompose_errors": false
+    }
+  },
+  "channel": {
+    "kind": "embedded_circuit"
+  },
+  "decoder": {
+    "family": "circuit_mixed_dem_bp",
+    "implementation": "compiled_nonbinary",
+    "rule": "spa",
+    "numerical_profile": "mixed-dem-spa-f64-v1",
+    "schedule": "flooding",
+    "max_iterations": 10,
+    "tie_break": "zero"
+  },
+  "rate_points": [
+    {
+      "label": "rotated surface d3 r3 p0.01"
+    }
+  ],
+  "sampling": {
+    "seed": 7,
+    "shot_start": 0,
+    "shots": 8
+  },
+  "budgets": {
+    "max_shots": 8,
+    "max_iterations": 10
+  },
+  "provenance": {
+    "relation": "development_fixture",
+    "source_spec_id": null,
+    "notes": "Stim generated rotated surface memory; bounded integration example, not a paper reproduction."
+  }
+}

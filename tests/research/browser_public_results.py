@@ -197,10 +197,8 @@ load();''')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         page.screenshot(path=str(output / 'empty-mobile.png'))
         page.unroute('**/app.js')
-        page.goto(url + 'v1/')
-        page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('retained')")
-        assert page.locator('.paper-card').count() > 0
-        checks.append('Empty mobile layout fits; archived v1 still loads its retained catalog')
+        assert page.request.get(url + 'v1/').status == 404
+        checks.append('Empty mobile layout fits and the retired interface is unavailable')
         assert not errors, errors
         browser.close()
     report = {'checks': checks, 'errors': errors, 'simulations': 0}

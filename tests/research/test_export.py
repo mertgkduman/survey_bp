@@ -137,8 +137,10 @@ def test_preview_serves_interface_and_tracked_assets_without_private_files():
         with urlopen(base + "/") as response:
             assert response.status == 200
             assert b"BP-based QLDPC decoding workbench" in response.read()
-        with urlopen(base + "/web/research/v1/") as response:
-            assert response.status == 200 and b"Research Registry" in response.read()
+        for retired in ("v1/", "v1/index.html", "v1/catalog.json"):
+            with pytest.raises(HTTPError) as missing:
+                urlopen(base + "/web/research/" + retired)
+            assert missing.value.code == 404
         with urlopen(base + "/data/artifacts/project-three-qubit-css-fixture.json") as response:
             assert response.status == 200
         for url in ("/.git/config", "/.venv/pyvenv.cfg", "/%2e%2e/secret", "/src/"):
