@@ -18,5 +18,17 @@
   },
   "release": "tinelli-2611-26395-grid-v1",
   "restored_files_verified": 29267,
-  "shared_group_directory": "/hpc/group/pfisterlab/mg551/storage/survey-bp-cold-archives-261126/releases/tinelli-2611-26395-grid-v1"
+  "archive_campaign": "tinelli-2611-26395",
+  "dataverse": {
+    "dataset": "doi:10.7910/DVN/PORHKZ",
+    "state": "draft",
+    "catalog": "docs/evidence/harvard-release-catalog.json",
+    "transport_index_file_id": 14495131,
+    "transport_index_sha256": "851e7ce05becfd2a9b8a708dd040a3e65bb3503d5e1c8b4a05fd9c2198437c0f"
+  },
+  "historical_shared_group_directory": {
+    "path": "/hpc/group/pfisterlab/mg551/storage/survey-bp-cold-archives-261126/releases/tinelli-2611-26395-grid-v1",
+    "status": "historical location; no longer an active archive",
+    "recorded": "2026-11"
+  }
 }

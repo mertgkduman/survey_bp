@@ -41,4 +41,4 @@ Across fresh shot/graph pairs, both arms converged on 164,195 paths, finite bias
 - [Independent holdout](holdout.csv)
 - [Convergence work and time at p = 0.06](convergence.csv) and [paired path counts](convergence-pairs.csv)
 - [Convergence work and time at p = 0.03](convergence-030.csv) and [paired path counts](convergence-030-pairs.csv)
-- [Experiment driver](../gb126_bias_refine.py) and [raw ledgers and job logs](/work/mg551/asced-gb126-refine-261126)
+- [Experiment driver](../gb126_bias_refine.py). Raw ledgers and job logs are in Harvard Dataverse draft release `asced-gb126-refine-261126-harvard-r1`, campaign `asced-gb126-refine-261126`; follow the [archive download and restore guide](../../../../docs/research-evidence-storage.md#fetch-and-restore-from-harvard-dataverse). Draft access requires an authorized account and private token.

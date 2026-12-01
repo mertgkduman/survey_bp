@@ -45,4 +45,4 @@ The original singleton recovery matched 64 archived events exactly. The weighted
 - [Uniform screen](uniform-ranking.csv), [mixed screen](mixed-ranking.csv), and [fraction refinement](fraction-ranking.csv)
 - [Frozen choices](choice.json), [confirmation](confirmation.csv), and [paired disagreements](paired.csv)
 - [Study driver](../affine_weight_study.py), [audit driver](../affine_weight_collect.py), and [provenance](provenance.json)
-- [Raw ledgers, frozen code, and Slurm logs](/work/mg551/asced-bb70-weight-261126)
+- Raw ledgers, frozen code, and Slurm logs: Harvard Dataverse draft release `asced-bb70-weight-261126-harvard-r1`, campaign `asced-bb70-weight-261126`. Follow the [archive download and restore guide](../../../../docs/research-evidence-storage.md#fetch-and-restore-from-harvard-dataverse); draft access requires an authorized account and private token. [Historical plan and selected configurations](../../../../docs/evidence/historical-plans/README.md) are also retained in the repository.

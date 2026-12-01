@@ -56,11 +56,15 @@ confirmation prefix. CPU-only arms tune directly on CPU.
 ## Execution records
 
 The first arrays are 62695605 for CPU, 62695606 for H200, and 62695607 for
-matched CPU replay. Their data are preserved under
-`/work/mg551/paper-policy-companions-261125`. The group filesystem reached
-its storage quota during execution. The replacement jobs reuse sealed
-samples and continue on shared scratch. The clean launch roots are under
-`/work/mg551`.
+matched CPU replay. Their original launch roots were under `/work/mg551`.
+The group filesystem reached its storage quota during execution, so replacement
+jobs reused sealed samples on scratch. Completed evidence is now in Harvard
+Dataverse draft release `paper-policy-companions-261125-harvard-r1`, campaign
+`paper-policy-companions-261125`. Follow the [archive download and restore
+guide](../../../docs/research-evidence-storage.md#fetch-and-restore-from-harvard-dataverse);
+draft access requires an authorized account and private token. The
+[historical plans](../../../docs/evidence/historical-plans/README.md) are
+also retained in the repository.
 
 | Launch | Run directory | CPU | H200 | Matched CPU | Collector |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -78,18 +82,18 @@ The workbench loads independently audited results in each paper's
 **Tuned policy comparisons** section. The report includes coverage, the
 exact configuration for each device and explicit pending states.
 
-To refresh the comparison and workbench overlay from retained evidence:
+To refresh the comparison and workbench overlay, first restore that campaign to a fresh directory, set `restore_dir` to the restore destination, then run:
 
 ```bash
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 .venv/bin/python \
   data/reproductions/paper-policy-companions/report.py \
-  --root /work/mg551/paper-policy-companions-261125 \
-  --supplement /work/mg551/paper-policy-companions-resume-261125 \
-  --supplement /work/mg551/paper-policy-companions-serial-261125 \
-  --supplement /work/mg551/paper-policy-companions-scopes-261125 \
-  --supplement /work/mg551/paper-policy-companions-retained-261125 \
+  --root "$restore_dir/paper-policy-companions-261125" \
+  --supplement "$restore_dir/paper-policy-companions-resume-261125" \
+  --supplement "$restore_dir/paper-policy-companions-serial-261125" \
+  --supplement "$restore_dir/paper-policy-companions-scopes-261125" \
+  --supplement "$restore_dir/paper-policy-companions-retained-261125" \
   --publish web/research/policy-companions.json
 ```
 
-Once `paper-policy-companions-final-261125` is present, include that root
+Once `paper-policy-companions-final-261125` is present in the restored tree, include that root
 as the last `--supplement` to incorporate the final recovery attempts.

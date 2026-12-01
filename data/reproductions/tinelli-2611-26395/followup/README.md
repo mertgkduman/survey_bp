@@ -43,18 +43,19 @@ because this mixed-alphabet kernel executes on CPU.
 The longer-budget study uses 400 aggregate sweeps and separate
 logical-error and nonconvergence counters. [Study protocol](DEEP-400.md)
 
-The archive locator records the shared group directory and its checksum.
-Set `archive` to that directory and restore into a new target directory.
+The completed raw evidence is in Harvard Dataverse draft [doi:10.7910/DVN/PORHKZ](https://doi.org/10.7910/DVN/PORHKZ), release and campaign `tinelli-2611-26395-followup-261129`. The draft requires authorized access and a private API token until publication. The [archive locator](archive.json) records the checksums and the historical cluster location.
+
+From the repository root, fetch and restore to a fresh scratch directory:
 
 ```sh
-python scripts/evidence_storage.py restore "$archive/manifest.json" "$archive" \
-  tinelli-2611-26395-followup-261129 "$restore_dir"
+token="$HOME/.config/survey-bp/harvard-dataverse.token"
+objects="/work/$USER/survey-bp-readback/tinelli-2611-26395-followup-261129"
+restore_dir="/work/$USER/survey-bp-readback/restored-tinelli-followup"
+python scripts/evidence_dataverse.py --release tinelli-2611-26395-followup-261129 "$objects" --campaign tinelli-2611-26395-followup-261129 --token-file "$token"
+python scripts/evidence_storage.py restore "$objects/manifest.json" "$objects" tinelli-2611-26395-followup-261129 "$restore_dir"
 ```
 
-The restored evidence is under `data/reproductions/tinelli-2611-26395/followup/results/`.
-It contains the exact source snapshot, producer, circuits, selections,
-paired shot ledgers, audit receipts, and Slurm records. An independent
-restoration verified all 4,312 files.
+The token file must have mode 600. After public release, omit `--token-file` if the dataset is public. The restored evidence is under `data/reproductions/tinelli-2611-26395/followup/results/`. It contains the exact source snapshot, producer, circuits, selections, paired shot ledgers, audit receipts, and Slurm records. An earlier independent restoration verified all 4,312 files. See the [research evidence guide](../../../../docs/research-evidence-storage.md#fetch-and-restore-from-harvard-dataverse) for prerequisites and verification details.
 
 [aSCED source method](https://arxiv.org/html/2605.06547v2) ·
 [Audited source baseline](../RESULTS.md)

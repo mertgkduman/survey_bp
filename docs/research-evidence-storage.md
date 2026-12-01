@@ -79,6 +79,18 @@ study directories below. Each study README describes its scientific scope, confi
 | `completed-261126-r2` | PriorTilt and Roffe fast OSD results documented in [PriorTilt](../data/reproductions/priortilt-2611-13373/README.md), [Roffe fast OSD](../data/reproductions/roffe-2005-07016-osd-fast/README.md) |
 | `additional-completed-data-*`, `supplemental-study-artifacts-*` | Inspect the manifest, restored paths and, for the latter, `source-paths.txt`. Map each path to its adjacent tracked README and code |
 
+### Check the restored Tinelli shots
+
+After the Tinelli follow-up restore above, run the study's audit in the installed simulation environment. It writes its audit table into the scratch copy. Case 0 regenerates 4,096 BB72 shots at physical error rate 0.0003 and checks each saved decoder result against the circuit.
+
+```sh
+results="$restore/data/reproductions/tinelli-2611-26395/followup/results"
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python \
+  data/reproductions/tinelli-2611-26395/followup/audit.py tuned --root "$results" --cases 0
+```
+
+The archived case reproduces 50 failures for each of the two source BP configurations, 3 for tuned BP and 0 for each of the three OSD configurations. In the tracked table, select the six BB72 rows at 0.0003 for comparison. [Audited Tinelli table](../data/reproductions/tinelli-2611-26395/followup/tuned-audit.csv)
+
 ### Run a study driver
 
 The [Roffe runtime-budget evidence note](../data/reproductions/roffe-2005-07016-runtime-budget/EVIDENCE.md) shows how to reconstruct its two uncompressed analysis inputs from the smaller checked-in copies.

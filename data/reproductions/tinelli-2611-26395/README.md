@@ -84,21 +84,17 @@ pointwise error bars.
 
 ## Evidence storage
 
-The repository tracks the audited tables, plots, protocols and archive
-checksum. The raw production ledger, pilot, isolated latency shots,
-frozen source and exact producer used by the jobs are sealed in a
-group-readable Zstandard archive. A fresh local restoration verified
-every file against its original SHA-256. The manifest and member
-inventory allow retrieval after scratch expires. [Archive locator](archive.json)
+The repository tracks the audited tables, plots, protocols and archive checksums. The raw production ledger, pilot, isolated latency shots, frozen source and producer are in Harvard Dataverse draft [doi:10.7910/DVN/PORHKZ](https://doi.org/10.7910/DVN/PORHKZ), release `tinelli-2611-26395-grid-v1`, campaign `tinelli-2611-26395`. The draft requires authorized access and a private API token until publication. The [archive locator](archive.json) records the manifest, member inventory and archive hashes. An earlier independent restore verified 29,267 files.
 
-To restore the completed evidence into a fresh directory on a compute
-allocation, use the shared group path in the archive locator.
+From the repository root, fetch the selected campaign and the original member inventory, then restore to a fresh scratch directory:
 
 ```sh
-python scripts/evidence_storage.py restore \
-  "$archive/manifest.json" "$archive" tinelli-2611-26395 "$restore_dir"
+token="$HOME/.config/survey-bp/harvard-dataverse.token"
+objects="/work/$USER/survey-bp-readback/tinelli-2611-26395-grid-v1"
+restore_dir="/work/$USER/survey-bp-readback/restored-tinelli-grid"
+python scripts/evidence_dataverse.py --release tinelli-2611-26395-grid-v1 "$objects" --campaign tinelli-2611-26395 --token-file "$token"
+python scripts/evidence_dataverse.py --release tinelli-2611-26395-grid-v1 "$objects" --object members.jsonl --token-file "$token"
+python scripts/evidence_storage.py restore "$objects/manifest.json" "$objects" tinelli-2611-26395 "$restore_dir"
 ```
 
-The restore directory contains `data/reproductions/tinelli-2611-26395/results/`.
-The active confirmation jobs write and resume shot blocks on scratch.
-Their fixed budget and Slurm receipts are tracked with the results.
+The token file must have mode 600. After public release, omit `--token-file` if the dataset is public. The restored tree contains `data/reproductions/tinelli-2611-26395/results/`. The downloader verifies the transport index, parts, assembled archive and manifest; the separate member inventory preserves the original per-file checks. For prerequisites and detailed verification, see the [research evidence guide](../../../docs/research-evidence-storage.md#fetch-and-restore-from-harvard-dataverse). Historical cluster paths in the locator are provenance, not current download locations.
