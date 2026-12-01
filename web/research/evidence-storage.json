@@ -1,18 +1,18 @@
 {
   "roffe-canonical-bp-osd-fast": {
-    "status": "Verified group archive",
+    "status": "Harvard Dataverse draft (verified)",
     "release": "completed-261126-r2",
     "campaign": "roffe-2005-07016-osd-fast",
     "manifest_sha256": "ea8b9d89ed3e548086eeb2ec2b9c1da840ed9d91ffc1da4e5277f6f47cd0abf0"
   },
   "priortilt-figure-1-canonical": {
-    "status": "Verified group archive",
+    "status": "Harvard Dataverse draft (verified)",
     "release": "completed-261126-r2",
     "campaign": "priortilt-2611-13373",
     "manifest_sha256": "ea8b9d89ed3e548086eeb2ec2b9c1da840ed9d91ffc1da4e5277f6f47cd0abf0"
   },
   "roffe-beam-relay-frontier-finalists": {
-    "status": "Verified staging archive",
+    "status": "Harvard Dataverse draft (verified)",
     "release": "roffe-frontier-r1",
     "campaign": "roffe-2005-07016-search-frontier",
     "manifest_sha256": "b32fea52e7ebaa1b98f19125af25febffa2ccb5ebfd2d5d7d1ef80a4e84722e8"

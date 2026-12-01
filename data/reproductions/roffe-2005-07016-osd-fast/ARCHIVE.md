@@ -1,0 +1,3 @@
+# Archived evidence access
+
+The completed raw records are in Harvard Dataverse draft [doi:10.7910/DVN/PORHKZ](https://doi.org/10.7910/DVN/PORHKZ), release `completed-261126-r2`. Draft access requires an authorized account and private API token until publication. Follow the [download and restore instructions](../../../docs/research-evidence-storage.md#fetch-and-restore-from-harvard-dataverse), selecting campaign `roffe-2005-07016-osd-fast`; they include checksum verification and restoration to a fresh scratch directory. The checked-in results summaries, simulation code, and source/configuration files remain available. A historical scratch mirror contains retained audits and metadata and is not a complete results archive.

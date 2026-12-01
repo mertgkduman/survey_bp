@@ -1,0 +1,356 @@
+{
+  "schema": "survey-bp-dataverse-release-catalog-v1",
+  "dataset": "doi:10.7910/DVN/PORHKZ",
+  "summary_repository": "https://github.com/mertgkduman/survey_bp",
+  "summary_revision": "0221ba3afd7035e8e50ab041b9b4d7df30d02ce7",
+  "releases": [
+    {
+      "release": "additional-completed-data-harvard-r1",
+      "transport_index": {
+        "path": "additional-completed-data-harvard-r1-transport.json",
+        "bytes": 1116,
+        "sha256": "01a106c3eb2add2c51bf58797359dffb95e93033b89da48b2c4bb164d8bd5ec8",
+        "file_id": 14495082,
+        "remote_path": "evidence/additional-completed-data-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "a5b563072abfe723eced6360c53a328ff8dcfb36ad9bc8f7af6160bf12cd0243",
+      "original_bytes": 117160352
+    },
+    {
+      "release": "asced-bb70-weight-261126-harvard-r1",
+      "transport_index": {
+        "path": "asced-bb70-weight-261126-harvard-r1-transport.json",
+        "bytes": 1111,
+        "sha256": "3ca85ea10a83ac2ba95eb8f62933208d72596e2115d89393503a796ada8de50e",
+        "file_id": 14495085,
+        "remote_path": "evidence/asced-bb70-weight-261126-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "0ce4635ddf82d6038400a34c77539d696a1f15ad5b9030bfa851150414107eee",
+      "original_bytes": 74636462
+    },
+    {
+      "release": "asced-bias-match-261126-harvard-r1",
+      "transport_index": {
+        "path": "asced-bias-match-261126-harvard-r1-transport.json",
+        "bytes": 1108,
+        "sha256": "6d331274e341d6ad696b899ac5a3f24693523e4d69df217c576690cb5e74efee",
+        "file_id": 14495088,
+        "remote_path": "evidence/asced-bias-match-261126-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "f75f7e4bcc44fa9c26c5a7fcad3b76444cfd0e2d0031714dead5c773d9383f51",
+      "original_bytes": 96500657
+    },
+    {
+      "release": "asced-circuit-261123-harvard-r1",
+      "transport_index": {
+        "path": "asced-circuit-261123-harvard-r1-transport.json",
+        "bytes": 2204,
+        "sha256": "e6100a169561d0052965d44007771832e532614f9214d76b75b69081e9c2f655",
+        "file_id": 14495175,
+        "remote_path": "evidence/asced-circuit-261123-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "946d1ac58b0e3c3787545cadda0beaa82fd78d905f0ac274a0debc8908d65f0d",
+      "original_bytes": 10451018195
+    },
+    {
+      "release": "asced-circuit-qualification-history-harvard-r1",
+      "transport_index": {
+        "path": "asced-circuit-qualification-history-harvard-r1-transport.json",
+        "bytes": 1144,
+        "sha256": "aed1adbbea764e22f9d1084fa16b0f65df4cfbc910f7b7d101913f50375a75b3",
+        "file_id": 14495091,
+        "remote_path": "evidence/asced-circuit-qualification-history-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "a3cad2e2ed6d852b313cc278ac324d40a1632fe0553e4fb69cdd7818526f6f81",
+      "original_bytes": 23224094
+    },
+    {
+      "release": "asced-circuit-recovery-261123-harvard-r1",
+      "transport_index": {
+        "path": "asced-circuit-recovery-261123-harvard-r1-transport.json",
+        "bytes": 1126,
+        "sha256": "46e86857be56904a7ae89411253ddaab827ba6b11d7bbb10820b796684f05c8b",
+        "file_id": 14495094,
+        "remote_path": "evidence/asced-circuit-recovery-261123-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "1c5abca26f6abc0d049f1441ac86e5e90892272760944b6402ae4ef9b89de530",
+      "original_bytes": 54264002
+    },
+    {
+      "release": "asced-gb126-refine-261126-harvard-r1",
+      "transport_index": {
+        "path": "asced-gb126-refine-261126-harvard-r1-transport.json",
+        "bytes": 1114,
+        "sha256": "657645af05f02e3f13c0f4c557b50aa44b83c8b0b6536f5c03084ec35934471a",
+        "file_id": 14495097,
+        "remote_path": "evidence/asced-gb126-refine-261126-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "05a96a8b7256f5fa6af40ebb282d7a56524d6e16868d5119df6a3a2e3cd32c56",
+      "original_bytes": 29054071
+    },
+    {
+      "release": "completed-261126-r2",
+      "transport_index": {
+        "path": "completed-261126-r2-transport.json",
+        "bytes": 64885,
+        "sha256": "017b6de61235370587735ba4a3422a2ff7cade2d275ee39903a018d694c65fbc",
+        "file_id": 14495030,
+        "remote_path": "evidence/completed-261126-r2-transport.json"
+      },
+      "original_manifest_sha256": "ea8b9d89ed3e548086eeb2ec2b9c1da840ed9d91ffc1da4e5277f6f47cd0abf0",
+      "original_bytes": 231366681621
+    },
+    {
+      "release": "lp1054-relay-gamma80-60-harvard-r1",
+      "transport_index": {
+        "path": "lp1054-relay-gamma80-60-harvard-r1-transport.json",
+        "bytes": 1673,
+        "sha256": "fa68607bdd26de97f59d07c07ab3656486b30b388c0bafe7a038efb36ef112c0",
+        "file_id": 14495103,
+        "remote_path": "evidence/lp1054-relay-gamma80-60-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "82a26ce28f8068ca90d93940648dd04a796e9cdf4427403efe54e8c7c966eec0",
+      "original_bytes": 6076309294
+    },
+    {
+      "release": "mackay-0304161-damping-t100-harvard-r1",
+      "transport_index": {
+        "path": "mackay-0304161-damping-t100-harvard-r1-transport.json",
+        "bytes": 2254,
+        "sha256": "825f5cf92d89794c1d36ccec3576f70b0b1686a6b1a8e80dafd3c0ca875eb28e",
+        "file_id": 14495204,
+        "remote_path": "evidence/mackay-0304161-damping-t100-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "c420df79e1d3fc11e84be0dc884278fc818ea2f017011f01b563232246cdaa42",
+      "original_bytes": 11255316537
+    },
+    {
+      "release": "mackay-0304161-inferred-budget-harvard-r1",
+      "transport_index": {
+        "path": "mackay-0304161-inferred-budget-harvard-r1-transport.json",
+        "bytes": 1131,
+        "sha256": "eb2b19fe1e3b56731bdf39777038c46d92fb364c775a43bfec623494a87e4acb",
+        "file_id": 14495106,
+        "remote_path": "evidence/mackay-0304161-inferred-budget-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "d5cea3d9dc59645d1b357082cd7a70eadd1587a658ca27246667de83c531239b",
+      "original_bytes": 412432287
+    },
+    {
+      "release": "mackay-0304161-paper-rates-harvard-r1",
+      "transport_index": {
+        "path": "mackay-0304161-paper-rates-harvard-r1-transport.json",
+        "bytes": 1119,
+        "sha256": "c802cbc8b3f230366c1b3d12cd33bdb0f5c53f97a78e19a58c3d8a4774d980cb",
+        "file_id": 14495109,
+        "remote_path": "evidence/mackay-0304161-paper-rates-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "fdd8212f3b4b6a07fd2c4495973f2009b9d2dcf8664dd24f0882b93ac548214b",
+      "original_bytes": 588451984
+    },
+    {
+      "release": "panteleev-2012-04068-lifted-product-harvard-r1",
+      "transport_index": {
+        "path": "panteleev-2012-04068-lifted-product-harvard-r1-transport.json",
+        "bytes": 2020,
+        "sha256": "5cd128827b46e48e6af49c7a6bf72e1dc7648e4874c3ab95b1c61e0b4fc4fe0f",
+        "file_id": 14496431,
+        "remote_path": "evidence/panteleev-2012-04068-lifted-product-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "72582e07686a1604cdecfd2c409f0d14f5b17a65d23443ff06717785e77f9c6d",
+      "original_bytes": 8146242105
+    },
+    {
+      "release": "paper-policy-companions-261125-harvard-r1",
+      "transport_index": {
+        "path": "paper-policy-companions-261125-harvard-r1-transport.json",
+        "bytes": 1131,
+        "sha256": "803b24a9f7a7f8616d0d251cb5521c5884449cd613e3055a16a369f8987aed72",
+        "file_id": 14495235,
+        "remote_path": "evidence/paper-policy-companions-261125-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "bae4ae4cbaa5734c12af1166aa9846daaacf227cda8ce047bdfeb15d130b6fba",
+      "original_bytes": 430389113
+    },
+    {
+      "release": "phase4-memory-relay-harvard-r1",
+      "transport_index": {
+        "path": "phase4-memory-relay-harvard-r1-transport.json",
+        "bytes": 1100,
+        "sha256": "0f40dfe1e35efe832212ef95ad1662802be5479685dca10d2b2f7bd22023d58a",
+        "file_id": 14495113,
+        "remote_path": "evidence/phase4-memory-relay-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "3a6399fdbb5a0dfe698034368c41f643054b82d9220eda25190a67a25dd49f2e",
+      "original_bytes": 1802889539
+    },
+    {
+      "release": "priortilt-2611-13373-advanced-tuning-harvard-r1",
+      "transport_index": {
+        "path": "priortilt-2611-13373-advanced-tuning-harvard-r1-transport.json",
+        "bytes": 1449,
+        "sha256": "83dc8efe3a61382da3d2c35842e8655da836d5955b5213b83a88aa003216449f",
+        "file_id": 14495223,
+        "remote_path": "evidence/priortilt-2611-13373-advanced-tuning-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "70ca15069ce431bcaa4c9f66cb9d624024a9552af5bfc1c6375e92514a7bd804",
+      "original_bytes": 3535150908
+    },
+    {
+      "release": "priortilt-2611-13373-bp-harvard-r1",
+      "transport_index": {
+        "path": "priortilt-2611-13373-bp-harvard-r1-transport.json",
+        "bytes": 3053,
+        "sha256": "7f8d16325a9280bba1ed60bbafdcaf5b7deb56d4d2d4590e9f3cf002d393bcdf",
+        "file_id": 14497276,
+        "remote_path": "evidence/priortilt-2611-13373-bp-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "ef311d675324532625997f1beb03d0fcef8df14985b55c8091ee33890aa8ec86",
+      "original_bytes": 17245149373
+    },
+    {
+      "release": "priortilt-2611-13373-xyz-harvard-r1",
+      "transport_index": {
+        "path": "priortilt-2611-13373-xyz-harvard-r1-transport.json",
+        "bytes": 1113,
+        "sha256": "76625294b1aad41d9bc524ba86e90c2cc5a257042e873f95477770cbc7ff558c",
+        "file_id": 14495116,
+        "remote_path": "evidence/priortilt-2611-13373-xyz-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "6777bfe75614b80b63768a06976c1468bc99e663b2500f72123443c15731760f",
+      "original_bytes": 731796182
+    },
+    {
+      "release": "roffe-2005-07016-damping-harvard-r1",
+      "transport_index": {
+        "path": "roffe-2005-07016-damping-harvard-r1-transport.json",
+        "bytes": 1113,
+        "sha256": "f63d1d7f13ac81559cb5aeec3c804fb39ced0245b03b53b59f358c4363ce7838",
+        "file_id": 14495119,
+        "remote_path": "evidence/roffe-2005-07016-damping-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "5b5b7b1b04d1162e7494a92654445ea010e49a18bf7d174cd29d0c4e6bae6051",
+      "original_bytes": 224730260
+    },
+    {
+      "release": "roffe-2005-07016-runtime-budget-harvard-r1",
+      "transport_index": {
+        "path": "roffe-2005-07016-runtime-budget-harvard-r1-transport.json",
+        "bytes": 2566,
+        "sha256": "3cc0361872f216adb5a7086f41cc9a26e2af2e75cdcf8a494f64d3061ae870ab",
+        "file_id": 14495195,
+        "remote_path": "evidence/roffe-2005-07016-runtime-budget-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "172016cb946c10918ed0f9ff84f4fe8e4473dfa00dd4e43dc88389ed15f8ce51",
+      "original_bytes": 13988674808
+    },
+    {
+      "release": "roffe-2005-07016-search-harvard-r1",
+      "transport_index": {
+        "path": "roffe-2005-07016-search-harvard-r1-transport.json",
+        "bytes": 3054,
+        "sha256": "5a08f2441eda005aa7f071793197f15f9177c8d7671066459df8a4f31430e86b",
+        "file_id": 14495165,
+        "remote_path": "evidence/roffe-2005-07016-search-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "04e7df6177b92d1ceabbbce4070d4e2cc419196269f2a84760fbc8b1e053c2d8",
+      "original_bytes": 18672801133
+    },
+    {
+      "release": "roffe-frontier-r1",
+      "transport_index": {
+        "path": "roffe-frontier-r1-transport.json",
+        "bytes": 9660,
+        "sha256": "90f9a54f32b17c6a7af437201a2d6f8bd8a998af994555e58f0d0cccecf7690e",
+        "file_id": 14495079,
+        "remote_path": "evidence/roffe-frontier-r1-transport.json"
+      },
+      "original_manifest_sha256": "b32fea52e7ebaa1b98f19125af25febffa2ccb5ebfd2d5d7d1ef80a4e84722e8",
+      "original_bytes": 61464633162
+    },
+    {
+      "release": "supplemental-study-artifacts-harvard-r1",
+      "transport_index": {
+        "path": "supplemental-study-artifacts-harvard-r1-transport.json",
+        "bytes": 1563,
+        "sha256": "f77763e7f8bb987f6b6f57254b842835117dc70b0536b2991e7d2c5eaf2db4b6",
+        "file_id": 14495124,
+        "remote_path": "evidence/supplemental-study-artifacts-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "194869e0315979d1286f69c4e3a0283ff842efd6a46093d9e37a9360ae446e45",
+      "original_bytes": 1441471509
+    },
+    {
+      "release": "tinelli-2611-26395-followup-261129",
+      "transport_index": {
+        "path": "tinelli-2611-26395-followup-261129-transport.json",
+        "bytes": 1108,
+        "sha256": "2c5eb271ce3b8c150596444736484f8004ebecd26e9b28a3d7e1e33538f4b7c7",
+        "file_id": 14495127,
+        "remote_path": "evidence/tinelli-2611-26395-followup-261129-transport.json"
+      },
+      "original_manifest_sha256": "9d169a8748e709f5f494b88c29df202ad34beb38ebbb112e23c6dd020dc8c6e8",
+      "original_bytes": 16070898
+    },
+    {
+      "release": "tinelli-2611-26395-grid-v1",
+      "transport_index": {
+        "path": "tinelli-2611-26395-grid-v1-transport.json",
+        "bytes": 1505,
+        "sha256": "851e7ce05becfd2a9b8a708dd040a3e65bb3503d5e1c8b4a05fd9c2198437c0f",
+        "file_id": 14495131,
+        "remote_path": "evidence/tinelli-2611-26395-grid-v1-transport.json"
+      },
+      "original_manifest_sha256": "4c390a6ad66e6a18e355f8c2af0056f5b6de288f9f43e97389aabd88ac8e01bb",
+      "original_bytes": 64608295
+    },
+    {
+      "release": "tinelli-diagnostic-history-harvard-r1",
+      "transport_index": {
+        "path": "tinelli-diagnostic-history-harvard-r1-transport.json",
+        "bytes": 1121,
+        "sha256": "5e385b255a76ea45091d388c90760b1aa057ad6965b93f0fb4a52a70ba9db1a7",
+        "file_id": 14495150,
+        "remote_path": "evidence/tinelli-diagnostic-history-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "3b396ecfdae9052c57dde6fddae8653cc73e6bf7500f8e9b832506320838631b",
+      "original_bytes": 1094013612
+    },
+    {
+      "release": "yao-2312-10950-bp4-tuning-p006-harvard-r1",
+      "transport_index": {
+        "path": "yao-2312-10950-bp4-tuning-p006-harvard-r1-transport.json",
+        "bytes": 1131,
+        "sha256": "d869a22be3d65bf74c2c185df02a3c45b19c5a0dcb7bef840f618fdc77f53122",
+        "file_id": 14495134,
+        "remote_path": "evidence/yao-2312-10950-bp4-tuning-p006-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "628d9ce955bfe95fd535e7e61ec591e2a6deb4acc38fc10f34569644e5c5cda0",
+      "original_bytes": 512163447
+    },
+    {
+      "release": "yao-2312-10950-bpgd-completion-harvard-r1",
+      "transport_index": {
+        "path": "yao-2312-10950-bpgd-completion-harvard-r1-transport.json",
+        "bytes": 1425,
+        "sha256": "627fe05af13571e37f12a2f7ff887a0c798f9a85183884e078e14f758bab4cac",
+        "file_id": 14495139,
+        "remote_path": "evidence/yao-2312-10950-bpgd-completion-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "7172c8cff0ce866259114a32d8542a6109aad46ecbee44bf7c53cde7ddbc4040",
+      "original_bytes": 4452499057
+    },
+    {
+      "release": "yao-2312-10950-non-osd-harvard-r1",
+      "transport_index": {
+        "path": "yao-2312-10950-non-osd-harvard-r1-transport.json",
+        "bytes": 1109,
+        "sha256": "51a7bced5714ff858cef8d4a77d5d891c7c0efe8b9f8163f4d7c53fbafdb1d61",
+        "file_id": 14495142,
+        "remote_path": "evidence/yao-2312-10950-non-osd-harvard-r1-transport.json"
+      },
+      "original_manifest_sha256": "2dd87cba99e3be178a0c41056122717854e4c4c010f3f89d15817ab4701f1a3f",
+      "original_bytes": 1736204844
+    }
+  ]
+}

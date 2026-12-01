@@ -38,7 +38,9 @@ start it with `.venv/bin/python -m bp_registry.research.cli serve --port 8765`
 and open **http://127.0.0.1:8765/web/research/**. New simulations execute locally
 after download. The browser and terminal exporter share the catalog and strict
 experiment contract. See the [research evidence guide](docs/research-evidence-storage.md)
-for archive access and restoration.
+for archive access and restoration. The 29 detailed-evidence releases are in a
+Harvard Dataverse draft; authorized draft readers can fetch them by release name
+using the pinned catalog. Audited summaries remain in the repository.
 
 The package requires **Python 3.12 or newer**. Exact runtime dependency versions
 are declared in [pyproject.toml](pyproject.toml). From a fresh checkout, create a
