@@ -98,3 +98,31 @@ textarea[readonly] { background:#f7faf9; }
 .results-table thead th { position:sticky; top:0; z-index:1; white-space:normal; overflow-wrap:anywhere; }
 .table-wrap .results-table :is(th,td):first-child { width:15rem; min-width:0; }
 .table-wrap .results-table tbody :is(th,td) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* Audited campaign evidence is distinct from the measured curve browser. */
+.campaign-section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:1.25rem; margin:1.3rem 0 2rem; }
+.campaign-intro p:last-child { color:var(--muted); max-width:72ch; }
+#campaigns > label { max-width:40rem; }
+.campaign-detail { border-top:1px solid var(--line); margin-top:1rem; padding-top:1rem; overflow-wrap:anywhere; }
+.campaign-detail h4 { font-size:1rem; margin:0 0 .35rem; }
+.campaign-status { color:var(--teal); font-size:.8rem; font-weight:700; }
+.campaign-table { border:1px solid var(--line); border-radius:5px; }
+.campaign-table table { width:max-content; min-width:100%; }
+.campaign-table :is(th,td) { max-width:26rem; white-space:normal; overflow-wrap:anywhere; }
+.results-browser-heading { border-top:1px solid var(--line); padding-top:1.5rem; margin-top:1.5rem; }
+@media(max-width:480px) { .campaign-section { padding:1rem; } .campaign-table :is(th,td) { min-width:8rem; } }
+.campaign-charts { border-top:1px solid var(--line); margin-top:1.25rem; padding-top:1rem; }
+.campaign-chart { max-width:50rem; margin:1rem 0 1.5rem; }
+.campaign-chart h5 { font-size:.9rem; margin:.4rem 0; }
+.campaign-chart svg { display:block; width:100%; height:auto; }
+.campaign-chart svg text { font:11px system-ui,sans-serif; fill:var(--ink); }
+.campaign-chart figcaption { display:flex; flex-wrap:wrap; gap:.5rem 1rem; font-size:.78rem; }
+.campaign-chart figcaption span { padding-left:.4rem; }
+.campaign-raw .table-wrap { max-height:20rem; }
+.campaign-detail p { overflow-wrap:anywhere; }
+.campaign-chart circle:focus { outline:none; stroke:#d69528; stroke-width:3; }
+@media(max-width:600px) { .campaign-chart { overflow-x:auto; } .campaign-chart svg { min-width:480px; } }
+.start-actions { display:flex; flex-wrap:wrap; gap:.6rem 1.1rem; align-items:center; margin:1.2rem 0; }
+.start-actions a { padding:.65rem 0; font-weight:650; }
+.start-actions .start-primary { padding:.65rem 1rem; background:#087169; color:white; border-radius:.35rem; text-decoration:none; }
+.start-actions .start-primary:hover { background:#075951; }

@@ -16,7 +16,7 @@ const record=(kind,id)=>S.catalog[kind]?.find(x=>(x[`${kind.slice(0,-1)}_id`]||x
 const sourceURL=a=>a?.url&&['tracked','available','repository','tracked_summary'].includes(a.availability)?new URL(a.url.startsWith('http')?a.url:'../../'+a.url,location.href).href:null;
 async function assetBytes(a){const url=sourceURL(a);if(!url)throw Error('This asset has no available repository download.');const response=await fetch(url);if(!response.ok)throw Error(`Unavailable: ${a.path}`);const bytes=new Uint8Array(await response.arrayBuffer());if(a.sha256&&await digest(bytes)!==a.sha256)throw Error(`Checksum mismatch: ${a.path}`);return bytes;}
 function error(e){$('global-error').hidden=false;$('global-error').textContent=e.message||String(e);}
-function route(id){if(id==='main-content'){$('main-content').focus();return;}if(!$(id)?.classList.contains('page'))id='getting-started';for(const page of document.querySelectorAll('.page'))page.hidden=page.id!==id;for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}history.replaceState(null,'','#'+id);window.scrollTo(0,0);}
+function route(id){if(id==='main-content'){$('main-content').focus();return;}if(!$(id)?.classList.contains('page'))id='getting-started';for(const page of document.querySelectorAll('.page'))page.hidden=page.id!==id;for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(id==='results'||id==='builder')loadCore();if(id==='policies')loadPolicies();}
 function activeView(){return S.active||(S.active=ResearchCurves.active(S.catalog,S.display));}
 function series(){return activeView().curves;}
 const curveIdentity=s=>s.curve_id||s.series_id;
@@ -849,7 +849,7 @@ async function requestResults(){
   `Attach the downloaded file: ${filename}`,`Specification SHA-256: ${sha256}`,
   'The attachment contains the complete validated experiment, including code matrices or Stim text, decoder settings, rate sweep, budgets and provenance.',
   'Requested output: manifest-bound results, event ledger and measured summaries suitable for import into the research workbench.'].join('\n\n');
- const url=new URL('https://github.com/mertgkduman/survey_bp/issues/new');url.searchParams.set('title',`Experiment results: ${spec.id}`);url.searchParams.set('body',body);
+ const url=new URL('https://github.com/mertgkduman/survey_bp/issues/new');url.searchParams.set('template','experiment-request.yml');url.searchParams.set('title',`Experiment results: ${spec.id}`);url.searchParams.set('question','Please run this experiment and provide its measured results.');url.searchParams.set('configuration',body);url.searchParams.set('budget','See the attached specification for every per-point limit and stopping condition.');
  S.request={filename,content};$('download-request').disabled=false;$('open-request').href=url.href;$('request-summary').textContent=`${spec.rate_points.length} rate point(s) · ${spec.decoder.family} · SHA-256 ${sha256}`;
  $('experiment-request').hidden=false;$('request-results').setAttribute('aria-expanded','true');$('request-heading').focus();$('builder-feedback').className='success';$('builder-feedback').textContent='Request prepared. Download the specification and attach it to your GitHub issue before submitting.';
 }
@@ -952,8 +952,50 @@ function wire(){
   $('build-stim').value=await file.text();
   loadCircuit();
  };
- $('upload-results').onchange=event=>uploadResults(event.target.files);
+ $('upload-results').onchange=async event=>{const files=event.target.files;await loadCore();if(S.catalog&&S.contract)await uploadResults(files);else{$('upload-feedback').className='error';$('upload-feedback').textContent='Results could not be loaded. Open Results to retry before importing.';}};
 }
-async function load(){try{[S.catalog,S.contract,S.template,S.policy,S.evidenceStorage]=await Promise.all([readJSON('catalog.json'),readJSON('contract.json'),readJSON('package-template.json'),readJSON('policies.json'),readJSON('evidence-storage.json').catch(()=>({}))]);const stored=JSON.parse(localStorage.getItem('bp-research-v2-results')||'[]');for(const item of stored){const previous=S.catalog;S.catalog=copy(S.catalog);try{mergeExtension(item.extension);S.imports.push(item);}catch(e){S.catalog=previous;$('upload-feedback').className='error';$('upload-feedback').textContent='A saved browser import could not be loaded: '+e.message;}}ResearchBuilderPolicies.mount(S.contract);fillSavedChoices();wire();syncBuilder();loadMatrix();preview();policies();addPlot();$('catalog-status').textContent=`${series().length} measured result curves · v2`;route(location.hash.slice(1)||'getting-started');}catch(e){error(e);}}
-load();
+// Keep the introduction and campaign summaries usable without the large catalog.
+// Failed requests can be retried without installing event handlers twice.
+let corePromise=null,policyPromise=null;
+function loadNotice(id,before){
+ const node=el('p',{id,role:'status',class:'muted'});before.before(node);return node;
+}
+const resultNotice=loadNotice('results-load-status',$('paper-options'));
+const builderNotice=loadNotice('builder-load-status',$('builder-form'));
+const policyNotice=loadNotice('policies-load-status',$('policy-glossary'));
+$('builder-form').hidden=true;$('paper-options').hidden=true;$('add-plot').disabled=true;
+function coreStatus(message,retry=false){
+ for(const node of [resultNotice,builderNotice]){
+  node.replaceChildren(document.createTextNode(message));
+  if(retry){const button=el('button',{type:'button',class:'secondary'},'Retry');button.onclick=()=>loadCore();node.append(' ',button);}
+ }
+ $('catalog-status').textContent=retry?'Results unavailable':'Loading results…';
+}
+function loadCore(){
+ if(corePromise)return corePromise;
+ coreStatus('Loading measured curves and experiment builder…');
+ corePromise=(async()=>{
+  [S.catalog,S.contract,S.template,S.evidenceStorage,S.policy]=await Promise.all([
+   readJSON('catalog.json'),readJSON('contract.json'),readJSON('package-template.json'),
+   readJSON('evidence-storage.json').catch(()=>({})),readJSON('policies.json')]);
+  let stored=[];
+  try{stored=JSON.parse(localStorage.getItem('bp-research-v2-results')||'[]');if(!Array.isArray(stored))throw Error('Expected a list.');}
+  catch(e){$('upload-feedback').className='error';$('upload-feedback').textContent='Saved browser imports could not be loaded: '+e.message;}
+  for(const item of stored){const previous=S.catalog;S.catalog=copy(S.catalog);try{mergeExtension(item.extension);S.imports.push(item);}catch(e){S.catalog=previous;$('upload-feedback').className='error';$('upload-feedback').textContent='A saved browser import could not be loaded: '+e.message;}}
+  ResearchBuilderPolicies.mount(S.contract);fillSavedChoices();syncBuilder();loadMatrix().catch(error);preview();addPlot();
+  $('builder-form').hidden=false;$('paper-options').hidden=false;$('add-plot').disabled=false;
+  resultNotice.remove();builderNotice.remove();
+ })().catch(e=>{corePromise=null;coreStatus('Could not load measured curves and builder: '+(e.message||String(e))+'. ',true);});
+ return corePromise;
+}
+function loadPolicies(){
+ if(policyPromise)return policyPromise;
+ policyNotice.textContent='Loading policies…';
+ policyPromise=(async()=>{S.policy=await readJSON('policies.json');policies();policyNotice.remove();})().catch(e=>{
+  policyPromise=null;policyNotice.replaceChildren(document.createTextNode('Could not load policies: '+(e.message||String(e))+'. '));
+  const button=el('button',{type:'button',class:'secondary'},'Retry');button.onclick=()=>loadPolicies();policyNotice.append(button);
+ });
+ return policyPromise;
+}
+wire();$('catalog-status').textContent='Results load on demand';route(location.hash.slice(1)||'getting-started');
 })();

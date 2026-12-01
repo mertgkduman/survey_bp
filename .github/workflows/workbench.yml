@@ -1,0 +1,41 @@
+name: Check research workbench
+on:
+  push:
+    branches: [main]
+    paths: &workbench_paths
+      - 'web/research/**'
+      - 'data/reproductions/**'
+      - 'research/catalog/**'
+      - 'src/bp_registry/research/**'
+      - 'tests/research/test_workbench_release.py'
+      - 'tests/research/browser_release.py'
+      - '.github/ISSUE_TEMPLATE/experiment-request.yml'
+      - '.github/workflows/workbench.yml'
+  pull_request:
+    paths: *workbench_paths
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify campaign data and static links
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests/research -p test_workbench_release.py
+      - name: Check browser JavaScript syntax
+        run: |
+          for file in web/research/*.js; do
+            node --check "$file"
+          done
+      - name: Exercise the built site on mobile Chromium
+        run: |
+          python -m pip install playwright==1.64.1
+          python -m playwright install --with-deps chromium
+          python tests/research/browser_release.py

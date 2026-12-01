@@ -5,7 +5,7 @@
 <meta name="description" content="View BP-based QLDPC experiment results, reproduce them locally, and build new comparisons.">
 <title>BP-based QLDPC decoding workbench · v2</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="style.css">
-<script defer src="vendor/katex/katex.min.js"></script><script defer src="zip.js"></script><script defer src="contract-ui.js"></script><script defer src="result-import.js"></script><script defer src="decoder-display.js"></script><script defer src="curve-projection.js"></script><script defer src="paper-figures.js"></script><script defer src="plot-data.js"></script><script defer src="builder-policies.js"></script><script defer src="app.js"></script>
+<script defer src="vendor/katex/katex.min.js"></script><script defer src="zip.js"></script><script defer src="contract-ui.js"></script><script defer src="result-import.js"></script><script defer src="decoder-display.js"></script><script defer src="curve-projection.js"></script><script defer src="paper-figures.js"></script><script defer src="plot-data.js"></script><script defer src="builder-policies.js"></script><script defer src="app.js"></script><script defer src="campaigns.js"></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
@@ -16,17 +16,20 @@
 <a href="#getting-started" data-nav="getting-started">Getting started</a>
 <a href="#results" data-nav="results">Available experiment results</a>
 <a href="#builder" data-nav="builder">Experiment builder</a>
-<a href="#recommendations" data-nav="recommendations">Version difference and Recommendations</a>
+<a href="https://github.com/mertgkduman/survey_bp/issues/new?template=experiment-request.yml">Request an experiment ↗</a>
+<a href="#recommendations" data-nav="recommendations">Version notes</a>
 <a href="#policies" data-nav="policies">Policies</a>
 </nav>
-<div class="sidebar-foot"><span id="catalog-status" role="status">Loading results…</span><a href="v1/">Archived v1 ↗</a></div>
+<div class="sidebar-foot"><span id="catalog-status" role="status">Loading results…</span><a href="v1/">Archived v1 ↗</a><a href="https://mertgkduman.github.io/">Research homepage ↗</a></div>
 </aside>
 <main id="main-content" tabindex="-1">
 <header class="page-header"><p class="eyebrow">Research platform for BP-based QLDPC decoders</p><h1>Experiments across codes, circuits, decoder policies, and parameter tuning</h1><span class="version">v2</span></header>
 <p id="global-error" class="error" role="alert" hidden></p>
 <section id="getting-started" class="page" aria-labelledby="getting-heading">
-<p class="eyebrow">Workflow</p><h2 id="getting-heading">Getting started</h2>
-<p class="lead">View results here. Reproduce them or run a new experiment on your machine.</p>
+<h2 id="getting-heading">Getting started</h2>
+<p class="lead">Compare measured decoder performance with published figures, then inspect the settings or rerun the experiment.</p>
+<div class="start-actions"><a class="start-primary" href="#results">Explore results</a><a href="#builder">Build an experiment</a><a href="#policies">Inspect policies</a></div>
+<p>Have an idea but no specification yet? <a href="https://github.com/mertgkduman/survey_bp/issues/new?template=experiment-request.yml">Request an experiment on GitHub ↗</a>. To request a specific configuration, validate it in the builder and use its prepared request.</p>
 <div class="workflow">
 <article class="step"><span class="step-number">1</span><div><h3>Browse available experiment results, supported policies, and saved decoders.</h3><p><a href="#results">Open results</a> to compare curves, or <a href="#policies">inspect policy equations</a>.</p><pre><code># In an existing checkout, list registered results and decoder specifications.
 bp-registry-research list datasets
@@ -34,7 +37,7 @@ bp-registry-research list decoders</code></pre></div></article>
 <article class="step"><span class="step-number">2</span><div><h3>Inspect or adapt an exact BP-based decoder specification. Choose a code or circuit.</h3><p>Start from a saved specification in the <a href="#builder">experiment builder</a>. Unsupported combinations remain visible as validation errors.</p><pre><code># After downloading experiment.json, keep it in a new experiment directory.
 # Once step 3 is installed, validate this exact file before running.
 /path/to/survey_bp/.venv/bin/bp-registry-research validate ./experiment.json</code></pre></div></article>
-<article class="step"><span class="step-number">3</span><div><h3>Clone and install the repository. Download the experiment package or JSON file. Run the generated experiment.</h3><pre><code>git clone git@github.com:mertgkduman/survey_bp.git
+<article class="step"><span class="step-number">3</span><div><h3>Clone and install the repository. Download the experiment package or JSON file. Run the generated experiment.</h3><pre><code>git clone https://github.com/mertgkduman/survey_bp.git
 cd survey_bp
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -e '.[performance,circuit,analysis]'
@@ -51,16 +54,18 @@ unzip ~/Downloads/my-bp-experiment.zip
 /path/to/survey_bp/.venv/bin/python analyse.py ./results
 # If you downloaded only experiment.json, the CLI runs that same specification.
 /path/to/survey_bp/.venv/bin/bp-registry-research run ./experiment.json --output ./results-json</code></pre></details></div></article>
-<article class="step"><span class="step-number">4</span><div><h3>Upload the generated results to add them to the results database.</h3><p>Select the output files together below. Validated results are saved in this browser and appear in Available experiment results. To share them through the repository, use the import command.</p><label class="upload">Generated result files<input id="upload-results" type="file" multiple accept=".json,.jsonl,.csv"></label><p id="upload-feedback" role="status"></p><pre><code># Use the results directory produced in step 3. This adds a catalog entry;
+<article class="step"><span class="step-number">4</span><div><h3>Import generated results into this browser.</h3><p>Select the output files together below. Validated results are saved in this browser and appear in Available experiment results. The command below adds an entry to your local checkout; sharing it requires a separate repository contribution.</p><label class="upload">Generated result files<input id="upload-results" type="file" multiple accept=".json,.jsonl,.csv"></label><p id="upload-feedback" role="status"></p><pre><code># Use the results directory produced in step 3. This adds a catalog entry;
 # raw ledgers stay at their original storage location.
 /path/to/survey_bp/.venv/bin/bp-registry-research import-results ./results
-# Rebuild the shared result index and refresh the browser.
+# Rebuild the local result index and refresh your locally served workbench.
 cd /path/to/survey_bp
 .venv/bin/python -m bp_registry.research.cli build</code></pre></div></article>
 </div>
 </section>
 <section id="results" class="page" aria-labelledby="results-heading" hidden>
 <div class="section-head"><div><h2 id="results-heading">Available experiment results</h2><p>Results measured with this package. Each saved decoder keeps its exact run settings.</p></div><button id="add-plot" type="button">+ Add plot</button><button id="add-paper" type="button" aria-controls="paper-add-options" aria-expanded="false" hidden>+ Add paper</button></div>
+<section class="campaign-section" aria-labelledby="campaign-heading"><div class="campaign-intro"><div><p class="eyebrow">Audited evidence</p><h3 id="campaign-heading">Campaign studies</h3><p>Explore published campaign summaries and their supporting reports. These tables are separate from the measured curve browser below.</p></div></div><details id="campaign-panel"><summary>Explore campaign studies</summary><div id="campaigns" aria-live="polite"><p>Loading campaign studies…</p></div></details></section>
+<h3 class="results-browser-heading">Measured curves</h3>
 <div id="paper-options" class="paper-options">
 <label>Paper or custom plots<select id="select-paper"></select></label>
 <div id="paper-search"></div>
@@ -128,7 +133,7 @@ OBSERVABLE_INCLUDE(0) rec[-1]</textarea></label><label>Or upload .stim<input id=
 <div class="actions"><button id="validate-spec" type="button">Validate configuration</button><button id="download-package" type="button" disabled>Download experiment package</button><button id="request-results" type="button" class="secondary" aria-controls="experiment-request" aria-expanded="false" disabled>Request experiment results</button><button id="download-json" class="secondary" type="button" disabled>Download JSON</button></div>
 <section id="experiment-request" class="request-panel" aria-labelledby="request-heading" hidden>
 <h3 id="request-heading" tabindex="-1">Prepare your experiment request</h3>
-<p>Download the validated specification, then attach it to the GitHub issue. Review and submit the issue on GitHub to send your request.</p>
+<p>Download the validated experiment JSON, then open the issue form. Attach the downloaded file to the issue (or paste its complete contents if attachments are unavailable), complete the requested fields, and submit it on GitHub. A download alone does not send a request.</p>
 <div class="actions"><button id="download-request" type="button" class="secondary" disabled>Download request specification</button><a id="open-request" target="_blank" rel="noopener noreferrer">Open request on GitHub ↗</a></div>
 <p id="request-summary" class="small muted"></p>
 </section>
@@ -136,10 +141,21 @@ OBSERVABLE_INCLUDE(0) rec[-1]</textarea></label><label>Or upload .stim<input id=
 </form>
 </section>
 <section id="recommendations" class="page" aria-labelledby="recommendations-heading" hidden>
-<h2 id="recommendations-heading">Version difference and Recommendations</h2>
-<div class="recommend-grid"><article><h3>1. What moved out of the main workflow</h3><ul><li>Paper, experiment, and dataset selectors: retained in the <a href="v1/">v1 archive</a>. V2 selects code/circuit and a saved decoder; run details remain attached to every curve.</li><li>Published source transcriptions: kept in the source catalog and v1, excluded from v2 measured curves.</li><li>Full provenance, confidence methods, sampling cohorts, and raw-data availability: available under each plot’s run details and in exported receipts.</li><li>Study-specific Relay, Beam, memory, and degeneracy policies: retained in registered workflows. The builder explains compatibility rather than replacing them with plain BP.</li><li>Advanced numerical controls and complete JSON: moved into expandable sections.</li><li>Exact historical identities and ledgers: preserved in their original directories.</li></ul></article><article><h3>2. Further recommendations</h3><ul><li>Add a shared review queue for uploaded results, with server-side hash and ledger verification before publication. This MVP stores browser imports locally; the CLI persists them to the repository index.</li><li>Keep matrix representation and code equivalence separate; support multiple named check representations per code family.</li><li>Use a common policy editor as more interventions become qualified for the portable runner.</li><li>Add paired rescue/loss comparisons, anytime-valid confidence intervals for adaptive sampling, and benchmark machine profiles.</li><li>Offer shared axes and saved comparison layouts for multi-plot analysis.</li><li>Expand circuit-policy qualification and retain detector/observable semantics.</li></ul><p><a href="../../docs/research-interface.md" target="_blank">Full interface and data contracts ↗</a></p></article></div>
+<h2 id="recommendations-heading">Version notes</h2>
+<div class="recommend-grid">
+<article><h3>Figures and evidence</h3><ul>
+<li>Open a paper in Results to compare its reported points (stars) with locally measured curves. The tables and CSV exports for those curves contain the local measurements.</li>
+<li>Campaign studies include audited comparisons and single-rate confirmations. Each study links to its source table and report and identifies interim measurements.</li>
+<li>Saved configurations, sampling rules and evidence receipts appear in run details. The <a href="v1/">v1 archive</a> preserves the earlier dataset browser.</li>
+</ul></article>
+<article><h3>Running and sharing experiments</h3><ul>
+<li>The builder supports binary CSS, joint-Pauli BP4 and binary detector error models. The circuit studies also report grouped four-state and mixed-alphabet results. See the <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/canonical-kernel-contracts.md">kernel contracts</a> for supported combinations.</li>
+<li>Download a configuration to run locally or send it through a GitHub experiment request. Importing finished results adds them to your browser. The repository import command prepares them for shared publication.</li>
+<li>GitHub hosts the summaries. The <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/research-evidence-storage.md">evidence storage guide</a> explains how to locate archived ledgers and verify their checksums.</li>
+</ul><p><a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/research-interface.md">Full interface and data contracts ↗</a></p></article>
+</div>
 </section>
 <section id="policies" class="page" aria-labelledby="policies-heading" hidden><h2 id="policies-heading">Policies</h2><div id="policy-glossary"></div><div id="policy-list"></div></section>
-<footer>BP research workbench · <a href="v1/">v1 archive</a> · simulations execute locally after download</footer>
+<footer>BP research workbench · <a href="v1/">v1 archive</a> · <a href="https://mertgkduman.github.io/">Mert Gökduman · research and publications</a> · simulations execute locally after download</footer>
 </main></div><noscript>Enable JavaScript to view retained results and prepare experiment packages.</noscript>
 </body></html>

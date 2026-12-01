@@ -18,16 +18,21 @@ def verify(root: Path, output: Path, url: str):
         page = browser.new_page(viewport={"width": 1512, "height": 1050}, accept_downloads=True)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        requested = []
+        page.on("request", lambda request: requested.append(request.url))
         page.goto(url)
-        page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
-        assert page.locator('nav a').all_text_contents() == ["Getting started", "Available experiment results", "Experiment builder", "Version difference and Recommendations", "Policies"]
+        assert not any(url.endswith("/catalog.json") for url in requested)
+        assert page.locator('nav a[data-nav]').all_text_contents() == ["Getting started", "Available experiment results", "Experiment builder", "Version notes", "Policies"]
         assert page.locator('#getting-started').is_visible()
+        page.locator('[data-nav="policies"]').click()
+        page.wait_for_function("document.querySelectorAll('#policy-list .katex').length > 10")
         assert page.locator('.katex').count() > 10
         assert not page.locator('#policy-list .katex-error').count()
         checks.append("Workflow-first navigation, equation rendering, and all requested branding")
         page.locator('[data-nav="results"]').click()
+        page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         first = page.locator('[data-plot]').first
-        assert first.locator('table th').all_text_contents() == ['Series','Noise','Metric','Observed value','Samples','Failures','Type I / II','CI','Work','Time','Evidence','Availability']
+        assert first.locator('table th').all_text_contents() == ['Series','Noise','Metric','Observed value','Samples','Failures','Type I / II','CI','Mean iterations / shot','Mean directed edge updates / shot','Other recorded work / shot','Time','Evidence','Availability']
         assert first.locator('tbody tr').count() > 0
         assert first.locator('select[data-select]').count() == 2
         assert 'source_transcription' not in first.inner_text()
@@ -51,8 +56,8 @@ def verify(root: Path, output: Path, url: str):
         page.screenshot(path=str(output/'results-desktop.png'))
         checks.append("Independent side-by-side code/decoder selections, real plot/table/CSV, keyboard point inspection")
         assert first.locator('select[data-select="input"] option[value="relay-surface-d3"]').count() == 0
-        assert page.locator('#build-circuit option').count() == 1
-        checks.append("Single-rate circuit CPU measurements remain retained but have no active public choices")
+        assert page.locator('#build-circuit option[value=""]').count() == 1
+        checks.append("Single-rate circuit CPU measurements remain excluded from public plots; custom circuits remain available")
         page.locator('[data-nav="builder"]').click()
         page.locator('#build-shots').fill('8')
         page.locator('#build-rates').fill('0.4')
@@ -93,6 +98,7 @@ def verify(root: Path, output: Path, url: str):
         page.wait_for_function("document.querySelector('#upload-feedback').textContent.includes('added') || document.querySelector('#upload-feedback').classList.contains('error')")
         assert 'added' in page.locator('#upload-feedback').inner_text(),page.locator('#upload-feedback').inner_text()
         page.reload()
+        page.locator('[data-nav="results"]').click()
         page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         page.locator('[data-nav="results"]').click()
         imported = json.loads((package/'results/catalog-entry.json').read_text())

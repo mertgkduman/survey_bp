@@ -14,8 +14,8 @@ def verify(output, url):
         page=browser.new_page(viewport={'width':1512,'height':1100},accept_downloads=True)
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url)
-        page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         page.locator('[data-nav="results"]').click()
+        page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         card=page.locator('[data-plot]').first
         text=card.locator('.curve-list').inner_text()
         assert 'Q-BP, SP' in text and 'd = 0' in text and 'T = 100' in text

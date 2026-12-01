@@ -41,8 +41,10 @@ def verify(output, url):
         assert parsed.scheme == 'https' and parsed.netloc == 'github.com'
         assert parsed.path == '/mertgkduman/survey_bp/issues/new'
         query = parse_qs(parsed.query)
+        assert query['template'] == ['experiment-request.yml']
         assert query['title'][0].startswith('Experiment results: ')
-        assert 'Attach the downloaded file:' in query['body'][0]
+        assert query['question'][0] and query['budget'][0]
+        assert 'Attach the downloaded file:' in query['configuration'][0]
         with page.expect_download() as d:
             page.locator('#download-request').click()
         spec_path = output / 'requested-experiment.json'
@@ -52,7 +54,7 @@ def verify(output, url):
         assert spec['problem']['code']['kind'] == 'embedded_css'
         assert len(spec['problem']['code']['hx'][0]) == 72
         assert [row['physical_p'] for row in spec['rate_points']] == [.05, .08]
-        assert sha256(content).hexdigest() in query['body'][0]
+        assert sha256(content).hexdigest() in query['configuration'][0]
         validate_experiment(spec, repository=ROOT)  # algebra/input validation, no sampling
         with page.expect_popup() as opened:
             page.locator('#open-request').click()
@@ -91,7 +93,10 @@ def verify(output, url):
 
         page.locator('#build-regime').select_option('circuit')
         stim = '# full custom Stim input\n' + '# retained input detail\n' * 3000 + 'R 0\nX_ERROR(0.1) 0\nM 0\nDETECTOR rec[-1]\nOBSERVABLE_INCLUDE(0) rec[-1]\n'
-        page.locator('#build-stim').fill(stim)
+        page.locator('#stim-file').set_input_files(
+            {'name': 'custom.stim', 'mimeType': 'text/plain', 'buffer': stim.encode()})
+        page.wait_for_function("n => document.querySelector('#build-stim').value.length === n",
+                               arg=len(stim))
         page.locator('#build-circuit-base').fill('0.1')
         page.locator('#build-rates').fill('0.1,0.2')
         page.locator('#validate-spec').click()

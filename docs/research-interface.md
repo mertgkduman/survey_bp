@@ -11,14 +11,23 @@ locally after download.
 V2 is the default at `/web/research/`. The earlier interface is preserved at
 `/web/research/v1/`, including its frozen static catalog and package templates.
 The sidebar opens on Getting started, followed by Available experiment results,
-Experiment builder, Version difference and Recommendations, and Policies.
+Experiment builder, version notes, and Policies. Getting started is usable before
+the measured-results catalog loads. Opening Results or Builder loads the catalog.
+
+**Campaign studies** in Results presents audited follow-ups from compact source
+tables. Select a study to see its metric, stopping rule, measurements and report.
+Share the address of the selected study or download its table as CSV. Multi-rate
+comparisons have plots when the source defines compatible series. Single-rate
+confirmations remain accessible as tables. Each interim study identifies the
+snapshot it reports. The paper figure and custom plot controls remain available
+on the same Results page.
 
 Results use **Code/circuit** and **Decoder** selectors. Each saved decoder ID
 includes its original experiment context; selecting only an algorithm name would
 not identify prior, cap, precision, or sampling cohort. Add plot creates independent
-selections, curves, tables, CSV exports, and configuration receipts. Only locally
-measured points appear in v2: source transcriptions and unmeasured coordinates
-remain in v1/the source catalog. After retirement, measurement validity and
+selections, curves, tables, CSV exports, and configuration receipts. The measured
+series use local experiment results. Selected paper figures also show the
+paper's values as reference stars. After retirement, measurement validity and
 evidence projection, a displayed curve must have measurements at **two or more
 distinct error rates**. Repeated cohorts at the same rate count as one rate;
 valid zero-failure upper bounds count as measurements. Circuit setting indices
@@ -156,6 +165,12 @@ first-target stopping behavior and remain importable.
 
 ### Request experiment results
 
+For a new study idea, describe the scientific question and supply a configuration
+or describe the code, decoder and rates. Include any stopping target or requested
+metrics. The public issue provides a thread for feasibility review, scheduling
+updates and a link to the resulting evidence. Submitting an issue requires a
+GitHub account. [Request an experiment](https://github.com/mertgkduman/survey_bp/issues/new?template=experiment-request.yml)
+
 After **Validate configuration** succeeds, **Request experiment results** becomes
 available beside **Download experiment package**. It prepares a GitHub issue
 for review with a SHA-256 fingerprint of the complete portable specification.
@@ -201,9 +216,9 @@ never presented as Git downloads merely because they exist locally.
 
 Policies are defined in `research/catalog/policies.json`; equations are rendered
 with vendored KaTeX and do not require a CDN. Named recent methods include primary
-paper links and explicit builder/study/circuit qualification. Version difference
-and Recommendations keeps the material removed from the main workflow visible,
-with separate suggestions for future shared ingestion and policy/circuit work.
+paper links and explicit builder/study/circuit qualification. The version notes
+describe the v2 paper overlays, local result imports, campaign views and the
+archived v1 dataset browser.
 
 ## Open a local preview
 

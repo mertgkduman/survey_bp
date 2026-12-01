@@ -1,0 +1,29 @@
+name: Request a decoding experiment
+description: Propose a workbench run and track the configuration and results in one public thread.
+title: "[Experiment] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests are public. A maintainer reviews the configuration and available compute, then posts scheduling updates and results in this issue.
+        If you already have a configuration, attach the workbench's downloaded experiment JSON below. You can also describe a proposed run in words.
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+      description: What would you like to measure or compare?
+      placeholder: Compare two decoder configurations on the same physical noise samples.
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Experiment configuration
+      description: Attach the JSON, link to a public specification, or describe the code or circuit, noise model, rates and decoder settings.
+    validations:
+      required: true
+  - type: textarea
+    id: budget
+    attributes:
+      label: Budget and requested outputs
+      description: Include any shot or logical failure targets, iteration limits, runtime constraints, or output metrics that matter for your comparison.

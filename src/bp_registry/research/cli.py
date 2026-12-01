@@ -3,15 +3,38 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import errno
+import filecmp
 from hashlib import sha256
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 import shutil
+import tempfile
+import time
 from pathlib import Path
 import subprocess
 from typing import Any
 from urllib.parse import unquote, urlsplit
+
+
+@contextmanager
+def _build_directory(destination: Path):
+    """Stage on the destination filesystem; tolerate delayed HPC directory updates."""
+    path = Path(tempfile.mkdtemp(prefix=".research-build-", dir=destination))
+    try:
+        yield path
+    finally:
+        for attempt in range(6):
+            try:
+                shutil.rmtree(path)
+                break
+            except OSError as error:
+                if error.errno != errno.ENOTEMPTY or attempt == 5:
+                    raise
+                time.sleep(.2 * (attempt + 1))
 
 
 def repository_root(requested: str | Path | None = None) -> Path:
@@ -48,7 +71,8 @@ def _write_code_matrix_previews(root: Path, destination: Path, catalog: dict[str
         target = preview_root / f"{code['code_id']}.json"
         encoded = json.dumps(preview, separators=(",", ":"), allow_nan=False).encode("utf-8")
         target.write_bytes(encoded)
-        relative = target.relative_to(root).as_posix()
+        # Staging directories are private; published URLs always use the final path.
+        relative = f"web/research/inputs/{code['code_id']}.json"
         code["matrix_asset"] = {"path": relative, "url": relative, "kind": "css_matrix_preview",
                                 "availability": "tracked", "sha256": sha256(encoded).hexdigest()}
 
@@ -63,26 +87,64 @@ def build_interface(repository: str | Path | None = None) -> dict[str, Any]:
     from .catalog import build_catalog
     from .contracts import interface_contract
     from .export import package_template
+    from .campaign_summaries import build_campaign_summaries
+    from ..ledger import _journal_lock
 
     root = repository_root(repository)
     destination = root / "web/research"
     destination.mkdir(parents=True, exist_ok=True)
-    catalog = build_catalog(root)
-    _write_code_matrix_previews(root, destination, catalog)
-    for filename, data in (
-        ("catalog.json", catalog),
-        ("contract.json", interface_contract()),
-        ("package-template.json", package_template()),
-    ):
-        (destination / filename).write_text(
-            json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
-    policy_source = root / "research/catalog/policies.json"
-    if policy_source.is_file():
-        shutil.copyfile(policy_source, destination / "policies.json")
+    # Generate and validate every artifact before touching the published files.
+    # Retain backups until publication completes so ordinary I/O errors roll back.
+    # Serialize concurrent compilers, including a preview that rebuilds at startup.
+    with _journal_lock(root / "build" / "research-interface"), _build_directory(destination) as tmp:
+        catalog = build_catalog(root)
+        campaigns = build_campaign_summaries(root)
+        stage = Path(tmp) / "stage"
+        stage.mkdir()
+        _write_code_matrix_previews(root, stage, catalog)
+        for filename, data in (
+            ("catalog.json", catalog),
+            ("contract.json", interface_contract()),
+            ("package-template.json", package_template()),
+            ("campaigns.json", campaigns),
+        ):
+            (stage / filename).write_text(
+                json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+        policy_source = root / "research/catalog/policies.json"
+        if policy_source.is_file():
+            # Validate it as JSON before publishing any outputs.
+            json.loads(policy_source.read_text(encoding="utf-8"))
+            shutil.copyfile(policy_source, stage / "policies.json")
+        files = sorted(path for path in stage.rglob("*") if path.is_file())
+        backup = Path(tmp) / "backup"
+        published = []
+        try:
+            for source in files:
+                relative = source.relative_to(stage)
+                target = destination / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                previous = backup / relative
+                existed = target.exists()
+                if existed and filecmp.cmp(source, target, shallow=False):
+                    continue
+                if existed:
+                    previous.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(target, previous)
+                os.replace(source, target)
+                published.append((target, previous, existed))
+        except Exception:
+            for target, previous, existed in reversed(published):
+                if existed:
+                    os.replace(previous, target)
+                else:
+                    target.unlink(missing_ok=True)
+            raise
     return {"status": "built", "directory": str(destination),
             "papers": len(catalog.get("papers", [])),
             "experiments": len(catalog.get("experiments", [])),
-            "datasets": len(catalog.get("datasets", []))}
+            "datasets": len(catalog.get("datasets", [])),
+            "campaign_studies": len(campaigns.get("studies", [])),
+            "campaign_rows": sum(len(study["rows"]) for study in campaigns.get("studies", []))}
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):

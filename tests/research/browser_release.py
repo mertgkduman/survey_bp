@@ -1,0 +1,68 @@
+"""Exercise the published HTML under a Pages project prefix."""
+
+import csv
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def check_release(url, output):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        errors = []
+        requests = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("request", lambda request: requests.append(request.url))
+        page.goto(url + "#getting-started")
+        expect(page.locator("#getting-started")).to_be_visible()
+        assert not any(path.endswith(("catalog.json", "campaigns.json")) for path in requests)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        page.route("**/catalog.json", lambda route: route.fulfill(status=503))
+        page.route("**/campaigns.json", lambda route: route.fulfill(status=503))
+        page.goto(url + "?campaign=asced-paired#results")
+        campaign_retry = page.locator("#campaigns").get_by_role("button", name="Retry loading campaigns")
+        expect(campaign_retry).to_be_visible()
+        page.unroute("**/campaigns.json")
+        campaign_retry.click()
+        expect(page.locator("#campaign-select")).to_have_value("asced-paired")
+        expect(page.locator(".campaign-detail svg").first).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as download:
+            page.locator(".campaign-detail").get_by_role("button", name="Download table as CSV").click()
+        target = output / "comparison.csv"
+        download.value.save_as(target)
+        with target.open(newline="") as stream:
+            assert len(list(csv.DictReader(stream))) == 28
+
+        page.unroute("**/catalog.json")
+        page.locator("#results-load-status").get_by_role("button", name="Retry").click()
+        expect(page.locator("#paper-options")).to_be_visible(timeout=30000)
+        page.locator('[data-nav="builder"]').click()
+        expect(page.locator("#builder-form")).to_be_visible()
+        page.locator("#validate-spec").click()
+        expect(page.locator("#request-results")).to_be_enabled()
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as directory:
+        scratch = Path(directory)
+        (scratch / "survey_bp").symlink_to(ROOT, target_is_directory=True)
+        handler = partial(SimpleHTTPRequestHandler, directory=scratch)
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                check_release(f"http://127.0.0.1:{server.server_port}/survey_bp/web/research/", scratch)
+            finally:
+                server.shutdown()
+    print("Mobile Pages path, lazy loading, independent retries, campaign CSV and builder verified.")
