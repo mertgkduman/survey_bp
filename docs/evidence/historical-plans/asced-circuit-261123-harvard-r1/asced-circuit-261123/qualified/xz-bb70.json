@@ -1,0 +1,144 @@
+{
+  "group": "xz-bb70",
+  "plan_sha": "89a074425b9d90ff6a93c9632e5456633035f2042418d73f9df42a79e63bd235",
+  "trials": [
+    {
+      "basis": "x",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 2,
+        "family": "original",
+        "groups": 0,
+        "iterations": 60,
+        "redundancy": 0.0,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        3,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "basis": "x",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 1,
+        "family": "original",
+        "groups": 2,
+        "iterations": 20,
+        "redundancy": 0.0,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        1,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "basis": "x",
+      "configuration": {
+        "alpha": 0.9,
+        "beta": 0.2,
+        "damping": 0.3,
+        "delta": 1,
+        "family": "mixed",
+        "groups": 2,
+        "iterations": 20,
+        "redundancy": 0.25,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        2,
+        2,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "basis": "z",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 2,
+        "family": "original",
+        "groups": 0,
+        "iterations": 60,
+        "redundancy": 0.0,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        4,
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "basis": "z",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 1,
+        "family": "original",
+        "groups": 2,
+        "iterations": 20,
+        "redundancy": 0.0,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "basis": "z",
+      "configuration": {
+        "alpha": 0.9,
+        "beta": 0.2,
+        "damping": 0.3,
+        "delta": 1,
+        "family": "mixed",
+        "groups": 2,
+        "iterations": 20,
+        "redundancy": 0.25,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

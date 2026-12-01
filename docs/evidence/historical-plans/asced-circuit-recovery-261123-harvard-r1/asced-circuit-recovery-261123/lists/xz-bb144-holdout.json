@@ -1,0 +1,58 @@
+[
+  {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "damping": 0.1,
+    "delta": 2,
+    "family": "original",
+    "groups": 0,
+    "iterations": 60,
+    "quotient_splits": false,
+    "redundancy": 0.0,
+    "retry": false,
+    "selection": "prior",
+    "split_order": "residual"
+  },
+  {
+    "alpha": 0.8,
+    "beta": 0.5,
+    "damping": 0.35,
+    "delta": 3,
+    "family": "xor",
+    "groups": 32,
+    "iterations": 320,
+    "quotient_splits": true,
+    "redundancy": 0.5,
+    "retry": true,
+    "selection": "prior",
+    "split_order": "residual"
+  },
+  {
+    "alpha": 0.8,
+    "beta": 0.5,
+    "damping": 0.19999999999999998,
+    "delta": 3,
+    "family": "xor",
+    "groups": 16,
+    "iterations": 320,
+    "quotient_splits": true,
+    "redundancy": 0.5,
+    "retry": true,
+    "selection": "prior",
+    "split_order": "residual"
+  },
+  {
+    "alpha": 0.9,
+    "beta": 0.15,
+    "damping": 0.35,
+    "delta": 1,
+    "family": "xor",
+    "groups": 8,
+    "iterations": 120,
+    "quotient_splits": true,
+    "redundancy": 0.5,
+    "retry": true,
+    "selection": "prior",
+    "split_order": "residual"
+  }
+]

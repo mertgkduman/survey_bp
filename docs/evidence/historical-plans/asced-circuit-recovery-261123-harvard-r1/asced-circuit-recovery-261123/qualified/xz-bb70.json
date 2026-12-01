@@ -1,0 +1,156 @@
+{
+  "group": "xz-bb70",
+  "plan_sha": "304fac210a7fc5914da2741c950641c04eb6c53136cc9c4df94556d628d637a0",
+  "trials": [
+    {
+      "basis": "x",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 2,
+        "family": "original",
+        "groups": 0,
+        "iterations": 60,
+        "quotient_splits": false,
+        "redundancy": 0.0,
+        "retry": false,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        4,
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "basis": "x",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 1,
+        "family": "original",
+        "groups": 2,
+        "iterations": 20,
+        "quotient_splits": false,
+        "redundancy": 0.0,
+        "retry": false,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        2,
+        2,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "basis": "x",
+      "configuration": {
+        "alpha": 0.9,
+        "beta": 0.2,
+        "damping": 0.3,
+        "delta": 1,
+        "family": "mixed",
+        "groups": 2,
+        "iterations": 20,
+        "quotient_splits": true,
+        "redundancy": 0.25,
+        "retry": true,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "basis": "z",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 2,
+        "family": "original",
+        "groups": 0,
+        "iterations": 60,
+        "quotient_splits": false,
+        "redundancy": 0.0,
+        "retry": false,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        3,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "basis": "z",
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 1,
+        "family": "original",
+        "groups": 2,
+        "iterations": 20,
+        "quotient_splits": false,
+        "redundancy": 0.0,
+        "retry": false,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        1,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "basis": "z",
+      "configuration": {
+        "alpha": 0.9,
+        "beta": 0.2,
+        "damping": 0.3,
+        "delta": 1,
+        "family": "mixed",
+        "groups": 2,
+        "iterations": 20,
+        "quotient_splits": true,
+        "redundancy": 0.25,
+        "retry": true,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "counts": [
+        4,
+        1,
+        3,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

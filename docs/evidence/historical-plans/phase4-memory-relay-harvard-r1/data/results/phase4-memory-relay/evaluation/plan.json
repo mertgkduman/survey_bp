@@ -1,0 +1,267 @@
+{
+  "caps_digest": "527a732c6183bcfecdfc443073027cad16e6a314f9bf9785373491601c3120e8",
+  "cells": [
+    {
+      "arm": "baseline",
+      "candidate": {
+        "gamma0": 0.0,
+        "id": "neutral-one-leg-baseline",
+        "later_center": 0.0,
+        "later_width": 0.0
+      },
+      "code_id": "b1-ghp-882",
+      "error_rate": 0.07,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-b1-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "ready",
+      "work_cap": {
+        "belief_assemblies": 176400,
+        "bp_calls": 3,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 176400,
+        "check_to_variable_updates": 529200,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 2,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 529200
+      }
+    },
+    {
+      "arm": "selected_source_procedure",
+      "candidate": null,
+      "code_id": "b1-ghp-882",
+      "error_rate": 0.07,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-b1-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "unavailable_inconclusive_selection",
+      "work_cap": {
+        "belief_assemblies": 176400,
+        "bp_calls": 3,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 176400,
+        "check_to_variable_updates": 529200,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 2,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 529200
+      }
+    },
+    {
+      "arm": "selected_canonical_procedure",
+      "candidate": null,
+      "code_id": "b1-ghp-882",
+      "error_rate": 0.07,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-b1-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "unavailable_inconclusive_selection",
+      "work_cap": {
+        "belief_assemblies": 176400,
+        "bp_calls": 3,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 176400,
+        "check_to_variable_updates": 529200,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 2,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 529200
+      }
+    },
+    {
+      "arm": "baseline",
+      "candidate": {
+        "gamma0": 0.0,
+        "id": "neutral-one-leg-baseline",
+        "later_center": 0.0,
+        "later_width": 0.0
+      },
+      "code_id": "gross-bb-144",
+      "error_rate": 0.07,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-bb144-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "ready",
+      "work_cap": {
+        "belief_assemblies": 270720,
+        "bp_calls": 31,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 270720,
+        "check_to_variable_updates": 812160,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 30,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 812160
+      }
+    },
+    {
+      "arm": "selected_source_procedure",
+      "candidate": {
+        "gamma0": 0.375,
+        "id": "r-g0p375-c0p5-w0p875",
+        "later_center": 0.5,
+        "later_high": 0.9375,
+        "later_low": 0.0625,
+        "later_width": 0.875,
+        "selection": "fixed before calibration, one per preset; no outcome-dependent replacement"
+      },
+      "code_id": "gross-bb-144",
+      "error_rate": 0.07,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-bb144-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "ready",
+      "work_cap": {
+        "belief_assemblies": 270720,
+        "bp_calls": 31,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 270720,
+        "check_to_variable_updates": 812160,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 30,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 812160
+      }
+    },
+    {
+      "arm": "selected_canonical_procedure",
+      "candidate": {
+        "gamma0": 0.375,
+        "id": "r-g0p375-c0p5-w0p875",
+        "later_center": 0.5,
+        "later_high": 0.9375,
+        "later_low": 0.0625,
+        "later_width": 0.875,
+        "selection": "fixed before calibration, one per preset; no outcome-dependent replacement"
+      },
+      "code_id": "gross-bb-144",
+      "error_rate": 0.07,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-bb144-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "ready",
+      "work_cap": {
+        "belief_assemblies": 270720,
+        "bp_calls": 31,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 270720,
+        "check_to_variable_updates": 812160,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 30,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 812160
+      }
+    },
+    {
+      "arm": "baseline",
+      "candidate": {
+        "gamma0": 0.0,
+        "id": "neutral-one-leg-baseline",
+        "later_center": 0.0,
+        "later_width": 0.0
+      },
+      "code_id": "hgp-gallager-3-4-seed-20260923",
+      "error_rate": 0.03,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-hgp-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "ready",
+      "work_cap": {
+        "belief_assemblies": 423000,
+        "bp_calls": 31,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 423000,
+        "check_to_variable_updates": 1421280,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 30,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 1421280
+      }
+    },
+    {
+      "arm": "selected_source_procedure",
+      "candidate": {
+        "gamma0": 0.25,
+        "id": "g0p25-c0p75-w0p5",
+        "later_center": 0.75,
+        "later_high": 1.0,
+        "later_low": 0.5,
+        "later_width": 0.5,
+        "selection_rank_sha256": "35cb582b298ca1e6341fc7ce5258cffffa33c10f6890440eb43739f049a99a3b"
+      },
+      "code_id": "hgp-gallager-3-4-seed-20260923",
+      "error_rate": 0.03,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-hgp-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "ready",
+      "work_cap": {
+        "belief_assemblies": 423000,
+        "bp_calls": 31,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 423000,
+        "check_to_variable_updates": 1421280,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 30,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 1421280
+      }
+    },
+    {
+      "arm": "selected_canonical_procedure",
+      "candidate": {
+        "gamma0": 0.5,
+        "id": "g0p5-c0p75-w2",
+        "later_center": 0.75,
+        "later_high": 1.75,
+        "later_low": -0.25,
+        "later_width": 2.0,
+        "selection_rank_sha256": "2fc5e2f7ff2a3a363f46709c0a3d754d8eb06896e33be96047f00a121e61e670"
+      },
+      "code_id": "hgp-gallager-3-4-seed-20260923",
+      "error_rate": 0.03,
+      "public_boundary_seconds": 900,
+      "sample_namespace": "phase4-memory-relay-hgp-matched-physical-samples-v1-v4-active-evaluation",
+      "shots": 448,
+      "status": "ready",
+      "work_cap": {
+        "belief_assemblies": 423000,
+        "bp_calls": 31,
+        "branch_expansions": 0,
+        "branch_prunes": 0,
+        "candidate_checks": 423000,
+        "check_to_variable_updates": 1421280,
+        "fallback_calls": 0,
+        "intervention_actions": 0,
+        "relay_transfers": 30,
+        "residual_priority_evaluations": 0,
+        "variable_to_check_updates": 1421280
+      }
+    }
+  ],
+  "schema_version": 1,
+  "selected_settings_digest": "079024069b6866b8a458ffeb03fe7a581ec1074ade7ff3a74e70803bb323300c",
+  "shared_settings_view": {
+    "candidate_selection_retained": true,
+    "required_action": "versioned presampling cap amendment before any shared-settings fresh shot",
+    "status": "not_admitted_by_current_v4_evaluation_arm_cap"
+  },
+  "status": "frozen_selection_ready"
+}

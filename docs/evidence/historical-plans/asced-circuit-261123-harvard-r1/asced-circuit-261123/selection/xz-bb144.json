@@ -1,0 +1,270 @@
+{
+  "holdout": [
+    {
+      "backend": "cuda",
+      "bases": {
+        "x": {
+          "counts": [
+            256,
+            4,
+            250,
+            0,
+            2,
+            4
+          ],
+          "edge_updates": 21662778636,
+          "extra_checks": 468,
+          "graph": "613389b321327ef246f27b3c8b992b8d2ee7332f8d1cc9d27110c63218d5f330",
+          "ledger_sha256": "a9141d35bcd90b02e020ba025baba57bca21e9956e1bb199e1aa7af1867fec8c",
+          "seconds": 10.302315796725452,
+          "sweeps": 201224
+        },
+        "z": {
+          "counts": [
+            256,
+            5,
+            251,
+            3,
+            0,
+            2
+          ],
+          "edge_updates": 21289441108,
+          "extra_checks": 468,
+          "graph": "66f9118b30098be9538be7269abe04a00725b53aa31f379847e1306b11bb059f",
+          "ledger_sha256": "e379f28189cc8bcdd8f2a67025bcfda4488c76b883e193cb359841fd573b6935",
+          "seconds": 8.838080240413547,
+          "sweeps": 196536
+        }
+      },
+      "configuration": {
+        "alpha": 0.8,
+        "beta": 0.5,
+        "damping": 0.35,
+        "delta": 2,
+        "family": "xor",
+        "groups": 8,
+        "iterations": 80,
+        "redundancy": 0.5,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "group": "xz-bb144",
+      "index": 2,
+      "phase": 2,
+      "plan_sha": "89a074425b9d90ff6a93c9632e5456633035f2042418d73f9df42a79e63bd235"
+    },
+    {
+      "backend": "cuda",
+      "bases": {
+        "x": {
+          "counts": [
+            256,
+            5,
+            251,
+            2,
+            0,
+            3
+          ],
+          "edge_updates": 56291238280,
+          "extra_checks": 468,
+          "graph": "6f501fd429b72a809ee49587d426e1c6cfd8fef263020b0c81d93b1816f11ca9",
+          "ledger_sha256": "7ff9f1d748312d6ef9e0c843202c58e0ada163cd6dc8ef00e080b1ee4138eced",
+          "seconds": 15.056598449125886,
+          "sweeps": 629327
+        },
+        "z": {
+          "counts": [
+            256,
+            6,
+            248,
+            2,
+            2,
+            4
+          ],
+          "edge_updates": 57127243138,
+          "extra_checks": 468,
+          "graph": "c7cc030609b96476b211b13468c59280c75cd5110229df605b6572218492266d",
+          "ledger_sha256": "062415c043f44051f45dbdfb0c8099d4c404a23532af57c9b6620ce51ef0c811",
+          "seconds": 13.490655587986112,
+          "sweeps": 638631
+        }
+      },
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 2,
+        "family": "duplicate",
+        "groups": 8,
+        "iterations": 140,
+        "redundancy": 0.5,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "group": "xz-bb144",
+      "index": 3,
+      "phase": 2,
+      "plan_sha": "89a074425b9d90ff6a93c9632e5456633035f2042418d73f9df42a79e63bd235"
+    },
+    {
+      "backend": "cuda",
+      "bases": {
+        "x": {
+          "counts": [
+            256,
+            5,
+            249,
+            0,
+            2,
+            5
+          ],
+          "edge_updates": 11472567364,
+          "extra_checks": 468,
+          "graph": "613389b321327ef246f27b3c8b992b8d2ee7332f8d1cc9d27110c63218d5f330",
+          "ledger_sha256": "d26d362007eae7eb6d05a7cf3f3547495d8137ced97551cbb2048b0de9c452be",
+          "seconds": 6.237184369005263,
+          "sweeps": 108702
+        },
+        "z": {
+          "counts": [
+            256,
+            11,
+            245,
+            2,
+            0,
+            9
+          ],
+          "edge_updates": 10869507696,
+          "extra_checks": 468,
+          "graph": "66f9118b30098be9538be7269abe04a00725b53aa31f379847e1306b11bb059f",
+          "ledger_sha256": "134aa714f5360d1a5b4616d3aec7a1d187c742dae3c92328dfa3eb53ac0436c2",
+          "seconds": 4.53594568464905,
+          "sweeps": 102583
+        }
+      },
+      "configuration": {
+        "alpha": 0.7000000000000001,
+        "beta": 0.65,
+        "damping": 0.35,
+        "delta": 2,
+        "family": "xor",
+        "groups": 4,
+        "iterations": 80,
+        "redundancy": 0.5,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "group": "xz-bb144",
+      "index": 1,
+      "phase": 2,
+      "plan_sha": "89a074425b9d90ff6a93c9632e5456633035f2042418d73f9df42a79e63bd235"
+    },
+    {
+      "backend": "cuda",
+      "bases": {
+        "x": {
+          "counts": [
+            256,
+            188,
+            0,
+            0,
+            68,
+            188
+          ],
+          "edge_updates": 628162560,
+          "extra_checks": 0,
+          "graph": "f1217dfc869612e130f6f152021713551b2d79b8e74407cf9aff465dd4195d5d",
+          "ledger_sha256": "0ae2f41a0e2760c47217c4708d4323cfac0d7fd774c4dbe47fd29a689afe5803",
+          "seconds": 1.78686554543674,
+          "sweeps": 10240
+        },
+        "z": {
+          "counts": [
+            256,
+            182,
+            0,
+            0,
+            74,
+            182
+          ],
+          "edge_updates": 628162560,
+          "extra_checks": 0,
+          "graph": "b755211a84d6800d115f6b27349c5970a01920e343adad611108cc68cc7c90cb",
+          "ledger_sha256": "65d0680ccfafc828b46139e00cea4fe73e98a5b82344f50206ce04bfdc996895",
+          "seconds": 0.09183779172599316,
+          "sweeps": 10240
+        }
+      },
+      "configuration": {
+        "alpha": 1.0,
+        "beta": 0.0,
+        "damping": 0.1,
+        "delta": 2,
+        "family": "original",
+        "groups": 0,
+        "iterations": 60,
+        "redundancy": 0.0,
+        "selection": "prior",
+        "split_order": "residual"
+      },
+      "group": "xz-bb144",
+      "index": 0,
+      "phase": 2,
+      "plan_sha": "89a074425b9d90ff6a93c9632e5456633035f2042418d73f9df42a79e63bd235"
+    }
+  ],
+  "plan_sha": "89a074425b9d90ff6a93c9632e5456633035f2042418d73f9df42a79e63bd235",
+  "winner": {
+    "backend": "cuda",
+    "bases": {
+      "x": {
+        "counts": [
+          256,
+          4,
+          250,
+          0,
+          2,
+          4
+        ],
+        "edge_updates": 21662778636,
+        "extra_checks": 468,
+        "graph": "613389b321327ef246f27b3c8b992b8d2ee7332f8d1cc9d27110c63218d5f330",
+        "ledger_sha256": "a9141d35bcd90b02e020ba025baba57bca21e9956e1bb199e1aa7af1867fec8c",
+        "seconds": 10.302315796725452,
+        "sweeps": 201224
+      },
+      "z": {
+        "counts": [
+          256,
+          5,
+          251,
+          3,
+          0,
+          2
+        ],
+        "edge_updates": 21289441108,
+        "extra_checks": 468,
+        "graph": "66f9118b30098be9538be7269abe04a00725b53aa31f379847e1306b11bb059f",
+        "ledger_sha256": "e379f28189cc8bcdd8f2a67025bcfda4488c76b883e193cb359841fd573b6935",
+        "seconds": 8.838080240413547,
+        "sweeps": 196536
+      }
+    },
+    "configuration": {
+      "alpha": 0.8,
+      "beta": 0.5,
+      "damping": 0.35,
+      "delta": 2,
+      "family": "xor",
+      "groups": 8,
+      "iterations": 80,
+      "redundancy": 0.5,
+      "selection": "prior",
+      "split_order": "residual"
+    },
+    "group": "xz-bb144",
+    "index": 2,
+    "phase": 2,
+    "plan_sha": "89a074425b9d90ff6a93c9632e5456633035f2042418d73f9df42a79e63bd235"
+  }
+}
