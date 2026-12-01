@@ -60,6 +60,12 @@ function reconcilePapers(){
  });
 }
 function openPaper(id,additional=false){
+ if(!additional){
+  const url=new URL(location.href);
+  if(id){url.searchParams.set('paper',id);url.searchParams.delete('campaign');}
+  else url.searchParams.delete('paper');
+  history.replaceState(null,'',url);
+ }
  if(!id){
   if(S.paperIds.length)S.cards=S.customCards;
   S.paperIds=[];
@@ -708,24 +714,25 @@ function syncBuilder(){
  const circuit=valueOf('build-regime')==='circuit';
  if(circuit&&!S.circuitMode){
   S.codeFamily=valueOf('build-family');
-  options($('build-family'),[['circuit_dem_bp','BP, detector error model']],'circuit_dem_bp');
+  options($('build-family'),[['circuit_dem_bp','BP, binary detector error model'],['circuit_mixed_dem_bp','BP, grouped mixed-alphabet detector model']],'circuit_dem_bp');
  }else if(!circuit&&S.circuitMode){
   options($('build-family'),[['binary_css','BP, binary CSS'],['bp4','Q-BP, joint Pauli']],S.codeFamily||'binary_css');
  }
  S.circuitMode=circuit;
- const family=valueOf('build-family'),bp4=family==='bp4',gd=valueOf('build-variant')==='guided_decimation',ms=valueOf('build-rule')==='min_sum';
+ const family=valueOf('build-family'),mixed=family==='circuit_mixed_dem_bp',bp4=family==='bp4',gd=valueOf('build-variant')==='guided_decimation',ms=valueOf('build-rule')==='min_sum';
  const show=(id,visible)=>{const input=$(id);input.closest('label').hidden=!visible;input.disabled=!visible;};
  $('input-legend').textContent=circuit?'Circuit':'Code';
  $('code-input').hidden=circuit;$('circuit-input').hidden=!circuit;
  $('channel-label').hidden=circuit;$('prior-label').hidden=circuit;
- $('build-family').disabled=circuit;
+ $('build-family').disabled=false;
+ $('policy-controls').hidden=mixed;$('numerical-controls').hidden=mixed;$('build-variant').closest('label').hidden=mixed;$('build-rule').closest('label').hidden=mixed;
  $('decimation-controls').hidden=!gd;
  show('build-hard',bp4);show('build-stop',bp4&&!gd);show('build-epsilon',bp4&&gd);
  show('build-alpha',ms);show('build-beta',ms);show('build-scale',valueOf('build-format').startsWith('int'));
  const selection=ResearchBuilderPolicies.sync(S.contract,family);
  $('decoder-help').textContent=gd
   ?(bp4?'Q-BPGD uses joint Pauli beliefs.':'BPGD fixes the most reliable binary variable between BP rounds.')
-  :circuit?'Circuit priors come from the detector error model.':'Binary BP uses separate X/Z components. Q-BP uses joint Pauli beliefs.';
+  :family==='circuit_mixed_dem_bp'?'Grouped mixed-alphabet BP uses the repository circuit producer. Only its supported Stim operations are accepted; a C++20 compiler is required.':circuit?'Circuit priors come from the detector error model.':'Binary BP uses separate X/Z components. Q-BP uses joint Pauli beliefs.';
  const all=valueOf('build-stop-mode')==='all';
  $('stopping-help').textContent=`Each rate has its own budgets. ${all?'All targets must be reached.':'Stop at the first enabled limit or target.'} ${circuit?'Circuit Type I = observable failure without detector fit. Type II = observable failure with detector fit.':'Type I = syndrome-inconsistent correction. Type II = syndrome-consistent logical failure.'}`;
  $('build-matrix').readOnly=valueOf('build-code')!=='custom';
@@ -745,7 +752,7 @@ function decoderSearch(){const target=$('decoder-search');target.replaceChildren
 }
 function visualSpec(){
  const family=valueOf('build-family'),selected=ResearchBuilderPolicies.selection(S.contract,family);
- const {circuit,bp4}=selected,rule=valueOf('build-rule'),cap=num('build-iterations'),seed=num('build-seed');
+ const {circuit,bp4}=selected,mixed=family==='circuit_mixed_dem_bp',rule=valueOf('build-rule'),cap=num('build-iterations'),seed=num('build-seed');
  const variant=bp4&&selected.guided?'qbpgd':'plain';
  const sampling={seed,shot_start:num('build-start'),shots:optional('build-shots'),stop_failures:optional('build-failures'),stop_type_i:optional('build-type-i'),stop_type_ii:optional('build-type-ii'),stop_mode:valueOf('build-stop-mode')==='all'?'all':'any'};
  const rates=valueOf('build-rates').split(',').map(p=>p.trim());
@@ -759,9 +766,12 @@ function visualSpec(){
   hard_decision:bp4?valueOf('build-hard'):'min_llr',zero_syndrome_shortcut:true
  };
  const circuitRule=rule==='sum_product'?'spa':rule;
- const decoder=circuit
+ const decoder=mixed
+  ?{family,implementation:'compiled_nonbinary',rule:'spa',numerical_profile:'mixed-dem-spa-f64-v1',schedule:'flooding',max_iterations:cap,tie_break:'zero'}
+  :circuit
   ?{family,implementation:'canonical_sinter',rule:circuitRule,numerical_profile:S.contract.circuit_rule_profiles[circuitRule],schedule:'flooding',max_iterations:cap,tie_break:'zero'}
   :{family,implementation:'compiled',variant,rule,numerical_profile:bp4?'quaternary-bp4-f64-v2':'binary-spa-flooding-f64-v2',policy:overlay,schedule:'flooding',stop_on_convergence:!bp4||variant==='qbpgd'||valueOf('build-stop')==='true'};
+ if(mixed&&(selected.controllers.length||selected.memory.length||selected.schedule!=='flooding'||rule!=='sum_product'))throw Error('Mixed-alphabet BP supports only plain flooded sum-product.');
  if(selected.controllers.length>1)throw Error('Select one decoding controller.');
  if(bp4&&!selected.guided&&selected.schedule==='variable_node_serial'&&!selected.controllers.length){
   if(overlay.damping||rule!=='sum_product'||format!=='float64')throw Error('Variable-serial Q-BP requires Sum-product, float64, and zero external damping.');
@@ -776,7 +786,7 @@ function visualSpec(){
   decoder.implementation='prior_tilt';
   decoder.prior_tilt=text?JSON.parse(text):{initial:60,round_len:6,rounds:6,ends:[],phases:[[.1,.5,.8,2]]};
   if(!circuit)decoder.policy=null;
- }else if(!bp4&&(circuit||selected.controllers.length||selected.memory.length||selected.schedule!=='flooding')){
+ }else if(!mixed&&!bp4&&(circuit||selected.controllers.length||selected.memory.length||selected.schedule!=='flooding')){
   decoder.implementation='shared_policy';
   decoder.shared_policy=ResearchBuilderPolicies.sharedPolicy(selected,overlay,cap,String(seed));
   if(!circuit){decoder.rule='sum_product';decoder.policy=null;}
@@ -834,24 +844,36 @@ async function loadCircuit(){
  syncBuilder();preview();
 }
 async function portableSpec(spec){const out=copy(spec),problem=out.problem;if(problem.code?.kind==='registered'){const code=record('codes',problem.code.id),matrixAsset=code?.matrix_asset||code?.asset;if(code?.matrix_preview||matrixAsset?.path?.endsWith('.json')&&sourceURL(matrixAsset)){const data=code.matrix_preview||JSON.parse(new TextDecoder().decode(await assetBytes(matrixAsset)));if(Array.isArray(data.hx)&&Array.isArray(data.hz)){problem.code={kind:'embedded_css',hx:data.hx,hz:data.hz};if(data.lx?.length&&data.lz?.length)Object.assign(problem.code,{lx:data.lx,lz:data.lz});}}}return out;}
-function clearRequest(){S.requestGeneration=(S.requestGeneration||0)+1;S.request=null;$('experiment-request').hidden=true;$('request-results').setAttribute('aria-expanded','false');$('download-request').disabled=true;$('open-request').removeAttribute('href');$('request-summary').textContent='';}
+function clearRequest(){S.requestGeneration=(S.requestGeneration||0)+1;S.request=null;$('experiment-request').hidden=true;$('request-results').setAttribute('aria-expanded','false');$('download-request').disabled=true;$('copy-request').disabled=true;$('open-request').removeAttribute('href');$('request-summary').textContent='';$('request-instructions').textContent='';$('request-copy-status').textContent='';$('request-payload').value='';}
+async function requestPayload(content,sha256){
+ // The payload represents the exact UTF-8 JSON bytes used for the package and hash.
+ const gzip=typeof CompressionStream!=='undefined';
+ const bytes=gzip?new Uint8Array(await new Response(new Blob([content]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()):new TextEncoder().encode(content);
+ let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ const encoded=btoa(binary),encoding=gzip?'gzip+base64':'base64',command=gzip?'base64 -d payload.txt | gzip -d > experiment.json':'base64 -d payload.txt > experiment.json';
+ return `Specification SHA-256: ${sha256}\n\nComplete experiment.json as ${encoding}. To recover the exact UTF-8 bytes, save the text between the fences to payload.txt, then run: ${command}. Verify with sha256sum experiment.json.\n\n\`\`\`text\n${encoded}\n\`\`\``;
+}
 async function requestResults(){
  if(!validateCurrent())return;
  const generation=S.requestGeneration,requested=copy(S.spec),spec=await portableSpec(requested),errors=ResearchValidation.validate(spec,S.contract);
  if(errors.length)throw Error(errors.join(' '));
- const content=JSON.stringify(spec,null,2)+'\n',sha256=await digest(content);
- // An input edit during matrix loading invalidates this prepared request too.
+ const content=JSON.stringify(spec,null,2)+'\n',sha256=await digest(content),payload=await requestPayload(content,sha256);
+ // An input edit during matrix loading or compression invalidates this prepared request too.
  if(S.requestGeneration!==generation||JSON.stringify(S.spec)!==JSON.stringify(requested))return;
  const filename=spec.id.replace(/[^a-zA-Z0-9._-]/g,'-')+'-experiment.json';
- const body=[`Please run this experiment and provide its measured results.`,
-  `Experiment: ${spec.id}`,`Problem: ${spec.problem.kind}`,`Decoder: ${spec.decoder.family} / ${spec.decoder.rule}`,
-  `Rate points: ${spec.rate_points.length}`,`Sampling: see the attached specification for every per-point limit and stopping condition.`,
-  `Attach the downloaded file: ${filename}`,`Specification SHA-256: ${sha256}`,
-  'The attachment contains the complete validated experiment, including code matrices or Stim text, decoder settings, rate sweep, budgets and provenance.',
-  'Requested output: manifest-bound results, event ledger and measured summaries suitable for import into the research workbench.'].join('\n\n');
- const url=new URL('https://github.com/mertgkduman/survey_bp/issues/new');url.searchParams.set('template','experiment-request.yml');url.searchParams.set('title',`Experiment results: ${spec.id}`);url.searchParams.set('question','Please run this experiment and provide its measured results.');url.searchParams.set('configuration',body);url.searchParams.set('budget','See the attached specification for every per-point limit and stopping condition.');
- S.request={filename,content};$('download-request').disabled=false;$('open-request').href=url.href;$('request-summary').textContent=`${spec.rate_points.length} rate point(s) · ${spec.decoder.family} · SHA-256 ${sha256}`;
- $('experiment-request').hidden=false;$('request-results').setAttribute('aria-expanded','true');$('request-heading').focus();$('builder-feedback').className='success';$('builder-feedback').textContent='Request prepared. Download the specification and attach it to your GitHub issue before submitting.';
+ const url=new URL('https://github.com/mertgkduman/survey_bp/issues/new');
+ url.searchParams.set('template','experiment-request.yml');
+ url.searchParams.set('title',`Experiment results: ${spec.id}`);
+ url.searchParams.set('question',`Please report convergence and failure counts for ${spec.decoder.family} (${spec.decoder.rule}) on ${spec.problem.kind} at ${spec.rate_points.length} rate point(s).`);
+ url.searchParams.set('budget',`Seed ${spec.sampling.seed}, starting shot ${spec.sampling.shot_start}, BP iteration cap ${spec.budgets.max_iterations}. The specification includes the stopping targets for each point.`);
+ // Keep URLs conservative and reserve room for the rest of GitHub's issue body.
+ url.searchParams.set('configuration',payload);
+ const inline=url.href.length<=7000, paste=payload.length<=60000;
+ if(!inline)url.searchParams.set('configuration',paste?'Paste the complete configuration copied from the workbench here.':`Attach ${filename}; its SHA-256 is ${sha256}. The complete configuration exceeds the issue body size.`);
+ S.request={filename,content,payload};$('download-request').disabled=false;$('copy-request').disabled=false;$('request-payload').value=payload;$('open-request').href=url.href;
+ $('request-instructions').textContent=inline?'The complete validated configuration is prefilled in the GitHub issue. Open the form, review it, and submit while signed in.':paste?'Copy the complete configuration below, open the GitHub form, replace the placeholder in Experiment configuration with the copied text, and submit while signed in.':'This configuration exceeds the GitHub issue body size. Download the specification and attach it to the GitHub issue, then submit while signed in. The complete text is also available below.';
+ $('request-summary').textContent=`${spec.rate_points.length} rate point(s) · ${spec.decoder.family} · SHA-256 ${sha256}`;
+ $('experiment-request').hidden=false;$('request-results').setAttribute('aria-expanded','true');$('request-heading').focus();$('builder-feedback').className='success';$('builder-feedback').textContent='Request prepared. Review and submit it on GitHub.';
 }
 async function downloadPackage(){if(!validateCurrent())return;const spec=await portableSpec(S.spec),errors=ResearchValidation.validate(spec,S.contract);if(errors.length)throw Error(errors.join(' '));const files={...S.template.files,'experiment.json':JSON.stringify(spec,null,2)+'\n','decoder.json':JSON.stringify(spec.decoder,null,2)+'\n'};if(spec.problem.code?.kind==='embedded_css'){const code={...spec.problem.code};delete code.kind;files['inputs/code.json']=JSON.stringify(code,null,2)+'\n';}if(spec.problem.circuit?.kind==='inline_stim'){files['inputs/circuit.stim']=spec.problem.circuit.text;if(spec.channel.noise_sweep)spec.rate_points.forEach((point,i)=>{files[`inputs/circuit-rate-${String(i).padStart(3,'0')}.stim`]=ResearchValidation.sweepStim(spec.problem.circuit.text,spec.channel.noise_sweep.source_probability,point.physical_p,S.contract);});const source=S.catalog.circuits.find(c=>spec.provenance.source_spec_id==='circuit:'+c.circuit_id);if(source?.asset&&await digest(spec.problem.circuit.text)===source.asset.sha256){files['inputs/circuit-source.json']=JSON.stringify({circuit_id:source.circuit_id,...source.source,circuit_sha256:source.asset.sha256},null,2)+'\n';for(const a of source.license_assets||[])files['inputs/'+a.path.split('/').pop()]=new TextDecoder().decode(await assetBytes(a));}}
  const hashes={};for(const name of Object.keys(files).sort())hashes[name]=await digest(files[name]);files['package-manifest.json']=JSON.stringify({schema:'research-package-manifest-v1',files:hashes},null,2)+'\n';save(spec.id.replace(/[^a-zA-Z0-9._-]/g,'-')+'.zip',ResearchZip.create(Object.entries(files).map(([name,content])=>({name,content}))));$('builder-feedback').textContent='Package downloaded. Extract it into a new experiment directory and run locally; see Getting started, step 3.';}
@@ -862,7 +884,7 @@ function fillSavedChoices(){
  S.display=DecoderDisplay.labels(S.catalog);S.active=null;S.figureViews=null;const view=activeView(),current=valueOf('build-preset'),oldCode=valueOf('build-code'),oldCircuit=valueOf('build-circuit');
  options($('build-preset'),[['','Custom configuration'],['__baseline-binary','BP, SP, d = 0, T = 100, float64 v2'],['__baseline-quaternary','Q-BP, SP, d = 0, T = 100, float64 v2'],...S.catalog.decoders.filter(d=>view.decoderIds.has(d.decoder_id)).map(d=>{const s=series().find(s=>evidenceMembers(s).some(m=>m.decoder_id===d.decoder_id)),code=record('codes',s.code_id)||record('circuits',s.code_id);return[d.decoder_id,`${s.label}, code = ${code?.label||s.code_id}`];})],current);
  options($('build-code'),[...S.catalog.codes.filter(c=>S.contract.registered_code_ids.includes(c.code_id)).map(c=>[c.code_id,c.label]),['custom','Custom parity check matrix']],oldCode||'a5');
- options($('build-circuit'),[['','Custom Stim circuit'],...S.catalog.circuits.filter(c=>S.contract.registered_circuit_ids.includes(c.circuit_id)||view.circuits.includes(c)).map(c=>[c.circuit_id,c.label])],oldCircuit);
+ options($('build-circuit'),[['','Custom Stim circuit'],...S.catalog.circuits.filter(c=>S.contract.registered_circuit_ids.includes(c.circuit_id)||sourceURL(c.asset)||S.catalog.decoders.some(d=>d.configuration?.experiment?.problem?.kind==='circuit'&&d.configuration.experiment.problem.circuit.text&&S.catalog.result_series.some(s=>s.code_id===c.circuit_id&&s.decoder_id===d.decoder_id))).map(c=>[c.circuit_id,c.label])],oldCircuit);
  if(oldCode&&oldCode!==valueOf('build-code')){$('build-matrix').value='';loadMatrix().catch(error);}
  if(oldCircuit&&oldCircuit!==valueOf('build-circuit'))$('build-stim').value='';
  if(current&&current!==valueOf('build-preset')){resetBuilder();$('custom-spec').value='';}
@@ -870,6 +892,7 @@ function fillSavedChoices(){
  decoderSearch();$('catalog-status').textContent=`${series().length} measured result curves · v2`;
 }
 function builderChange(input){
+ if(input.id==='build-stim'&&valueOf('build-circuit')){$('build-circuit').value='';$('circuit-feedback').textContent='Edited circuit text is now a custom input.';showInputPapers($('builder-circuit-sources'),'');}
  if(input.id==='build-preset'){chooseSaved(input.value);return;}
  const family=valueOf('build-family');
  const fixedController=['prior_tilt','mbp4','relay','beam','mbbp'].some(policy=>
@@ -888,6 +911,10 @@ function builderChange(input){
  if(input.id==='build-variant'&&input.value==='guided_decimation'){
   $('numerical-controls').open=true;
   $('decimation-controls').open=true;
+ }
+ if(input.id==='build-family'&&input.value==='circuit_mixed_dem_bp'){
+  $('build-rule').value='sum_product';$('build-variant').value='plain';$('build-schedule').value='flooding';$('build-damping').value='0';$('build-format').value='float64';
+  for(const control of document.querySelectorAll('#policy-controls select'))if([...control.options].some(o=>o.value==='off'))control.value='off';
  }
  if(input.id==='build-regime'){
   S.custom=null;S.blocked='';
@@ -911,7 +938,7 @@ function wire(){
  };
  $('builder-form').onsubmit=event=>event.preventDefault();
  for(const input of document.querySelectorAll('#builder-form input,#builder-form select,#builder-form textarea')){
-  if(['custom-spec','build-search'].includes(input.id))continue;
+  if(['custom-spec','build-search','request-payload'].includes(input.id))continue;
   input.addEventListener('input',()=>{
    if(input.id==='build-preset')return;
    if(input.id==='build-rates')renderPointBudgets();
@@ -924,6 +951,7 @@ function wire(){
  $('validate-spec').onclick=validateCurrent;
  $('request-results').onclick=()=>requestResults().catch(error=>{clearRequest();reportBuilderError(error);});
  $('download-request').onclick=()=>{if(S.request)save(S.request.filename,S.request.content);};
+ $('copy-request').onclick=async()=>{if(!S.request)return;try{await navigator.clipboard.writeText(S.request.payload);$('request-copy-status').textContent='Configuration copied. Paste it into the GitHub issue if prompted.';}catch(e){$('request-copy-status').textContent='Copy failed. Select and copy the complete configuration from the text box below.';$('request-payload').focus();$('request-payload').select();}};
  $('download-package').onclick=()=>downloadPackage().catch(reportBuilderError);
  $('download-json').onclick=async()=>{
   if(!validateCurrent())return;
@@ -983,6 +1011,8 @@ function loadCore(){
   catch(e){$('upload-feedback').className='error';$('upload-feedback').textContent='Saved browser imports could not be loaded: '+e.message;}
   for(const item of stored){const previous=S.catalog;S.catalog=copy(S.catalog);try{mergeExtension(item.extension);S.imports.push(item);}catch(e){S.catalog=previous;$('upload-feedback').className='error';$('upload-feedback').textContent='A saved browser import could not be loaded: '+e.message;}}
   ResearchBuilderPolicies.mount(S.contract);fillSavedChoices();syncBuilder();loadMatrix().catch(error);preview();addPlot();
+  const linkedPaper=new URL(location.href).searchParams.get('paper');
+  if(linkedPaper&&paperIds().has(linkedPaper))openPaper(linkedPaper);
   $('builder-form').hidden=false;$('paper-options').hidden=false;$('add-plot').disabled=false;
   resultNotice.remove();builderNotice.remove();
  })().catch(e=>{corePromise=null;coreStatus('Could not load measured curves and builder: '+(e.message||String(e))+'. ',true);});

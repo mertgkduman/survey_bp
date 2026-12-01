@@ -204,3 +204,23 @@ def test_missing_comparison_context_does_not_invent_a_runnable_recipe(tmp_path):
                and e['reproduction_recipe']['commands']==[] for e in result['experiments'])
     assert not c['experiments']
     assert extend_catalog(result,{},tmp_path)['experiments']==result['experiments']
+
+
+def test_tinelli_source_and_followup_scopes():
+    from bp_registry.research.catalog import build_catalog
+    catalog = build_catalog(ROOT)
+    figures = {f['figure_id']: f for f in catalog['paper_figures']}
+    original = figures['tinelli-figure-3']
+    references = original['reference_curves']
+    assert sum(len(r['points']) for r in references) == 54
+    assert len({(r['code_id'], p['x']) for r in references for p in r['points']}) == 14
+    for arm in ('binary_osd', 'mixed_osd'):
+        surface = next(r for r in references if r['code_id'] == 'tinelli-surface-memory-z' and r['matches'][0]['source_decoder_id'] == arm)
+        assert .00025 not in {p['x'] for p in surface['points']}
+    assert original['reproduction_rules'][0]['dataset_id'] == 'tinelli-grid'
+    deep = figures['tinelli-deep-400']
+    assert not deep['reproduction_rules'] and not deep.get('reference_curves')
+    series = [s for s in catalog['result_series'] if s['dataset_id'].startswith('tinelli-')]
+    assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
+    assert {p['metric'] for s in series if s['dataset_id'] != 'tinelli-deep' for p in s['points']} == {'Block failure rate'}
+    assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])

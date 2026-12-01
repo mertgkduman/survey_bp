@@ -20,7 +20,7 @@
 <a href="#recommendations" data-nav="recommendations">Version notes</a>
 <a href="#policies" data-nav="policies">Policies</a>
 </nav>
-<div class="sidebar-foot"><span id="catalog-status" role="status">Loading results…</span><a href="v1/">Archived v1 ↗</a><a href="https://mertgkduman.github.io/">Research homepage ↗</a></div>
+<div class="sidebar-foot"><span id="catalog-status" role="status">Loading results…</span><a href="https://mertgkduman.github.io/">Research homepage ↗</a></div>
 </aside>
 <main id="main-content" tabindex="-1">
 <header class="page-header"><p class="eyebrow">Research platform for BP-based QLDPC decoders</p><h1>Experiments across codes, circuits, decoder policies, and parameter tuning</h1><span class="version">v2</span></header>
@@ -133,8 +133,10 @@ OBSERVABLE_INCLUDE(0) rec[-1]</textarea></label><label>Or upload .stim<input id=
 <div class="actions"><button id="validate-spec" type="button">Validate configuration</button><button id="download-package" type="button" disabled>Download experiment package</button><button id="request-results" type="button" class="secondary" aria-controls="experiment-request" aria-expanded="false" disabled>Request experiment results</button><button id="download-json" class="secondary" type="button" disabled>Download JSON</button></div>
 <section id="experiment-request" class="request-panel" aria-labelledby="request-heading" hidden>
 <h3 id="request-heading" tabindex="-1">Prepare your experiment request</h3>
-<p>Download the validated experiment JSON, then open the issue form. Attach the downloaded file to the issue (or paste its complete contents if attachments are unavailable), complete the requested fields, and submit it on GitHub. A download alone does not send a request.</p>
-<div class="actions"><button id="download-request" type="button" class="secondary" disabled>Download request specification</button><a id="open-request" target="_blank" rel="noopener noreferrer">Open request on GitHub ↗</a></div>
+<p id="request-instructions"></p>
+<div class="actions"><a id="open-request" target="_blank" rel="noopener noreferrer">Open request on GitHub ↗</a><button id="copy-request" type="button" class="secondary" disabled>Copy configuration</button><button id="download-request" type="button" class="secondary" disabled>Download request specification</button></div>
+<p id="request-copy-status" role="status" aria-live="polite"></p>
+<label for="request-payload">Complete configuration for the issue (select and copy if the copy button is unavailable)</label><textarea id="request-payload" rows="8" readonly spellcheck="false"></textarea>
 <p id="request-summary" class="small muted"></p>
 </section>
 <details><summary>Exact configuration / custom JSON</summary><pre id="spec-preview" tabindex="0"></pre><label>Import a complete specification<textarea id="custom-spec" rows="8" spellcheck="false"></textarea></label><div class="actions"><button id="apply-spec" type="button" class="secondary">Use this JSON</button><button id="reset-spec" type="button" class="secondary">Return to visual builder</button></div></details>
@@ -146,16 +148,15 @@ OBSERVABLE_INCLUDE(0) rec[-1]</textarea></label><label>Or upload .stim<input id=
 <article><h3>Figures and evidence</h3><ul>
 <li>Open a paper in Results to compare its reported points (stars) with locally measured curves. The tables and CSV exports for those curves contain the local measurements.</li>
 <li>Campaign studies include audited comparisons and single-rate confirmations. Each study links to its source table and report and identifies interim measurements.</li>
-<li>Saved configurations, sampling rules and evidence receipts appear in run details. The <a href="v1/">v1 archive</a> preserves the earlier dataset browser.</li>
 </ul></article>
 <article><h3>Running and sharing experiments</h3><ul>
-<li>The builder supports binary CSS, joint-Pauli BP4 and binary detector error models. The circuit studies also report grouped four-state and mixed-alphabet results. See the <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/canonical-kernel-contracts.md">kernel contracts</a> for supported combinations.</li>
+<li>The builder supports binary CSS, joint-Pauli BP4, binary detector error models, and grouped mixed-alphabet circuit models. The mixed producer accepts a restricted set of Stim operations and needs a C++20 compiler for local execution. See the <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/canonical-kernel-contracts.md">kernel contracts</a> for supported combinations.</li>
 <li>Download a configuration to run locally or send it through a GitHub experiment request. Importing finished results adds them to your browser. The repository import command prepares them for shared publication.</li>
 <li>GitHub hosts the summaries. The <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/research-evidence-storage.md">evidence storage guide</a> explains how to locate archived ledgers and verify their checksums.</li>
 </ul><p><a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/research-interface.md">Full interface and data contracts ↗</a></p></article>
 </div>
 </section>
 <section id="policies" class="page" aria-labelledby="policies-heading" hidden><h2 id="policies-heading">Policies</h2><div id="policy-glossary"></div><div id="policy-list"></div></section>
-<footer>BP research workbench · <a href="v1/">v1 archive</a> · <a href="https://mertgkduman.github.io/">Mert Gökduman · research and publications</a> · simulations execute locally after download</footer>
+<footer>BP research workbench · <a href="https://mertgkduman.github.io/">Mert Gökduman · research and publications</a> · simulations execute locally after download</footer>
 </main></div><noscript>Enable JavaScript to view retained results and prepare experiment packages.</noscript>
 </body></html>

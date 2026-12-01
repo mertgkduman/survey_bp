@@ -276,6 +276,14 @@ def _decoder(value: object, *, problem_kind: str) -> dict[str, Any]:
         decoder["implementation"] = "shared_policy"
         decoder["shared_policy"] = policy.model_dump(mode="json")
         return decoder
+    if problem_kind == "circuit" and family == "circuit_mixed_dem_bp":
+        decoder = _object(value, "decoder", keys=CLOSED_FIELDS["circuit_decoder"])
+        if (decoder["implementation"] != "compiled_nonbinary" or decoder["rule"] != "spa"
+                or decoder["schedule"] != "flooding" or decoder["numerical_profile"] != "mixed-dem-spa-f64-v1"
+                or decoder["tie_break"] != "zero"):
+            raise ValueError("mixed DEM supports only compiled flooded sum-product with zero tie break")
+        decoder["max_iterations"] = _positive_int(decoder["max_iterations"], "decoder.max_iterations")
+        return decoder
     if problem_kind == "circuit":
         decoder = _object(value, "decoder", keys=CLOSED_FIELDS["circuit_decoder"])
         if (family != "circuit_dem_bp" or decoder["implementation"] != "canonical_sinter"
@@ -381,13 +389,13 @@ def interface_contract() -> dict[str, object]:
                        "phase_order": ["pi", "c1", "c2", "theta"]},
         "mbp4": {"domains": ["bp4"], "fields": ["alpha", "schedule"], "schedules": ["qbp_flooding", "qbp_variable_serial"]},
         "qbp_variable_serial": {"domains": ["bp4"], "numerical_profile": "quaternary-bp4-f64-v1"},
-        "timing_boundaries": {kind: timing_boundaries(kind) for kind in ("css_code_capacity", "pauli_code_capacity", "circuit")},
+        "timing_boundaries": {**{kind: timing_boundaries(kind) for kind in ("css_code_capacity", "pauli_code_capacity", "circuit")}, "circuit_mixed_dem_bp": timing_boundaries("circuit", "circuit_mixed_dem_bp")},
         "schema": SCHEMA,
         "field_sets": {name: sorted(fields) for name, fields in CLOSED_FIELDS.items()},
         "profiles": {"binary_css": ["binary-spa-flooding-f64-v1", "binary-spa-flooding-f64-v2"],
                      "bp4": ["quaternary-bp4-f64-v1", "quaternary-bp4-f64-v2"],
-                     "circuit_dem_bp": ["binary-spa-flooding-f64-v1", "binary-min-sum-flooding-f64-v1"]},
-        "decoder_families": ["binary_css", "bp4", "circuit_dem_bp"],
+                     "circuit_dem_bp": ["binary-spa-flooding-f64-v1", "binary-min-sum-flooding-f64-v1"], "circuit_mixed_dem_bp": ["mixed-dem-spa-f64-v1"]},
+        "decoder_families": ["binary_css", "bp4", "circuit_dem_bp", "circuit_mixed_dem_bp"],
         "code_kinds": ["registered", "embedded_css"],
         "registered_code_ids": [row["code_id"] for row in input_registry()["codes"] if row["execution"]["kind"] != "unsupported"],
         "registered_code_aliases": {alias: row["code_id"] for row in input_registry()["codes"] for alias in row.get("aliases", [])},
@@ -395,7 +403,7 @@ def interface_contract() -> dict[str, object]:
         "unsupported_registered_codes": {row["code_id"]: row["execution"]["reason"] for row in input_registry()["codes"] if row["execution"]["kind"] == "unsupported"},
         "channel_kinds": [row["kind"] for row in input_registry()["channels"]],
         "rules": ["sum_product", "min_sum", "spa"],
-        "rules_by_family": {"binary_css": ["sum_product", "min_sum"], "bp4": ["sum_product", "min_sum"], "circuit_dem_bp": list(_CIRCUIT_RULE_PROFILES)},
+        "rules_by_family": {"binary_css": ["sum_product", "min_sum"], "bp4": ["sum_product", "min_sum"], "circuit_dem_bp": list(_CIRCUIT_RULE_PROFILES), "circuit_mixed_dem_bp": ["spa"]},
         "circuit_rule_profiles": dict(_CIRCUIT_RULE_PROFILES),
         "stim_noise_sweep": {"argument_match_tolerance": 1e-15, "noisy_gate_names": noisy_gates, "replacement": "every matching noisy-gate argument, including inside REPEAT blocks; no other arguments or targets"},
         "resolution": {"formats": list(_RESOLUTION_FORMATS), "scopes": list(_RESOLUTION_SCOPES), "coefficients": ["float64", "same"]},

@@ -2,14 +2,13 @@
 
 The v2 workbench in [`web/research/`](../web/research/index.html) views measured
 results, compares code/circuit and decoder selections, and exports new experiments.
-Paper figure views are available in v2; the earlier dataset browser remains in the [v1 archive](../web/research/v1/index.html). It runs as static HTML/CSS/JavaScript. Catalog inspection, plots, CSV
+The workbench displays paper figures using static HTML, CSS and JavaScript. Catalog inspection, plots, CSV
 downloads, and ZIP preparation happen in the browser. New simulations execute
 locally after download.
 
 ## V2 workflow
 
-V2 is the default at `/web/research/`. The earlier interface is preserved at
-`/web/research/v1/`, including its frozen static catalog and package templates.
+The public workbench is served at `/web/research/`.
 The sidebar opens on Getting started, followed by Available experiment results,
 Experiment builder, version notes, and Policies. Getting started is usable before
 the measured-results catalog loads. Opening Results or Builder loads the catalog.
@@ -118,8 +117,7 @@ versus confirmation roles remain distinct evidence. Run details and receipts
 retain original members, seeds, specifications, and evidence paths.
 
 The active interface excludes retired globally clipped code-capacity float64 v1
-curves and superseded Q8 Q-BP state-clipping curves. Frozen identities and the
-v1 archive remain unchanged. Corrected scalar-edge Q8 min-sum, binary OMS,
+curves and superseded Q8 Q-BP state-clipping curves. Historical run identities are retained. Corrected scalar-edge Q8 min-sum, binary OMS,
 study-specific caps, and the pinned circuit adapter retain their execution
 support. The three retained circuit CPU profiles each measure only p=0.005,
 so they are hidden under the multi-rate display rule. They remain local
@@ -172,11 +170,22 @@ updates and a link to the resulting evidence. Submitting an issue requires a
 GitHub account. [Request an experiment](https://github.com/mertgkduman/survey_bp/issues/new?template=experiment-request.yml)
 
 After **Validate configuration** succeeds, **Request experiment results** becomes
-available beside **Download experiment package**. It prepares a GitHub issue
-for review with a SHA-256 fingerprint of the complete portable specification.
-Download the request specification and attach it to the issue, then submit on
-GitHub to send the request. Matrices and Stim text stay complete in the attached
-JSON instead of being truncated into an issue URL. GitHub sign-in may be needed.
+available beside **Download experiment package**. For small configurations,
+**Open request on GitHub** prefills the issue with the complete specification and
+its SHA-256 checksum. Review the draft and select **Submit new issue**. For a
+configuration too long for a URL, the workbench supplies a copyable block to paste
+in the form. A configuration that exceeds the issue body limit can be attached
+as JSON. The requester signs into GitHub with their own account.
+
+Terminal users can open the same public issue queue with the GitHub CLI.
+This example points to an exact revision and sets a bounded CPU budget.
+
+```sh
+gh auth login
+gh issue create -R mertgkduman/survey_bp \
+  --title "[Example experiment] BB72 at two noise rates" \
+  --body "Please run research/examples/code-capacity.json at commit 02314291f04f1b3db23ba7ca2ed96e7d4cec88aa. Report convergence and logical failures for eight shots per rate, seed 7."
+```
 
 Any builder edit, reset, input refresh or failed validation invalidates the
 prepared request. Preparing a request does not submit a job or create results.
@@ -217,8 +226,7 @@ never presented as Git downloads merely because they exist locally.
 Policies are defined in `research/catalog/policies.json`; equations are rendered
 with vendored KaTeX and do not require a CDN. Named recent methods include primary
 paper links and explicit builder/study/circuit qualification. The version notes
-describe the v2 paper overlays, local result imports, campaign views and the
-archived v1 dataset browser.
+describe paper overlays, local result imports, campaign views and supported kernels.
 
 ## Open a local preview
 
@@ -233,7 +241,7 @@ python3.12 -m venv .venv
 Open **http://127.0.0.1:8765/web/research/**. The command rebuilds the static
 catalog before serving. The generated catalog deliberately preserves all
 retained evidence; `ResearchCurves.active` applies v2 display eligibility after
-browser overlays merge. Rebuilding does not prune source records or modify v1.
+browser overlays merge. Rebuilding preserves the source records.
 `--no-build` serves the checked-in snapshot. The preview
 serves tracked repository assets and the interface; it disables directory
 listings and private configuration paths. When running on a remote HPC host,
@@ -447,19 +455,13 @@ canonical adaptations, and source-faithful reproductions retain separate labels.
 PYTHONPATH=src:. OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/research
 ```
 
-The legacy `browser_workflows.py` script exercises the v1 archive. V2 has a separate end-to-end check:
-
-```bash
-PYTHONPATH=src:. OMP_NUM_THREADS=1 python tests/research/browser_v2.py \
-  --output /tmp/new-v2-verification
-```
-
-Optional browser verification uses Playwright in a separate testing environment:
+Install Playwright and Chromium to exercise the public interface end to end.
+Start the local preview, then run the browser checks from the repository root.
 
 ```bash
 python -m pip install playwright
 python -m playwright install chromium
-PYTHONPATH=src:. OMP_NUM_THREADS=1 python tests/research/browser_workflows.py \
+PYTHONPATH=src:. OMP_NUM_THREADS=1 python tests/research/browser_v2.py \
   --url http://127.0.0.1:8765/web/research/ --output /tmp/new-interface-verification
 ```
 
@@ -467,3 +469,30 @@ That check exercises real retained data, selector changes, exact-file export,
 custom input rejection, browser ZIP generation, tiny binary/BP4/custom and registered circuit runs, original-workflow hash validation,
 analysis, overwrite refusal, keyboard focus, and desktop/mobile layout. It
 creates local verification artifacts and does not launch a paper campaign.
+
+### Grouped mixed-alphabet circuit BP
+
+In the circuit builder, select **BP, grouped mixed-alphabet detector model**
+for flooded sum-product BP on 2-, 4-, 8-, and 16-state fault groups. This
+uses the same checked split/merge/regroup producer and kernel as the Tinelli
+study; it is a new canonical adaptation, not a claim to reproduce a paper's
+curve. The producer supports the Clifford, Pauli noise, reset, measurement,
+detector, and observable operations described in the
+[Tinelli reproduction](../data/reproductions/tinelli-2611-26395/README.md).
+Other operations fail during model construction. Study-only circuit names
+without distributable circuit text are omitted from the builder; upload a
+supported `.stim` file to run a new configuration. A runnable example is
+[`research/examples/mixed-circuit.json`](../research/examples/mixed-circuit.json).
+
+Install `.[circuit]` and a C++20 compiler available as `c++`. The package runner
+builds the tracked producer in a temporary directory and records the compiler,
+source and executable hashes, circuit and grouped-model hashes, kernel settings,
+seed, and per-shot detector, observable and candidate evidence. The primary circuit failure is an incorrect observable. Type I counts an
+observable failure without detector fit; Type II counts an observable failure
+with detector fit. The ledger and summary separately retain detector
+inconsistencies and composite block failures (detector inconsistency or
+observable failure), matching the Tinelli BP criterion. Shot and
+failure stopping limits apply independently per rate point. The compiler build
+and graph setup are excluded from the per-shot decode time. The static site
+prepares downloads and requests; local execution occurs only through the
+exported package or CLI.

@@ -81,7 +81,8 @@
   "decoder_families": [
     "binary_css",
     "bp4",
-    "circuit_dem_bp"
+    "circuit_dem_bp",
+    "circuit_mixed_dem_bp"
   ],
   "defaults": {
     "binary": {
@@ -290,6 +291,9 @@
     "circuit_dem_bp": [
       "binary-spa-flooding-f64-v1",
       "binary-min-sum-flooding-f64-v1"
+    ],
+    "circuit_mixed_dem_bp": [
+      "mixed-dem-spa-f64-v1"
     ]
   },
   "qbp_variable_serial": {
@@ -374,6 +378,9 @@
     "circuit_dem_bp": [
       "spa",
       "min_sum"
+    ],
+    "circuit_mixed_dem_bp": [
+      "spa"
     ]
   },
   "schema": "research-experiment-v1",
@@ -426,6 +433,11 @@
       "audit_second_decode": true,
       "decode_seconds": "per retained shot: Sinter prediction call only; excludes detector-prefix sampling, detailed audit decode, observable comparison, and file I/O",
       "end_to_end_seconds": "per retained shot: Sinter prediction + detailed canonical audit decode + observable comparison and event construction; excludes parse/DEM/setup, bounded-prefix sampling, and file I/O"
+    },
+    "circuit_mixed_dem_bp": {
+      "audit_second_decode": false,
+      "decode_seconds": "per retained shot: mixed BP decode and original detector/observable projection; excludes sampling, graph setup, and file I/O",
+      "end_to_end_seconds": "per retained shot: mixed BP decode, projection and outcome classification; excludes sampling, graph setup, and file I/O"
     },
     "css_code_capacity": {
       "audit_second_decode": false,

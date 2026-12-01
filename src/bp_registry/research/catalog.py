@@ -1153,6 +1153,8 @@ def build_catalog(repository: Path) -> dict[str, Any]:
             "public_retired_dataset_ids": registry.get("public_retired_dataset_ids", []),
             "limitations": ["Raw per-shot ledgers are never exported as though tracked when a study marks them local_only.", "A source transcription, canonical adaptation, and source-faithful result are distinct evidence statuses."]}
     from .catalog_model import apply_paper_view_metadata, extend_catalog, validate_catalog
+    from .tinelli_catalog import add_tinelli_results
+    add_tinelli_results(catalog, repository, _asset)
     catalog = extend_catalog(catalog, registry, repository)
     _add_priortilt_results(catalog, repository)
     if registry.get("paper_figures_path"):

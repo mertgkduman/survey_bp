@@ -55,7 +55,7 @@ def _events(path: Path, row_count: int) -> Iterator[dict[str, Any]]:
                 if (not isinstance(row, dict) or row.get("kind") != "shot"
                         or type(row.get("rate_index")) is not int
                         or not 0 <= row["rate_index"] < row_count
-                        or row.get("family") not in {"binary_css", "bp4", "circuit_dem_bp"}
+                        or row.get("family") not in {"binary_css", "bp4", "circuit_dem_bp", "circuit_mixed_dem_bp"}
                         or row.get("outcome") not in {"exact", "stabilizer_equivalent", "invalid_syndrome", "logical_failure", "observable_success", "observable_failure"}):
                     raise ValueError(f"invalid events.jsonl record {line_number}")
                 yield row
@@ -102,7 +102,7 @@ def _validate_event(event: Mapping[str, Any], *, spec: Mapping[str, Any], point:
         raise ValueError("ledger shot ids must begin at sampling.shot_start and be contiguous")
     if event.get("p") != point.get("physical_p") or event.get("decoder_p0") != point.get("decoder_p0"):
         raise ValueError("ledger rate values disagree with the requested point")
-    if expected_family == "circuit_dem_bp" and event.get("setting_label") != point.get("label"):
+    if expected_family in {"circuit_dem_bp", "circuit_mixed_dem_bp"} and event.get("setting_label") != point.get("label"):
         raise ValueError("circuit ledger setting label disagrees with the requested point")
     limits = resolved_sampling(sampling, int(event["rate_index"]), len(spec["rate_points"]))
     # The prior portable contract already admitted code-capacity failure
@@ -111,7 +111,7 @@ def _validate_event(event: Mapping[str, Any], *, spec: Mapping[str, Any], point:
     requires_extended_marker = ("stop_mode" in sampling or "per_point" in sampling
                                 or sampling.get("shots") is None or budget.get("max_shots") is None
                                 or "noise_sweep" in spec["channel"]
-                                or expected_family == "circuit_dem_bp" and any(sampling.get(name) is not None for name in ("stop_type_i", "stop_type_ii")))
+                                or expected_family in {"circuit_dem_bp", "circuit_mixed_dem_bp"} and any(sampling.get(name) is not None for name in ("stop_type_i", "stop_type_ii")))
     if requires_extended_marker and "sampling_stop_mode" not in event:
         raise ValueError("ledger omits the required extended sampling marker")
     if event.get("sampling_mode") != ("adaptive_stopping" if any(limits.get(name) is not None for name in ("stop_failures", "stop_type_i", "stop_type_ii")) else "fixed_shots"):
@@ -120,13 +120,19 @@ def _validate_event(event: Mapping[str, Any], *, spec: Mapping[str, Any], point:
         raise ValueError("ledger stop mode disagrees with the requested specification")
     if type(event.get("converged")) is not bool:
         raise ValueError("ledger converged must be boolean")
-    if expected_family == "circuit_dem_bp" and "sampling_stop_mode" in event:
+    if expected_family in {"circuit_dem_bp", "circuit_mixed_dem_bp"} and "sampling_stop_mode" in event:
         failure = event.get("outcome") == "observable_failure"
         if (type(event.get("detector_fit")) is not bool or type(event.get("observable_failure")) is not bool
                 or type(event.get("type_i")) is not bool or type(event.get("type_ii")) is not bool
-                or event["detector_fit"] != event["converged"] or event["observable_failure"] != failure
-                or event["type_i"] != (failure and not event["converged"])
-                or event["type_ii"] != (failure and event["converged"])):
+                or event["detector_fit"] != event["converged"]
+                or (expected_family == "circuit_dem_bp" and (event["observable_failure"] != failure
+                    or event["type_i"] != (failure and not event["converged"])
+                    or event["type_ii"] != (failure and event["converged"])))
+                or (expected_family == "circuit_mixed_dem_bp" and (type(event.get("detector_inconsistent")) is not bool
+                    or type(event.get("block_failure")) is not bool or failure != event["observable_failure"]
+                    or event["detector_inconsistent"] != (not event["converged"])
+                    or event["block_failure"] != (not event["converged"] or failure)
+                    or event["type_i"] != (failure and not event["converged"]) or event["type_ii"] != (failure and event["converged"])))):
             raise ValueError("circuit observable outcome flags disagree with the detailed decoder result")
     _finite_duration(event.get("decode_seconds"), "decode_seconds", allow_none=True)
     _finite_duration(event.get("end_to_end_seconds"), "end_to_end_seconds")
@@ -138,12 +144,12 @@ def _validate_event(event: Mapping[str, Any], *, spec: Mapping[str, Any], point:
         if not isinstance(work, Mapping) or work.get("unit") != "binary_component_sweeps" or work.get("x") != iterations["x"] or work.get("z") != iterations["z"]:
             raise ValueError("binary ledger work units disagree with iterations")
     else:
-        limit = decoder["max_iterations"] if expected_family == "circuit_dem_bp" else budget["max_iterations"]
+        limit = decoder["max_iterations"] if expected_family in {"circuit_dem_bp", "circuit_mixed_dem_bp"} else budget["max_iterations"]
         if decoder.get("variant") == "qbpgd":
             limit = min(limit, decoder["qbpgd"]["iterations_per_round"] * decoder["qbpgd"]["round_limit"])
         if type(iterations) is not int or iterations < 0 or iterations > limit:
             raise ValueError("ledger iterations must be a bounded nonnegative count")
-        unit = "circuit_dem_bp_sweeps" if expected_family == "circuit_dem_bp" else "bp4_joint_sweeps"
+        unit = "circuit_dem_bp_sweeps" if expected_family in {"circuit_dem_bp", "circuit_mixed_dem_bp"} else "bp4_joint_sweeps"
         if not isinstance(work, Mapping) or work.get("unit") != unit or work.get("value") != iterations:
             raise ValueError("ledger work units disagree with iterations")
         if decoder.get("variant") == "qbpgd":
@@ -176,7 +182,7 @@ def _validate_counts(summary: Mapping[str, Any], events: Iterator[dict[str, Any]
         assert isinstance(point, Mapping)
         _validate_event(event, spec=spec, point=point, shot_number=bucket["n"])
         bucket["last_shot_id"] = event["shot_id"]
-        circuit = event["family"] == "circuit_dem_bp"
+        circuit = event["family"] in {"circuit_dem_bp", "circuit_mixed_dem_bp"}
         if bucket["circuit"] is not None and bucket["circuit"] != circuit:
             raise ValueError("ledger mixes code-capacity and circuit outcomes")
         bucket["circuit"] = circuit
@@ -310,7 +316,7 @@ def normalize_result_directory(result_dir: str | Path) -> dict[str, Any]:
     if provenance["implementation_sha256"] != recomputed_implementation:
         raise ValueError("implementation provenance hash is internally inconsistent")
     from .evidence import timing_boundaries
-    if summary.get("timing_boundaries") != timing_boundaries(normalized_spec["problem"]["kind"]):
+    if summary.get("timing_boundaries") != timing_boundaries(normalized_spec["problem"]["kind"], normalized_spec["decoder"]["family"]):
         raise ValueError("summary timing boundaries disagree with the execution contract")
     if (run.get("configuration_sha256") != configuration_sha256 or summary.get("configuration_sha256") != configuration_sha256
             or run.get("requested_spec_sha256") != configuration_sha256):

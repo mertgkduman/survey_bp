@@ -148,7 +148,7 @@
       const requested = new URL(location.href).searchParams.get('campaign');
       if (studies.some(s => s.id === requested)) selector.value = requested;
       selector.addEventListener('change', () => {
-        const url = new URL(location.href); url.searchParams.set('campaign', selector.value); url.hash = 'results';
+        const url = new URL(location.href); url.searchParams.set('campaign', selector.value); url.searchParams.delete('paper'); url.hash = 'results';
         history.replaceState(null, '', url);
         render(studies.find(s => s.id === selector.value));
       });

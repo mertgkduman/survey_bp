@@ -64,3 +64,5 @@ class WorkbenchRelease(unittest.TestCase):
         self.assertIn(f"https://github.com/mertgkduman/survey_bp/issues/new?template={template}",
                       page.links)
         self.assertIn("https://mertgkduman.github.io/", page.links)
+        self.assertFalse((SITE / "v1").exists(), "The archived interface must stay off Pages")
+        self.assertFalse(any(urlsplit(link).path.startswith("v1/") for link in page.links))

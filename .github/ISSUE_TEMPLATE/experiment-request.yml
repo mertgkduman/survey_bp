@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Requests are public. A maintainer reviews the configuration and available compute, then posts scheduling updates and results in this issue.
-        If you already have a configuration, attach the workbench's downloaded experiment JSON below. You can also describe a proposed run in words.
+        The workbench can prefill or copy the complete configuration into this form. You can also link to an existing experiment, attach a large JSON file, or describe a proposed run in words.
   - type: textarea
     id: question
     attributes:
@@ -19,7 +19,7 @@ body:
     id: configuration
     attributes:
       label: Experiment configuration
-      description: Attach the JSON, link to a public specification, or describe the code or circuit, noise model, rates and decoder settings.
+      description: Keep the prefilled specification, paste the block from the workbench, attach a JSON file, link a specification, or describe the settings.
     validations:
       required: true
   - type: textarea

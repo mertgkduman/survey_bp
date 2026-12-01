@@ -86,6 +86,16 @@ def add_paper_references(catalog: dict, root: Path) -> None:
                         [("priortilt-figure-1-canonical", f"priortilt-paper-{method}")],
                         coordinates, path, "published", "Logical error rate per cycle")
 
+    if "tinelli-figure-3" in figures:
+        path = "data/reproductions/tinelli-2611-26395/paper-figure-3.csv"
+        by_curve = defaultdict(list)
+        with (root / path).open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                by_curve[row["code"], row["method"]].append((row["p"], row["paper_ler"]))
+        for (code, method), coordinates in by_curve.items():
+            add("tinelli-figure-3", f"tinelli-{code}-memory-z", "embedded_circuit",
+                [("tinelli-grid", method)], coordinates, path, "digitized", "Block failure rate")
+
     paths = {reference["source_path"] for figure in figures.values()
              for reference in figure.get("reference_curves", [])}
     for path in sorted(paths):
