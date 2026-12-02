@@ -226,7 +226,8 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 - Phase 13.3 retained 13,500,416 audited paired shots and the two complete posterior replays. The consistent earlier posterior yields 52 of 54 pointwise interval overlaps with Figure 3. [Study results](../data/reproductions/tinelli-2611-26395/RESULTS.md)
 - Phase 13.4 independently audited 57,344 tuned-BP and 57,344 aSCED confirmation shots. Tuned BP reduced block failures and CPU time at all 14 points. aSCED reduced failures at several color and surface rates at higher CPU cost and increased them at all BB72 rates. [Follow-up results](../data/reproductions/tinelli-2611-26395/followup/RESULTS.md)
-- Quick task 261130-1es runs four 400-sweep routes, each with and without OSD-CS7, to ten wrong logical observations per arm. The lower-noise points continue sampling, with the exact-prefix audit and final report queued. [Protocol and jobs](../data/reproductions/tinelli-2611-26395/followup/DEEP-400.md)
+- The 400-sweep study completed all 14 rates and eight arms. Each arm reached ten wrong logical predictions, including at the two lowest BB72 rates. [Final results](../data/reproductions/tinelli-2611-26395/followup/deep-400-results.md)
+- Quick task 261202-jy0 publishes separate source, tuned BP, aSCED, and 400-sweep plots. The Figure 3 and 100-sweep extensions continue sampling for the ten-error target with independent cohort audits. [Resolution and discrepancy checks](../data/reproductions/tinelli-2611-26395/RESOLUTION.md)
 
 ### Paper policy companion campaign
 

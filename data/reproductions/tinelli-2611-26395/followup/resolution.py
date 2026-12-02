@@ -73,6 +73,24 @@ def unique_shots(detectors):
     return keys, first, inverse.reshape(-1)
 
 
+def tuned_prediction(model, detectors, arms, jobs, osd):
+    """Share identical BP trajectories across the plain and OSD arms."""
+    source, replay, tuned = 3, 4, 5
+    paired = run_batch(model, detectors, (arms[source], arms[tuned]),
+                       (jobs[source], jobs[tuned]), osd)
+    baseline = {key: value[:1] for key, value in paired.items()}
+    selected = paired["selected"][0, 0]
+    sweeps = paired["path_work"][0, 0, 0, 0]
+    earlier = (baseline if selected == 0 and sweeps < 99 else
+               run_batch(model, detectors, (arms[replay],), (jobs[replay],), osd))
+    result = {key: np.concatenate([baseline[key], earlier[key], value[1:],
+                                   baseline[key], earlier[key], value[1:]], axis=0)
+              for key, value in paired.items()}
+    result["osd_states"][:3] = 255
+    result["performance"][:3, :, 1:] = 0
+    return result
+
+
 def decoder(stage, models, jobs, osd, length, arms):
     if stage == "grid":
         decoders = {k: Decoder(model) for k, model in models.items()}
@@ -92,7 +110,8 @@ def decoder(stage, models, jobs, osd, length, arms):
                 meters[:, [0, 5]] = 0
                 row.update({f"{family}_bp": bp, f"{family}_osd": fallback, f"{family}_work": meters})
             return row
-        row = run_batch(model, detectors, arms, jobs, osd)
+        row = (tuned_prediction(model, detectors, arms, jobs, osd) if stage == "tuned" else
+               run_batch(model, detectors, arms, jobs, osd))
         row["performance"][..., :2] = 0
         return row
 
