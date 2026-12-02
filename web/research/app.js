@@ -42,7 +42,7 @@ function cardInputs(card){
  const ids=new Set((figure?.curves||[]).map(s=>s.circuit_id||s.code_id));
  return [['__figure__','All figure inputs'],...inputChoices().filter(([id])=>ids.has(id))];
 }
-const hideByDefault=(figure,curve)=>curve.paper_group==='additional'&&!figure?.guest_paper_id&&figure?.paper_id!=='mackay-0304161-v3';
+const hideByDefault=(figure,curve)=>curve.paper_group==='additional'&&(!figure?.guest_paper_id||figure.guest_paper_id===figure.paper_id)&&!figure?.show_additional_by_default&&figure?.paper_id!=='mackay-0304161-v3';
 function paperCard(figure,id){return {id,figureId:figure.figure_id,input:'__figure__',decoder:'',metric:'rate',
  hidden:new Set(figure.curves.filter(s=>hideByDefault(figure,s)).map(s=>s.series_id)),
  known:new Set(figure.curves.map(s=>s.series_id))};}
@@ -236,7 +236,7 @@ function showInputPapers(target,id){
 }
 function curveGroups(card){
  const wrap=el('div',{class:'curve-groups','aria-label':'Curve groups'});
- const guest=figureFor(card)?.guest_paper_id;
+ const figure=figureFor(card),guest=figure?.guest_paper_id&&figure.guest_paper_id!==figure.paper_id;
  for(const [id,name]of (guest?[['additional','PriorTilt Figure 1 comparisons']]:[['paper','Paper reproductions'],['additional','Additional curves']])){
   const group=available(card).filter(s=>s.paper_group===id),shown=new Set(visible(card).map(s=>s.series_id));
   const n=group.filter(s=>shown.has(s.series_id)).length;
@@ -298,7 +298,7 @@ function renderCards(){
   const figure=figureFor(card),container=sections.get(figure?.paper_id)||grid,box=el('article',{class:'plot-card','data-plot':card.id,...(figure?{'data-figure':figure.figure_id}:{})}),heading=el('div',{class:'card-heading'});heading.append(figureHeading(figure,card));
   if(S.cards.length>1&&!figure){const remove=el('button',{type:'button',class:'secondary','aria-label':`Remove plot ${card.id}`},'Remove');remove.onclick=()=>{S.cards=S.cards.filter(c=>c!==card);renderCards();};heading.append(remove);}box.append(heading);if(figure){box.append(el('p',{class:'small muted figure-note'},figure.note));
    const source=record('papers',figure.guest_paper_id);
-   if(source)box.append(el('a',{href:source.source_url,class:'small',target:'_blank',rel:'noopener'},source.title));
+   if(source&&figure.guest_paper_id!==figure.paper_id)box.append(el('a',{href:source.source_url,class:'small',target:'_blank',rel:'noopener'},source.title));
   }
   const filters=el('div',{class:'selectors'});
   for(const [key,label]of [['input','Code/circuit'],['decoder','Decoder']]){const wrap=el('label',{},label),select=el('select',{'data-select':key,'aria-label':`${label} for plot ${card.id}`});const choices=key==='input'?cardInputs(card):[['','Compare available decoders'],...(card.chosen?[['__selected__','Selected curves']]:[]),...available(card).map(s=>[curveIdentity(s),s.label])];options(select,choices,card[key]);if(key==='decoder')for(const option of select.options){const item=available(card).find(s=>curveIdentity(s)===option.value);if(item)option.dataset.decoder=item.decoder_id;}select.title=choices.find(x=>x[0]===card[key])?.[1]||'';select.onchange=()=>{card[key]=select.value;card.hidden.clear();if(card.figureId)for(const s of available(card))if(hideByDefault(figureFor(card),s))card.hidden.add(s.series_id);if(key==='input'){card.chosen=null;card.decoder=card.figureId?'':available(card)[0]?curveIdentity(available(card)[0]):'';}else if(select.value!=='__selected__'){card.chosen=null;if(select.value)card.hidden.delete(select.value);}renderCards();};wrap.append(select);filters.append(wrap);}box.append(filters);
@@ -308,7 +308,7 @@ function renderCards(){
   box.append(curvePicker(card));
   const curves=el('fieldset',{class:'curves'});curves.append(el('legend',{},'Show curves'));const list=el('div',{class:'curve-list'});
   for(const s of choices){const color=colorFor(card,s),label=el('label',{style:`color:${color}`,title:s.label}),cb=el('input',{type:'checkbox','aria-label':s.label,'data-curve':s.series_id});cb.checked=!card.hidden.has(s.series_id);cb.onchange=()=>toggleCurve(card,s);const swatch=el('span',{class:'curve-swatch','aria-hidden':'true',style:`background:${color}`});label.append(cb,swatch,document.createTextNode(s.label));label.onmouseenter=()=>previewCurve(card,s,true);label.onmouseleave=()=>previewCurve(card,s,false);label.onfocusin=()=>previewCurve(card,s,true);label.onfocusout=()=>previewCurve(card,s,false);list.append(label);}curves.append(list);if(figure)curves.append(curveGroups(card));box.append(curves,parameterKey(card));
-  if(figure&&!figure.guest_paper_id&&figure.paper_id!=='mackay-0304161-v3'&&!available(card).some(s=>s.paper_group==='paper'))box.append(el('p',{class:'small muted'},'Select Additional curves to show the retained controlled results.'));
+  if(figure&&!figure.guest_paper_id&&!figure.show_additional_by_default&&figure.paper_id!=='mackay-0304161-v3'&&!available(card).some(s=>s.paper_group==='paper'))box.append(el('p',{class:'small muted'},'Select Additional curves to show the retained controlled results.'));
   const metricLabel=el('label',{class:'metric'},'Metric'),metric=el('select',{'aria-label':`Metric for plot ${card.id}`});
   const visiblePoints=points(card),basis=visiblePoints.length?visiblePoints:choices.flatMap(s=>s.points.map(p=>({s,p})));
   const units=[...new Set(basis.filter(({p})=>otherWork(p)).map(({p})=>p.work_unit))];
@@ -463,7 +463,7 @@ function drawPlot(card,box,curves,panel){
     group.append(svg('line',{class:bound(p)?'bound-error-bar':'error-bar',x1:x,x2:x,y1:lower,y2:upper,stroke:color}),svg('line',{x1:x-4,x2:x+4,y1:upper,y2:upper,stroke:color}));
     if(!bound(p))group.append(svg('line',{x1:x-4,x2:x+4,y1:lower,y2:lower,stroke:color}));
    }
-   const isBound=log&&bound(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}`;
+   const isBound=log&&bound(p),schedule=DecoderDisplay.pointSchedule(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}${schedule?'; '+schedule:''}`;
    const point=isBound?svg('path',{d:`M${x-5},${y-4}L${x+5},${y-4}L${x},${y+5}Z`,fill:'white',stroke:color}):svg('circle',{cx:x,cy:y,r:4,fill:color,stroke:'white'});point.setAttribute('class','point');point.setAttribute('tabindex',hidden?'-1':'0');point.setAttribute('role','button');point.setAttribute('aria-label',description);point.append(svg('title',{},description));point.onfocus=()=>{caption.textContent=description;};point.onclick=()=>toggleCurve(card,s);point.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();caption.textContent=description;}else if(e.key===' '){e.preventDefault();toggleCurve(card,s);}};group.append(point);
   }
   chart.append(group);
@@ -482,6 +482,7 @@ function drawPlot(card,box,curves,panel){
   chart.append(group);
  }
  if(overlays.length&&!panel)figure.append(el('p',{class:'small muted'},'★ Paper-reported points share the color of the corresponding local curve.'));
+ if(rows.some(({p})=>p.metadata?.prior_tilt_schedule))figure.append(el('p',{class:'small muted'},'Hover over or focus a PriorTilt point to inspect its rate-specific phase coefficients and round boundaries.'));
  const axisKinds=new Set(scaleRows.map(({p})=>p.x_semantics||'physical_error_probability'));const xlabel=axisMode==='bit_flip'?'Component bit-flip probability p_bit flip':axisKinds.size>1?'Probability p / p₀ (see run settings)':axisKinds.has('circuit_setting_index')?'Circuit setting index':axisKinds.has('decoder_prior_probability')?'Decoder prior probability p₀':'Physical error probability p';
  if(axisMode==='bit_flip'){const note=el('div',{class:'axis-note small'});katex.render('p_{\\mathrm{bit\\ flip}}=\\frac{2}{3}p_{\\mathrm{depolarizing}}',note,{throwOnError:true});figure.append(note,el('p',{class:'small muted'},'Depolarizing coordinates are converted automatically; X-only coordinates are unchanged. Depolarizing noise has X, Y, Z each with probability p/3. The channels remain distinct.'));}
  if(log&&scaleRows.some(({p})=>bound(p)))figure.append(el('p',{class:'small muted'},'Zero failures: the error bar runs from zero to the reported upper confidence limit. Zero is below the logarithmic plot; these bounds are not joined by a curve.'));
@@ -494,6 +495,7 @@ const showOtherWork=card=>points(card).some(({p})=>otherWork(p));
 const showOsdWork=card=>points(card).some(({p})=>known(p.osd_invocation_fraction));
 const pairedMemory=card=>points(card).some(({p})=>known(p.x_shots)&&known(p.z_shots));
 const showRuntimeBudget=card=>points(card).some(({p})=>known(p.metadata?.runtime_ratio_to_bp_osd0));
+const showLogicalCounts=card=>points(card).some(({s})=>s.dataset_id?.startsWith('tinelli-'));
 function memoryBasisMeans(point,field,unit=''){
  const means=[point['x_'+field],point['z_'+field]];
  if(!means.some(known))return null;
@@ -506,9 +508,9 @@ function failureTypes(point){
  }
  return pair(point.type_i,point.type_ii);
 }
-function headers(card){const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';const base=tableStart.map((label,index)=>fraction&&index===4?'All failures':fraction&&index===5?'Type I failures':label);return [...base,...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
+function headers(card){const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';const base=tableStart.map((label,index)=>fraction&&index===4?'All failures':fraction&&index===5?'Type I failures':label);return [...base,...(showLogicalCounts(card)?['Wrong logical predictions','Ten-error target']:[]),...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
 function tableRows(card){
- const paired=pairedMemory(card),includeOther=showOtherWork(card),includeOsd=showOsdWork(card),includeBudget=showRuntimeBudget(card);
+ const paired=pairedMemory(card),includeOther=showOtherWork(card),includeOsd=showOsdWork(card),includeBudget=showRuntimeBudget(card),includeLogical=showLogicalCounts(card);
  return points(card).map(({s,p})=>{
   const weighted=/importance|weighted/i.test(p.estimator||p.sampling_method||'');
   const ci=card.metric!=='type_i_fraction'&&known(p.ci_low)&&known(p.ci_high)?`[${fmt(p.ci_low)}, ${fmt(p.ci_high)}]`:'Unavailable';
@@ -524,6 +526,7 @@ function tableRows(card){
    card.metric==='type_i_fraction'?'Unavailable':`${ci}${known(p.confidence_level)?' · '+100*p.confidence_level+'%':''} · ${p.uncertainty_method||p.ci_method||'method not reported'}`,
    memoryBasisMeans(p,'mean_iterations',' sweeps')??(known(p.mean_iterations)?`${fmt(p.mean_iterations)} ${p.iteration_unit||'sweeps'}`:'Unavailable'),
    memoryBasisMeans(p,'mean_directed_edge_updates')??fmt(p.mean_directed_edge_updates),
+   ...(includeLogical?[count(p.metadata?.logical_errors),({reached:'Reached',sampling:'Sampling'})[p.metadata?.logical_target]||'Unavailable']:[]),
    ...(paired?[fmt(p.source_value)]:[]),
    ...(includeOther?[otherWork(p)?`${fmt(p.mean_work)} ${p.work_unit}`:'Unavailable']:[]),
    ...(includeOsd?[fmt(p.osd_invocation_fraction),fmt(p.mean_osd_candidate_evaluations),known(p.mean_osd_seconds)?`${fmt(p.mean_osd_seconds)} s`:'Unavailable']:[]),

@@ -15,13 +15,13 @@ ARMS = {
 
 def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
     catalog['papers'].append({'paper_id': PAPER, 'title': 'Non-Binary Detector Error Models', 'identity': 'arXiv:2611.26395v1', 'kind': 'paper', 'source_url': 'https://arxiv.org/abs/2611.26395v1', 'evidence_path': f'{BASE}/README.md'})
-    for code, label in [('surface','Surface code · Z memory'), ('color','Color code · Z memory'), ('bb72','BB72 · Z memory')]:
+    for code, label in [('surface','Surface code d=5 · Z memory'), ('color','Color code d=5 · Z memory'), ('bb72','BB72 · Z memory')]:
         catalog['circuits'].append({'circuit_id': CODES[code], 'label': label, 'comparison_label': label})
     configs = [
-      ('grid', 'grid-v1-audited.csv', 'RESULTS.md', 'Tinelli Figure 3 source controls', 'canonical_adaptation'),
-      ('tuned', 'followup/tuned-audit.csv', 'followup/RESULTS.md', 'Tinelli tuned BP · 100 sweeps', 'controlled_comparison'),
-      ('asced', 'followup/asced-audit.csv', 'followup/RESULTS.md', 'Tinelli aSCED · 100 sweeps', 'controlled_comparison'),
-      ('deep', 'followup/deep-400-interim.csv', 'followup/DEEP-400.md', 'Tinelli 400 sweeps · interim', 'controlled_comparison')]
+      ('grid', 'figure-3-best-audited.csv', 'RESOLUTION.md', 'Tinelli Figure 3 source controls', 'canonical_adaptation'),
+      ('tuned', 'followup/tuned-resolved.csv', 'followup/RESULTS.md', 'Tinelli tuned BP · 100 sweeps', 'controlled_comparison'),
+      ('asced', 'followup/asced-resolved.csv', 'followup/RESULTS.md', 'Tinelli aSCED · 100 sweeps', 'controlled_comparison'),
+      ('deep', 'followup/deep-400-final.csv', 'followup/deep-400-results.md', 'Tinelli 400 sweeps', 'controlled_comparison')]
     for tag, file, report, title, status in configs:
         path=f'{BASE}/{file}'; dataset=f'tinelli-{tag}'
         with (root / path).open(newline='') as f: rows=list(csv.DictReader(f))
@@ -36,7 +36,15 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
             metadata={'source_evidence_path':path, 'metric':metric, 'denominator_definition':'sampled Z-memory shots', 'uncertainty_method':'confidence sequence', 'cohort_kind':f'tinelli-{tag}', 'source_figure':'3' if tag=='grid' else None}
             for field in ('detector_failures','observable_failures','nonconvergence','logical_failures','detector_nonconvergence','block_failures','controls'):
                 if row.get(field): metadata[field]=row[field] if field=='controls' else int(row[field])
-            point={'x':float(row['p']), 'y':y, 'n':n, 'failures':failures, 'ci_low':float(row['ci95_low']), 'ci_high':float(row['ci95_high']), 'status':'complete', 'metric':metric, 'mean_work':None, 'work_unit':None, 'type_i':None, 'type_ii':None, 'mean_iterations':int(row['iterations'])/n, 'mean_seconds':float(row['cpu_mean_us'])*1e-6, 'metadata':metadata}
+            logical = row.get('logical_errors') or row.get('observable_failures')
+            if logical:
+                metadata['logical_errors'] = int(logical)
+            metadata['logical_target'] = row.get('logical_target', 'reached')
+            if row.get('cohort'):
+                metadata['cohort'] = row['cohort']
+            if row.get('continuation_shots'):
+                metadata['continuation_shots'] = int(row['continuation_shots'])
+            point={'x':float(row['p']), 'y':y, 'n':n, 'failures':failures, 'ci_low':float(row['ci95_low']), 'ci_high':float(row['ci95_high']), 'status':'complete', 'metric':metric, 'mean_work':None, 'work_unit':None, 'type_i':None, 'type_ii':None, 'mean_iterations':int(row['iterations'])/n, 'mean_seconds':float(row['cpu_mean_us'])*1e-6 if row.get('cpu_mean_us') else None, 'metadata':metadata}
             if tag=='grid' and row.get('paper_ler'): point['source_value']=float(row['paper_ler'])
             groups[(code,arm)].append(point)
         for arm,label in ARMS[tag].items():
@@ -46,4 +54,4 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
         for (code,arm), points in groups.items():
             did=f'tinelli-{tag}-{arm}'
             catalog['result_series'].append({'dataset_id':dataset, 'code_id':CODES[code], 'circuit_id':CODES[code], 'decoder_id':did, 'source_decoder_id':arm, 'label':ARMS[tag][arm], 'channel_kind':'embedded_circuit', 'points':points, 'series_id':f'{dataset}-{code}-{arm}'})
-        catalog['datasets'].append({'dataset_id':dataset, 'label':title, 'paper_id':PAPER, 'evidence_status':status, 'source_path':path, 'points':[point for points in groups.values() for point in points], 'assets':[asset(root,path,label='Audited results',kind='csv'),asset(root,f'{BASE}/{report}',label='Study report',kind='report')], 'caveat':'Interim snapshot; campaign incomplete.' if tag=='deep' else 'Audited retained circuit-memory results.'})
+        catalog['datasets'].append({'dataset_id':dataset, 'label':title, 'paper_id':PAPER, 'evidence_status':status, 'source_path':path, 'points':[point for points in groups.values() for point in points], 'assets':[asset(root,path,label='Audited results',kind='csv'),asset(root,f'{BASE}/{report}',label='Study report',kind='report')], 'caveat':'Audited retained circuit-memory results.'})

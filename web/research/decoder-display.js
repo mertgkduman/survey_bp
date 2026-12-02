@@ -9,7 +9,9 @@ symbols['αₜ']='min-sum scale at sweep t; the first sweep has t = 1';
 symbols['λ']='combination-sweep OSD search depth; BP and OSD work are reported separately';
 symbols['U']='maximum additional branches or relay legs; all attempted work is counted';symbols['S']='target number of syndrome-valid solutions before selecting minimum prior weight';symbols['γ₀']='uniform dynamic-prior memory in the first relay leg';
 symbols['H']='number of conditioned extra-bit hypotheses';symbols['Tₕ']='maximum sweeps per conditioned hypothesis; all branch work contributes to the total';symbols['d_min']='certified minimum-distance lower bound; a uniquely lighter valid correction permits skipping the other hypothesis';
+symbols['schedule']='PriorTilt phase parameters vary with physical error rate; see the recorded phase schedule';
 function describe(decoder,series={}){
+ if(series.dataset_id?.startsWith("tinelli-"))return {label:series.label,algorithm:series.label,parameters:[]};
  const cfg=decoder?.configuration||{},arm=series.source_decoder_id||cfg.source_arm_id||'',dataset=series.dataset_id||'',effective=cfg.effective_configuration||{},candidate=cfg.effective_candidate,policy=cfg.effective_policy,request=cfg.experiment||decoder?.experiment_spec||cfg.portable_experiment;
  let algorithm='BP',rule,precision;const parameters=[];const add=(symbol,value)=>{if(value!==undefined)parameters.push({symbol,value:value===null?'none':value,text:`${symbol} = ${value===null?'none':number(value)}`});};
  const isJoint=family=>['bp4','joint_pauli_bp4','quaternary'].includes(family);
@@ -43,6 +45,13 @@ function describe(decoder,series={}){
  }else if(series.dataset_id==='priortilt-figure-1-canonical'){
   algorithm=({priortilt:'PriorTilt',relay:'RelayBP',beam:'BeamSearch'})[cfg.method]||series.label;
   precision='float64';
+  const b=cfg.budget||{};add('I₀',b.initial);
+  if(cfg.method==='priortilt'){add('Tᵣ',b.round_len);add('R',b.rounds);if(cfg.phase_schedule_source)add('schedule','rate-dependent, 3 phases');}
+  else if(cfg.method==='relay'){
+   add('I₊',b.leg_len);add('U',b.additional_legs);
+   const code=series.code_id?.match(/^priortilt-(bb144|bb70|gb102)-memory-x$/)?.[1]?.toUpperCase();
+   const g=cfg.relay_gammas?.[code];if(g){add('γ₀',g[0]);add('γₗ',g[1]);add('γₕ',g[2]);}
+  }else if(cfg.method==='beam'){add('I₊',b.segment);add('w',b.width);add('R',b.rounds);add('S',b.solutions);}
  }else if(effective.family==='bpgd'){algorithm='BPGD';rule=ruleName(effective.check_rule);precision=effective.message_resolution||effective.precision;add('d',effective.damping_old);add('cᵥ',effective.binary_paper_v2c_cap);add('Tᵣ',effective.controller.iterations_per_round);add('R',effective.controller.round_limit);add('p₀',effective.prior);
  }else if(effective.controller?.kind==='unicycle_extra_bit_hypotheses'){algorithm='Unicycle BP';rule=ruleName(effective.check_rule);precision=effective.message_resolution||effective.precision;add('d',effective.v2c_damping);add('c',effective.check_cap);add('T',effective.max_iterations);add('Tₕ',effective.controller.iterations_per_branch);add('H',effective.controller.branch_count);if(effective.controller.certified_pruning)add('d_min',effective.controller.minimum_distance_bounds?.[series.code_id]);add('p₀',effective.prior);
  }else if(effective.controller){algorithm='Q-BPGD';rule='SP';precision='float64';const p=effective.arm_policy;add('d',p.v2c_damping);add('c',p.check_cap);add('p₀',p.decoder_p0);add('Tᵣ',effective.controller.iterations_per_round);add('R',effective.controller.round_limit);add('ε',effective.controller.epsilon);
@@ -77,5 +86,14 @@ function labels(catalog){const result=new Map(),groups=new Map();for(const s of 
  // They remain in the curve projection and table instead of splitting names.
  return result;
 }
-globalThis.DecoderDisplay={describe,labels,symbols};
+function pointSchedule(point){
+ const s=point?.metadata?.prior_tilt_schedule;
+ if(!s||!Array.isArray(s.ends)||!Array.isArray(s.phases)||s.phases.length!==s.ends.length+1)return '';
+ const phases=s.phases.map((values,i)=>{
+  const from=i?s.ends[i-1]+1:1,to=s.ends[i];
+  return `rounds ${from}${to==null?' onward':'–'+to}: π = ${number(values[0])}, c₁ = ${number(values[1])}, c₂ = ${number(values[2])}, θ = ${number(values[3])}`;
+ });
+ return `PriorTilt schedule (optimized at p = ${number(s.optimized_at)}); ${phases.join('; ')}`;
+}
+globalThis.DecoderDisplay={describe,labels,symbols,pointSchedule};
 })();

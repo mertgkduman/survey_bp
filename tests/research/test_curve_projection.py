@@ -231,6 +231,10 @@ def test_rebuilt_catalog_uses_same_active_view_as_browser_and_preserves_retained
     assert len(c['codes']) == len(registry['codes'])
     assert len(c['circuits']) == len(registry['circuits']) + 3
     assert {circuit['circuit_id'] for circuit in c['circuits'] if circuit['circuit_id'].startswith('tinelli-')} == {'tinelli-surface-memory-z', 'tinelli-color-memory-z', 'tinelli-bb72-memory-z'}
+    tinelli_labels = {circuit['circuit_id']: circuit for circuit in c['circuits'] if circuit['circuit_id'].startswith('tinelli-')}
+    for circuit_id, expected in [('tinelli-surface-memory-z', 'Surface code d=5 · Z memory'), ('tinelli-color-memory-z', 'Color code d=5 · Z memory')]:
+        assert tinelli_labels[circuit_id]['label'] == expected
+        assert tinelli_labels[circuit_id]['comparison_label'] == expected
     assert any(s['code_id'] == 'relay-surface-d3' for s in c['result_series'])
     assert all(len({p['x'] for p in s['points']}) >= 2 for s in view['curves'])
 

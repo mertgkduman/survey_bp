@@ -161,3 +161,40 @@ def test_relay_gamma80_60_exposes_both_phase_caps_and_memory_coefficients():
     script="require('./web/research/decoder-display.js');console.log(DecoderDisplay.describe({configuration:{effective_configuration:JSON.parse(process.argv[1])}}).label);"
     label=subprocess.check_output(['node','-e',script,json.dumps(config)],cwd=ROOT,text=True)
     assert all(s in label for s in ('RelayBP','I₀ = 80','I₊ = 60','U = 1','S = 1','γ₀ = 0.35','γₗ = -0.254','γₕ = 0.985','α = 0.8','β = 0.2','p₀ = 2p/3'))
+
+
+def test_priortilt_comparison_labels_use_frozen_method_and_code_settings():
+    script = """require('./web/research/decoder-display.js');
+const source=require('./data/reproductions/priortilt-2611-13373/source.json');
+const labels={};for(const method of ['priortilt','relay','beam'])for(const code of ['bb144','bb70','gb102']){
+ const cfg={method,budget:source.budgets[method],relay_gammas:source.relay_gammas,phase_schedule_source:'phase-schedules.json'};
+ labels[`${method}:${code}`]=DecoderDisplay.describe({configuration:cfg},{dataset_id:'priortilt-figure-1-canonical',code_id:`priortilt-${code}-memory-x`}).label;
+}console.log(JSON.stringify(labels));"""
+    labels = json.loads(subprocess.check_output(['node', '-e', script], cwd=ROOT, text=True))
+    for code, values in [('bb144', ('0.125', '-0.24', '0.66')), ('bb70', ('0.125', '-0.24', '0.5')), ('gb102', ('0.03', '-0.3', '0.45'))]:
+        relay = labels[f'relay:{code}']
+        assert all(s in relay for s in ('I₀ = 80', 'I₊ = 60', 'U = 300', f'γ₀ = {values[0]}', f'γₗ = {values[1]}', f'γₕ = {values[2]}'))
+        assert all(s in labels[f'priortilt:{code}'] for s in ('I₀ = 60', 'Tᵣ = 6', 'R = 3000', 'schedule = rate-dependent, 3 phases'))
+        assert all(s in labels[f'beam:{code}'] for s in ('I₀ = 40', 'I₊ = 30', 'w = 32', 'R = 10', 'S = 1'))
+
+
+def test_priortilt_point_schedule_reports_actual_phases_and_optimization_rate():
+    script = """require('./web/research/decoder-display.js');
+const schedule=require('./data/reproductions/priortilt-2611-13373/phase-schedules.json').GB102['0.0005'];
+console.log(DecoderDisplay.pointSchedule({metadata:{prior_tilt_schedule:schedule}}));"""
+    text = subprocess.check_output(['node', '-e', script], cwd=ROOT, text=True)
+    assert 'optimized at p = 0.0008' in text
+    assert 'rounds 1–100: π = 0.6997, c₁ = 0.59, c₂ = 0.392, θ = 1.0115' in text
+    assert 'rounds 101–1560: π = 0.588, c₁ = 0.595, c₂ = 0.476, θ = 1.7' in text
+    assert 'rounds 1561 onward: π = 0.3009, c₁ = 0.2832, c₂ = 1.0413, θ = 1.4' in text
+
+
+def test_priortilt_catalog_points_include_the_matching_frozen_schedule():
+    from bp_registry.research.catalog import _add_priortilt_results
+    catalog = {key: [] for key in ('papers', 'decoders', 'datasets', 'result_series', 'experiments', 'paper_figures')}
+    _add_priortilt_results(catalog, ROOT)
+    series = next(s for s in catalog['result_series'] if s['code_id'] == 'priortilt-gb102-memory-x' and s['source_decoder_id'] == 'priortilt-paper-priortilt')
+    point = next(p for p in series['points'] if p['x'] == .0005)
+    recorded = point['metadata']['prior_tilt_schedule']
+    expected = json.loads((ROOT / recorded['source_path']).read_text())['GB102']['0.0005']
+    assert {k: recorded[k] for k in ('ends', 'phases', 'optimized_at')} == expected

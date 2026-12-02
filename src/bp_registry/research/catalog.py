@@ -1181,8 +1181,16 @@ def _add_priortilt_results(catalog: dict[str, Any], repository: Path) -> None:
         identifier = f"priortilt-{code.lower()}-memory-x"
         code_ids[code] = identifier
     names = {"priortilt": "PriorTilt", "relay": "RelayBP", "beam": "BeamSearch"}
+    settings = _read_json(repository / f"{base}/source.json")
+    phase_schedules = _read_json(repository / f"{base}/phase-schedules.json")
     for method, name in names.items():
-        catalog["decoders"].append({"decoder_id": f"priortilt-paper-{method}", "label": name, "evidence_status": "canonical_adaptation", "configuration": {"source": f"{base}/source.json", "method": method}})
+        configuration = {"source": f"{base}/source.json", "method": method,
+                         "budget": settings["budgets"][method]}
+        if method == "relay":
+            configuration["relay_gammas"] = settings["relay_gammas"]
+        if method == "priortilt":
+            configuration["phase_schedule_source"] = f"{base}/phase-schedules.json"
+        catalog["decoders"].append({"decoder_id": f"priortilt-paper-{method}", "label": name, "evidence_status": "canonical_adaptation", "configuration": configuration})
     points = []
     grouped = {}
     for row in _csv_rows(repository / path):
@@ -1199,6 +1207,14 @@ def _add_priortilt_results(catalog: dict[str, Any], repository: Path) -> None:
             "cycles": _integer(row["cycles"]),
             "denominator_definition": "separate X and Z memory samples, transformed to LER per cycle",
         }
+        if row["method"] == "priortilt":
+            schedule = phase_schedules[row["code"]][str(_number(row["p"]))]
+            metadata["prior_tilt_schedule"] = {
+                "source_path": f"{base}/phase-schedules.json",
+                "optimized_at": schedule["optimized_at"],
+                "ends": schedule["ends"],
+                "phases": schedule["phases"],
+            }
         for basis in ("x", "z"):
             for field in ("shots", "errors", "nonconvergence"):
                 key = f"{basis}_{field}"

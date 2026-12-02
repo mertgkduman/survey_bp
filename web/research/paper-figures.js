@@ -30,6 +30,7 @@ function figurePoint(figure,point){
 function views(catalog,display){
  const datasets=new Map((catalog.datasets||[]).map(d=>[d.dataset_id,d]));
  const inputs=new Map([...catalog.codes.map(c=>[c.code_id,c.label]),...(catalog.circuits||[]).map(c=>[c.circuit_id,c.comparison_label||c.label])]);
+ const circuitLabels=new Map((catalog.circuits||[]).map(c=>[c.circuit_id,c.comparison_label||c.label]));
  return (catalog.paper_figures||[]).map(figure=>{
   const members=(catalog.result_series||[]).filter(s=>{
    const d=datasets.get(s.dataset_id);
@@ -61,7 +62,14 @@ function views(catalog,display){
    })).map(s=>s.series_id));
    return {...reference,curve_ids};
   });
-  return {...figure,curves,reference_curves};
+  // Preserve the authored panel text while carrying over a stated circuit distance.
+  const panels=figure.panels?.map(panel=>{
+   const distance=circuitLabels.get(panel.input_id)?.match(/\bd\s*=\s*\d+\b/i)?.[0];
+   if(!distance||/\b(?:d\s*=\s*\d+|distance\s*=?\s*\d+)\b/i.test(panel.label))return panel;
+   const parts=panel.label.split(' · ');parts[0]+=` ${distance}`;
+   return {...panel,label:parts.join(' · ')};
+  });
+  return {...figure,panels,curves,reference_curves};
  }).filter(figure=>figure.curves.length);
 }
 function overlays(figure,curves){

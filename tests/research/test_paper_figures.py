@@ -51,6 +51,18 @@ def test_figure_scope_precedes_projection_and_keeps_new_imports_additional():
     assert len({s['series_id'] for s in f['curves']})==2
 
 
+def test_panel_distance_comes_from_matching_circuit_label():
+    c=fixture()
+    c['circuits']=[{'circuit_id':'c', 'label':'Surface code d=5 · Z memory'}]
+    c['paper_figures'][0]['panels']=[{'input_id':'c','label':'Surface · Z memory'}]
+    assert views(c)[0]['panels'][0]['label']=='Surface d=5 · Z memory'
+    c['paper_figures'][0]['panels'][0]['label']='Surface d=5 · Z memory'
+    assert views(c)[0]['panels'][0]['label']=='Surface d=5 · Z memory'
+    c['circuits'][0]['label']='Surface code · Z memory'
+    c['paper_figures'][0]['panels'][0]['label']='Surface · Z memory'
+    assert views(c)[0]['panels'][0]['label']=='Surface · Z memory'
+
+
 def test_source_membership_cannot_make_single_rate_reproduction_qualify():
     c=fixture()
     c['paper_figures'][0]['reference_curves']=[{
