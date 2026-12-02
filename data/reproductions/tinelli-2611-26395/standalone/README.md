@@ -1,5 +1,7 @@
 # Standalone affine ensembles on mixed-alphabet circuit faults
 
+The path-allocation study compares two, four and six affine splitters at matched path counts on all 14 Tinelli inputs. It keeps the BP and overcomplete BP controls and extends the three high-rate anchors to 256 paths. [Path-allocation protocol](FACTORIAL.md)
+
 This controlled study tests whether affine splitting helps BP on Tinelli's surface d5, color d5 and BB72 memory circuits. The original mixed-alphabet variables, categorical priors, detector rows and logical maps define each problem. Every arm emits its own correction from BP on the specified graphs. Detector consistency and wrong logical predictions are scored independently on every sampled shot.
 
 ## Design
