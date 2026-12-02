@@ -1,0 +1,30 @@
+{
+  "study": "Standalone BP, OBP and affine ensembles on Tinelli mixed-alphabet detector models",
+  "storage": "Pfister Lab group filesystem",
+  "format": "tar with Zstandard compression",
+  "verification": "Both archives were compared against their source directories using GNU tar --compare. The hashes and byte lengths identify the verified copies.",
+  "archives": [
+    {
+      "cohort": "Independent screen and confirmation across 14 inputs",
+      "path": "/hpc/group/pfisterlab/mg551/storage/nbdem-standalone-evidence-261201/primary.tar.zst",
+      "bytes": 8458768,
+      "sha256": "6fd5e68a76a33e7b343baee94768d8d4ccc29ef357892fe6905ec35f63e62da5",
+      "member_root": "nbdem-standalone-261201",
+      "screen_slurm_arrays": [63101672, 63101909],
+      "confirmation_slurm_array": 63101973,
+      "confirmation_audit_job": 63102978
+    },
+    {
+      "cohort": "First four 64-shot confirmation blocks at each of the three high-rate anchors",
+      "path": "/hpc/group/pfisterlab/mg551/storage/nbdem-standalone-evidence-261201/width.tar.zst",
+      "bytes": 8365502,
+      "sha256": "06c3439892cdf3af30177420a2074b1dbe87aee0f25b24ae70ea529415d0c7cd",
+      "member_root": "nbdem-standalone-width-v2-261201",
+      "pilot_slurm_array": 63103060,
+      "pilot_prefix_audit_job": 63103082,
+      "production_slurm_array": 63103144,
+      "prefix_audit_job": 63103209,
+      "family_comparison_job": 63103633
+    }
+  ]
+}

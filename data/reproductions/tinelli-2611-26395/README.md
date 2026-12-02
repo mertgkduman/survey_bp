@@ -45,6 +45,10 @@ The controlled follow-up tunes canonical BP and applies aSCED to the
 same 14 circuit and noise-rate pairs, with separate paired validation
 cohorts. [Tuned BP and aSCED results](followup/RESULTS.md)
 
+The standalone study compares ordinary and overcomplete BP, sweeps affine
+row weights 2, 4 and 6, and scales ensembles to 256 paths on the three
+highest-rate circuits. [Standalone aSCED measured curves and results](standalone/RESULTS.md)
+
 ## Reference and execution
 
 The three input circuits and native exporter come from

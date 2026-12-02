@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "case": 3,
+      "family": "bp",
+      "pilot_sha256": "a7650da499ac1f512e94249601a91559e3886eea3852ba65ec3692bafe548d10",
+      "primary_arm": "bp-k4-w6-t32"
+    },
+    {
+      "case": 3,
+      "family": "obp",
+      "pilot_sha256": "c66db2cc5586ebd81c518392ca806b58ff00b246db24a3fd872c8d821983e7e1",
+      "primary_arm": "obp-k4-w6-t32"
+    },
+    {
+      "case": 8,
+      "family": "bp",
+      "pilot_sha256": "b3d7c2bac9babf706da2bbb5076e7919ed40c433859aed2af2c35d7ee5246b64",
+      "primary_arm": "bp-k16-w4-t32"
+    },
+    {
+      "case": 8,
+      "family": "obp",
+      "pilot_sha256": "baeb621771a07af799e5210a9704af73b2be3ddf54ac0d443b025d820e336e02",
+      "primary_arm": "obp-k16-w6-t32"
+    },
+    {
+      "case": 13,
+      "family": "bp",
+      "pilot_sha256": "0f5e35681a3a42fcbb84ce5f1dc92ebfca994a120db6bae41a319b5d39d63fc5",
+      "primary_arm": "bp-k16-w6-t32"
+    },
+    {
+      "case": 13,
+      "family": "obp",
+      "pilot_sha256": "2cc5c3a50a60235346ff41ab2b48c8315031180d9a85df17c9394788bd6473ca",
+      "primary_arm": "obp-k16-w6-t32"
+    }
+  ],
+  "status": "passed"
+}

@@ -37,3 +37,44 @@ frozen="$run/frozen/$st"
 .venv/bin/python "$frozen/audit.py" "$run" confirm --workers 3
 .venv/bin/python "$frozen/plot.py" "$run/confirm-audit.csv" "$run/confirmation.png"
 ```
+
+## Nested large-ensemble extension
+
+A separate, predeclared extension uses the 256 shots in blocks 0–3 of the primary confirmation stream at the three highest-rate anchors. For each code and graph family, the weight is the frozen depth-32 screening choice. It fixes 32 sweeps per path and evaluates the nested first 4, 16, 64 and 256 paths of one 64-graph bank. Each graph has two affine equations and four assignments. The first four graphs match the primary four-graph bank exactly. A seeded generator supplies the remaining distinct splitter pairs. Swapping the order of two forms counts as the same pair. Equal-weight BP and OBP banks have identical affine forms. OBP adds 15 redundant detector checks for surface d5, 11 for color d5 and 24 for BB72. The selected color weights differ between BP and OBP.
+
+The 384 segment jobs each process four graphs and one 64-shot block. The collector verifies every segment hash and sample, the original and augmented parity of each candidate, joint-prior selection, all-path work and independent joint detector/observable GF(2) rank. It checks the selected primary K4/K16 path candidates and work exactly and verifies the primary K1 controls against the original ledgers. Output intervals are pointwise fixed-sample intervals. The paired table gives discordances, exact McNemar p-values and conservative bounds on the failure-rate difference. Zero failures in 256 shots give a 95% upper endpoint of 0.0143. Width-study timing sums warm per-path wall-clock calls across segment jobs. Graph setup and final selection are excluded.
+
+The Pfister Lab archive holds the per-shot ledgers, frozen graph banks and source files. The original scratch run is `/work/mg551/nbdem-standalone-width-v2-261201`. The earlier `/work/mg551/nbdem-standalone-width-261201` contains six preliminary pilots with family-dependent graph generation. [Archive locator](archive.json) · [Results](width-results.csv) · [Paired K1 comparisons](width-pairs.csv) · [BP/OBP comparisons](width-redundancy-pairs.csv) · [Audit](width-audit.json)
+
+To reproduce on the same cluster, first restore the primary experiment's complete inputs, selected choices and audited confirmation path ledgers. The source, producer, selection, choices and circuit hashes must match the original manifests. Use a fresh destination and run from the repository root. The scheduler settings below reproduce the submitted resource limits. Adapt the account and partitions for the target site. The pilot tasks are a subset of the full array and are reused after receipt checks.
+
+```bash
+primary=/work/mg551/nbdem-standalone-261201
+width_root=/work/$USER/nbdem-width-replay
+study=data/reproductions/tinelli-2611-26395/standalone
+interpreter="$PWD/.venv/bin/python"
+
+"$interpreter" "$study/freeze.py" "$width_root" "$primary"
+frozen="$width_root/frozen/data/reproductions/tinelli-2611-26395/standalone"
+export PYTHONPATH="$width_root/frozen/src"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+
+srun --account=pfisterlab --partition=common,scavenger --cpus-per-task=1 --mem=6G --time=01:00:00 \
+  "$interpreter" "$frozen/width.py" prepare "$width_root" "$primary"
+srun --account=pfisterlab --partition=common,scavenger --cpus-per-task=1 --mem=6G --time=01:00:00 \
+  "$interpreter" "$frozen/width_bank_audit.py" "$width_root"
+sbatch --wait --account=pfisterlab --partition=common,scavenger --array=0,64,128,192,256,320%6 \
+  --cpus-per-task=1 --mem=4G --time=01:00:00 --output="$width_root/logs/pilot-%a.log" \
+  "$frozen/width_worker.sh" "$width_root" "$interpreter"
+srun --account=pfisterlab --partition=common,scavenger --cpus-per-task=1 --mem=6G --time=01:00:00 \
+  "$interpreter" "$frozen/width_pilot_audit.py" "$width_root" "$primary"
+sbatch --wait --account=pfisterlab --partition=common,scavenger --array=0-383%64 \
+  --cpus-per-task=1 --mem=4G --time=01:00:00 --output="$width_root/logs/width-%a.log" \
+  "$frozen/width_worker.sh" "$width_root" "$interpreter"
+srun --account=pfisterlab --partition=common,scavenger --cpus-per-task=3 --mem=12G --time=02:00:00 \
+  "$interpreter" "$frozen/width_audit.py" "$width_root" "$primary" --workers 3
+srun --account=pfisterlab --partition=common,scavenger --cpus-per-task=1 --mem=3G --time=00:10:00 \
+  "$interpreter" "$frozen/width_compare.py" "$width_root"
+```
+
+Sample bytes are tied to the recorded Stim version, circuit, phase, case and block seeds. Warm times vary with hardware and scheduler conditions. The compact files describe these specific 256-shot cohorts and do not establish rare-event performance.
