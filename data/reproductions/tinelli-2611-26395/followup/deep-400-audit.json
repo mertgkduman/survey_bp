@@ -1,0 +1,93 @@
+{
+  "csv_sha256": "86cc40b9a75b719f893e09220b924b873da8a48a5aac858cc96ba4ac67ac833c",
+  "report_sha256": "f10c0a092d0ef3c4a641b9afcc4d161a70a5003fe33809a3fa39c752027a4f66",
+  "rows": 112,
+  "case_audits": {
+    "00": {
+      "rows": 8,
+      "shots": 35185806,
+      "status": "complete",
+      "table_sha256": "a34ead5cf7e59b0a1e31c74d898c84cdd99ba39a283e33d95b32d5bd3595581c"
+    },
+    "01": {
+      "rows": 8,
+      "shots": 5378274,
+      "status": "complete",
+      "table_sha256": "5e06d3768aceeab442c0172aec5cc52e0e1341d92d48efcb0fe329204cef8ca1"
+    },
+    "02": {
+      "rows": 8,
+      "shots": 223875,
+      "status": "complete",
+      "table_sha256": "2e0fac117535dc4938cbe14594d2b41ad371856cec0ec90276dc8e8ea629a9b7"
+    },
+    "03": {
+      "rows": 8,
+      "shots": 22206,
+      "status": "complete",
+      "table_sha256": "1b5edd5a556999f3c196738a2a5cefcf5de86f29841ba3dad21afa90fb6e6add"
+    },
+    "04": {
+      "rows": 8,
+      "shots": 147446,
+      "status": "complete",
+      "table_sha256": "b4c4d61e3d8269d7ad204c366bc5bbf59aaded209dbf187aaf6eefd1d8927c08"
+    },
+    "05": {
+      "rows": 8,
+      "shots": 112539,
+      "status": "complete",
+      "table_sha256": "b1a632ca7519e5b281576af500aa05df0041d914f6ce2e2aa7d0293a39d94ced"
+    },
+    "06": {
+      "rows": 8,
+      "shots": 11050,
+      "status": "complete",
+      "table_sha256": "47d8d7e6b0d464a527f91e411190a1edcda888475bbb23e586914fafdc629004"
+    },
+    "07": {
+      "rows": 8,
+      "shots": 1967,
+      "status": "complete",
+      "table_sha256": "797394015dcf6a5e68fd383d292e559e41d0f4234b238d40ee281943066950fe"
+    },
+    "08": {
+      "rows": 8,
+      "shots": 388,
+      "status": "complete",
+      "table_sha256": "2cdb7fe1296217f68615abb6429b62d7210f92b712e3f6b435e275a09193660b"
+    },
+    "09": {
+      "rows": 8,
+      "shots": 2735480,
+      "status": "complete",
+      "table_sha256": "24d9621eafc716b61440499d7ad07158db922703291e67052fee9c1377deede8"
+    },
+    "10": {
+      "rows": 8,
+      "shots": 629240,
+      "status": "complete",
+      "table_sha256": "e478237c29b489704f36576a332e046aeca902fbd83a34e244bdd88d5b89349d"
+    },
+    "11": {
+      "rows": 8,
+      "shots": 80001,
+      "status": "complete",
+      "table_sha256": "3c16cfedf71c6d64f65c9b92e2beca2059e2abe571c86d1a2fa86782100ed7aa"
+    },
+    "12": {
+      "rows": 8,
+      "shots": 13726,
+      "status": "complete",
+      "table_sha256": "4c719d29571773fae76fe579da1bfa14f9cc8c7b7ad098e053c6cbd800823d77"
+    },
+    "13": {
+      "rows": 8,
+      "shots": 1393,
+      "status": "complete",
+      "table_sha256": "c237f3f2edd86523058e29f4a4ab6ba390c87ac3c0e183d5bcc846b5cf927383"
+    }
+  },
+  "production_root": "/work/mg551/nbdem-deep-261130",
+  "retained_report_sha256": "94d4f18e090a6f22387fd2e20377fc2c6d9d2d1886ca4fd41072846e735e6d33"
+}

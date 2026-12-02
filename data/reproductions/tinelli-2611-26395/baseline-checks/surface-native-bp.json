@@ -1,0 +1,78 @@
+{
+  "code": "surface",
+  "p": 0.002,
+  "shots": 262144,
+  "paper": {
+    "paper_ler": 0.08459889158403783,
+    "paper_ci95_low": 0.07929149550325071,
+    "paper_ci95_high": 0.09021292992854213
+  },
+  "measurements": {
+    "canonical": {
+      "block_failures": 24294,
+      "detector_failures": 24267,
+      "logical_errors": 2813,
+      "rate": 0.09267425537109375,
+      "confidence_sequence": [
+        0.09023038285071237,
+        0.09515732398538906
+      ]
+    },
+    "native_ldpc": {
+      "block_failures": 24294,
+      "detector_failures": 24267,
+      "logical_errors": 2813,
+      "rate": 0.09267425537109375,
+      "confidence_sequence": [
+        0.09023038285071237,
+        0.09515732398538906
+      ]
+    }
+  },
+  "failure_discordances": {
+    "canonical_only": 0,
+    "native_only": 0
+  },
+  "ledgers": [
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/000.npz",
+      "sha256": "b4ffa277f4fcd8c8fb08c72451c6618a0a53b89da834a1489d0037a4fc8ff621",
+      "ldpc": "2.4.1"
+    },
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/001.npz",
+      "sha256": "814d968585a56100eb83148ec192d502592cf33f3835ad77e7b86e9953d5ad5b",
+      "ldpc": "2.4.1"
+    },
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/002.npz",
+      "sha256": "7d065e8457f92863aa99565829a991363001183923e31a66cc47ab224c4744d3",
+      "ldpc": "2.4.1"
+    },
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/003.npz",
+      "sha256": "341243bfe902ad25aa43f4491fea2fe592fed18bc3145dd69a37e54b566d1220",
+      "ldpc": "2.4.1"
+    },
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/004.npz",
+      "sha256": "d8ecc417a7b62cc282398406d8ba21d56b8d3e63533e0e725c561a0ccb42bf36",
+      "ldpc": "2.4.1"
+    },
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/005.npz",
+      "sha256": "766f264b6f6a68b44289209f82ac6dc8db7569b4e4b59d13a2d3a82c9d002f50",
+      "ldpc": "2.4.1"
+    },
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/006.npz",
+      "sha256": "a982630a0f984d34e3b212b1e9d6b89a88613c0a1a068dfdaf4956e3ed2b64dd",
+      "ldpc": "2.4.1"
+    },
+    {
+      "ledger": "/work/mg551/nbdem-resolution-261202/native/007.npz",
+      "sha256": "8da09fe9bb57dc351e56748c3e27c6456e5523846fa9718b328ca5f124a51da6",
+      "ldpc": "2.4.1"
+    }
+  ]
+}

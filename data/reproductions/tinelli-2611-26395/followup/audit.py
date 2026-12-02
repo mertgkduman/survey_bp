@@ -53,7 +53,7 @@ def training_audit(root, index, model, circuit, case, fast):
         raise ValueError(f"selection differs at {index}")
 
 
-def adjudicate(event, model, detectors, truth, arms, graphs, edge_counts):
+def adjudicate(event, model, detectors, truth, arms, graphs, edge_counts, *, check_model=True):
     h, logical = model.binary_image()
     outcomes = []
     for j, arm in enumerate(arms):
@@ -83,9 +83,9 @@ def adjudicate(event, model, detectors, truth, arms, graphs, edge_counts):
             raise ValueError(f"invalid fallback at zero syndrome for {arm}")
         if graph is not None:
             augmented, unchanged_l = graph.model.binary_image()
-            if (augmented[:h.shape[0]] != h).nnz or (unchanged_l != logical).nnz:
+            if check_model and ((augmented[:h.shape[0]] != h).nnz or (unchanged_l != logical).nnz):
                 raise ValueError("aSCED changed an original projection")
-            if any(a.probabilities != b.probabilities
+            if check_model and any(a.probabilities != b.probabilities
                    for a, b in zip(graph.model.columns, model.columns, strict=True)):
                 raise ValueError("aSCED changed a joint prior")
             targets = np.stack([np.asarray([graph.target(s, k) for s in detectors]) for k in range(n_paths)])
