@@ -297,7 +297,6 @@
     {
       "figure_id": "tinelli-figure-3",
       "paper_id": "tinelli-2611-26395-v1",
-      "guest_paper_id": "tinelli-2611-26395-v1",
       "label": "Figure 3 · Z-memory circuit comparisons",
       "code_ids": [
         "tinelli-surface-memory-z",
@@ -306,7 +305,7 @@
       ],
       "source_figure": "3",
       "source_path": "data/reproductions/tinelli-2611-26395/paper-figure-3.csv",
-      "note": "Audited source controls use 100 sweeps and OSD-CS-7. The 100-sweep tuned and aSCED follow-ups use separate cohorts and are additional curves. Source OSD ordinates at the lowest surface rate were not plotted.",
+      "note": "Audited 100-sweep controls and published reference points. Figure 3 block failure includes detector nonconvergence. The table shows wrong logical predictions separately. At the lowest surface rate the paper omits both OSD reference points.",
       "reproduction_rules": [
         {
           "dataset_id": "tinelli-grid",
@@ -328,7 +327,39 @@
             "binary_osd",
             "mixed_osd"
           ]
+        }
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
+      "figure_id": "tinelli-tuned-100",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "100-sweep follow-up · Tuned BP",
+      "panels": [
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface · Z memory"
         },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color · Z memory"
+        },
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        }
+      ],
+      "show_additional_by_default": true,
+      "code_ids": [
+        "tinelli-surface-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-bb72-memory-z"
+      ],
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
+      "note": "The six tuned BP arms use matched shots. The original holdout used 4,096 shots per rate. The extended cohort targets ten wrong logical predictions per decoder.",
+      "reproduction_rules": [],
+      "guest_rules": [
         {
           "dataset_id": "tinelli-tuned",
           "source_decoder_ids": [
@@ -339,7 +370,39 @@
             "source_99_osd",
             "tuned_osd"
           ]
+        }
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
+      "figure_id": "tinelli-asced-100",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "100-sweep follow-up · aSCED",
+      "panels": [
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface · Z memory"
         },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color · Z memory"
+        },
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        }
+      ],
+      "show_additional_by_default": true,
+      "code_ids": [
+        "tinelli-surface-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-bb72-memory-z"
+      ],
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/asced-resolved.csv",
+      "note": "The four aSCED arms use their own matched shots. The original holdout used 4,096 shots per rate. The extended cohort targets ten wrong logical predictions per decoder.",
+      "reproduction_rules": [],
+      "guest_rules": [
         {
           "dataset_id": "tinelli-asced",
           "source_decoder_ids": [
@@ -349,21 +412,21 @@
             "asced_4x25"
           ]
         }
-      ]
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
     },
     {
       "figure_id": "tinelli-deep-400",
       "paper_id": "tinelli-2611-26395-v1",
-      "guest_paper_id": "tinelli-2611-26395-v1",
-      "label": "400-sweep follow-up · interim",
+      "label": "400-sweep follow-up · Completed",
       "code_ids": [
         "tinelli-surface-memory-z",
         "tinelli-color-memory-z",
         "tinelli-bb72-memory-z"
       ],
       "source_figure": null,
-      "source_path": "data/reproductions/tinelli-2611-26395/followup/deep-400-interim.csv",
-      "note": "Audited interim snapshot; campaign incomplete. These rates count wrong logical observations, distinct from Figure 3 block failures. No paper reproduction is claimed.",
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/deep-400-final.csv",
+      "note": "All 14 circuit and noise levels reached ten wrong logical predictions in each of the eight arms. Each rate uses its own paired stopping point.",
       "reproduction_rules": [],
       "guest_rules": [
         {
@@ -375,15 +438,27 @@
             "tuned_bp_osd",
             "asced_2x200",
             "asced_4x100",
-            "asced_8x50",
-            "overcomplete",
-            "asced_2x50",
-            "asced_4x25",
             "asced_2x200_osd",
             "asced_4x100_osd"
           ]
         }
-      ]
+      ],
+      "panels": [
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface · Z memory"
+        },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color · Z memory"
+        },
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        }
+      ],
+      "show_additional_by_default": true,
+      "guest_paper_id": "tinelli-2611-26395-v1"
     }
   ],
   "paper_views": {
@@ -480,10 +555,10 @@
     },
     "tinelli-2611-26395-v1": {
       "coverage": {
-        "summary": "Figure 3 source controls and separate 100-sweep follow-ups are shown alongside a 400-sweep interim snapshot.",
+        "summary": "Table II and all 54 published Figure 3 ordinates have audited local measurements. The completed 400-sweep follow-up and both 100-sweep studies have separate plots.",
         "remaining_experiments": [
-          "Complete the 400-sweep follow-up, including the two lowest BB72 rates.",
-          "Investigate discrepancies between source controls and the published points; reproduce the remaining paper experiments."
+          "Resolve the remaining low-count Figure 3 and 100-sweep measurements to ten wrong logical predictions per decoder.",
+          "Qualify the Figure 3 discrepancies under the published rule and documented implementation variants."
         ]
       }
     }

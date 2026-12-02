@@ -10,6 +10,7 @@ symbols['λ']='combination-sweep OSD search depth; BP and OSD work are reported 
 symbols['U']='maximum additional branches or relay legs; all attempted work is counted';symbols['S']='target number of syndrome-valid solutions before selecting minimum prior weight';symbols['γ₀']='uniform dynamic-prior memory in the first relay leg';
 symbols['H']='number of conditioned extra-bit hypotheses';symbols['Tₕ']='maximum sweeps per conditioned hypothesis; all branch work contributes to the total';symbols['d_min']='certified minimum-distance lower bound; a uniquely lighter valid correction permits skipping the other hypothesis';
 function describe(decoder,series={}){
+ if(series.dataset_id?.startsWith("tinelli-"))return {label:series.label,algorithm:series.label,parameters:[]};
  const cfg=decoder?.configuration||{},arm=series.source_decoder_id||cfg.source_arm_id||'',dataset=series.dataset_id||'',effective=cfg.effective_configuration||{},candidate=cfg.effective_candidate,policy=cfg.effective_policy,request=cfg.experiment||decoder?.experiment_spec||cfg.portable_experiment;
  let algorithm='BP',rule,precision;const parameters=[];const add=(symbol,value)=>{if(value!==undefined)parameters.push({symbol,value:value===null?'none':value,text:`${symbol} = ${value===null?'none':number(value)}`});};
  const isJoint=family=>['bp4','joint_pauli_bp4','quaternary'].includes(family);

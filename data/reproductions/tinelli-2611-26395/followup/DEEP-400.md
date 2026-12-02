@@ -37,8 +37,10 @@ audit array 62988914 and report job 62988915. The full `RESULTS.md` and
 final audit. Snapshot jobs 62988912 and 62988913 write separate interim
 tables under `snapshot/`.
 
-The 12 completed points in the [audited interim table](deep-400-interim.csv)
-each reached the target in all eight arms. The two lowest BB72 rates
-continue sampling.
+All 14 points have passed the final audit. At the two lowest BB72
+rates the paired denominators were 35,185,806 shots at 0.0003 and
+5,378,274 shots at 0.0005. All eight arms yielded at least ten wrong
+logical predictions at each rate.
 
-[100-sweep follow-up](RESULTS.md) · [Frozen controls](selection.csv)
+[Final 400-sweep results](deep-400-results.md) · [Audited measurements](deep-400-final.csv) ·
+[Audit receipt](deep-400-audit.json) · [100-sweep follow-up](RESULTS.md) · [Frozen controls](selection.csv)
