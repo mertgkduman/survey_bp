@@ -399,6 +399,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261201-h1c | Publish Tinelli paper plots, mixed circuit BP and inline experiment requests | 2026-12-01 | — | Workbench verified | [261201-h1c](./quick/261201-h1c-support-portable-requests-mixed-dem-buil/) |
 | 261130-im9 | Refresh the public workbench and experiment request form | 2026-12-01 | 2a042e8f | Verified | [261130-im9](./quick/261130-im9-refresh-research-workbench-results-usabi/) |
 | 261129-wcy | Open research HTML from GitHub Pages root | 2026-11-29 | 08e8005 | Verified live redirect, query/fragment preservation, catalog and chart | [261129-wcy](./quick/261129-wcy-redirect-the-github-pages-root-to-the-pr/) |
 | 261117-htb | Compare PriorTilt and Relay Rust provenance | 2026-11-17 | fdc677b3 | Verified no direct Relay dependency; historical derivation remains unproven | [261117-htb](./quick/261117-htb-compare-priortilt-and-relaybp-rust-imple/) |
