@@ -18,7 +18,7 @@ def add_paper_references(catalog: dict, root: Path) -> None:
             key=lambda point: point["x"],
         )
         if (not points or len({point["x"] for point in points}) != len(points)
-                or any(not (0 <= point["x"] <= 1 and 0 < point["y"] <= 1) for point in points)):
+                or any(not (0 <= point["x"] <= 1 and 0 <= point["y"] <= 1) for point in points)):
             raise ValueError(f"invalid paper coordinates in {path} for {figure_id}/{code}")
         figure = figures[figure_id]
         figure.setdefault("reference_curves", []).append({
@@ -95,6 +95,18 @@ def add_paper_references(catalog: dict, root: Path) -> None:
         for (code, method), coordinates in by_curve.items():
             add("tinelli-figure-3", f"tinelli-{code}-memory-z", "embedded_circuit",
                 [("tinelli-grid", method)], coordinates, path, "digitized", "Block failure rate")
+
+    if "wursthorn-fig-2" in figures:
+        path = "data/reproductions/wursthorn-2605-06547/paper-points.csv"
+        by_curve = defaultdict(list)
+        with (root / path).open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                by_curve[row["figure"], row["arm"], row["metric"]].append((row["p"], row["reported"]))
+        for (number, arm, metric), coordinates in by_curve.items():
+            add(f"wursthorn-fig-{number}", {"2": "gb46", "3": "toric128", "4": "toric128", "5": "gb126"}[number],
+                "depolarizing", [("wursthorn-asced-comparison", arm)], coordinates, path,
+                "digitized_ambiguous_attribution" if number == "2" and arm == "BP4" else "digitized",
+                "Type I / all failures" if metric == "type_i_fraction" else "Block failure rate")
 
     paths = {reference["source_path"] for figure in figures.values()
              for reference in figure.get("reference_curves", [])}

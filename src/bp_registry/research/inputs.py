@@ -43,7 +43,7 @@ def input_catalog(repository, asset):
         if code["code_id"].startswith("unicycle"):
             code["label"] = code["label"].replace("MacKay ", "")
             code["source_paper_ids"] = ["mackay-0304161-v3"]
-        elif code["code_id"].startswith("toric"):
+        elif code["code_id"].startswith("toric") and code["code_id"] != "toric128":
             code["label"] = code["label"].replace("Roffe ", "")
             code["source_paper_ids"] = ["roffe-2005-07016-v2"]
     circuits = []

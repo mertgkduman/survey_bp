@@ -25,10 +25,10 @@ function selected(card){return available(card).filter(s=>(card.chosen?card.chose
 function points(card){return selected(card).filter(s=>!card.hidden.has(s.series_id)).flatMap(s=>s.points.map(p=>({s,p})));}
 function bound(p){return ResearchPlot.upperBound(p);}
 const metricFields={rate:'y',iterations:'mean_iterations',edge_updates:'mean_directed_edge_updates',work:'mean_work',time:'mean_seconds'};
-const metricNames={iterations:'Mean iterations / shot',edge_updates:'Mean directed edge updates / shot',time:'Mean decoding time · s',work:'Mean work / shot'};
+const metricNames={type_i_fraction:'Type I / all failures',iterations:'Mean iterations / shot',edge_updates:'Mean directed edge updates / shot',time:'Mean decoding time · s',work:'Mean work / shot'};
 const namedWorkUnits=new Set(['iterations','BP4 iterations','BP4 sweeps','circuit DEM-BP sweeps','binary_component_sweeps','bp4_joint_sweeps','circuit_dem_bp_sweeps','directed edge updates']);
 const otherWork=p=>known(p.mean_work)&&!namedWorkUnits.has(p.work_unit);
-function value(card,p){return p[metricFields[card.metric]];}
+function value(card,p){return card.metric==='type_i_fraction'?(known(p.type_i)&&known(p.failures)&&p.failures>0?p.type_i/p.failures:null):p[metricFields[card.metric]];}
 function plotValue(card,p){return card.metric==='rate'&&bound(p)&&p.y===0?p.ci_high:value(card,p);}
 function addPlot(){const card={id:S.cards.length?Math.max(...S.cards.map(c=>c.id))+1:1,input:S.cards.length?'b2':'a5',decoder:'',hidden:new Set(),metric:'rate'};const initial=series().find(s=>s.code_id===card.input&&s.source_decoder_id==='bp4_v2'&&s.dataset_id==='yao-vanilla-a5-b2');card.decoder=initial?curveIdentity(initial):curveIdentity(series().find(s=>s.code_id===card.input)||{})||'';S.cards.push(card);renderCards();}
 function inputChoices(){const view=activeView();return [...new Map([...view.codes.map(x=>[x.code_id,x.label]),...view.circuits.map(x=>[x.circuit_id,x.comparison_label||`${x.label} · circuit`])]).entries()];}
@@ -312,7 +312,8 @@ function renderCards(){
   const metricLabel=el('label',{class:'metric'},'Metric'),metric=el('select',{'aria-label':`Metric for plot ${card.id}`});
   const visiblePoints=points(card),basis=visiblePoints.length?visiblePoints:choices.flatMap(s=>s.points.map(p=>({s,p})));
   const units=[...new Set(basis.filter(({p})=>otherWork(p)).map(({p})=>p.work_unit))];
-  const metricChoices=[['rate','Logical / observable failure rate']];
+  const metricChoices=[['rate',figure?.figure_id==='wursthorn-fig-4'?'Type I / all failures':'Logical / observable failure rate']];
+  if(!figure&&basis.some(({p})=>known(p.type_i)&&known(p.failures)&&p.failures>0))metricChoices.push(['type_i_fraction',metricNames.type_i_fraction]);
   for(const id of ['iterations','edge_updates'])if(basis.some(({p})=>known(p[metricFields[id]])))metricChoices.push([id,metricNames[id]]);
   if(units.length===1)metricChoices.push(['work',`Mean work · ${units[0]}`]);
   if(basis.some(({p})=>known(p.mean_seconds)))metricChoices.push(['time',metricNames.time]);
@@ -366,7 +367,8 @@ function drawPlot(card,box,curves,panel){
  figure.append(chart,caption);
  box.append(figure);
 
- const log=card.metric==='rate';
+ const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';
+ const log=card.metric==='rate'&&!fraction;
  const axisMode=ResearchPlot.axis(scaleCurves,card.axis||'auto');
  const plotX=(s,p)=>ResearchPlot.coordinate(s,p,axisMode);
  const all=curves.flatMap(s=>s.points.map(p=>({s,p})));
@@ -391,7 +393,7 @@ function drawPlot(card,box,curves,panel){
  const values=log
   ?[...scaleRows.flatMap(({p})=>[plotValue(card,p),p.ci_low,p.ci_high].filter(v=>known(v)&&v>0)),...paperRows.map(({p})=>p.y)]
   :scaleRows.map(({p})=>plotValue(card,p));
- let ymin=Math.min(...values),ymax=Math.max(...values);
+ let ymin=fraction?0:Math.min(...values),ymax=fraction?1:Math.max(...values);
  if(log){
   ymin=Math.floor(Math.log10(ymin));
   ymax=Math.ceil(Math.log10(ymax));
@@ -461,7 +463,7 @@ function drawPlot(card,box,curves,panel){
     group.append(svg('line',{class:bound(p)?'bound-error-bar':'error-bar',x1:x,x2:x,y1:lower,y2:upper,stroke:color}),svg('line',{x1:x-4,x2:x+4,y1:upper,y2:upper,stroke:color}));
     if(!bound(p))group.append(svg('line',{x1:x-4,x2:x+4,y1:lower,y2:lower,stroke:color}));
    }
-   const isBound=log&&bound(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; failures ${count(p.failures)}; samples ${count(p.n)}`;
+   const isBound=log&&bound(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}`;
    const point=isBound?svg('path',{d:`M${x-5},${y-4}L${x+5},${y-4}L${x},${y+5}Z`,fill:'white',stroke:color}):svg('circle',{cx:x,cy:y,r:4,fill:color,stroke:'white'});point.setAttribute('class','point');point.setAttribute('tabindex',hidden?'-1':'0');point.setAttribute('role','button');point.setAttribute('aria-label',description);point.append(svg('title',{},description));point.onfocus=()=>{caption.textContent=description;};point.onclick=()=>toggleCurve(card,s);point.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();caption.textContent=description;}else if(e.key===' '){e.preventDefault();toggleCurve(card,s);}};group.append(point);
   }
   chart.append(group);
@@ -469,7 +471,7 @@ function drawPlot(card,box,curves,panel){
  for(const reference of overlays){
   const s=shown.find(curve=>curve.series_id===reference.curve_id);
   const color=colorFor(card,s);
-  const source=reference.source_kind==='digitized'?'Approximate paper point, digitized from the published figure':'Paper-reported point';
+  const source=reference.source_kind.startsWith('digitized')?'Approximate paper point, digitized from the published figure':'Paper-reported point';
   const group=svg('g',{class:'paper-markers','data-curve':s.series_id});
   for(const p of reference.points){
    const description=`${source}; ${s.label}; p=${fmt(p.x)}; ${reference.metric} ${fmt(p.y)}`;
@@ -484,7 +486,7 @@ function drawPlot(card,box,curves,panel){
  if(axisMode==='bit_flip'){const note=el('div',{class:'axis-note small'});katex.render('p_{\\mathrm{bit\\ flip}}=\\frac{2}{3}p_{\\mathrm{depolarizing}}',note,{throwOnError:true});figure.append(note,el('p',{class:'small muted'},'Depolarizing coordinates are converted automatically; X-only coordinates are unchanged. Depolarizing noise has X, Y, Z each with probability p/3. The channels remain distinct.'));}
  if(log&&scaleRows.some(({p})=>bound(p)))figure.append(el('p',{class:'small muted'},'Zero failures: the error bar runs from zero to the reported upper confidence limit. Zero is below the logarithmic plot; these bounds are not joined by a curve.'));
  const rateLabels=new Set(scaleRows.map(({p})=>p.metric));
- const ylabel=log?(panel&&rateLabels.size===1&&scaleRows[0].p.metric||'Failure probability · log scale'):metricNames[card.metric];
+ const ylabel=log?(panel&&rateLabels.size===1&&scaleRows[0].p.metric||'Failure probability · log scale'):fraction?'Type I / all failures':metricNames[card.metric];
  chart.append(svg('text',{x:(left+right)/2,y:304,'text-anchor':'middle'},xlabel),svg('text',{x:16,y:144,transform:'rotate(-90 16 144)','text-anchor':'middle'},ylabel));
 }
 const tableStart=['Series','Noise','Metric','Observed value','Samples','Failures','Type I / II','CI',metricNames.iterations,metricNames.edge_updates];
@@ -504,22 +506,22 @@ function failureTypes(point){
  }
  return pair(point.type_i,point.type_ii);
 }
-function headers(card){return [...tableStart,...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
+function headers(card){const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';const base=tableStart.map((label,index)=>fraction&&index===4?'All failures':fraction&&index===5?'Type I failures':label);return [...base,...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
 function tableRows(card){
  const paired=pairedMemory(card),includeOther=showOtherWork(card),includeOsd=showOsdWork(card),includeBudget=showRuntimeBudget(card);
  return points(card).map(({s,p})=>{
   const weighted=/importance|weighted/i.test(p.estimator||p.sampling_method||'');
-  const ci=known(p.ci_low)&&known(p.ci_high)?`[${fmt(p.ci_low)}, ${fmt(p.ci_high)}]`:'Unavailable';
+  const ci=card.metric!=='type_i_fraction'&&known(p.ci_low)&&known(p.ci_high)?`[${fmt(p.ci_low)}, ${fmt(p.ci_high)}]`:'Unavailable';
   const noise=p.x_semantics==='circuit_setting_index'?(p.setting_label||'Embedded circuit noise')
    :p.x_semantics==='decoder_prior_probability'?'Explicit Pauli table; p₀ = '+fmt(p.x)
    :known(p.x)?`p = ${fmt(p.x)}, ${ResearchPlot.channel(s,p)==='depolarizing'?'depolarizing (X, Y, Z: p/3 each)':ResearchPlot.channel(s,p)==='x_only'?'X-only':'circuit noise'}`:'Unavailable';
   const metric=card.metric==='rate'?(p.estimator||p.metric||(ResearchPlot.channel(s,p)==='embedded_circuit'?'Observable failure rate':'Block failure rate')):metricNames[card.metric];
   return [
    s.label,noise,metric,(bound(p)&&card.metric==='rate'?'≤ ':'')+fmt(plotValue(card,p)),
-   known(p.x_shots)?`X ${count(p.x_shots)} / Z ${count(p.z_shots)}`:weighted?`${count(p.raw_samples)} raw draws`:count(p.n),
-   known(p.x_errors)?`X ${count(p.x_errors)} / Z ${count(p.z_errors)}`:weighted?`${count(p.raw_failures)} raw events`:count(p.failures),
+   card.metric==='type_i_fraction'?count(p.failures):known(p.x_shots)?`X ${count(p.x_shots)} / Z ${count(p.z_shots)}`:weighted?`${count(p.raw_samples)} raw draws`:count(p.n),
+   card.metric==='type_i_fraction'?count(p.type_i):known(p.x_errors)?`X ${count(p.x_errors)} / Z ${count(p.z_errors)}`:weighted?`${count(p.raw_failures)} raw events`:count(p.failures),
    failureTypes(p),
-   `${ci}${known(p.confidence_level)?' · '+100*p.confidence_level+'%':''} · ${p.uncertainty_method||p.ci_method||'method not reported'}`,
+   card.metric==='type_i_fraction'?'Unavailable':`${ci}${known(p.confidence_level)?' · '+100*p.confidence_level+'%':''} · ${p.uncertainty_method||p.ci_method||'method not reported'}`,
    memoryBasisMeans(p,'mean_iterations',' sweeps')??(known(p.mean_iterations)?`${fmt(p.mean_iterations)} ${p.iteration_unit||'sweeps'}`:'Unavailable'),
    memoryBasisMeans(p,'mean_directed_edge_updates')??fmt(p.mean_directed_edge_updates),
    ...(paired?[fmt(p.source_value)]:[]),

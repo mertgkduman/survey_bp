@@ -38,6 +38,8 @@ function describe(decoder,series={}){
   if(p?.check_rule==='min_sum'){add('α',p.alpha);add('β',p.beta);}
   const priors=[...new Set(request.rate_points.map(p=>p.decoder_p0))];
   if(d.family!=='circuit_dem_bp')add('p₀',request.rate_points.every(p=>p.decoder_p0===p.physical_p)?'p':priors.length===1?priors[0]:'sweep');
+ }else if(dataset==='wursthorn-asced-comparison'){
+  algorithm=arm;
  }else if(series.dataset_id==='priortilt-figure-1-canonical'){
   algorithm=({priortilt:'PriorTilt',relay:'RelayBP',beam:'BeamSearch'})[cfg.method]||series.label;
   precision='float64';
