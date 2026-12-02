@@ -79,6 +79,10 @@ study directories below. Each study README describes its scientific scope, confi
 | `completed-261126-r2` | PriorTilt and Roffe fast OSD results documented in [PriorTilt](../data/reproductions/priortilt-2611-13373/README.md), [Roffe fast OSD](../data/reproductions/roffe-2005-07016-osd-fast/README.md) |
 | `additional-completed-data-*`, `supplemental-study-artifacts-*` | Inspect the manifest, restored paths and, for the latter, `source-paths.txt`. Map each path to its adjacent tracked README and code |
 
+### Re-run an audit that reads intermediate files
+
+A fresh checkout provides the audited comparison tables and frozen simulation settings. The Roffe search and runtime-budget collectors also read the generated records for each training trial. Restore `roffe-2005-07016-search-harvard-r1` or `roffe-2005-07016-runtime-budget-harvard-r1` into a scratch copy of the study layout before running the corresponding full audit. The LP1054 Relay and Panteleev lifted-product studies likewise keep their trial records in the releases listed above. The study links give each driver's expected paths. [Roffe search](../data/reproductions/roffe-2005-07016-search/README.md) · [Roffe runtime budget](../data/reproductions/roffe-2005-07016-runtime-budget/README.md)
+
 ### Check the restored Tinelli shots
 
 After the Tinelli follow-up restore above, run the study's audit in the installed simulation environment. It writes its audit table into the scratch copy. Case 0 regenerates 4,096 BB72 shots at physical error rate 0.0003 and checks each saved decoder result against the circuit.

@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-01T10:06:36.787808+00:00",
+  "dataset": "doi:10.7910/DVN/PORHKZ",
+  "dataset_state": "DRAFT; authorized token required",
+  "release": "completed-261126-r2",
+  "summary_revision": "0221ba3afd7035e8e50ab041b9b4d7df30d02ce7",
+  "remote_readback_binding": "15-02-storage.json#remote_verification",
+  "manifest_validation": "28 scratch inventory SHA-256 values match catalog-pinned transport objects",
+  "campaigns": [
+    {
+      "campaign": "priortilt-2611-13373",
+      "root": "/work/mg551/survey-bp-archive-261126/live/priortilt-2611-13373/results",
+      "algorithm": "manifest SHA-256 and size; stable stat; remove generated chunks, markers, progress, and logs only, full hardlink groups, recheck identity; all other files retained",
+      "counts": {
+        "manifest_files": 982260,
+        "preserved_other": 253,
+        "missing": 0,
+        "changed": 0,
+        "unsafe": 0,
+        "verified": 982007,
+        "deleted": 982007,
+        "deleted_logical": 116985767459,
+        "freed_allocated": 73302740480,
+        "hardlink_groups_preserved": 0,
+        "delete_errors": 0
+      },
+      "sample_exceptions": [],
+      "completed_utc": "2026-12-01T10:05:45Z",
+      "postcheck_absent_verified_candidates": 982007
+    },
+    {
+      "campaign": "roffe-2005-07016-osd-fast",
+      "root": "/work/mg551/survey-bp-archive-261126/live/roffe-2005-07016-osd-fast/results",
+      "algorithm": "manifest SHA-256 and size; stable stat; remove generated chunks, markers, progress, and logs only, full hardlink groups, recheck identity; all other files retained",
+      "counts": {
+        "manifest_files": 217758,
+        "preserved_other": 655,
+        "missing": 0,
+        "changed": 0,
+        "unsafe": 0,
+        "verified": 217103,
+        "deleted": 217103,
+        "deleted_logical": 164566385129,
+        "freed_allocated": 164621907968,
+        "hardlink_groups_preserved": 0,
+        "delete_errors": 0
+      },
+      "sample_exceptions": [],
+      "completed_utc": "2026-12-01T08:03:32Z",
+      "postcheck_absent_verified_candidates": 217103
+    }
+  ],
+  "total_deleted_logical_bytes": 281552152588,
+  "total_freed_allocated_bytes_from_complete_hardlink_groups": 237924648448,
+  "checkout_results_links_removed": [
+    "priortilt-2611-13373",
+    "roffe-2005-07016-osd-fast"
+  ],
+  "preserved": "audit, summary, manifest, configuration, hardware, lock, and all unmatched or changed files; preserved scratch metadata is not a complete results tree",
+  "additional_staging": "Sealed bundles and redundant full per-file inventories were retired. Small access and migration receipts remain.",
+  "caveat": "freed allocation is sum of stat st_blocks for completely unlinked inode groups; shared filesystem quota changes can differ; no attempt to delete unmanifested files",
+  "frozen_readmes_restored_sha256": {
+    "priortilt-2611-13373": "2eb63c420c0fd585613eeb00ed8a384ca3eabcf0da1e1046a940aa1a2c8a230a",
+    "roffe-2005-07016-osd-fast": "a186c7be5f977a67354fa24c9a3ce55052990545d05250f93c6bb634dbca42a9"
+  },
+  "campaign_restore_directions": [
+    "data/reproductions/priortilt-2611-13373/ARCHIVE.md",
+    "data/reproductions/roffe-2005-07016-osd-fast/ARCHIVE.md"
+  ]
+}

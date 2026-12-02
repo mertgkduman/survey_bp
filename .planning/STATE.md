@@ -12,9 +12,9 @@ last_activity_desc: "Completed quick 261129-wcy: root GitHub Pages redirect open
 state_head: 82e2a1e5ed105d463c9cb4d45b2112096f7bfb13
 progress:
   total_phases: 15
-  completed_phases: 9
+  completed_phases: 10
   total_plans: 179
-  completed_plans: 163
+  completed_plans: 164
 ---
 
 # Project State
@@ -27,6 +27,8 @@ See: .planning/PROJECT.md (updated 2026-10-12)
 **Current focus:** Phase 11 — Quaternary Reproduction and Comparisons
 
 ## Current Position
+
+Phase 15 storage work completed on 2026-12-02 UTC. The 29 evidence releases are available from the verified Harvard Dataverse draft. The local cleanup and recovery checks are recorded in the [storage phase summary](phases/15-research-evidence-storage-and-github-publication/15-02-SUMMARY.md).
 
 Phase: 11 (Quaternary Reproduction and Comparisons) — EXECUTING
 Plan: 17 of 25
@@ -372,7 +374,6 @@ None outside the roadmap.
 
 ### Blockers/Concerns
 
-- Phase 15 plan 01 published the audited summaries and prepared verified archive manifests. Plan 02 awaits an authorized storage collection and Globus sign-in. See the [storage phase summary](phases/15-research-evidence-storage-and-github-publication/15-01-SUMMARY.md).
 - F01/F02 are closed and qualified; no open correction from audit 050–053 blocks HTML integration over the documented supported subset. See spikes/CANONICAL-KERNEL-SHARED-POLICY-FIXES.md. Existing scientific/publication gates remain separate.
 
 - Prior circuit/CUDA audit findings E03/E01/E02 remain closed with 257 regression passes and 12/12 audit groups. Shared-policy F01/F02 are now closed as well. Scientific publication gates below remain separate; see spikes/CANONICAL-KERNEL-CIRCUIT-CUDA-FIXES.md and CANONICAL-KERNEL-SHARED-POLICY-FIXES.md.

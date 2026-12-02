@@ -1,0 +1,201 @@
+{
+  "as_of_utc": "2026-12-02T02:12:33.692185+00:00",
+  "remote_verification": {
+    "bytes": 396104669855,
+    "catalog_file_id": 14497277,
+    "catalog_sha256": "402a6cca3ed79b465d3cbbe5d3b44dd2d256bf2ea4064c83b4a6ddc360d10b01",
+    "dataset": "doi:10.7910/DVN/PORHKZ",
+    "files": 322,
+    "release_manifests_downloaded": 29,
+    "releases": 29,
+    "state": "DRAFT",
+    "summary_revision": "0221ba3afd7035e8e50ab041b9b4d7df30d02ce7",
+    "timestamp": "2026-12-01T04:21:12.779307+00:00",
+    "transport_indices_downloaded": 29
+  },
+  "live_metadata_after_retirement": {
+    "utc": "2026-12-02T01:01:49.616306+00:00",
+    "dataset": "https://doi.org/10.7910/DVN/PORHKZ",
+    "state": "DRAFT",
+    "files": 322,
+    "bytes": 396104669855,
+    "catalog_sha256": "402a6cca3ed79b465d3cbbe5d3b44dd2d256bf2ea4064c83b4a6ddc360d10b01"
+  },
+  "restore_test": {
+    "release": "tinelli-2611-26395-followup-261129",
+    "campaign_selector": true,
+    "restored_files": 4312,
+    "manifest_verified": true
+  },
+  "scientific_readback": {
+    "dataset": "doi:10.7910/DVN/PORHKZ",
+    "release": "tinelli-2611-26395-followup-261129",
+    "manifest_sha256": "9d169a8748e709f5f494b88c29df202ad34beb38ebbb112e23c6dd020dc8c6e8",
+    "reference_git_revision": "630e0c5796b4dac1ad9d3c2d752601f56c344898",
+    "reference_path": "data/reproductions/tinelli-2611-26395/followup/tuned-audit.csv",
+    "reference_sha256": "470d078bc1a3f0afffe173d3a70d5fc6d0098e0050b0bc7a0005e752090fd0ab",
+    "method": "Authenticated named release download and whole-object verification; restored into temporary directory; existing followup/audit.py tuned --cases 0 independently regenerates Stim shots and adjudicates saved candidates against original detector and observable maps; compare all 14 count, work and timing fields against tracked HEAD CSV for all six arms.",
+    "cases": [
+      {
+        "code": "bb72",
+        "p": "0.0003",
+        "arm": "source_100",
+        "shots": "4096",
+        "failures": "50",
+        "nonconvergence": "50",
+        "logical_failures": "0",
+        "iterations": "21247"
+      },
+      {
+        "code": "bb72",
+        "p": "0.0003",
+        "arm": "source_99",
+        "shots": "4096",
+        "failures": "50",
+        "nonconvergence": "50",
+        "logical_failures": "0",
+        "iterations": "21197"
+      },
+      {
+        "code": "bb72",
+        "p": "0.0003",
+        "arm": "tuned",
+        "shots": "4096",
+        "failures": "3",
+        "nonconvergence": "3",
+        "logical_failures": "0",
+        "iterations": "5208"
+      },
+      {
+        "code": "bb72",
+        "p": "0.0003",
+        "arm": "source_100_osd",
+        "shots": "4096",
+        "failures": "0",
+        "nonconvergence": "0",
+        "logical_failures": "0",
+        "iterations": "21247"
+      },
+      {
+        "code": "bb72",
+        "p": "0.0003",
+        "arm": "source_99_osd",
+        "shots": "4096",
+        "failures": "0",
+        "nonconvergence": "0",
+        "logical_failures": "0",
+        "iterations": "21197"
+      },
+      {
+        "code": "bb72",
+        "p": "0.0003",
+        "arm": "tuned_osd",
+        "shots": "4096",
+        "failures": "0",
+        "nonconvergence": "0",
+        "logical_failures": "0",
+        "iterations": "5208"
+      }
+    ],
+    "fields_compared": [
+      "shots",
+      "failures",
+      "nonconvergence",
+      "logical_failures",
+      "iterations",
+      "check_messages",
+      "variable_messages",
+      "bp_ns",
+      "osd_ns",
+      "osd_candidates",
+      "osd_calls",
+      "rescued",
+      "added",
+      "basic_operations"
+    ],
+    "temporary_cleanup": "TemporaryDirectory removed after verification",
+    "completed_utc": "2026-12-01T17:09:04Z"
+  },
+  "sparse_checkout": {
+    "checkout": "fresh sparse local Git clone",
+    "revision": "49cf8e22ab8a5e69be946a3cee0ae832a20ed68c",
+    "release_count": 29,
+    "frozen_campaigns_checked": [
+      "priortilt-2611-13373",
+      "roffe-2005-07016-osd-fast"
+    ]
+  },
+  "independent_priortilt_shard_comparison": {
+    "full_sha256": "6ffbc1867458feed7f07ee8f5c76664b937c1a6c051cda53ccf307a24f276c21",
+    "members": 5198211,
+    "member_bytes": 33154701511
+  },
+  "cleanup": {
+    "group_cold_archive": {
+      "files": 59,
+      "logical_bytes": 231447312881,
+      "allocated_bytes": 272292380672
+    },
+    "transfer_staging": {
+      "files": 36,
+      "logical_bytes": 168177365281,
+      "allocated_bytes": 168177373696
+    },
+    "scratch_copies_of_cold_inventories": {
+      "files": 28,
+      "logical_bytes": 346306463,
+      "allocated_bytes": 346314752
+    },
+    "alternate_priortilt_staging_shards": {
+      "files": 17,
+      "logical_bytes": 17245608784,
+      "allocated_bytes": 17245612544
+    },
+    "download_and_compression_trials": {
+      "files": 40156,
+      "logical_bytes": 5225780093,
+      "allocated_bytes": 5232843776
+    },
+    "decoded_trial_archives": {
+      "files": 3,
+      "logical_bytes": 252513633,
+      "allocated_bytes": 252514304
+    },
+    "priortilt_roffe_scratch_mirrors": {
+      "files": 1199110,
+      "logical_bytes": 281552152588,
+      "allocated_bytes": 237924648448
+    }
+  },
+  "allocation_accounting": "st_blocks times 512 for last links or fully retired inode groups. These figures exclude file/directory metadata overhead and loose source sets with logical-only accounting.",
+  "verified_local_removals": {
+    "files": 1239409,
+    "logical_bytes": 704247039723,
+    "allocated_bytes": 701471688192
+  },
+  "source_retirement": "15-02-sources.json",
+  "readback_receipts": "docs/evidence/harvard-readback.jsonl",
+  "scope": "The 29 cataloged releases. Active workspaces, simulation code, inputs, summaries, unmatched content and unrelated projects are outside the retirement counts.",
+  "measured_allocations_within_source_retirement": {
+    "generated_empty_lock_files": 16688357376,
+    "archived_training_trial_manifests_and_summaries": 10187464704,
+    "archived_python_and_numba_caches": 359626752
+  },
+  "allocated_file_bytes_lower_bound": 728707137024,
+  "lower_bound_note": "The three additional measured source classes are pairwise disjoint from one another and from the sealed archives, download trials and cold mirrors. Other loose source files and pruned directories are excluded from this allocated-file lower bound.",
+  "local_postcheck": {
+    "utc": "2026-12-02T02:09:33.759205+00:00",
+    "worktree_allocated_bytes": 10681581568,
+    "group_archive_allocated_bytes": 1228800,
+    "transfer_staging_allocated_bytes": 427552768,
+    "regular_files_over_100_MiB_in_old_archive_or_staging": [],
+    "note": "du -sxB1 per directory on the live HPC filesystems. The checkout includes Git history, software environments and active or nondeposited work. The transfer area includes the sparse preparation checkout, tools and transfer receipts."
+  },
+  "disposable_comparison_databases": {
+    "removed": 47,
+    "logical_bytes": 12868018176,
+    "remaining_work_area_allocated_bytes_at_cleanup": 1766912,
+    "utc": "2026-12-02T02:17:54.314673+00:00",
+    "note": "Task-created scratch indexes were retired after producing and checking the portable receipts and confirming all readers and jobs had finished. Excluded from reclaimed research-data totals."
+  }
+}

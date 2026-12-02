@@ -896,7 +896,7 @@ Plans:
 | 13.3. Non-binary detector model reproduction | 1/2 | All data audited, two source differences remain | — |
 | 13.4. Tuned BP and aSCED on mixed-alphabet DEMs | 2/2 | Complete, both holdouts independently audited | 2026-11-29 |
 | 14. Completed Mapping Study and Journal Evidence | 0/TBD | Not started | - |
-| 15. Research Evidence Storage and GitHub Publication | 1/2 | GitHub published, archive destination pending | - |
+| 15. Research Evidence Storage and GitHub Publication | 2/2 | Verified Harvard Dataverse draft and local cleanup | 2026-12-02 UTC |
 
 ### Phase 15: Research Evidence Storage and GitHub Publication
 
@@ -906,7 +906,7 @@ Plans:
 Plans:
 
 - [x] 15-01-PLAN.md — Inventory storage, prepare sealed transfers, and publish code and summaries.
-- [ ] 15-02-PLAN.md — Verify the archive collection, transfer completed evidence, and retire redundant local copies.
+- [x] 15-02-PLAN.md — Verify the archive collection, transfer completed evidence, and retire redundant local copies.
 
 ---
 *Created: 2026-09-21 in approved autonomous mode. 84 requirements assigned to 14 phases; status reconciled 2026-10-24.*

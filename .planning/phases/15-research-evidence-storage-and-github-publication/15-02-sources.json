@@ -1,0 +1,1397 @@
+{
+  "schema": "survey-bp-source-retirement-v1",
+  "timestamp": "2026-12-02T02:13:02.910751+00:00",
+  "dataset": "doi:10.7910/DVN/PORHKZ",
+  "deposit_binding": "15-02-storage.json",
+  "archive_objects": 32,
+  "records": [
+    {
+      "release": "priortilt-2611-13373-bp-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "6ffbc1867458feed7f07ee8f5c76664b937c1a6c051cda53ccf307a24f276c21",
+      "archive_bytes": 17245148940,
+      "temporary_db_basename": "priortilt-2611-13373-bp-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "absent_on_resume",
+          "reason": "byte match",
+          "files": 931,
+          "logical_bytes": 8599830
+        },
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 477614,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 46,
+          "logical_bytes": 1269318
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 4719618,
+          "logical_bytes": 33144775291
+        },
+        {
+          "action": "retained_changed",
+          "reason": "byte match",
+          "files": 1,
+          "logical_bytes": 16839
+        },
+        {
+          "action": "retained_input",
+          "reason": "byte match",
+          "files": 1,
+          "logical_bytes": 40233
+        }
+      ],
+      "earlier_attempts": [
+        {
+          "temporary_db_basename": "priortilt-2611-13373-bp-harvard-r1-0.sqlite.incomplete",
+          "excluded": "OOM during archive streaming before deletion; corrupt or unnecessary preliminary index"
+        }
+      ],
+      "completion": "DONE priortilt-2611-13373-bp-harvard-r1 0 members 5198211 candidates accounted removed 4719618 logical_bytes 33144775291"
+    },
+    {
+      "release": "roffe-frontier-r1",
+      "archive_index": 0,
+      "object": "roffe-frontier-toric9-r1/bundles/evidence.tar.zst",
+      "archive_sha256": "f34f1e144396cef0e4e3483ccc68b2680b87119dee4656293ff47c4c15d873f8",
+      "archive_bytes": 2356978840,
+      "temporary_db_basename": "roffe-frontier-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 50,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 1258,
+          "logical_bytes": 4240172
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 6169,
+          "logical_bytes": 2356924281
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-frontier-r1 0 members 7477 candidates 6169 removed 6169 logical_bytes 2356924281"
+    },
+    {
+      "release": "roffe-frontier-r1",
+      "archive_index": 1,
+      "object": "roffe-frontier-toric11-r1/bundles/evidence.tar.zst",
+      "archive_sha256": "10f38349b013348e5f1296833fae31158e8556bca34046c8cf42b5bb4c22fb75",
+      "archive_bytes": 21349650073,
+      "temporary_db_basename": "roffe-frontier-r1-1.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 56,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 1530,
+          "logical_bytes": 5147519
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 53642,
+          "logical_bytes": 21387684023
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-frontier-r1 1 members 55228 candidates 53642 removed 53642 logical_bytes 21387684023"
+    },
+    {
+      "release": "roffe-frontier-r1",
+      "archive_index": 2,
+      "object": "roffe-frontier-toric13-r1/bundles/evidence.tar.zst",
+      "archive_sha256": "0118671b9559efe68895c6e3af759ea579210ef2a5e57978c7678edaea550c66",
+      "archive_bytes": 3891319062,
+      "temporary_db_basename": "roffe-frontier-r1-2.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 56,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 1496,
+          "logical_bytes": 4991835
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 8217,
+          "logical_bytes": 3886249300
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-frontier-r1 2 members 9769 candidates 8217 removed 8217 logical_bytes 3886249300"
+    },
+    {
+      "release": "roffe-frontier-r1",
+      "archive_index": 3,
+      "object": "roffe-frontier-toric15-r1/bundles/evidence.tar.zst",
+      "archive_sha256": "17cb792ecd73e1cee961b8a0ebfa85ce3a69272ee654c1678a29d72761618473",
+      "archive_bytes": 33864634822,
+      "temporary_db_basename": "roffe-frontier-r1-3.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 56,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 1376,
+          "logical_bytes": 4551308
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 74465,
+          "logical_bytes": 33817461505
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-frontier-r1 3 members 75897 candidates 74465 removed 74465 logical_bytes 33817461505"
+    },
+    {
+      "release": "roffe-frontier-r1",
+      "archive_index": 4,
+      "object": "roffe-frontier-metadata-r1/bundles/evidence.tar.zst",
+      "archive_sha256": "54d9f7f0d2240d454d9151988578a83cca156daa474f4dd84fd2098fea84a2a4",
+      "archive_bytes": 2048438,
+      "temporary_db_basename": "roffe-frontier-r1-4.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 1,
+          "logical_bytes": 18543900
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 219,
+          "logical_bytes": 11192602
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-frontier-r1 4 members 220 candidates 219 removed 219 logical_bytes 11192602"
+    },
+    {
+      "release": "additional-completed-data-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "08770677ac61abb267ffadb0fc30c187b03b6cd7dbcd9217d10cffa52707ae87",
+      "archive_bytes": 117159917,
+      "temporary_db_basename": "additional-completed-data-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 2440,
+          "logical_bytes": 5514664
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 671,
+          "logical_bytes": 15606547
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 1671,
+          "logical_bytes": 2067533124
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE additional-completed-data-harvard-r1 0 members 4782 candidates 1671 removed 1671 logical_bytes 2067533124"
+    },
+    {
+      "release": "asced-bb70-weight-261126-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "52e880eaf3a1b34fab1c918b413e8fd164f0d0404c55cf26f7d7cd2e2c900a0e",
+      "archive_bytes": 74636030,
+      "temporary_db_basename": "asced-bb70-weight-261126-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "absent",
+          "files": 456,
+          "logical_bytes": 26002349
+        },
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 339,
+          "logical_bytes": 9470951
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 189,
+          "logical_bytes": 11475979
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 1112,
+          "logical_bytes": 49460374
+        }
+      ],
+      "earlier_attempts": [
+        {
+          "temporary_db_basename": "asced-bb70-weight-261126-harvard-r1-0-first.sqlite",
+          "removed_files": 456,
+          "logical_bytes": 26002349
+        }
+      ],
+      "completion": "DONE asced-bb70-weight-261126-harvard-r1 0 members 2096 candidates 1568 removed 456 logical_bytes 26002349"
+    },
+    {
+      "release": "asced-bias-match-261126-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "2572290b81264c3b4977d3c494197e2629818631743eeff4cfd6339fe91ca19e",
+      "archive_bytes": 96500227,
+      "temporary_db_basename": "asced-bias-match-261126-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 96,
+          "logical_bytes": 2876694
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 228,
+          "logical_bytes": 3225144
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 3338,
+          "logical_bytes": 102997228
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE asced-bias-match-261126-harvard-r1 0 members 3662 candidates 3338 removed 3338 logical_bytes 102997228"
+    },
+    {
+      "release": "asced-circuit-261123-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "aadf0cb514ea144966fbbe879c807ddd39f59c659a6797a5175146ce5a6bce8b",
+      "archive_bytes": 10451017768,
+      "temporary_db_basename": "asced-circuit-261123-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 28,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 1396,
+          "logical_bytes": 100638895
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 310728,
+          "logical_bytes": 10874646685
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE asced-circuit-261123-harvard-r1 0 members 312152 candidates 310728 removed 310728 logical_bytes 10874646685"
+    },
+    {
+      "release": "asced-circuit-qualification-history-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "63d07cb914b9ab38209982e9c97221235c96bb24d9c4e65229aaa46c44e5b07c",
+      "archive_bytes": 23223640,
+      "temporary_db_basename": "asced-circuit-qualification-history-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 2647,
+          "logical_bytes": 196607694
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 26,
+          "logical_bytes": 434546
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE asced-circuit-qualification-history-harvard-r1 0 members 2673 candidates 26 removed 26 logical_bytes 434546"
+    },
+    {
+      "release": "asced-circuit-recovery-261123-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "2eb5286bd9012732a1228e1785c6d9f943159fc371017dd38e60dce0b1e54c3d",
+      "archive_bytes": 54263560,
+      "temporary_db_basename": "asced-circuit-recovery-261123-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 4,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 1373,
+          "logical_bytes": 104247959
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 772,
+          "logical_bytes": 47030231
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE asced-circuit-recovery-261123-harvard-r1 0 members 2149 candidates 772 removed 772 logical_bytes 47030231"
+    },
+    {
+      "release": "asced-gb126-refine-261126-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "7540ae2b82d455318c2e15e131f3465d2c2fb064c39a22719efec1ad4d9e6bf8",
+      "archive_bytes": 29053637,
+      "temporary_db_basename": "asced-gb126-refine-261126-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 48,
+          "logical_bytes": 3637684
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 158,
+          "logical_bytes": 3243730
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 487,
+          "logical_bytes": 44081332
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE asced-gb126-refine-261126-harvard-r1 0 members 693 candidates 487 removed 487 logical_bytes 44081332"
+    },
+    {
+      "release": "lp1054-relay-gamma80-60-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "9580ff7a648099ca1b5f21bb13781f5d3af95f7bdb916603c9ee99734b14becd",
+      "archive_bytes": 6076308862,
+      "temporary_db_basename": "lp1054-relay-gamma80-60-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 12,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 5405,
+          "logical_bytes": 29295494
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 15983,
+          "logical_bytes": 6084588083
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE lp1054-relay-gamma80-60-harvard-r1 0 members 21400 candidates 15983 removed 15983 logical_bytes 6084588083"
+    },
+    {
+      "release": "mackay-0304161-damping-t100-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "cfee013f47a6e6af6439043f50a0668f99035ff0677a5257dc3768ec271de4d6",
+      "archive_bytes": 11255316096,
+      "temporary_db_basename": "mackay-0304161-damping-t100-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "absent_on_resume",
+          "reason": "byte match",
+          "files": 1029,
+          "logical_bytes": 6834971
+        },
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 180,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 361,
+          "logical_bytes": 333796
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 1761090,
+          "logical_bytes": 11757017309
+        }
+      ],
+      "earlier_attempts": [
+        {
+          "temporary_db_basename": "mackay-0304161-damping-t100-harvard-r1-0.sqlite.incomplete",
+          "excluded": "OOM during archive streaming before deletion; corrupt or unnecessary preliminary index"
+        }
+      ],
+      "completion": "DONE mackay-0304161-damping-t100-harvard-r1 0 members 1762660 candidates accounted removed 1761090 logical_bytes 11757017309"
+    },
+    {
+      "release": "mackay-0304161-inferred-budget-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "8ed5ee0d716827da1ba1e87509cc06aa5c9c03e5d072b0366321eba7a745cded",
+      "archive_bytes": 412431842,
+      "temporary_db_basename": "mackay-0304161-inferred-budget-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 30,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 61,
+          "logical_bytes": 2288594
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 4426,
+          "logical_bytes": 429148880
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE mackay-0304161-inferred-budget-harvard-r1 0 members 4517 candidates 4426 removed 4426 logical_bytes 429148880"
+    },
+    {
+      "release": "mackay-0304161-paper-rates-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "d5bf5924de3ff736a8cf538c52893d0f5b5ec0ac4023de095863e976a4bf737a",
+      "archive_bytes": 588451547,
+      "temporary_db_basename": "mackay-0304161-paper-rates-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 31,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 62,
+          "logical_bytes": 2207378
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 6303,
+          "logical_bytes": 612896153
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE mackay-0304161-paper-rates-harvard-r1 0 members 6396 candidates 6303 removed 6303 logical_bytes 612896153"
+    },
+    {
+      "release": "panteleev-2012-04068-lifted-product-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "b88060332bff84d26d0c1dfc5a5eca68ede83934121066f211abda1c2348a80f",
+      "archive_bytes": 8146241649,
+      "temporary_db_basename": "panteleev-2012-04068-lifted-product-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "absent",
+          "files": 81392,
+          "logical_bytes": 1278469649
+        },
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 72,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 4345,
+          "logical_bytes": 74924207
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 424235,
+          "logical_bytes": 6961267446
+        }
+      ],
+      "earlier_attempts": [
+        {
+          "temporary_db_basename": "panteleev-2012-04068-lifted-product-harvard-r1-0.sqlite.incomplete",
+          "removed_files": 81000,
+          "logical_bytes": 1273544260
+        }
+      ],
+      "completion": "DONE panteleev-2012-04068-lifted-product-harvard-r1 0 members 510044 candidates 424235 removed 424235 logical_bytes 6961267446"
+    },
+    {
+      "release": "paper-policy-companions-261125-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "18e512de1c2827bf46c1741ec9dda2d6eb1b19484995c79e077df328ab770022",
+      "archive_bytes": 430388668,
+      "temporary_db_basename": "paper-policy-companions-261125-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 28181,
+          "logical_bytes": 986
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 16151,
+          "logical_bytes": 348991619
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 716361,
+          "logical_bytes": 1283325375
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE paper-policy-companions-261125-harvard-r1 0 members 760693 candidates 716361 removed 716361 logical_bytes 1283325375"
+    },
+    {
+      "release": "phase4-memory-relay-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "951f00d86fa440f589653d494f9b08b6e8323bb29400a1cd4201b3a1bd40e210",
+      "archive_bytes": 1802889115,
+      "temporary_db_basename": "phase4-memory-relay-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 66870,
+          "logical_bytes": 285113172
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 30092,
+          "logical_bytes": 7750035525
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 2826,
+          "logical_bytes": 2945838470
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE phase4-memory-relay-harvard-r1 0 members 99788 candidates 2826 removed 2826 logical_bytes 2945838470"
+    },
+    {
+      "release": "priortilt-2611-13373-advanced-tuning-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "78df2ffff30d3f520982952ac03d60b96d6f6e877cc01cd248f0c7f54e6351d2",
+      "archive_bytes": 3535150450,
+      "temporary_db_basename": "priortilt-2611-13373-advanced-tuning-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "absent_on_resume",
+          "reason": "byte match",
+          "files": 623,
+          "logical_bytes": 3281020
+        },
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 159630,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 22,
+          "logical_bytes": 1773281
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 1431043,
+          "logical_bytes": 7096649848
+        }
+      ],
+      "earlier_attempts": [
+        {
+          "temporary_db_basename": "priortilt-2611-13373-advanced-tuning-harvard-r1-0.sqlite.incomplete",
+          "excluded": "OOM during archive streaming before deletion; corrupt or unnecessary preliminary index"
+        }
+      ],
+      "completion": "DONE priortilt-2611-13373-advanced-tuning-harvard-r1 0 members 1591318 candidates accounted removed 1431043 logical_bytes 7096649848"
+    },
+    {
+      "release": "priortilt-2611-13373-xyz-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "7e3f6925c0e58c9c8d1ff769c6248c8a1bebc7c4fbde981dd82ca2446dab1d7b",
+      "archive_bytes": 731795749,
+      "temporary_db_basename": "priortilt-2611-13373-xyz-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 35,
+          "logical_bytes": 3926647
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 8,
+          "logical_bytes": 9667
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 115159,
+          "logical_bytes": 1407998730
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE priortilt-2611-13373-xyz-harvard-r1 0 members 115202 candidates 115159 removed 115159 logical_bytes 1407998730"
+    },
+    {
+      "release": "roffe-2005-07016-damping-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "ce13abe38daf80262a6b5fbd5d028af884303dc950cd5933535ba698277d2627",
+      "archive_bytes": 224729827,
+      "temporary_db_basename": "roffe-2005-07016-damping-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 1962,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 3926,
+          "logical_bytes": 10893336
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 27387,
+          "logical_bytes": 224797442
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-2005-07016-damping-harvard-r1 0 members 33275 candidates 27387 removed 27387 logical_bytes 224797442"
+    },
+    {
+      "release": "roffe-2005-07016-runtime-budget-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "41394fdaa3f07b82cfb93eb3bdc9e623876b07ee433171bc472eef797e5c8c80",
+      "archive_bytes": 13988674359,
+      "temporary_db_basename": "roffe-2005-07016-runtime-budget-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 219,
+          "logical_bytes": 72740492
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 330484,
+          "logical_bytes": 844675207
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 166669,
+          "logical_bytes": 14423189015
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-2005-07016-runtime-budget-harvard-r1 0 members 497372 candidates 166669 removed 166669 logical_bytes 14423189015"
+    },
+    {
+      "release": "roffe-2005-07016-search-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "5bee21365f9c442aeedc00a6a13430605378fd03cca34fe91c18229937afa8ce",
+      "archive_bytes": 18672800700,
+      "temporary_db_basename": "roffe-2005-07016-search-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 218,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 99715,
+          "logical_bytes": 376477141
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 60131,
+          "logical_bytes": 18644018076
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE roffe-2005-07016-search-harvard-r1 0 members 160064 candidates 60131 removed 60131 logical_bytes 18644018076"
+    },
+    {
+      "release": "supplemental-study-artifacts-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "f28c3af50c8f2c6479518cc76fd1a0d59a46bfb0735f3827669dbb7e9269709a",
+      "archive_bytes": 1441441890,
+      "temporary_db_basename": "supplemental-study-artifacts-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 64,
+          "logical_bytes": 1434740097
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 23,
+          "logical_bytes": 371314
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 212,
+          "logical_bytes": 119655905
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE supplemental-study-artifacts-harvard-r1 0 members 299 candidates 212 removed 212 logical_bytes 119655905"
+    },
+    {
+      "release": "tinelli-2611-26395-followup-261129",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "6312e52c0b4abd6c8d147de22ab89c01f90784217708f2b7f1a26178e08d601a",
+      "archive_bytes": 16070457,
+      "temporary_db_basename": "tinelli-2611-26395-followup-261129-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "absent",
+          "files": 3928,
+          "logical_bytes": 22020400
+        },
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 4,
+          "logical_bytes": 10003
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 380,
+          "logical_bytes": 4849945
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE tinelli-2611-26395-followup-261129 0 members 4312 candidates 0 removed 0 logical_bytes 0"
+    },
+    {
+      "release": "tinelli-2611-26395-grid-v1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "0c1ba92ff4f914e0545f9cd674c8bc6f23a8f1e27b1bbab1e1a262137c2cb353",
+      "archive_bytes": 58525571,
+      "temporary_db_basename": "tinelli-2611-26395-grid-v1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 309,
+          "logical_bytes": 5018878
+        },
+        {
+          "action": "preserved",
+          "reason": "symlink parent",
+          "files": 28958,
+          "logical_bytes": 96389960
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE tinelli-2611-26395-grid-v1 0 members 29267 candidates 0 removed 0 logical_bytes 0"
+    },
+    {
+      "release": "tinelli-diagnostic-history-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "7945ff29202d776e026654ff008782d73ca3ad042a08f00d85a18fe95ba9dec2",
+      "archive_bytes": 1094013174,
+      "temporary_db_basename": "tinelli-diagnostic-history-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 353,
+          "logical_bytes": 4674377
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 946,
+          "logical_bytes": 18596295
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 423586,
+          "logical_bytes": 1717281206
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE tinelli-diagnostic-history-harvard-r1 0 members 424885 candidates 423586 removed 423586 logical_bytes 1717281206"
+    },
+    {
+      "release": "yao-2312-10950-bp4-tuning-p006-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "d49cab2fd698b2ec1e4058fb399b68cadad4119fb0d9de6e5d2ecbec00b085e0",
+      "archive_bytes": 512163002,
+      "temporary_db_basename": "yao-2312-10950-bp4-tuning-p006-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 572,
+          "logical_bytes": 407572
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 18,
+          "logical_bytes": 30269
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 304,
+          "logical_bytes": 3259578722
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE yao-2312-10950-bp4-tuning-p006-harvard-r1 0 members 894 candidates 304 removed 304 logical_bytes 3259578722"
+    },
+    {
+      "release": "yao-2312-10950-bpgd-completion-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "8a0a7f8701e83a9d2227dd7557d1df834f4df7809b62898414fe17e0c6d816ad",
+      "archive_bytes": 4452498611,
+      "temporary_db_basename": "yao-2312-10950-bpgd-completion-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 78,
+          "logical_bytes": 0
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 156,
+          "logical_bytes": 2042384
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 10017,
+          "logical_bytes": 4454153271
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE yao-2312-10950-bpgd-completion-harvard-r1 0 members 10251 candidates 10017 removed 10017 logical_bytes 4454153271"
+    },
+    {
+      "release": "yao-2312-10950-non-osd-harvard-r1",
+      "archive_index": 0,
+      "object": "bundles/evidence.tar.zst",
+      "archive_sha256": "0caf915eaedf10b2a4ca508c56df18294dfa6912b2a5457333abd8ccc80fb3e5",
+      "archive_bytes": 1736204414,
+      "temporary_db_basename": "yao-2312-10950-non-osd-harvard-r1-0.sqlite",
+      "stats": [
+        {
+          "action": "preserved",
+          "reason": "not raw result",
+          "files": 8,
+          "logical_bytes": 432578756
+        },
+        {
+          "action": "preserved",
+          "reason": "protected output or dependency",
+          "files": 167,
+          "logical_bytes": 260880
+        },
+        {
+          "action": "removed",
+          "reason": "byte match",
+          "files": 377,
+          "logical_bytes": 1678659719
+        }
+      ],
+      "earlier_attempts": [],
+      "completion": "DONE yao-2312-10950-non-osd-harvard-r1 0 members 552 candidates 377 removed 377 logical_bytes 1678659719"
+    }
+  ],
+  "notes": [
+    "Logical file sizes may include multiple hardlinks and are not unique allocated space.",
+    "Tracked files, configs, inputs, source, summary materials, mismatched files, symlinks, and active DEM workspace are preserved.",
+    "Per-member comparison databases under /work are disposable temporary working files, not permanent access locations; Harvard archive manifests and transport receipts identify the durable evidence.",
+    "Original code, required inputs, tracked summaries, changed or unsafe paths are retained; path dispositions are counted before the supplement and may overlap supplemental removals."
+  ],
+  "aggregate_and_residual_audit": {
+    "confirmed_unique_paths": 11574311,
+    "confirmed_logical_bytes": 201199429534,
+    "source_rows_considered": 11576894,
+    "unconfirmed_absent_unique_paths": 2583,
+    "unconfirmed_absent_logical_bytes": 18715821,
+    "residual_matching_large_raw": [],
+    "residual_changed_or_unstable": [],
+    "limitations": [
+      "Logical bytes count paths and can include hardlinks, not reclaimed allocation.",
+      "Unconfirmed absent paths may include removals before interrupted transaction commits or other prior removals.",
+      "Large raw residual check covers candidate archive records of at least 1 MiB; inputs, code, summaries, Git-tracked paths and active campaigns are excluded."
+    ]
+  },
+  "empty_directory_pruning": {
+    "pruned_dirs": 51156,
+    "considered_dirs": 301137,
+    "preunlink_allocated_bytes": 143851520,
+    "note": "Separate trial pruning is recorded in the embedded trial-prune result; allocation is an estimate."
+  },
+  "retained_and_recovered_inputs_note": "The BP results/attempt-v1/plan.json was retained; independently restored historical plans and validation are documented in docs/evidence/historical-plans/README.md and the companion cold-retirement receipt.",
+  "supplementary_journals": [
+    {
+      "temporary_db_basename": "supplement.sqlite",
+      "categories": [
+        {
+          "category": "archived Python and Numba caches",
+          "files": 4668,
+          "logical_bytes": 358484601
+        },
+        {
+          "category": "historical compiler output",
+          "files": 16276,
+          "logical_bytes": 5647355236
+        },
+        {
+          "category": "presentation raw events",
+          "files": 15,
+          "logical_bytes": 1431473873
+        },
+        {
+          "category": "recoverable tracked gzip",
+          "files": 2,
+          "logical_bytes": 527560859
+        },
+        {
+          "category": "split raw ledger",
+          "files": 8,
+          "logical_bytes": 432578756
+        },
+        {
+          "category": "stable post-shard recheck",
+          "files": 1,
+          "logical_bytes": 16839
+        },
+        {
+          "category": "tinelli pinned symlink target",
+          "files": 28789,
+          "logical_bytes": 95857273
+        }
+      ]
+    },
+    {
+      "temporary_db_basename": "markers-removals.sqlite",
+      "categories": [
+        {
+          "category": "noise-lock",
+          "files": 632522,
+          "logical_bytes": 0
+        },
+        {
+          "category": "phase4-event-lock",
+          "files": 49529,
+          "logical_bytes": 0
+        }
+      ]
+    },
+    {
+      "temporary_db_basename": "roffe-trial-removals.sqlite",
+      "categories": [
+        {
+          "category": "coarse/manifest.json",
+          "files": 51507,
+          "logical_bytes": 106850411
+        },
+        {
+          "category": "coarse/summary.json",
+          "files": 51507,
+          "logical_bytes": 55814187
+        },
+        {
+          "category": "refine/manifest.json",
+          "files": 165,
+          "logical_bytes": 159129
+        },
+        {
+          "category": "refine/summary.json",
+          "files": 165,
+          "logical_bytes": 808060
+        },
+        {
+          "category": "tuning/manifest.json",
+          "files": 155564,
+          "logical_bytes": 232635627
+        },
+        {
+          "category": "tuning/summary.json",
+          "files": 155564,
+          "logical_bytes": 119753902
+        }
+      ]
+    }
+  ],
+  "independent_compact_receipts": [
+    {
+      "basename": "markers-receipt.json",
+      "contents": {
+        "timestamp_utc": "2026-12-02T00:39:07.269485+00:00",
+        "journal": "markers-removals.sqlite",
+        "journaled_removed_paths": 682051,
+        "additional_absent_unjournaled_bp": 115,
+        "logical_bytes_removed": 0,
+        "allocated_bytes_freed_lower_bound": 16688357376,
+        "interruption_note": "BP prior pass interrupted between journal commits. The 115 additional absent paths and allocation beyond the last prior progress checkpoint are not included in removal/allocated totals.",
+        "passes": {
+          "advanced-tuning": {
+            "release": "priortilt-2611-13373-advanced-tuning-harvard-r1",
+            "root": "/hpc/group/pfisterlab/mg551/storage/survey_bp/data/reproductions/priortilt-2611-13373-advanced-tuning/results/noise",
+            "method": "archived empty SHA-256; numerical basename; real parent; regular single-link file; exclusive nonblocking flock; stable identity; actual hash; unlink while locked; verify postcondition",
+            "counts": {
+              "manifest_candidates": 159604,
+              "removed": 159604,
+              "allocated_bytes": 3922427904,
+              "logical_bytes": 0,
+              "absent": 0,
+              "held": 0,
+              "changed_or_unsafe": 0,
+              "errors": 0,
+              "dirs_removed": 10
+            },
+            "postcheck_absent": 159604,
+            "examples": [],
+            "completed_utc": "2026-12-01T22:13:03.058551+00:00"
+          },
+          "bp": {
+            "release": "priortilt-2611-13373-bp-harvard-r1",
+            "root": "/hpc/group/pfisterlab/mg551/storage/survey_bp/data/reproductions/priortilt-2611-13373-bp/results/noise",
+            "method": "archived empty SHA-256; numerical basename; real parent; regular single-link file; exclusive nonblocking flock; stable identity; actual hash; unlink while locked; verify postcondition",
+            "counts": {
+              "manifest_candidates": 473033,
+              "removed": 49918,
+              "allocated_bytes": 1226784768,
+              "logical_bytes": 0,
+              "absent": 423115,
+              "held": 0,
+              "changed_or_unsafe": 0,
+              "errors": 0,
+              "dirs_removed": 9,
+              "prior_journaled": 423000,
+              "previous_confirmed_allocation_bytes": 10321920000,
+              "unrecorded_absent": 115
+            },
+            "postcheck_absent": 472918,
+            "allocation_note": "allocated_bytes is current pass only; previous_confirmed_allocation_bytes is a conservative lower bound from the interrupted pass",
+            "examples": [],
+            "completed_utc": "2026-12-02T00:08:18.278672+00:00"
+          },
+          "phase4": {
+            "release": "phase4-memory-relay-harvard-r1",
+            "root": "/hpc/group/pfisterlab/mg551/storage/survey_bp/data/results/phase4-memory-relay",
+            "method": "archived empty SHA-256; generated event-lock basename; real parent; regular single-link file; exclusive nonblocking flock; stable identity; actual hash; unlink while locked; verify postcondition",
+            "counts": {
+              "manifest_candidates": 49529,
+              "removed": 49529,
+              "allocated_bytes": 1217224704,
+              "logical_bytes": 0,
+              "absent": 0,
+              "held": 0,
+              "changed_or_unsafe": 0,
+              "errors": 0,
+              "dirs_removed": 2662
+            },
+            "postcheck_absent": 49529,
+            "examples": [],
+            "completed_utc": "2026-12-02T00:18:12.886716+00:00"
+          }
+        }
+      }
+    },
+    {
+      "basename": "trial-prune-result.json",
+      "contents": {
+        "pruned_empty_dirs": 207732,
+        "considered": 208216,
+        "preunlink_allocated_bytes": 6806962176,
+        "journal": "roffe-trial-removals.sqlite",
+        "method": "same-device nonsymlink paths, tracked ancestors and campaign roots protected, rmdir only, deeper directories first"
+      }
+    },
+    {
+      "basename": "archived-bytecode-result.json",
+      "contents": {
+        "verified_removals": {
+          "asced-circuit-261123-harvard-r1": 1168,
+          "asced-circuit-qualification-history-harvard-r1": 2307,
+          "asced-circuit-recovery-261123-harvard-r1": 1193
+        },
+        "unlinked_allocated_bytes_counted_at_last_link": 359626752,
+        "preserved_or_absent": {},
+        "pruned_empty_cache_directories": 36,
+        "method": "Each compiled cache had a retained source .py, a matching size and SHA-256 in the authenticated source archive, a regular nonsymlink path, a stable inode and an inactive historical root.",
+        "utc": "2026-12-01T22:02:37.075222+00:00"
+      }
+    },
+    {
+      "basename": "markers-advanced-tuning-receipt.json",
+      "contents": {
+        "release": "priortilt-2611-13373-advanced-tuning-harvard-r1",
+        "root": "/hpc/group/pfisterlab/mg551/storage/survey_bp/data/reproductions/priortilt-2611-13373-advanced-tuning/results/noise",
+        "method": "archived empty SHA-256; numerical basename; real parent; regular single-link file; exclusive nonblocking flock; stable identity; actual hash; unlink while locked; verify postcondition",
+        "counts": {
+          "manifest_candidates": 159604,
+          "removed": 159604,
+          "allocated_bytes": 3922427904,
+          "logical_bytes": 0,
+          "absent": 0,
+          "held": 0,
+          "changed_or_unsafe": 0,
+          "errors": 0,
+          "dirs_removed": 10
+        },
+        "postcheck_absent": 159604,
+        "examples": [],
+        "completed_utc": "2026-12-01T22:13:03.058551+00:00"
+      }
+    },
+    {
+      "basename": "markers-bp-receipt.json",
+      "contents": {
+        "release": "priortilt-2611-13373-bp-harvard-r1",
+        "root": "/hpc/group/pfisterlab/mg551/storage/survey_bp/data/reproductions/priortilt-2611-13373-bp/results/noise",
+        "method": "archived empty SHA-256; numerical basename; real parent; regular single-link file; exclusive nonblocking flock; stable identity; actual hash; unlink while locked; verify postcondition",
+        "counts": {
+          "manifest_candidates": 473033,
+          "removed": 49918,
+          "allocated_bytes": 1226784768,
+          "logical_bytes": 0,
+          "absent": 423115,
+          "held": 0,
+          "changed_or_unsafe": 0,
+          "errors": 0,
+          "dirs_removed": 9,
+          "prior_journaled": 423000,
+          "previous_confirmed_allocation_bytes": 10321920000,
+          "unrecorded_absent": 115
+        },
+        "postcheck_absent": 472918,
+        "allocation_note": "allocated_bytes is current pass only; previous_confirmed_allocation_bytes is a conservative lower bound from the interrupted pass",
+        "examples": [],
+        "completed_utc": "2026-12-02T00:08:18.278672+00:00"
+      }
+    },
+    {
+      "basename": "markers-phase4-receipt.json",
+      "contents": {
+        "release": "phase4-memory-relay-harvard-r1",
+        "root": "/hpc/group/pfisterlab/mg551/storage/survey_bp/data/results/phase4-memory-relay",
+        "method": "archived empty SHA-256; generated event-lock basename; real parent; regular single-link file; exclusive nonblocking flock; stable identity; actual hash; unlink while locked; verify postcondition",
+        "counts": {
+          "manifest_candidates": 49529,
+          "removed": 49529,
+          "allocated_bytes": 1217224704,
+          "logical_bytes": 0,
+          "absent": 0,
+          "held": 0,
+          "changed_or_unsafe": 0,
+          "errors": 0,
+          "dirs_removed": 2662
+        },
+        "postcheck_absent": 49529,
+        "examples": [],
+        "completed_utc": "2026-12-02T00:18:12.886716+00:00"
+      }
+    },
+    {
+      "basename": "roffe-trial-receipt.json",
+      "contents": {
+        "method": "Only archived and independently SHA-256-verified single-link regular files in selected tuning/coarse/refine; O_NOFOLLOW rooted directory chain; stat/fstat before and after hash; no active Roffe jobs. Preserves all tracked, current workbench-linked paths and all validation/confirmation, point-level summaries and selections. Source database has completed full-archive verification. Full reanalysis requires archive restore. No directory pruning performed.",
+        "tracked_count": 7082,
+        "protected_catalog_paths": 4404,
+        "protected_examples": [
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/273b202528f302a001f809c9/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/273b202528f302a001f809c9/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/2a6d007d1f60e209afe609ac/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/2a6d007d1f60e209afe609ac/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/e29536acaf6bdc9a2529a600/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0200/confirmation/e29536acaf6bdc9a2529a600/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/2a6d007d1f60e209afe609ac/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/2a6d007d1f60e209afe609ac/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/758141204ed72511a958e529/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/758141204ed72511a958e529/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/e29536acaf6bdc9a2529a600/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0400/confirmation/e29536acaf6bdc9a2529a600/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0600/confirmation/2a6d007d1f60e209afe609ac/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0600/confirmation/2a6d007d1f60e209afe609ac/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0600/confirmation/cf7bc33890ae43694aec4547/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0600/confirmation/cf7bc33890ae43694aec4547/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0600/confirmation/e29536acaf6bdc9a2529a600/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0600/confirmation/e29536acaf6bdc9a2529a600/summary.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0800/confirmation/0f259459ecabb6e97afc72d5/manifest.json",
+          "data/reproductions/lp1054-relay-gamma80-60/results/prior_tuned_numerics-p0800/confirmation/0f259459ecabb6e97afc72d5/summary.json"
+        ],
+        "excluded_or_errors": {},
+        "examples": {},
+        "totals": {
+          "roffe-2005-07016-runtime-budget-harvard-r1": {
+            "files": 311128,
+            "logical_bytes": 352389529,
+            "allocated_bytes": 7646281728
+          },
+          "roffe-2005-07016-search-harvard-r1": {
+            "files": 94398,
+            "logical_bytes": 151302464,
+            "allocated_bytes": 2319925248
+          },
+          "lp1054-relay-gamma80-60-harvard-r1": {
+            "files": 5106,
+            "logical_bytes": 7168467,
+            "allocated_bytes": 126885888
+          },
+          "panteleev-2012-04068-lifted-product-harvard-r1": {
+            "files": 3840,
+            "logical_bytes": 5160856,
+            "allocated_bytes": 94371840
+          }
+        },
+        "updated_utc": "2026-12-01T23:15:33Z",
+        "complete": true,
+        "post_validation": {
+          "catalog_evidence_paths": 2202,
+          "catalog_missing": [],
+          "empty_stage_directories": {
+            "roffe-2005-07016-runtime-budget": {
+              "currently_empty_stage_directories": 155564,
+              "currently_allocated_bytes": 5097521152
+            },
+            "roffe-2005-07016-search": {
+              "currently_empty_stage_directories": 47199,
+              "currently_allocated_bytes": 1546616832
+            },
+            "lp1054-relay-gamma80-60": {
+              "currently_empty_stage_directories": 2553,
+              "currently_allocated_bytes": 83656704
+            },
+            "panteleev-2012-04068-lifted-product": {
+              "currently_empty_stage_directories": 1920,
+              "currently_allocated_bytes": 62914560
+            }
+          },
+          "journal_sample": "25 per release checked absent and matched archived member SHA-256 and size; no tracked paths in entire journal",
+          "completed_utc": "2026-12-01T23:33:05Z"
+        }
+      }
+    }
+  ],
+  "resolved_exception_notes": [
+    "The original grid-v1 archive recorded 28,958 members behind symlinks: 28,789 were removed after pinned-target byte checks; the other 169 pilot, pilot-log, isolated-latency and isolated-producer paths are absent and are recorded as removed in the independent diagnostic-history journal. The result-view links were retained.",
+    "The one BP retained_changed action was rehashed with stable identity after all shards and removed; its separate post-shard recheck is included in supplementary journal counts.",
+    "The BP attempt-v1/plan.json is retained as an input.",
+    "The 115 unjournaled previously absent zero-byte markers in the embedded markers receipt are not counted as confirmed removals."
+  ]
+}
