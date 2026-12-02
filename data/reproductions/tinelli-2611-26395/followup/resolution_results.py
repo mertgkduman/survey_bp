@@ -21,16 +21,25 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
-def merge(root, base):
-    results = {}
-    for path in sorted((root / "audits").glob("*.json")):
-        for row in json.loads(path.read_text())["rows"]:
-            if row["status"] != "complete":
+def audited_rows(directory, original=False):
+    indexed = {}
+    for path in sorted(directory.glob("*.json")):
+        receipt = json.loads(path.read_text())
+        if original and receipt["status"] != "passed":
+            raise ValueError(f"unapproved original audit {path}")
+        for row in receipt["rows"]:
+            if not original and row["status"] != "complete":
                 continue
             key = (row["stage"], row["code"], float(row["p"]), row["arm"])
-            if key in results:
+            if key in indexed:
                 raise ValueError(f"duplicate audited point {key}")
-            results[key] = row
+            indexed[key] = row
+    return indexed
+
+
+def merge(root, base):
+    results = audited_rows(root / "audits")
+    originals = audited_rows(root / "original-audits", original=True)
     for tag, source_file, output_file, arm_key in (
         ("grid", root / "source.csv", base / "figure-3-best-audited.csv", "method"),
         ("tuned", base / "followup/tuned-audit.csv", base / "followup/tuned-resolved.csv", "arm"),
@@ -40,46 +49,60 @@ def merge(root, base):
         for row in rows:
             key = (tag, row["code"], float(row["p"]), row[arm_key])
             extension = results.get(key)
-            if extension is None:
-                row["logical_target"] = ("reached" if tag == "grid" and int(row["observable_failures"]) >= TARGET
-                                         else "sampling")
-                continue
             grid = tag == "grid"
-            prefix = int(row["shots"]) if grid else 0
-            n = prefix + extension["shots"]
-            wrong = extension["logical_errors"] + (int(row["observable_failures"]) if grid else 0)
-            if wrong < TARGET:
+            if grid:
+                prefix = {
+                    "shots": int(row["shots"]),
+                    "logical_errors": int(row["observable_failures"]),
+                    "block_failures": int(row["failures"]),
+                    "detector_failures": int(row["detector_failures"]),
+                    "controller_failures": int(row["detector_failures"]),
+                    **{k: int(row[k]) for k in ("iterations", "basic_operations", "osd_calls", "osd_candidates")},
+                }
+            else:
+                prefix = originals.get(key)
+            if prefix is None:
+                row["logical_target"] = "sampling"
+                continue
+            if grid and extension is None:
+                row["logical_target"] = "reached" if prefix["logical_errors"] >= TARGET else "sampling"
+                continue
+            added = extension or {}
+            if extension is not None and (added["logical_errors"] + (prefix["logical_errors"] if grid else 0) < TARGET):
                 raise ValueError(f"target missed for {key}")
-            metric = "failures"
-            failures = extension["block_failures"] + (int(row[metric]) if grid else 0)
+            n = prefix["shots"] + added.get("shots", 0)
+            wrong = prefix["logical_errors"] + added.get("logical_errors", 0)
+            failures = prefix["block_failures"] + added.get("block_failures", 0)
             lo, hi = interval(failures, n)
             logical_lo, logical_hi = interval(wrong, n)
-            detectors = extension["detector_failures"] + (int(row["detector_failures"]) if grid else 0)
-            # The replay cache preserves decisions and decoder work. It alters timing.
             row.update(shots=n, failures=failures, logical_errors=wrong,
-                       detector_failures=detectors, controller_failures=extension["controller_failures"],
-                       ler=failures/n, ci95_low=lo, ci95_high=hi, logical_target="reached",
+                       ler=failures/n, ci95_low=lo, ci95_high=hi,
+                       logical_target="reached" if wrong >= TARGET else "sampling",
                        logical_error_rate=wrong/n, logical_error_low=logical_lo, logical_error_high=logical_hi,
-                       continuation_shots=extension["shots"],
-                       iterations=extension["iterations"]+(int(row["iterations"]) if grid else 0),
-                       basic_operations=extension["basic_operations"]+(int(row["basic_operations"]) if grid else 0),
-                       cohort="retained source and extension" if grid else "fresh resolution holdout")
+                       original_shots=prefix["shots"], continuation_shots=added.get("shots", 0))
+            for field in ("detector_failures", "controller_failures", "iterations", "basic_operations",
+                          "osd_calls", "osd_candidates"):
+                row[field] = prefix[field] + added.get(field, 0)
             if grid:
                 row["observable_failures"] = wrong
-                row["controller_failures"] = detectors
                 if row["paper_ler"]:
                     row["paper_inside_interval"] = lo <= float(row["paper_ler"]) <= hi
             else:
-                row["logical_failures"] = ""
-                row["nonconvergence"] = extension["controller_failures"]
-            for field in tuple(row):
-                if ("cpu_" in field or "gpu_" in field or field.endswith("_ns") or field in
-                        ("check_messages", "variable_messages", "added", "rescued", "paired_pvalue", "hardware")):
+                row["nonconvergence"] = row["controller_failures"]
+                row["cohort"] = "original holdout and independent extension" if extension else "original holdout"
+            if extension is not None:
+                if grid:
+                    row["cohort"] = "retained source and independent extension"
+                    row["osd_group_scores"] = ""
+                # Replayed decoder work is comparable, memoized elapsed time is not.
+                for field in tuple(row):
+                    if ("cpu_" in field or "gpu_" in field or field.endswith("_ns") or field in
+                            ("check_messages", "variable_messages", "hardware")):
+                        row[field] = ""
+            if not grid:
+                # The old paired significance and convergence-only metric refer to the fixed study.
+                for field in ("logical_failures", "paired_pvalue", "rescued", "added"):
                     row[field] = ""
-            for field in ("osd_calls", "osd_candidates"):
-                row[field] = extension[field] + (int(row[field]) if grid else 0)
-            if grid:
-                row["osd_group_scores"] = ""
         write(output_file, rows)
 
 

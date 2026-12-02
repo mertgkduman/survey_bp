@@ -1,0 +1,145 @@
+{
+  "historical_block_attribution": "Earlier receipts did not record a worker hash. These bytes are the complete recorded revision set.",
+  "inventory_sha256": "3ff06b11cb2098d990b25cac0ed4c5743fb76677f2de7b9d90a07a165d4287ce",
+  "paired_kernel_checks": [
+    {
+      "case": 0,
+      "distinct_detectors": 61,
+      "osd_calls": 17,
+      "probe_sha256": "30724455b4d2146ffb306bad4e51cfbc69a89bb90202a835607788a519db6db4",
+      "source_100_limit": 8,
+      "source_99_limit": 8,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 1,
+      "distinct_detectors": 73,
+      "osd_calls": 28,
+      "probe_sha256": "9dec43b273e3dd15543e21f561771abba86583bd98c5b184fe27289174d540e7",
+      "source_100_limit": 11,
+      "source_99_limit": 11,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 2,
+      "distinct_detectors": 77,
+      "osd_calls": 38,
+      "probe_sha256": "cf1f073e2f443b81b9c0803b8e1bc564928768f44d1a50a80744071667fa5333",
+      "source_100_limit": 15,
+      "source_99_limit": 15,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 3,
+      "distinct_detectors": 79,
+      "osd_calls": 72,
+      "probe_sha256": "7e636c48e92f151ff240d84597fef63f929290b304cf06ee9eedd4e7a87c07d1",
+      "source_100_limit": 32,
+      "source_99_limit": 32,
+      "zero_syndrome": 0
+    },
+    {
+      "case": 4,
+      "distinct_detectors": 27,
+      "osd_calls": 23,
+      "probe_sha256": "27c6c431efdb7e4381ac2cfadccb8a94866c14b98c9e81ce81e2c8e8575480d2",
+      "source_100_limit": 11,
+      "source_99_limit": 11,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 5,
+      "distinct_detectors": 36,
+      "osd_calls": 28,
+      "probe_sha256": "ccab5322fe4a5f689908f8b3b7ae253068e785c1069a06fc5938a38115da2226",
+      "source_100_limit": 13,
+      "source_99_limit": 13,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 6,
+      "distinct_detectors": 50,
+      "osd_calls": 43,
+      "probe_sha256": "e52d16f8e5d63fcc73695d7b34f4ca46ce61538d36f9d791ada10f4541710487",
+      "source_100_limit": 18,
+      "source_99_limit": 18,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 7,
+      "distinct_detectors": 64,
+      "osd_calls": 55,
+      "probe_sha256": "e99f679d13dd49133585117d04c6e3e69736e3b0e01764b1d4f31279dd7a1dac",
+      "source_100_limit": 24,
+      "source_99_limit": 24,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 8,
+      "distinct_detectors": 69,
+      "osd_calls": 83,
+      "probe_sha256": "6c68969f079b5602079d46fa10fd9b92ee7ef5a89edee35d22d394f117df5d93",
+      "source_100_limit": 36,
+      "source_99_limit": 36,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 9,
+      "distinct_detectors": 26,
+      "osd_calls": 2,
+      "probe_sha256": "2d85831f06bf3f4253a08adfb543544613b2e24c4ad93c43fe718dfe52b930f9",
+      "source_100_limit": 1,
+      "source_99_limit": 1,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 10,
+      "distinct_detectors": 32,
+      "osd_calls": 20,
+      "probe_sha256": "bd40d1c74a328fc62dca922b6d99b2c33e388268b19d24445fd6dafdfb02fbd1",
+      "source_100_limit": 8,
+      "source_99_limit": 8,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 11,
+      "distinct_detectors": 49,
+      "osd_calls": 32,
+      "probe_sha256": "b4a84ec745bcfa09aae83afb530abb480c3e0ba40d6d65bf46772262abcf15b2",
+      "source_100_limit": 13,
+      "source_99_limit": 13,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 12,
+      "distinct_detectors": 67,
+      "osd_calls": 31,
+      "probe_sha256": "1e7bb0acbd868eadc344a6a457901ad3372dfc763f84dac14171a781a5e57b0f",
+      "source_100_limit": 11,
+      "source_99_limit": 11,
+      "zero_syndrome": 1
+    },
+    {
+      "case": 13,
+      "distinct_detectors": 73,
+      "osd_calls": 41,
+      "probe_sha256": "7d43aec0c51fd79eb5a540593156ba569ea81ffbff08990bbb3f6b9c6b58ff6f",
+      "source_100_limit": 16,
+      "source_99_limit": 16,
+      "zero_syndrome": 1
+    }
+  ],
+  "status": "passed",
+  "unchanged_treatment_functions": [
+    "inputs",
+    "sample",
+    "unique_shots",
+    "evaluate"
+  ],
+  "worker_revisions": {
+    "34752cccd80dd64fb76c7b63bb6764e46f0119202d665ad6edbbd62a15d6a0a8": "worker-versions/34752ccc.py",
+    "73b546d996cc486c4859e06f8ad219d0571ed4fa9c87c46b8b9dc3e6e3be4077": "worker-versions/73b546d9.py",
+    "aebe586a7b45067fa9c2e94a3fd45e41e6a3babe72b7f133f0b9d766a2a020c6": "worker-versions/aebe586a.py",
+    "f1497569c4e43027233e55b2f41519cf8ecccd7144097c9b5b1ea54d4e42aea2": "worker-versions/f1497569.py"
+  }
+}
