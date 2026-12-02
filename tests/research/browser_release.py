@@ -1,6 +1,5 @@
 """Exercise the published HTML under a Pages project prefix."""
 
-import csv
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -27,21 +26,12 @@ def check_release(url, output):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
         page.route("**/catalog.json", lambda route: route.fulfill(status=503))
-        page.route("**/campaigns.json", lambda route: route.fulfill(status=503))
-        page.goto(url + "?campaign=asced-paired#results")
-        campaign_retry = page.locator("#campaigns").get_by_role("button", name="Retry loading campaigns")
-        expect(campaign_retry).to_be_visible()
-        page.unroute("**/campaigns.json")
-        campaign_retry.click()
-        expect(page.locator("#campaign-select")).to_have_value("asced-paired")
-        expect(page.locator(".campaign-detail svg").first).to_be_visible()
+        page.locator('[data-nav="results"]').click()
+        expect(page.locator("#campaigns")).to_have_count(0)
+        expect(page.get_by_text("Audited evidence", exact=True)).to_have_count(0)
+        expect(page.locator("#results-load-status").get_by_role("button", name="Retry")).to_be_visible()
+        assert not any(path.endswith("campaigns.json") for path in requests)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        with page.expect_download() as download:
-            page.locator(".campaign-detail").get_by_role("button", name="Download table as CSV").click()
-        target = output / "comparison.csv"
-        download.value.save_as(target)
-        with target.open(newline="") as stream:
-            assert len(list(csv.DictReader(stream))) == 28
 
         page.unroute("**/catalog.json")
         page.locator("#results-load-status").get_by_role("button", name="Retry").click()
@@ -69,4 +59,4 @@ if __name__ == "__main__":
                 check_release(f"http://127.0.0.1:{server.server_port}/survey_bp/web/research/", scratch)
             finally:
                 server.shutdown()
-    print("Mobile Pages path, lazy loading, independent retries, campaign CSV and builder verified.")
+    print("Mobile Pages path, lazy loading, catalog retry and builder verified.")

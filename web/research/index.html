@@ -5,7 +5,7 @@
 <meta name="description" content="View BP-based QLDPC experiment results, reproduce them locally, and build new comparisons.">
 <title>BP-based QLDPC decoding workbench · v2</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="style.css">
-<script defer src="vendor/katex/katex.min.js"></script><script defer src="zip.js"></script><script defer src="contract-ui.js"></script><script defer src="result-import.js"></script><script defer src="decoder-display.js"></script><script defer src="curve-projection.js"></script><script defer src="paper-figures.js"></script><script defer src="plot-data.js"></script><script defer src="builder-policies.js"></script><script defer src="app.js"></script><script defer src="campaigns.js"></script>
+<script defer src="vendor/katex/katex.min.js"></script><script defer src="zip.js"></script><script defer src="contract-ui.js"></script><script defer src="result-import.js"></script><script defer src="decoder-display.js"></script><script defer src="curve-projection.js"></script><script defer src="paper-figures.js"></script><script defer src="plot-data.js"></script><script defer src="builder-policies.js"></script><script defer src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
@@ -64,7 +64,6 @@ cd /path/to/survey_bp
 </section>
 <section id="results" class="page" aria-labelledby="results-heading" hidden>
 <div class="section-head"><div><h2 id="results-heading">Available experiment results</h2><p>Results measured with this package. Each saved decoder keeps its exact run settings.</p></div><button id="add-plot" type="button">+ Add plot</button><button id="add-paper" type="button" aria-controls="paper-add-options" aria-expanded="false" hidden>+ Add paper</button></div>
-<section class="campaign-section" aria-labelledby="campaign-heading"><div class="campaign-intro"><div><p class="eyebrow">Audited evidence</p><h3 id="campaign-heading">Campaign studies</h3><p>Explore published campaign summaries and their supporting reports. These tables are separate from the measured curve browser below.</p></div></div><details id="campaign-panel"><summary>Explore campaign studies</summary><div id="campaigns" aria-live="polite"><p>Loading campaign studies…</p></div></details></section>
 <h3 class="results-browser-heading">Measured curves</h3>
 <div id="paper-options" class="paper-options">
 <label>Paper or custom plots<select id="select-paper"></select></label>
@@ -147,7 +146,6 @@ OBSERVABLE_INCLUDE(0) rec[-1]</textarea></label><label>Or upload .stim<input id=
 <div class="recommend-grid">
 <article><h3>Figures and evidence</h3><ul>
 <li>Open a paper in Results to compare its reported points (stars) with locally measured curves. The tables and CSV exports for those curves contain the local measurements.</li>
-<li>Campaign studies include audited comparisons and single-rate confirmations. Each study links to its source table and report and identifies interim measurements.</li>
 </ul></article>
 <article><h3>Running and sharing experiments</h3><ul>
 <li>The builder supports binary CSS, joint-Pauli BP4, binary detector error models, and grouped mixed-alphabet circuit models. The mixed producer accepts a restricted set of Stim operations and needs a C++20 compiler for local execution. See the <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/canonical-kernel-contracts.md">kernel contracts</a> for supported combinations.</li>

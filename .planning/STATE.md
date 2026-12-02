@@ -400,6 +400,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261202-jbo | Remove campaign studies section from workbench | 2026-12-02 | — | Browser and workbench checks passed | [261202-jbo](./quick/261202-jbo-remove-campaign-studies-section/) |
 | 261201-hlh | Restore Wursthorn paper curves and study standalone aSCED on mixed DEMs | 2026-12-01 | 025c5131, 18d17579 | Curves and three-circuit study verified | [261201-hlh](./quick/261201-hlh-restore-wursthorn-measured-curves-and-te/) |
 | 261201-h1c | Publish Tinelli paper plots, mixed circuit BP and inline experiment requests | 2026-12-01 | — | Workbench verified | [261201-h1c](./quick/261201-h1c-support-portable-requests-mixed-dem-buil/) |
 | 261130-im9 | Refresh the public workbench and experiment request form | 2026-12-01 | 2a042e8f | Verified | [261130-im9](./quick/261130-im9-refresh-research-workbench-results-usabi/) |

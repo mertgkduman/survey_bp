@@ -13,14 +13,6 @@ The sidebar opens on Getting started, followed by Available experiment results,
 Experiment builder, version notes, and Policies. Getting started is usable before
 the measured-results catalog loads. Opening Results or Builder loads the catalog.
 
-**Campaign studies** in Results presents audited follow-ups from compact source
-tables. Select a study to see its metric, stopping rule, measurements and report.
-Share the address of the selected study or download its table as CSV. Multi-rate
-comparisons have plots when the source defines compatible series. Single-rate
-confirmations remain accessible as tables. Each interim study identifies the
-snapshot it reports. The paper figure and custom plot controls remain available
-on the same Results page.
-
 Results use **Code/circuit** and **Decoder** selectors. Each saved decoder ID
 includes its original experiment context; selecting only an algorithm name would
 not identify prior, cap, precision, or sampling cohort. Add plot creates independent
