@@ -484,6 +484,16 @@ without distributable circuit text are omitted from the builder; upload a
 supported `.stim` file to run a new configuration. A runnable example is
 [`research/examples/mixed-circuit.json`](../research/examples/mixed-circuit.json).
 
+Choose belief propagation or an affine-subcode ensemble (aSCED), and choose
+sum-product or normalized/offset min-sum. Damping applies to variable-to-check
+messages. The grouped min-sum update uses `max(0, α × minimum − β)`.
+The aSCED ensemble constructs one overcomplete graph, exhausts the
+two or four assignments to one or two affine rows, and selects the
+detector-consistent candidate with the lowest categorical prior cost. Its
+iteration cap is divided across the paths. The ledger records every path's
+work. Affine rows require enough independent fault coordinates in the input
+model; construction reports an error if the requested weight cannot be met.
+
 Install `.[circuit]` and a C++20 compiler available as `c++`. The package runner
 builds the tracked producer in a temporary directory and records the compiler,
 source and executable hashes, circuit and grouped-model hashes, kernel settings,

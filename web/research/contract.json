@@ -293,7 +293,8 @@
       "binary-min-sum-flooding-f64-v1"
     ],
     "circuit_mixed_dem_bp": [
-      "mixed-dem-spa-f64-v1"
+      "mixed-dem-spa-f64-v1",
+      "mixed-dem-min-sum-f64-v1"
     ]
   },
   "qbp_variable_serial": {
@@ -380,7 +381,8 @@
       "min_sum"
     ],
     "circuit_mixed_dem_bp": [
-      "spa"
+      "spa",
+      "min_sum"
     ]
   },
   "schema": "research-experiment-v1",
@@ -556,6 +558,8 @@
     }
   },
   "unsupported_registered_codes": {
-    "gb46": "Indexed parity-check evidence; no portable CSS/logical construction is registered for this custom runner."
+    "gb126": "The retained aSCED source workflow uses external code inputs; this custom runner does not provide a portable constructor.",
+    "gb46": "Indexed parity-check evidence; no portable CSS/logical construction is registered for this custom runner.",
+    "toric128": "The retained aSCED source workflow uses external code inputs; this custom runner does not provide a portable constructor."
   }
 }

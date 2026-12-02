@@ -48,8 +48,9 @@ const known=v=>typeof v==="number"&&Number.isFinite(v);
     closed(spec.channel, spec.channel.kind === "embedded_circuit" ? ["kind","noise_sweep"] : contract.field_sets[spec.channel.kind === "explicit" ? "explicit_channel" : "channel"], "channel", ["noise_sweep"]);
     const portable = d.implementation === "shared_policy" || d.implementation === "prior_tilt";
     const routeFields = ["shared_policy", "prior_tilt", "mbp4"];
-    const decoderFields = [...new Set([...contract.field_sets[circuit ? "circuit_decoder" : "decoder"], ...routeFields, ...(!circuit && d.variant === "qbpgd" ? ["qbpgd"] : [])])];
-    closed(d, decoderFields, "decoder", routeFields);
+    const optionalMixed = d.family === "circuit_mixed_dem_bp" ? ["mixed_controls", "asced"] : [];
+    const decoderFields = [...new Set([...contract.field_sets[circuit ? "circuit_decoder" : "decoder"], ...routeFields, ...optionalMixed, ...(!circuit && d.variant === "qbpgd" ? ["qbpgd"] : [])])];
+    closed(d, decoderFields, "decoder", [...routeFields, ...optionalMixed]);
     if (errors.length) return errors;
     for (const field of ["stop_failures", "stop_type_i", "stop_type_ii"]) if (spec.sampling[field] != null) check(Number.isSafeInteger(spec.sampling[field]) && spec.sampling[field] > 0, `${field} must be a positive integer or empty.`);
 
@@ -113,7 +114,9 @@ const known=v=>typeof v==="number"&&Number.isFinite(v);
       else check(spec.rate_points.length===1,'A circuit sweep needs its declared source noise probability.');
       for(const p of spec.rate_points){closed(p,sweep?['label','physical_p']:contract.field_sets.circuit_rate_point,'circuit rate point');check(typeof p.label==='string'&&p.label.length>0,'Circuit settings need a label.');if(sweep)check(known(p.physical_p)&&p.physical_p>=0&&p.physical_p<=1,'Circuit noise rates must lie in [0,1].');}
       if(sweep&&spec.problem.circuit?.kind==='inline_stim')for(const point of spec.rate_points)try{sweepStim(spec.problem.circuit.text,sweep.source_probability,point.physical_p,contract);}catch(e){errors.push(e.message);}
-      check((d.family === "circuit_mixed_dem_bp" && d.implementation === "compiled_nonbinary" && d.rule === "spa" && d.numerical_profile === "mixed-dem-spa-f64-v1" && d.tie_break === "zero" && d.max_iterations > 0) || (d.family === "circuit_dem_bp" && (d.implementation === "canonical_sinter" || portable) && contract.rules_by_family.circuit_dem_bp.includes(d.rule) && d.numerical_profile === contract.circuit_rule_profiles[d.rule]), "The detector-kernel rule and profile do not agree.");
+      check((d.family === "circuit_mixed_dem_bp" && d.implementation === "compiled_nonbinary" && ((d.rule === "spa" && d.numerical_profile === "mixed-dem-spa-f64-v1") || (d.rule === "min_sum" && d.numerical_profile === "mixed-dem-min-sum-f64-v1")) && d.tie_break === "zero" && d.max_iterations > 0) || (d.family === "circuit_dem_bp" && (d.implementation === "canonical_sinter" || portable) && contract.rules_by_family.circuit_dem_bp.includes(d.rule) && d.numerical_profile === contract.circuit_rule_profiles[d.rule]), "The detector-kernel rule and profile do not agree.");
+      if(d.mixed_controls){const c=d.mixed_controls;closed(c,["damping","alpha","beta"],"Mixed DEM controls");check(known(c.damping)&&c.damping>=0&&c.damping<1&&known(c.alpha)&&c.alpha>0&&c.alpha<=2&&known(c.beta)&&c.beta>=0&&c.beta<=25&&(d.rule!=="spa"||(c.alpha===1&&c.beta===0)),"Invalid mixed DEM check controls.");}
+      if(d.asced){const a=d.asced;closed(a,["affine_rows","row_weight","extra_checks"],"aSCED settings");check([1,2].includes(a.affine_rows)&&Number.isSafeInteger(a.row_weight)&&a.row_weight>0&&Number.isSafeInteger(a.extra_checks)&&a.extra_checks>=0&&a.extra_checks<=16384&&d.max_iterations>=2**a.affine_rows,"Invalid mixed DEM aSCED settings or sweep budget.");}
       check(!("policy" in d) && !["damping", "resolution", "variant"].some(k => k in d), "Circuit damping, resolution overlays, and interventions are unsupported.");
       check(spec.channel.kind === "embedded_circuit" && spec.problem.dem?.decompose_errors === false, "Circuit noise comes from Stim text and requires decompose_errors=false.");
       check(spec.problem.circuit?.kind === "registered" || (spec.problem.circuit?.kind === "inline_stim" && typeof spec.problem.circuit.text === "string" && spec.problem.circuit.text.trim().length > 0), "Supply Stim text or a registered circuit.");
