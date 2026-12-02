@@ -43,6 +43,8 @@ because this mixed-alphabet kernel executes on CPU.
 The longer-budget study uses 400 aggregate sweeps and separate
 logical-error and nonconvergence counters. [Study protocol](DEEP-400.md)
 
+A separate standalone experiment compares BP and overcomplete BP with affine ensembles on surface d5, color d5 and BB72. It varies splitter weight and path count under both aggregate and per-path limits. [Standalone confirmation results](../standalone/RESULTS.md)
+
 The completed raw evidence is in Harvard Dataverse draft [doi:10.7910/DVN/PORHKZ](https://doi.org/10.7910/DVN/PORHKZ), release and campaign `tinelli-2611-26395-followup-261129`. The draft requires authorized access and a private API token until publication. The [archive locator](archive.json) records the checksums and the historical cluster location.
 
 From the repository root, fetch and restore to a fresh scratch directory:

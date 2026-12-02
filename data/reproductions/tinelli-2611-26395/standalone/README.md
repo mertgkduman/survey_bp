@@ -14,6 +14,10 @@ Screening uses 256 fresh, unfiltered, paired Stim shots at the highest published
 
 Confirmation uses 1,024 unfiltered paired shots per published circuit/rate pair, with the selected ensembles and corresponding single-path controls at all 14 points. Each rate within a circuit uses the structural choice made at that circuit's screening rate. Every estimate has a fixed denominator. Low-rate zero counts supply upper bounds. Performance conclusions use confirmation, keep circuit families separate and compare the two budget conventions separately.
 
+### Large ensembles at the three anchor rates
+
+The paper also tested 64 and 256 paths. Before inspecting confirmation results, we specified a width study on its first 256 held-out shots at each high-rate anchor. For each graph family, keep the weight picked by the fixed-depth screen, give each path 32 sweeps, and retain the same two affine equations per graph. Increase the number of distinct splitter graphs from 1 to 4, 16 and 64. The resulting 4-, 16-, 64- and 256-path lists are nested, so every size can be scored against the same single-path baseline on the same samples. The three anchor cohorts are subsets of confirmation and share their shot identities.
+
 ## Replaying the study
 
 From the project root, choose a new output directory and the qualified Tinelli input directory containing the three source circuits and the compiled producer. The freeze step checks their identities and records the full source snapshot and parameter table. Run the screen, audit it, and use the resulting frozen choices to run the confirmation. The commands below use Slurm. Wait for each array to finish before invoking its audit. For individual blocks, the same frozen runner accepts the case, stage, arm, and block recorded in the task CSV.

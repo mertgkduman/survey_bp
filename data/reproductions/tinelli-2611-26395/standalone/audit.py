@@ -247,8 +247,9 @@ def audit(root, phase, workers=1):
         selection = {int(r['case']): r for r in csv.DictReader(f)}
     if workers < 1:
         raise ValueError('workers must be positive')
-    cases = sorted({x[0] for x in identities})
-    tasks = [(root, phase, case, [arm for c, arm in identities if c == case], selection[case]) for case in cases]
+    case_ids = sorted({c for c, _ in identities})
+    tasks = [(root, phase, case, [arm for c, arm in identities if c == case], selection[case])
+             for case in case_ids]
     if workers == 1:
         parts = map(audit_case, tasks)
         records = {k: v for part in parts for k, v in part.items()}
