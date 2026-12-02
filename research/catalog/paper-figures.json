@@ -357,7 +357,7 @@
       ],
       "source_figure": null,
       "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
-      "note": "The six tuned BP arms use matched shots. The original holdout used 4,096 shots per rate. The extended cohort targets ten wrong logical predictions per decoder.",
+      "note": "The six tuned BP arms use matched shots. Each point starts with 4,096 shots. The audited extensions add fresh paired shots as they reach the ten-error target.",
       "reproduction_rules": [],
       "guest_rules": [
         {
@@ -400,7 +400,7 @@
       ],
       "source_figure": null,
       "source_path": "data/reproductions/tinelli-2611-26395/followup/asced-resolved.csv",
-      "note": "The four aSCED arms use their own matched shots. The original holdout used 4,096 shots per rate. The extended cohort targets ten wrong logical predictions per decoder.",
+      "note": "The four aSCED arms use their own matched shots. Each point starts with 4,096 shots. The audited extensions add fresh paired shots as they reach the ten-error target.",
       "reproduction_rules": [],
       "guest_rules": [
         {
