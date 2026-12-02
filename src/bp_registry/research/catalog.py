@@ -1160,6 +1160,7 @@ def build_catalog(repository: Path) -> dict[str, Any]:
     if registry.get("paper_figures_path"):
         apply_paper_view_metadata(catalog, _read_json(repository / registry["paper_figures_path"]))
         from .paper_references import add_paper_references
+        _add_wursthorn_results(catalog, repository)
         add_paper_references(catalog, repository)
     return validate_catalog(catalog)
 
@@ -1253,3 +1254,54 @@ def write_catalog(repository: Path, destination: Path) -> dict[str, Any]:
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(catalog, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return catalog
+
+
+def _add_wursthorn_results(catalog: dict[str, Any], repository: Path) -> None:
+    """Import completed retained source-comparison rows; never publish running points."""
+    base = "data/reproductions/wursthorn-2605-06547"
+    path = f"{base}/comparison.csv"
+    if not (repository / path).is_file():
+        return
+    paper = "wursthorn-2026-asced"
+    dataset_id = "wursthorn-asced-comparison"
+    for record in catalog["papers"]:
+        if record["paper_id"] == paper:
+            record.update(title="Affine Subcode Ensemble Decoding for Degeneracy-Aware Quantum Error Correction", source_url="https://arxiv.org/abs/2605.06547v2", identity="arXiv:2605.06547v2", evidence_status="canonical_adaptation", registered_scope="Retained measured comparison and digitized source figures 2–5")
+    rows = [r for r in _csv_rows(repository / path) if r["status"] == "complete"]
+    points, grouped = [], {}
+    for r in rows:
+        n, failures = int(r["shots"]), int(r["logical_failures"])
+        ti, tii = int(r["type_i"]), int(r["type_ii"])
+        if not n or ti + tii != failures or abs(float(r["ler"]) - failures/n) > 1e-12:
+            raise ValueError(f"invalid Wursthorn row {r['point_id']}")
+        point = _point(x=float(r["p"]), y=float(r["ler"]), n=n, failures=failures,
+            ci_low=_number(r["ci95_low"]), ci_high=_number(r["ci95_high"]), status="complete",
+            type_i=ti, type_ii=tii, mean_iterations=_number(r["mean_iterations"]),
+            mean_directed_edge_updates=_number(r["mean_directed_edge_updates"]), iteration_unit="sweeps",
+            metadata={"source_figure": r["figure"], "source_evidence_path": path,
+                      "denominator_definition": "all sampled shots", "uncertainty_method": "retained 95% binomial interval",
+                      "point_id": r["point_id"], "paper_ler_note": r["paper_ler_note"],
+                      "construction": r["construction"], "paths": _integer(r["paths"]), "delta": _number(r["delta"])})
+        points.append(point)
+        grouped.setdefault((r["figure"], r["code"], r["arm"]), []).append(point)
+    catalog["datasets"].append(_dataset(dataset_id, label="aSCED measured comparisons", paper_id=paper,
+        evidence_status="canonical_adaptation", source_path=path, points=points,
+        assets=[_asset(repository, path, label="Retained measured comparison", kind="csv"), _asset(repository, f"{base}/README.md", label="Reproduction notes", kind="report")],
+        caveat="Completed retained measurements only; strict-tie diagnostics are additional comparisons. Fig. 2 BP4 source path is ambiguous and matches released Toric128 data."))
+    ids = []
+    for (figure, code, arm), members in sorted(grouped.items()):
+        key = sha256(f"{figure}:{code}:{arm}".encode()).hexdigest()[:16]
+        decoder_id = f"wursthorn-{key}"
+        ids.append(decoder_id)
+        catalog["decoders"].append({"decoder_id": decoder_id, "label": arm, "evidence_status": "canonical_adaptation", "configuration": {"source": path, "figure": figure, "arm": arm}})
+        catalog["result_series"].append({"dataset_id": dataset_id, "code_id": code, "decoder_id": decoder_id, "source_decoder_id": arm, "label": arm, "channel_kind": "depolarizing", "points": members, "series_id": f"wursthorn-{key}"})
+    catalog["experiments"].append({"experiment_id": dataset_id, "dataset_id": dataset_id, "paper_ids": [paper], "code_ids": ["gb46", "toric128", "gb126"], "decoder_ids": ids, "evidence_status": "canonical_adaptation", "description": "Retained completed comparison rows.", "reproduction_recipe": {"kind": "retained_source_only", "commands": [], "original_instruction_path": f"{base}/README.md", "budget_note": "Review retained results; unfinished points are excluded."}})
+    for figure, code in (("2", "gb46"), ("3", "toric128"), ("4", "toric128"), ("5", "gb126")):
+        if figure == "4":
+            arms = ["OBP4", "OBP4-aSCED16", "OBP4-aSCED64", "OBP4-aSCED256"]
+        else:
+            arms = sorted({arm for fig, _, arm in grouped if fig == figure and "strict tie" not in arm})
+        catalog["paper_figures"].append({"figure_id": f"wursthorn-fig-{figure}", "paper_id": paper,
+            "label": f"Fig. {figure} · {code.upper()}", "code_ids": [code], "source_figure": figure,
+            "source_path": f"{base}/paper-points.csv", "note": ("Type I failures divided by all failures." if figure == "4" else "Measured canonical adaptations; digitized paper markers are approximate." ) + (" The Fig. 2 BP4 source path matches released Toric128 data, so its attribution is ambiguous." if figure == "2" else ""),
+            "reproduction_rules": [{"dataset_id": dataset_id, "source_decoder_ids": arms}]})

@@ -217,11 +217,11 @@ def test_rebuilt_catalog_uses_same_active_view_as_browser_and_preserves_retained
     from bp_registry.research.catalog import build_catalog
     c = build_catalog(ROOT)
     view = active_view(c)
-    legacy = [s for s in view['curves'] if not s['dataset_id'].startswith('tinelli-') and s['dataset_id'] not in {'yao-bpgd-completion', 'mackay-unicycle-bp', 'mackay-unicycle-paper-rates', 'mackay-damping-confirmation', 'roffe-2020-figure3-canonical-bp', 'mackay-inferred-t100-baseline', 'mackay-damping-t100-confirmation', 'mackay-qbp-isolation-t100', 'roffe-damping-confirmation', 'roffe-canonical-bp-osd', 'roffe-canonical-bp-osd-fast', 'roffe-joint-controls-runtime-budget', 'roffe-tuned-beam-relay-latency', 'roffe-beam-relay-frontier-finalists', 'panteleev-lp1054-full-stack', 'lp1054-relay-gamma80-60', 'priortilt-figure-1-canonical'}]
+    legacy = [s for s in view['curves'] if not s['dataset_id'].startswith('tinelli-') and s['dataset_id'] not in {'wursthorn-asced-comparison', 'yao-bpgd-completion', 'mackay-unicycle-bp', 'mackay-unicycle-paper-rates', 'mackay-damping-confirmation', 'roffe-2020-figure3-canonical-bp', 'mackay-inferred-t100-baseline', 'mackay-damping-t100-confirmation', 'mackay-qbp-isolation-t100', 'roffe-damping-confirmation', 'roffe-canonical-bp-osd', 'roffe-canonical-bp-osd-fast', 'roffe-joint-controls-runtime-budget', 'roffe-tuned-beam-relay-latency', 'roffe-beam-relay-frontier-finalists', 'panteleev-lp1054-full-stack', 'lp1054-relay-gamma80-60', 'priortilt-figure-1-canonical'}]
     assert len(legacy) == 53
     assert sum(len(s['points']) for s in legacy) == 262
     added = {s['code_id'] for s in view['curves'] if s['dataset_id'] in {'mackay-unicycle-bp', 'mackay-unicycle-paper-rates', 'mackay-damping-confirmation', 'roffe-2020-figure3-canonical-bp', 'mackay-inferred-t100-baseline', 'mackay-damping-t100-confirmation', 'mackay-qbp-isolation-t100', 'roffe-damping-confirmation', 'roffe-canonical-bp-osd', 'roffe-canonical-bp-osd-fast', 'roffe-joint-controls-runtime-budget', 'roffe-tuned-beam-relay-latency', 'roffe-beam-relay-frontier-finalists', 'panteleev-lp1054-full-stack', 'lp1054-relay-gamma80-60'}}
-    assert {code['code_id'] for code in view['codes']} == {'a5', 'b2', 'b1', 'c2', 'double-gross', 'bb72'} | added
+    assert {code['code_id'] for code in view['codes']} == {'a5', 'b2', 'b1', 'c2', 'double-gross', 'bb72', 'gb46', 'gb126', 'toric128'} | added
     prior = [curve for curve in view['curves'] if curve['dataset_id'] == 'priortilt-figure-1-canonical']
     assert len(prior) == 9 and sum(len(curve['points']) for curve in prior) == 39
     assert {curve['algorithm'] for curve in prior} == {'PriorTilt', 'RelayBP', 'BeamSearch'}

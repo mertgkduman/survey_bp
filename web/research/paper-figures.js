@@ -10,6 +10,23 @@ function reproduction(figure,series,point){
   &&rule.source_decoder_ids.includes(series.source_decoder_id)
   &&(rule.source_figure==null||String(rule.source_figure)===figureOf(point)));
 }
+const ascedFractionArms=new Set(['OBP4','OBP4-aSCED16','OBP4-aSCED64','OBP4-aSCED256']);
+function inFigureScope(figure,series,point){
+ const source=figureOf(point);
+ if(figure.figure_id==='wursthorn-fig-4'){
+  // Figure 4 reuses the three corresponding Figure 3 cohorts and adds aSCED16.
+  return ['3','4'].includes(source)&&ascedFractionArms.has(series.source_decoder_id);
+ }
+ return source==null||figure.source_figure==null||source===String(figure.source_figure);
+}
+function figurePoint(figure,point){
+ if(figure.figure_id!=='wursthorn-fig-4')return point;
+ // This statistic is undefined when no failures were observed.
+ if(!(point.failures>0))return null;
+ return {...point,y:point.type_i/point.failures,n:point.failures,failures:point.type_i,
+  ci_low:null,ci_high:null,metadata:{...point.metadata,metric:'Type I / all failures',
+   denominator_definition:'all observed failures',uncertainty_method:'not calculated'}};
+}
 function views(catalog,display){
  const datasets=new Map((catalog.datasets||[]).map(d=>[d.dataset_id,d]));
  const inputs=new Map([...catalog.codes.map(c=>[c.code_id,c.label]),...(catalog.circuits||[]).map(c=>[c.circuit_id,c.comparison_label||c.label])]);
@@ -22,10 +39,13 @@ function views(catalog,display){
   });
   const curves=[];
   for(const group of ['paper','additional']){
-   const scoped=members.map(s=>({...s,points:s.points.filter(p=>
-    // Keep the paper's explicitly conflicting figure ordinates separate.
-    (figureOf(p)==null||figure.source_figure==null||figureOf(p)===String(figure.source_figure))
-    &&reproduction(figure,s,p)===(group==='paper'))}));
+   const scoped=members.map(series=>({
+    ...series,
+    points:series.points
+     .filter(point=>inFigureScope(figure,series,point)
+      &&reproduction(figure,series,point)===(group==='paper'))
+     .map(point=>figurePoint(figure,point)).filter(point=>point!==null),
+   }));
    for(const curve of ResearchCurves.project({...catalog,result_series:scoped},display)){
     const id=curve.curve_id+'--'+figure.figure_id+'--'+group;
     curves.push({...curve,series_id:id,curve_id:id,paper_group:group,figure_id:figure.figure_id,

@@ -188,6 +188,30 @@
         "kind": "css_artifact",
         "path": "data/reproductions/panteleev-2012-04068-lifted-product/code.npz"
       }
+    },
+    {
+      "code_id": "toric128",
+      "aliases": [],
+      "label": "Toric [[128,2,8]]",
+      "artifact_path": "data/reproductions/wursthorn-2605-06547/run.py",
+      "asset_label": "aSCED reproduction input binding",
+      "asset_kind": "code_constructor",
+      "execution": {
+        "kind": "unsupported",
+        "reason": "The retained aSCED source workflow uses external code inputs; this custom runner does not provide a portable constructor."
+      }
+    },
+    {
+      "code_id": "gb126",
+      "aliases": [],
+      "label": "GB [[126,28,8]]",
+      "artifact_path": "data/reproductions/wursthorn-2605-06547/run.py",
+      "asset_label": "aSCED reproduction input binding",
+      "asset_kind": "code_constructor",
+      "execution": {
+        "kind": "unsupported",
+        "reason": "The retained aSCED source workflow uses external code inputs; this custom runner does not provide a portable constructor."
+      }
     }
   ],
   "circuits": [
