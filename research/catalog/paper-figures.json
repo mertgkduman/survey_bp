@@ -400,7 +400,7 @@
       ],
       "source_figure": null,
       "source_path": "data/reproductions/tinelli-2611-26395/followup/asced-resolved.csv",
-      "note": "The four aSCED arms use their own matched shots. Each point starts with 4,096 shots. The audited extensions add fresh paired shots as they reach the ten-error target.",
+      "note": "The four aSCED arms use their own matched shots. Each point combines the original 4,096 shots with a fresh audited extension that reached the ten-error target.",
       "reproduction_rules": [],
       "guest_rules": [
         {
@@ -555,10 +555,10 @@
     },
     "tinelli-2611-26395-v1": {
       "coverage": {
-        "summary": "Table II and all 54 published Figure 3 ordinates have audited local measurements. The completed 400-sweep follow-up and both 100-sweep studies have separate plots.",
+        "summary": "Table II and all 54 published Figure 3 ordinates have audited local measurements. Every local Figure 3 point, aSCED point and 400-sweep point reached ten wrong logical predictions.",
         "remaining_experiments": [
-          "Resolve the remaining low-count Figure 3 and 100-sweep measurements to ten wrong logical predictions per decoder.",
-          "Qualify the Figure 3 discrepancies under the published rule and documented implementation variants."
+          "Finish the two lowest-rate BB72 tuned BP cohorts at the ten-error target.",
+          "Resolve the remaining differences from Figure 3. The linked study report documents the posterior and native LDPC checks."
         ]
       }
     }
