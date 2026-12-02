@@ -349,15 +349,15 @@ kernel boundary remain authoritative Python checks.
 ## Circuit experiments
 
 Choose a pinned circuit or import `.stim` text. Its noise is embedded in that
-input. The package invokes Stim sampling and the actual Sinter custom-decoder
-interface using `CanonicalBpSinterDecoder`; it stores detector data, observable
+input. For the binary DEM family, the package invokes Stim sampling and the
+Sinter custom-decoder interface using `CanonicalBpSinterDecoder`; it stores detector data, observable
 truth/predictions, detector fit, observable failure, and work for each retained
 shot. `decompose_errors=False`, the independent-mechanism DEM, little-endian
 observable conventions, float64 v1, flooding, and the tie policy are explicit.
 
-This adapter supports plain SPA and min-sum. Damping, alternative precision,
+The binary adapter supports plain SPA and min-sum. Damping, alternative precision,
 Relay, Beam, and other interventions are rejected for this circuit route.
-Different circuit-noise settings require separate Stim inputs. See the
+Declared circuit-noise sweeps replace matching source probabilities. See the
 [circuit contract](circuit-kernel.md) for its scope and source-fidelity limits.
 
 ## Run a package or use the terminal
