@@ -19,18 +19,20 @@ def verify(output,url):
         page.route('**/app.js',lambda r:r.fulfill(body=app,content_type='text/javascript'))
         page.goto(url+'#results');page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         page.locator('#select-paper').select_option('tinelli-2611-26395-v1')
-        figure = page.locator('[data-figure=tinelli-figure-3]')
+        figures = {'tinelli-figure-3': 56, 'tinelli-tuned-100': 84,
+                   'tinelli-asced-100': 56, 'tinelli-deep-400': 112}
+        for figure_id, rows in figures.items():
+            card = page.locator(f'[data-figure={figure_id}]')
+            assert card.locator('.figure-panel').count() == 3
+            assert card.locator('tbody tr').count() == rows
+            assert card.locator('.paper-star').count() == (54 if figure_id == 'tinelli-figure-3' else 0)
+            assert card.get_by_role('columnheader', name='Wrong logical predictions').count() == 1
         deep = page.locator('[data-figure=tinelli-deep-400]')
-        assert figure.count() == deep.count() == 1
-        assert figure.locator('.figure-panel').count() == 3
-        assert figure.locator('.paper-star').count() == 54
-        assert deep.locator('.paper-star').count() == 0
         assert 'Logical observation error rate' in deep.inner_text()
-        assert 'interim' in deep.inner_text().lower()
-        assert 'Block failure rate' in figure.inner_text()
+        assert 'interim' not in deep.inner_text().lower()
         assert page.locator('.paper-heading a').first.get_attribute('href') == 'https://arxiv.org/abs/2611.26395v1'
         page.locator('#select-paper').select_option('')
-        checks.append('Tinelli paper selector shows 54 source points, three circuit panels and a separately labelled 400-sweep interim view')
+        checks.append('Tinelli shows all 308 measured rows across separate source, tuned BP, aSCED and final 400-sweep plots')
         custom_input=page.locator('[data-plot]').first.locator('[data-select=input]').input_value()
         page.locator('#select-paper').select_option('yao-2312-10950-v2')
         assert page.locator('[data-figure]').count()==7
