@@ -5,6 +5,9 @@ const val=(...xs)=>xs.find(x=>x!==undefined);
 const number=x=>typeof x==='number'?Number(x.toPrecision(7)).toString():String(x);
 const symbols={"d":'old V2C message weight',"γ":'fresh V2C message weight (γ = 1 − d)',"c":'final check-message cap; none means no extra cap',"cᵥ":'variable-to-check cap',"T":'maximum iterations per decode',"Tᵣ":'iterations per decimation round',"R":'maximum rounds',"s":'fixed-point scale; step = 1/s',"α":'min-sum multiplicative scale',"β":'min-sum offset',"p₀":'decoder noise parameter; for binary BP under matched depolarizing noise, p₀ = 2p/3',"ε":'fixation strength',"w":'beam width',"I₀":'initial BP sweeps',"I₊":'additional sweeps per intervention',"K":'intervention test cap',"γₗ":'disordered-memory lower coefficient',"γₕ":'disordered-memory upper coefficient',"N":'retained shots per point; a range means the count varies',"code":'code or circuit input',"noise":'physical noise model',"n":'number of physical qubits',"order":'decimation selection order'};
 symbols['budget']='iteration cap inferred from curve alignment; not explicitly stated by the paper';
+symbols['Δ']='number of affine rows';
+symbols['Kₐ']='number of affine assignments';
+symbols['wₐ']='affine row weight';
 symbols['αₜ']='min-sum scale at sweep t; the first sweep has t = 1';
 symbols['λ']='combination-sweep OSD search depth; BP and OSD work are reported separately';
 symbols['U']='maximum additional branches or relay legs; all attempted work is counted';symbols['S']='target number of syndrome-valid solutions before selecting minimum prior weight';symbols['γ₀']='uniform dynamic-prior memory in the first relay leg';
@@ -22,14 +25,14 @@ function describe(decoder,series={}){
   const p=d.policy||shared?.flooding_policy;
   const controllerNames={guided_decimation:'BPGD',beam:'BeamSearch',relay:'RelayBP',syndrome_flip:'BP-SF',impulse:'Impulse BP',freezing:'Freezing BP',sign_flip:'Sign-flip BP',restart_belief:'Restart Belief',mbbp:'Multiple-bases BP'};
   algorithm=d.implementation==='prior_tilt'?'PriorTilt':d.implementation==='mbp4'?'MBP4':d.implementation==='qbp_variable_serial'?'Q-BP variable serial':controllerNames[controller]||
-   (d.family==='circuit_dem_bp'?'Detector BP':d.variant==='qbpgd'?'Q-BPGD':d.family==='bp4'?'Q-BP':'Binary BP');
+   (d.family==='circuit_mixed_dem_bp'?(d.asced?'Grouped DEM aSCED':'Grouped DEM BP'):d.family==='circuit_dem_bp'?'Detector BP':d.variant==='qbpgd'?'Q-BPGD':d.family==='bp4'?'Q-BP':'Binary BP');
   rule=ruleName(['prior_tilt','relay','beam','sign_flip','mbbp'].includes(d.implementation==='prior_tilt'?d.implementation:controller)?
    'min_sum':p?.check_rule||shared?.rule||d.rule);
   precision=p?.resolution?.format||(d.family==='bp4'&&d.rule==='min_sum'?'int8':'float64');
   const v1=/^(binary-spa-flooding|quaternary-bp4)-f64-v1$/.test(d.numerical_profile||'');
   if(v1&&d.family!=='circuit_dem_bp'&&d.implementation==='compiled')retired='Retired globally clipped code-capacity v1 kernel';
   const damping=shared?.memory?.bindings?.find(binding=>binding.kind==='v2c_damping');
-  add('d',p?.damping??(damping?1-damping.parameters.gamma:shared?.damping_gamma==null?
+  add('d',d.mixed_controls?.damping??p?.damping??(damping?1-damping.parameters.gamma:shared?.damping_gamma==null?
    (d.implementation==='compiled'&&d.numerical_profile?.endsWith('-v2')&&d.rule!=='min_sum'?.1:0):1-shared.damping_gamma));
   if(d.variant==='qbpgd'){add('Tᵣ',d.qbpgd.iterations_per_round);add('R',d.qbpgd.round_limit);add('ε',d.qbpgd.epsilon);}
   else if(controller==='guided_decimation'){add('Tᵣ',shared.options.sweeps_per_round);add('R',shared.options.round_limit);}
@@ -38,8 +41,10 @@ function describe(decoder,series={}){
   if(d.implementation==='mbp4')add('α',d.mbp4.alpha);
   if(p?.resolution?.scale!=null)add('s',p.resolution.scale);else if(d.family==='bp4'&&d.rule==='min_sum')add('s',16);
   if(p?.check_rule==='min_sum'){add('α',p.alpha);add('β',p.beta);}
+  if(d.family==='circuit_mixed_dem_bp'&&d.rule==='min_sum'){add('α',d.mixed_controls?.alpha??1);add('β',d.mixed_controls?.beta??0);}
+  if(d.asced){add('Δ',d.asced.affine_rows);add('Kₐ',2**d.asced.affine_rows);add('wₐ',d.asced.row_weight);}
   const priors=[...new Set(request.rate_points.map(p=>p.decoder_p0))];
-  if(d.family!=='circuit_dem_bp')add('p₀',request.rate_points.every(p=>p.decoder_p0===p.physical_p)?'p':priors.length===1?priors[0]:'sweep');
+  if(!['circuit_dem_bp','circuit_mixed_dem_bp'].includes(d.family))add('p₀',request.rate_points.every(p=>p.decoder_p0===p.physical_p)?'p':priors.length===1?priors[0]:'sweep');
  }else if(dataset==='wursthorn-asced-comparison'){
   algorithm=arm;
  }else if(series.dataset_id==='priortilt-figure-1-canonical'){

@@ -677,17 +677,20 @@ function resetBuilder(){
 function equation(parent,text){const node=el('div',{class:'equation'});katex.render(text,node,{displayMode:true,throwOnError:true,trust:false});parent.append(node);}
 function kernelGuide(selection){
  const target=$('kernel-guide'),wasOpen=target.querySelector('details')?.open||false;
- const circuit=valueOf('build-regime')==='circuit',joint=valueOf('build-family')==='bp4';
+ const circuit=valueOf('build-regime')==='circuit',joint=valueOf('build-family')==='bp4',mixed=valueOf('build-family')==='circuit_mixed_dem_bp';
  const controller=selection.controllers[0],controllerMinSum=['prior_tilt','relay','beam','sign_flip','mbbp'].includes(controller);
  const ms=controllerMinSum||valueOf('build-rule')==='min_sum';
  target.replaceChildren();
  const detail=el('details');detail.open=wasOpen;detail.append(el('summary',{},circuit?'Circuit BP kernel and numerical rules':joint?'Q-BP kernel and numerical rules':'BP kernel and numerical rules'));
  detail.append(el('p',{class:'small'},'A zero syndrome returns the identity correction with zero sweeps. For other syndromes the decoder tests the correction against the original checks.'));
- equation(detail,ms?String.raw`\hat m_{c\to v}^{(t+1)}=(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\!\operatorname{sgn}(m_{u\to c}^{(t)})\;\alpha\max\!\left(0,\min_{u\in\partial c\setminus v}|m_{u\to c}^{(t)}|-\beta\right)` :String.raw`\hat m_{c\to v}^{(t+1)}=2\operatorname{atanh}\!\left[(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\tanh\!\left(\frac{m_{u\to c}^{(t)}}{2}\right)\right]`);
+ equation(detail,ms?(mixed?String.raw`\hat m_{c\to v}^{(t+1)}=(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\!\operatorname{sgn}(m_{u\to c}^{(t)})\;\max\!\left(0,\alpha\min_{u\in\partial c\setminus v}|m_{u\to c}^{(t)}|-\beta\right)`:String.raw`\hat m_{c\to v}^{(t+1)}=(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\!\operatorname{sgn}(m_{u\to c}^{(t)})\;\alpha\max\!\left(0,\min_{u\in\partial c\setminus v}|m_{u\to c}^{(t)}|-\beta\right)`):String.raw`\hat m_{c\to v}^{(t+1)}=2\operatorname{atanh}\!\left[(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\tanh\!\left(\frac{m_{u\to c}^{(t)}}{2}\right)\right]`);
  if(!circuit&&joint){
   equation(detail,String.raw`m_v^a=\log\frac{P_v(I)}{P_v(a)}+\sum_{c\in\partial v}A_{cv}(a)\hat m_{c\to v},\qquad a\in\{X,Y,Z\}`);
   equation(detail,String.raw`m_{v\to c}=\log\frac{\sum_{P:[P,g_{cv}]=0}\exp B_{v\to c}(P)}{\sum_{P:\{P,g_{cv}\}=0}\exp B_{v\to c}(P)}`);
   detail.append(el('p',{class:'small'},'A is 1 for anticommuting Paulis. Exclude the destination check before projection. Three identity-referenced LLRs retain a four-Pauli belief; check messages are scalar. Encoding and prior order: I, X, Y, Z. Strict Pauli decisions test I, then X, then Z using strict comparisons, otherwise choose Y.'));
+ }else if(mixed){
+  equation(detail,String.raw`m_{v\to c}=\log\frac{\sum_{x:b_{cv}(x)=0}\pi_v(x)\exp\left(-\sum_{c'\ne c}b_{c'v}(x)\hat m_{c'\to v}\right)}{\sum_{x:b_{cv}(x)=1}\pi_v(x)\exp\left(-\sum_{c'\ne c}b_{c'v}(x)\hat m_{c'\to v}\right)}`);
+  detail.append(el('p',{class:'small'},'Each fault group retains its joint categorical prior. Each edge projects a state to the parity it contributes to that detector. The hard decision selects the most probable group state.'));
  }else{
   equation(detail,String.raw`m_v=\lambda_v+\sum_{c\in\partial v}\hat m_{c\to v},\qquad m_{v\to c}=m_v-\hat m_{c\to v},\qquad\lambda_v=\log\frac{1-q_v}{q_v}`);
   detail.append(el('p',{class:'small'},circuit?'q is the independent mechanism probability from the detector error model. Corrections predict logical observables from sampled detectors.':'Separate X/Z component graphs; depolarizing priors use component probability 2p₀/3, while the physical channel remains X, Y, Z each p/3. A negative LLR selects 1; ties select 0.'));
@@ -730,14 +733,19 @@ function syncBuilder(){
  $('code-input').hidden=circuit;$('circuit-input').hidden=!circuit;
  $('channel-label').hidden=circuit;$('prior-label').hidden=circuit;
  $('build-family').disabled=false;
- $('policy-controls').hidden=mixed;$('numerical-controls').hidden=mixed;$('build-variant').closest('label').hidden=mixed;$('build-rule').closest('label').hidden=mixed;
+ $('policy-controls').hidden=mixed;$('numerical-controls').hidden=false;$('build-variant').closest('label').hidden=mixed;$('build-rule').closest('label').hidden=false;
+ $('mixed-method-label').hidden=!mixed;
+ for(const id of ['mixed-affine-label','mixed-weight-label','mixed-checks-label'])$(id).hidden=!mixed||valueOf('build-mixed-method')!=='asced';
+ for(const id of ['build-format','build-scope','build-coefficients'])$(id).closest('label').hidden=mixed;
+ $('build-scale').closest('label').hidden=mixed||!valueOf('build-format').startsWith('int');
  $('decimation-controls').hidden=!gd;
  show('build-hard',bp4);show('build-stop',bp4&&!gd);show('build-epsilon',bp4&&gd);
  show('build-alpha',ms);show('build-beta',ms);show('build-scale',valueOf('build-format').startsWith('int'));
  const selection=ResearchBuilderPolicies.sync(S.contract,family);
+ if(mixed){selection.controllers=[];selection.memory=[];selection.identifiers=[];selection.schedule='flooding';selection.guided=false;}
  $('decoder-help').textContent=gd
   ?(bp4?'Q-BPGD uses joint Pauli beliefs.':'BPGD fixes the most reliable binary variable between BP rounds.')
-  :family==='circuit_mixed_dem_bp'?'Grouped mixed-alphabet BP uses the repository circuit producer. Only its supported Stim operations are accepted; a C++20 compiler is required.':circuit?'Circuit priors come from the detector error model.':'Binary BP uses separate X/Z components. Q-BP uses joint Pauli beliefs.';
+  :family==='circuit_mixed_dem_bp'?'Choose BP or aSCED and a sum-product or min-sum check update. The iteration cap is shared across aSCED paths. The circuit producer requires C++20.':circuit?'Circuit priors come from the detector error model.':'Binary BP uses separate X/Z components. Q-BP uses joint Pauli beliefs.';
  const all=valueOf('build-stop-mode')==='all';
  $('stopping-help').textContent=`Each rate has its own budgets. ${all?'All targets must be reached.':'Stop at the first enabled limit or target.'} ${circuit?'Circuit Type I = observable failure without detector fit. Type II = observable failure with detector fit.':'Type I = syndrome-inconsistent correction. Type II = syndrome-consistent logical failure.'}`;
  $('build-matrix').readOnly=valueOf('build-code')!=='custom';
@@ -758,6 +766,7 @@ function decoderSearch(){const target=$('decoder-search');target.replaceChildren
 function visualSpec(){
  const family=valueOf('build-family'),selected=ResearchBuilderPolicies.selection(S.contract,family);
  const {circuit,bp4}=selected,mixed=family==='circuit_mixed_dem_bp',rule=valueOf('build-rule'),cap=num('build-iterations'),seed=num('build-seed');
+ if(mixed){selected.controllers=[];selected.memory=[];selected.schedule='flooding';selected.guided=false;}
  const variant=bp4&&selected.guided?'qbpgd':'plain';
  const sampling={seed,shot_start:num('build-start'),shots:optional('build-shots'),stop_failures:optional('build-failures'),stop_type_i:optional('build-type-i'),stop_type_ii:optional('build-type-ii'),stop_mode:valueOf('build-stop-mode')==='all'?'all':'any'};
  const rates=valueOf('build-rates').split(',').map(p=>p.trim());
@@ -772,11 +781,11 @@ function visualSpec(){
  };
  const circuitRule=rule==='sum_product'?'spa':rule;
  const decoder=mixed
-  ?{family,implementation:'compiled_nonbinary',rule:'spa',numerical_profile:'mixed-dem-spa-f64-v1',schedule:'flooding',max_iterations:cap,tie_break:'zero'}
+  ?{family,implementation:'compiled_nonbinary',rule:circuitRule,numerical_profile:circuitRule==='spa'?'mixed-dem-spa-f64-v1':'mixed-dem-min-sum-f64-v1',schedule:'flooding',max_iterations:cap,tie_break:'zero',mixed_controls:{damping:overlay.damping,alpha:overlay.alpha,beta:overlay.beta}}
   :circuit
   ?{family,implementation:'canonical_sinter',rule:circuitRule,numerical_profile:S.contract.circuit_rule_profiles[circuitRule],schedule:'flooding',max_iterations:cap,tie_break:'zero'}
   :{family,implementation:'compiled',variant,rule,numerical_profile:bp4?'quaternary-bp4-f64-v2':'binary-spa-flooding-f64-v2',policy:overlay,schedule:'flooding',stop_on_convergence:!bp4||variant==='qbpgd'||valueOf('build-stop')==='true'};
- if(mixed&&(selected.controllers.length||selected.memory.length||selected.schedule!=='flooding'||rule!=='sum_product'))throw Error('Mixed-alphabet BP supports only plain flooded sum-product.');
+ if(mixed&&valueOf('build-mixed-method')==='asced')decoder.asced={affine_rows:num('build-mixed-affine'),row_weight:num('build-mixed-weight'),extra_checks:num('build-mixed-checks')};
  if(selected.controllers.length>1)throw Error('Select one decoding controller.');
  if(bp4&&!selected.guided&&selected.schedule==='variable_node_serial'&&!selected.controllers.length){
   if(overlay.damping||rule!=='sum_product'||format!=='float64')throw Error('Variable-serial Q-BP requires Sum-product, float64, and zero external damping.');

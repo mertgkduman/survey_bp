@@ -85,6 +85,10 @@ cd /path/to/survey_bp
 <fieldset><legend>Decoder builder</legend><div class="fields">
 <label>Use for<select id="build-regime"><option value="code">Code</option><option value="circuit">Circuit</option></select></label>
 <label>Decoder<select id="build-family"><option value="binary_css">BP, binary CSS</option><option value="bp4">Q-BP, joint Pauli</option></select></label>
+<label id="mixed-method-label" hidden>Grouped DEM method<select id="build-mixed-method"><option value="bp">Belief propagation</option><option value="asced">Affine-subcode ensemble (aSCED)</option></select></label>
+<label id="mixed-affine-label" hidden>Affine rows<select id="build-mixed-affine"><option value="1">1 row · 2 paths</option><option value="2">2 rows · 4 paths</option></select></label>
+<label id="mixed-weight-label" hidden>Affine row weight<input id="build-mixed-weight" type="number" min="1" value="2"></label>
+<label id="mixed-checks-label" hidden>Redundant checks<input id="build-mixed-checks" type="number" min="0" value="8"></label>
 <label>Guided decimation<select id="build-variant"><option value="plain">Off</option><option value="guided_decimation">On</option></select></label>
 <label>Check update<select id="build-rule"><option value="sum_product">Sum-product</option><option value="min_sum">Min-sum</option></select></label>
 <label>Maximum iterations<input id="build-iterations" type="number" min="1" value="100"></label>
@@ -148,7 +152,7 @@ OBSERVABLE_INCLUDE(0) rec[-1]</textarea></label><label>Or upload .stim<input id=
 <li>Open a paper in Results to compare its reported points (stars) with locally measured curves. The tables and CSV exports for those curves contain the local measurements.</li>
 </ul></article>
 <article><h3>Running and sharing experiments</h3><ul>
-<li>The builder supports binary CSS, joint-Pauli BP4, binary detector error models, and grouped mixed-alphabet circuit models. The mixed producer accepts a restricted set of Stim operations and needs a C++20 compiler for local execution. See the <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/canonical-kernel-contracts.md">kernel contracts</a> for supported combinations.</li>
+<li>The builder supports binary CSS, joint-Pauli BP4, binary detector error models, and grouped mixed-alphabet circuit models. Grouped models support BP and aSCED with sum-product or min-sum checks. The mixed producer accepts a restricted set of Stim operations and needs a C++20 compiler for local execution. See the <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/canonical-kernel-contracts.md">kernel contracts</a> for supported combinations.</li>
 <li>Download a configuration to run locally or send it through a GitHub experiment request. Importing finished results adds them to your browser. The repository import command prepares them for shared publication.</li>
 <li>GitHub hosts the summaries. The <a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/research-evidence-storage.md">evidence storage guide</a> explains how to locate archived ledgers and verify their checksums.</li>
 </ul><p><a href="https://github.com/mertgkduman/survey_bp/blob/main/docs/research-interface.md">Full interface and data contracts ↗</a></p></article>

@@ -42,3 +42,28 @@ def test_mixed_surface_circuit_evidence_and_package(tmp_path):
     bad = dict(spec['decoder'], rule='min_sum')
     with pytest.raises(ValueError, match='mixed DEM'):
         validate_experiment(dict(spec, decoder=bad))
+
+
+@pytest.mark.skipif(shutil.which('c++') is None, reason='requires C++20 compiler')
+@pytest.mark.parametrize('affine_rows', [None, 1, 2])
+def test_grouped_min_sum_and_affine_decoder_preserve_work_and_import(tmp_path, affine_rows):
+    spec = json.loads(Path('research/examples/mixed-circuit.json').read_text())
+    spec['id'] = f'grouped-min-sum-{affine_rows}'
+    spec['decoder'].update(
+        rule='min_sum', numerical_profile='mixed-dem-min-sum-f64-v1',
+        mixed_controls={'damping': 0.15, 'alpha': 0.8, 'beta': 0.1},
+        max_iterations=8)
+    spec['budgets']['max_iterations'] = 8
+    spec['sampling']['shots'] = 4
+    if affine_rows is not None:
+        spec['decoder']['asced'] = {'affine_rows': affine_rows, 'row_weight': 1, 'extra_checks': 2}
+    output = tmp_path / 'result'
+    result = run_experiment(validate_experiment(spec), output=output)
+    events = [json.loads(line) for line in (output / 'events.jsonl').read_text().splitlines()]
+    assert normalize_result_directory(output)['import_manifest']['experiment_id'] == result['experiment_id']
+    assert result['effective_configuration']['numerical_profile']['controls']['alpha'] == 0.8
+    assert all(event['iterations'] <= 8 and event['work_units']['value'] == event['iterations'] for event in events)
+    if affine_rows is not None:
+        assert all(sum(path['sweeps'] for path in event['affine_paths']) == event['iterations'] for event in events)
+        assert all(len(event['affine_paths']) in (1, 2 ** affine_rows) for event in events)
+        assert all(event['block_failure'] == (not event['detector_fit'] or event['observable_failure']) for event in events)
