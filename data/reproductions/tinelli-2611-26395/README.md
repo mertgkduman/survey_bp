@@ -49,6 +49,8 @@ The standalone study compares ordinary and overcomplete BP, sweeps affine
 row weights 2, 4 and 6, and scales ensembles to 256 paths on the three
 highest-rate circuits. [Standalone aSCED measured curves and results](standalone/RESULTS.md)
 
+The matched path-allocation sweep varies $K$, $L$ and $\Delta$ for standalone BP and OBP on all three circuits. [aSCED path-allocation findings](standalone/FACTORIAL.md) · [Measured curves and counts](standalone/FACTORIAL-RESULTS.md)
+
 ## Reference and execution
 
 The three input circuits and native exporter come from

@@ -105,14 +105,14 @@ def plot(root, summary):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import FixedLocator, ScalarFormatter
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator, ScalarFormatter
 
     names = {"surface": "Surface d5", "color": "Color d5", "bb72": "BB72"}
     colors = {2: "#147c80", 4: "#bd5b31", 6: "#514985"}
 
-    def block_plot(ax, rows, domain, label, color, style="-"):
+    def block_plot(ax, rows, domain, label, color, style="-", offset=0):
         rows = sorted(rows, key=lambda r: r[domain])
-        x = np.asarray([r[domain] for r in rows])
+        x = np.asarray([r[domain] for r in rows]) * np.exp(offset)
         y = np.asarray([r["block_rate"] for r in rows])
         positive = y > 0
         ax.plot(x, np.where(positive, y, np.nan), style, color=color, linewidth=1.8, label=label)
@@ -127,7 +127,8 @@ def plot(root, summary):
             ax.scatter(x[~positive], upper, marker="v", s=22, facecolors="none", edgecolors=color, zorder=3)
 
     for anchors in (False, True):
-        fig, axes = plt.subplots(3, 2, figsize=(11.8, 9.4), layout="constrained")
+        fig, axes = plt.subplots(3, 2, figsize=(11.8, 10), layout="constrained")
+        fig.get_layout_engine().set(rect=(0, 0, 1, .88))
         for row_index, (code, case) in enumerate(reversed(list(ANCHORS.items()))):
             for col_index, family in enumerate(FAMILIES):
                 ax = axes[row_index, col_index]
@@ -152,25 +153,32 @@ def plot(root, summary):
                     ax.set_xlabel("Paths K")
                     subtitle = f"p = {baseline['p']:g}"
                 else:
-                    block_plot(ax, [r for r in rows if not r["delta"]], "p", "Single path", "#474c58", ":")
-                    for k in (16, 64):
-                        for delta in DEPTHS:
-                            group = [r for r in rows if r["k"] == k and r["delta"] == delta]
-                            if group:
-                                block_plot(ax, group, "p", f"K {k}, Δ {delta}", colors[delta],
-                                           "--" if k == 16 else "-")
+                    baseline = [r for r in rows if not r["delta"]]
+                    block_plot(ax, baseline, "p", "Single path", "#474c58", ":", offset=-.045)
+                    allocations = ((16, 2), (16, 4), (64, 2), (64, 4), (64, 6))
+                    for offset, (k, delta) in enumerate(allocations, start=-1):
+                        group = [r for r in rows if r["k"] == k and r["delta"] == delta]
+                        block_plot(ax, group, "p", f"K {k}, Δ {delta}", colors[delta],
+                                   "--" if k == 16 else "-", offset=.016 * offset)
                     ax.set_xscale("log")
-                    ax.set_xlabel("Physical noise p")
+                    ax.xaxis.set_major_locator(FixedLocator(sorted(r["p"] for r in baseline)))
+                    ax.xaxis.set_major_formatter(FuncFormatter(lambda p, _: f"{100*p:g}"))
+                    ax.xaxis.set_minor_locator(NullLocator())
+                    ax.set_xlabel("Physical noise p (%)")
                     subtitle = "Weight 4"
                 ax.set_yscale("log")
                 ax.set_ylabel("Block failure probability")
                 ax.set_title(f"{names[code]} · {family.upper()} · {subtitle}", loc="left", fontsize=11, weight="bold")
                 ax.grid(axis="y", alpha=.25)
         handles, labels = axes[0, 0].get_legend_handles_labels()
-        fig.legend(handles, labels, loc="outside upper center", ncol=6, frameon=False, fontsize=8)
+        fig.legend(handles, labels, loc="center", bbox_to_anchor=(.5, .907), ncol=6,
+                   frameon=False, fontsize=9)
         title = "aSCED path allocation at each circuit's highest tested rate" if anchors else "aSCED circuit-level failure curves"
-        fig.suptitle(title + "\nPointwise 95% intervals. Open triangles show upper limits for zero failures.",
-                     fontsize=14)
+        fig.text(.5, .983, title, ha="center", va="top", fontsize=15, weight="bold")
+        note = "Pointwise 95% intervals. Open triangles show upper limits for zero failures."
+        if not anchors:
+            note += " Small horizontal offsets separate series."
+        fig.text(.5, .949, note, ha="center", va="top", fontsize=9)
         fig.savefig(root / ("factorial-anchor-paths.png" if anchors else "factorial-curves.png"), dpi=180)
         plt.close(fig)
 

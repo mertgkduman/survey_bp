@@ -1,0 +1,15 @@
+{
+  "anchors_sha256": "4a0e1479d02e8210f9d5836202d8afef893f35ca6d878fa7fb88cb4b0539e4c4",
+  "audit_set_sha256": "b7a40eb2e92b04aeb5d3de3678c52f9e966697d606293e2846ec653b8afa16b6",
+  "audited_tiles": 224,
+  "bank_gate_sha256": "8dd23474996f8db89c6857f0cc55ada6ef924c79b11f3df673a00ee979aefd8e",
+  "comparisons": 1027,
+  "curves_sha256": "1e38a81fea80bd9c3bfaad9f829340e2a46fa0927afcc07c4a94faaf116d82cd",
+  "input_manifest_sha256": "bfe7347b55a2cc5490a012312c95a32532e909e93c1344b9353da47420425943",
+  "pairs_sha256": "767264c13a3c5a2395aa86b9234024ba34553b4aae92874d1e3300604e52ff0e",
+  "report_source_sha256": "775b0c2f803a9d0aaf13043a0f21fa6e18924005f4816114cc2ee4c027f83791",
+  "results_sha256": "9c5522f103ab0be1888c1dc13ed85daa00c98ba062c33e8abb7442df955e407a",
+  "rows": 370,
+  "shots_per_rate": 1024,
+  "status": "passed"
+}

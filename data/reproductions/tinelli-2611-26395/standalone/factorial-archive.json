@@ -1,0 +1,8 @@
+{
+  "path": "/hpc/group/pfisterlab/mg551/storage/nbdem-asced-factorial-evidence-261202/nbdem-asced-factorial-v2-261202.tar.zst",
+  "sha256": "9433fec34f11c4ad5237a6cb8988b4291c8002614bd4823e26df34ffa96b074a",
+  "bytes": 129430541,
+  "inputs_manifest_sha256": "bfe7347b55a2cc5490a012312c95a32532e909e93c1344b9353da47420425943",
+  "results_receipt_sha256": "a2fa624203a2ed7d107edd63e037f28ee5d1dff89edfe8ec97ebb48d1cf7c9c6",
+  "verification": "GNU tar --compare against sealed evidence root"
+}
