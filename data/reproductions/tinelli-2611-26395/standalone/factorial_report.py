@@ -83,6 +83,11 @@ def comparisons(data):
         code, p = cases()[case]
         for name, ref_key in references.items():
             ref = data[ref_key]
+            if name == "larger_k_at_same_delta":
+                for counter, direction in (("detector", -1), ("valid_paths", 1), ("messages", 1)):
+                    col = COUNTERS.index(counter)
+                    if np.any(direction * (candidate[:, col] - ref[:, col]) < 0):
+                        raise ValueError(f"nested path prefix changes {counter} in the wrong direction: {key}")
             row = dict(case=case, code=code, p=p, comparison=name, shots=len(candidate), family=family,
                        weight=weight, k=k, delta=delta, batches=k // (1 << delta), ref_family=ref_key[1],
                        ref_weight=ref_key[2], ref_delta=ref_key[3], ref_k=ref_key[4],
@@ -181,6 +186,8 @@ def report(root):
         combined_sha.update(f"{sha}  {name}\n".encode())
     atomic(root / "factorial-final.json", dict(status="passed", rows=len(summary), comparisons=len(pairs),
             audited_tiles=len(receipts), shots_per_rate=BLOCKS*SHOTS,
+            input_manifest_sha256=digest(root / "inputs.sha256"),
+            report_source_sha256=digest(root / "report-source.sha256"),
             audit_set_sha256=combined_sha.hexdigest(), bank_gate_sha256=digest(root / "factorial-banks.json"),
             results_sha256=digest(root / "factorial-results.csv"), pairs_sha256=digest(root / "factorial-pairs.csv"),
             curves_sha256=digest(root / "factorial-curves.png"), anchors_sha256=digest(root / "factorial-anchor-paths.png")))
