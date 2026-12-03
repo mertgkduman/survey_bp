@@ -230,6 +230,7 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 - Quick task 261202-jy0 publishes separate source, tuned BP, aSCED, and 400-sweep plots. The Figure 3 and 100-sweep extensions continue sampling for the ten-error target with independent cohort audits. [Resolution and discrepancy checks](../data/reproductions/tinelli-2611-26395/RESOLUTION.md)
 - Quick task 261202-o6i audited 370 standalone BP and OBP path-allocation measurements across surface d5, color d5 and BB72. The two-splitter ensembles tied or beat both deeper allocations in all 28 circuit, rate and family comparisons at 64 paths. [Measured curves and paired results](../data/reproductions/tinelli-2611-26395/standalone/FACTORIAL.md)
 - Quick task 261203-hqb audited all four tuned BB72 rates through 256 paths. The shared 32-sweep-per-path run measured 15 wrong logical predictions at 256 paths and physical noise 0.002. The three lower full-width rates have upper limits and separate rare-event lower bounds. [BB72 measured curves](../data/reproductions/tinelli-2611-26395/standalone/BB72-WIDTH-RESULTS.md)
+- Quick task 261203-o76 continues the same BB72 decoder on paired representative draws until each width records ten wrong logical predictions. The 0.002 cohort already qualifies. Sampling and audit checkpoints for the other rates are recorded in the continuation protocol. [BB72 continuation](../data/reproductions/tinelli-2611-26395/standalone/BB72-TEN-ERRORS-PROTOCOL.md)
 
 ### Paper policy companion campaign
 
