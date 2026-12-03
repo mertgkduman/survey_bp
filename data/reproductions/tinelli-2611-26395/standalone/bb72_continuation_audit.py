@@ -1,0 +1,127 @@
+"""Reconstruct representative BB72 continuation samples and audit their outcomes."""
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+
+from bb72_continuation import (CAP, CASES, DET_BYTES, METRICS, SHOTS, TARGET, WIDTHS,
+                               DecoderPool, RepresentativeSampler, event_path, phase,
+                               reconstruct)
+from campaign import matrix_states
+from factorial import read_json
+from run import atomic, digest
+
+AUDIT_LANES = 24
+
+
+def audited_tile(directory,index,manifest_sha,pool,sampler,take):
+    path=event_path(directory,index)
+    marker=read_json(path.with_suffix(".json"))
+    if (marker["block"]!=index or marker["manifest_sha256"]!=manifest_sha
+            or marker["sha256"]!=digest(path)):
+        raise ValueError("the width continuation ledger differs from its frozen identity")
+    raw,faults=sampler.sample(index)
+    unique,inverse=np.unique(raw[:,:DET_BYTES],axis=0,return_inverse=True)
+    inverse=inverse.reshape(-1)
+    with np.load(path,allow_pickle=False) as event:
+        for name,value in (("raw",raw),("faults",faults),("inverse",inverse)):
+            if not np.array_equal(event[name],value):
+                raise ValueError("a representative physical fault sample changed")
+        offsets,groups,values=(event[name] for name in ("offsets","groups","values"))
+        n=len(unique)
+        width=len(WIDTHS)
+        g=len(pool.decoder.priors)
+        if (marker["candidate_groups"]!=g or marker["syndromes"]!=n
+                or len(offsets)!=n*width+1 or offsets[0]!=0 or offsets[-1]!=len(groups)
+                or len(groups)!=len(values) or np.any(np.diff(offsets)<0) or np.any(groups>=g)):
+            raise ValueError("a sparse candidate witness is malformed")
+        owners=np.repeat(np.arange(n*width),np.diff(offsets))
+        if np.any(np.diff(owners.astype(np.int64)*g+groups)<=0):
+            raise ValueError("a sparse candidate witness has repeated states")
+        states=np.zeros((n*width,g),np.uint8)
+        states[owners,groups]=values
+        states=states.reshape(n,width,g)
+        target=np.unpackbits(unique,axis=1,bitorder="little")
+        valid=np.empty((n,width),bool)
+        observe=np.empty((n,width),np.uint16)
+        for w in range(width):
+            coordinates=matrix_states(pool.decoder.model,states[:,w])
+            valid[:,w]=np.all(((pool.h@coordinates.T).T&1)==target,axis=1)
+            bits=(pool.l@coordinates.T).T&1
+            observe[:,w]=np.ascontiguousarray(np.packbits(bits,axis=1,bitorder="little")).view("<u2").ravel()
+        if not np.array_equal(valid,event["valid"]) or not np.array_equal(observe,event["observed"]):
+            raise ValueError("original-problem projections differ from the output ledger")
+        proof,winners,sweeps=(event[name] for name in ("proof","winners","sweeps"))
+        path_end=np.where(proof,proof,WIDTHS[-1])
+        path_grid=np.arange(1+WIDTHS[-1])[None,:]
+        live=path_grid<=path_end[:,None]
+        expected_k=np.minimum(np.asarray(WIDTHS)[None,1:],path_end[:,None])
+        if (np.any(winners[:,0]!=0) or np.any(winners[:,1:]<1) or np.any(winners[:,1:]>expected_k)
+                or np.any(sweeps[live]<0) or np.any(sweeps[live]>CAP) or np.any(sweeps[~live]!=-1)):
+            raise ValueError("a winning path lies outside its allowed visited prefix")
+        certified=np.flatnonzero((proof>0)&target.any(axis=1))
+        for item in certified:
+            w=np.searchsorted(WIDTHS,proof[item])
+            # Width one is the separate control, even when affine path one suffices.
+            w=max(1,w)
+            chosen=states[item,w]
+            nll=float(np.add.accumulate(pool.decoder.priors[np.arange(g),chosen])[-1])
+            syndrome=int.from_bytes(unique[item].tobytes(),"little")
+            if not valid[item,w] or not pool.decoder.certificate.same_logical(syndrome,int(observe[item,w]),nll):
+                raise ValueError("a truncated trajectory has no sufficient likelihood certificate")
+        outcomes=reconstruct(raw,inverse,observe,valid)
+        if not np.array_equal(outcomes,event["outcomes"]) or outcomes.sum(axis=0).tolist()!=marker["counts"]:
+            raise ValueError("false logical, detector or block tally")
+    return outcomes[:take].sum(axis=0),marker["sha256"]
+
+
+def audit(root,task):
+    case,lane=divmod(task,AUDIT_LANES)
+    directory=phase(root,case)
+    manifest_path=directory/"manifest.json"
+    complete_path=directory/"complete.json"
+    manifest=read_json(manifest_path)
+    complete=read_json(complete_path)
+    binding=digest(manifest_path)
+    final_sha=digest(complete_path)
+    if complete["manifest_sha256"]!=binding or min(x[0] for x in complete["counts"])<TARGET:
+        raise ValueError("an audited point has not reached the required logical-error count")
+    audit_dir=directory/"audits"
+    audit_dir.mkdir(exist_ok=True)
+    destination=audit_dir/f"{lane:02d}.json"
+    if destination.exists():
+        old=read_json(destination)
+        if (old["complete_sha256"]!=final_sha or old["manifest_sha256"]!=binding
+                or old["auditor_sha256"]!=digest(Path(__file__))):
+            raise ValueError("completed audit lane has different ancestry")
+        return
+    verified=np.zeros((len(WIDTHS),len(METRICS)),np.int64)
+    shots=0
+    chain=[]
+    if lane<complete["blocks"]:
+        pool=DecoderPool(root,case)
+        sampler=RepresentativeSampler(root,manifest)
+        for index in range(lane,complete["blocks"],AUDIT_LANES):
+            keep=complete["last_shots"] if index==complete["blocks"]-1 else SHOTS
+            counts,sha=audited_tile(directory,index,binding,pool,sampler,keep)
+            verified+=counts
+            shots+=keep
+            chain.append((index,sha))
+            if len(chain)%64==0:
+                print(case,lane,len(chain),shots,flush=True)
+    atomic(destination,dict(case=case,lane=lane,manifest_sha256=binding,complete_sha256=final_sha,
+           auditor_sha256=digest(Path(__file__)),shots=shots,counts=verified.tolist(),events=chain))
+    print("audited",case,lane,shots,flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root",type=Path)
+    parser.add_argument("task",type=int,choices=range(len(CASES)*AUDIT_LANES))
+    args=parser.parse_args()
+    audit(args.root,args.task)
+
+
+if __name__=="__main__":
+    main()

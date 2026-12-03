@@ -4,6 +4,8 @@ The path-allocation study compares two, four and six affine splitters at matched
 
 The BB72 precision study keeps the tuned per-rate settings and runs standalone BP and aSCED through 256 paths at all four BB72 rates. [Measured BB72 curves and counts](BB72-WIDTH-RESULTS.md) · [Protocol and sampling](BB72-WIDTH.md)
 
+The follow-up continues each BB72 rate until every width records ten logical errors on representative draws. [Continuation and live progress](BB72-TEN-ERRORS-PROTOCOL.md)
+
 This controlled study tests whether affine splitting helps BP on Tinelli's surface d5, color d5 and BB72 memory circuits. The original mixed-alphabet variables, categorical priors, detector rows and logical maps define each problem. Every arm emits its own correction from BP on the specified graphs. Detector consistency and wrong logical predictions are scored independently on every sampled shot.
 
 ## Design
