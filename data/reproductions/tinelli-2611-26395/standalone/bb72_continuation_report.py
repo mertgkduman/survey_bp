@@ -122,12 +122,15 @@ def report(root,final=False):
         for index,k in enumerate(WIDTHS):
             row=dict(case=case,p=p,k=k,conditional_shots=shots,
                      new_representative_shots=shots-manifest["previous_shots"],target=TARGET,
+                     meets_logical_error_target=bool(counts[index,0]>=TARGET),
                      status="audited" if final else "target_reached" if complete else "sampling")
             for i,metric in enumerate(METRICS):
                 e=int(counts[index,i])
                 previous=manifest["previous_shots"]
-                lo,hi=count_bounds(e,shots,manifest["previous_counts"][index][i],previous)
-                row.update({f"{metric}_errors":e,f"{metric}_rate":exact[index,i]+mass*e/shots,
+                previous_errors=manifest["previous_counts"][index][i]
+                lo,hi=count_bounds(e,shots,previous_errors,previous)
+                row.update({f"{metric}_errors":e,f"new_{metric}_errors":e-previous_errors,
+                            f"{metric}_rate":exact[index,i]+mass*e/shots,
                             f"{metric}_lo95":exact[index,i]+mass*lo,
                             f"{metric}_hi95":exact[index,i]+mass*hi})
             rows.append(row)
@@ -162,6 +165,7 @@ def report(root,final=False):
     if final:
         plot(root,rows)
         native=root/"native"/"variant.json"
+        deeper=native.parent/"deeper"/"variant.json"
         atomic(root/"bb72-ten-receipt.json",dict(status="passed",points=len(rows),
             csv_sha256=digest(root/f"{prefix}.csv"),figure_sha256=digest(root/"bb72-ten-errors.png"),
             paired_sha256=digest(root/"bb72-ten-paired.csv"),
@@ -169,6 +173,7 @@ def report(root,final=False):
             report_sha256=digest(target),sources_sha256=digest(Path(__file__)),
             inputs_sha256=digest(root/"inputs.sha256"),
             certificate_variant_sha256=digest(native) if native.is_file() else None,
+            extended_certificate_variant_sha256=digest(deeper) if deeper.is_file() else None,
             manifests={str(case):digest(phase(root,case)/"manifest.json") for case in CASES},
             stopping_receipts={str(case):digest(phase(root,case)/"complete.json") for case in CASES},
             audit_receipts={str(case):[digest(phase(root,case)/"audits"/f"{lane:02d}.json")

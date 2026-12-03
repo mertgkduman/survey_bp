@@ -12,7 +12,7 @@ from campaign import matrix_states
 from factorial import read_json
 from run import atomic, digest
 
-AUDIT_LANES = 24
+AUDIT_LANES = 80
 ADJACENT = tuple(zip(range(1, len(WIDTHS) - 1), range(2, len(WIDTHS))))
 PAIRS = tuple((0, i) for i in range(1, len(WIDTHS))) + ADJACENT
 PAIR_METRICS = (0, 2)
@@ -123,22 +123,25 @@ def audit(root,task):
     shots=0
     chain=[]
     if lane<complete["blocks"]:
-        pool=DecoderPool(root,case)
         sampler=RepresentativeSampler(root,manifest)
-        native=None
-        variant=None
+        pools={None:DecoderPool(root,case)}
+        backends={}
+        if (root/"native"/"variant.json").is_file():
+            from bb72_continuation_native import pool as native_pool, verify_variant
+            backends[verify_variant(root)]=native_pool
+        if (root/"native"/"deeper"/"variant.json").is_file():
+            from bb72_continuation_deeper import pool as deeper_pool, verify
+            backends[verify(root)]=deeper_pool
         for index in range(lane,complete["blocks"],AUDIT_LANES):
             keep=complete["last_shots"] if index==complete["blocks"]-1 else SHOTS
             marker=read_json(event_path(directory,index).with_suffix(".json"))
             backend=marker.get("certificate_variant_sha256")
-            if backend is not None and native is None:
-                from bb72_continuation_native import pool as native_pool, verify_variant
-                variant=verify_variant(root)
-                native=native_pool(root,case)
-            if backend is not None and backend!=variant:
-                raise ValueError("an unqualified certificate variant wrote a ledger")
-            outcomes,sha=audited_tile(directory,index,binding,native if backend else pool,sampler,keep,
-                                      backend,include_outcomes=True)
+            if backend not in pools:
+                if backend not in backends:
+                    raise ValueError("an unqualified certificate variant wrote a ledger")
+                pools[backend]=backends[backend](root,case)
+            outcomes,sha=audited_tile(directory,index,binding,pools[backend],sampler,keep,backend,
+                                      include_outcomes=True)
             verified+=outcomes.sum(axis=0)
             paired+=paired_outcomes(outcomes)
             if index==complete["blocks"]-1:

@@ -6,9 +6,15 @@
 #include <unordered_map>
 #include <vector>
 
+#ifndef BB72_CERTIFICATE_MAX_COST_FACTOR
+#define BB72_CERTIFICATE_MAX_COST_FACTOR 7.
+#endif
+
 namespace {
 using Word = std::array<uint64_t, 7>;
 constexpr int detectors = 432;
+constexpr double maximum_cost_factor = BB72_CERTIFICATE_MAX_COST_FACTOR;
+static_assert(maximum_cost_factor > 0. && maximum_cost_factor < 16.);
 
 struct Hash {
     size_t operator()(const Word& a) const {
@@ -148,9 +154,10 @@ extern "C" void* make_model(int n,const uint64_t* words,const double* cost,const
     return new Model(n,words,cost,obs,owner);
 }
 extern "C" void destroy_model(void* p) {delete static_cast<Model*>(p);}
+extern "C" double certificate_cost_limit() {return maximum_cost_factor;}
 extern "C" bool same_logical(void* p,const uint64_t* words,uint16_t obs,double budget,int limit) {
     const Model& m=*static_cast<Model*>(p);
-    if (!std::isfinite(budget) || m.min_cost<=0. || budget>m.min_cost*7.) return false;
+    if (!std::isfinite(budget) || m.min_cost<=0. || budget>m.min_cost*maximum_cost_factor) return false;
     int32_t owners[16]{};
     int visits=0;
     Word target;
