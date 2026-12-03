@@ -1,0 +1,13 @@
+{
+  "file": "bb72-width-iid.csv",
+  "planned_shots": [
+    32768,
+    32768,
+    40960,
+    65536
+  ],
+  "qualification_sha256": "bca989a45382dbc40dbd5704f674e98664402c101aa11d012ebbbfd2e35c500a",
+  "script_sha256": "910dfc102173a4616e813aa67cdb56c7e9b2f841f00cf4eed4040581e089f9b6",
+  "seed": 26120397,
+  "sha256": "855818180ebb91b3b8ed90bb51937274afc562bddb864b47349401cdf0622a4e"
+}

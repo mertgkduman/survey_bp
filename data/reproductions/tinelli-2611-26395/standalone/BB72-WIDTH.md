@@ -1,5 +1,7 @@
 # Tuned standalone aSCED on BB72
 
+[Measured BB72 curves, error counts and intervals](BB72-WIDTH-RESULTS.md)
+
 The four Tinelli BB72 Z-memory rates share the audited two-splitter graph bank from the path-allocation experiment. At each rate a single tuned BP control and the nested aSCED widths $K=4,8,16,32,64,128,256$ receive 32 sweeps per path. The affine rows have weight four and each graph contributes four assignments. Candidate selection uses the original detector parity and the minimum negative log categorical prior. The decoders operate without OSD. [Existing graph bank and path-allocation study](FACTORIAL.md)
 
 | Physical noise | Update rule | Damping | Min-sum scale | Min-sum offset |
@@ -11,7 +13,7 @@ The four Tinelli BB72 Z-memory rates share the audited two-splitter graph bank f
 
 ## Physical sampling and validation
 
-The 3,924 physical noise locations each have probability $p$ of a fault. Conditioned on a count $F$, the faulty locations form a uniform subset and each location chooses a uniform nonidentity Pauli permitted by its channel. Joint detector and observable signatures are XORed. The physical sampling table was independently tested on 64 deterministic Stim replays. The 16,165 distinct single-fault signatures are exhausted with exact rational multiplicities totaling 58,860. Zero faults are also exact. Counts $F=2$ through 15 and the complete $F>15$ tail use independent draws, paired across all widths. Each stratum contributes its unconditional binomial mass at the target rate.
+The 3,924 physical noise locations each have probability $p$ of a fault. Conditioned on a count $F$, the faulty locations form a uniform subset and each location chooses a uniform nonidentity Pauli permitted by its channel. Joint detector and observable signatures are XORed. The physical sampling table was independently tested on 64 deterministic Stim replays. It agreed within $3.3\times10^{-14}$ with the grouped model on 572 parity moments at each rate. The 16,165 distinct single-fault signatures are exhausted with exact rational multiplicities totaling 58,860. Zero faults are also exact. Counts $F=2$ through 15 and the complete $F>15$ tail use independent draws, paired across all widths. Each stratum contributes its unconditional binomial mass at the target rate.
 
 A candidate certificate can skip later paths when an original-detector-consistent candidate has a cost low enough to exclude all states with three or more changed fault groups. The certificate also checks singles and pairs for every possible competitor with a different logical projection and lower or tied cost. This preserves the block and logical outcomes of the full ensemble. The visited-path count measures the accelerator's work. It does not estimate the full ensemble's CPU latency. The qualification compared the shortcut with 28 exhaustive replays and checked 24 shots against the earlier factorial evidence. The event audit independently recalculates the original parities, verifies the nested selections and retains the stop certificate.
 
