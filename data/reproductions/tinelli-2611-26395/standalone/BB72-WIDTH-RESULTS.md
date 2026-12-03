@@ -13,8 +13,12 @@ The table gives measured logical error probabilities. Entries beginning with ≤
 | 0.001 | 40,960 | 0.00457 | ≤0.0002 | ≤0.0002 | 0 | 6 / 27 |
 | 0.002 | 65,536 | 0.00889 | 0.000547 | 0.000228 | 15 | 3 / 40 |
 
-The replay column counts failures on the selected shots where at least one of the old 400-sweep OSD decoders was wrong. These outcomes establish a separate lower bound using the full old shot denominator. They are excluded from the conditional IID estimate.
+The replay column counts failures on the selected shots where at least one of the old 400-sweep OSD decoders was wrong. The replay uses the full old shot denominator to establish a lower bound on the unconditional rate. The conditional IID estimate uses the new fault-count stream.
 
-[Direct rates and confidence sequences](bb72-width-iid.csv) · [All stratified rates](bb72-width-results.csv) · [Fault-count strata](bb72-width-strata.csv) · [Rare replay and bounds](bb72-width-rare-replay.csv) · [Protocol](BB72-WIDTH.md)
+## Paired block failures
+
+Compared with one tuned path, 256 paths repaired 80, 109, 1,001 and 3,715 block failures on the multiple-fault shots at the four increasing noise rates. There were two new block failures at 0.002. The pointwise paired 95% intervals favor 256 paths at every rate. At 0.002 the paired comparison of 128 and 256 paths repaired 12 wrong logical predictions and introduced two, with a difference interval that includes zero.
+
+[Direct rates and confidence sequences](bb72-width-iid.csv) · [Paired differences](bb72-width-paired.csv) · [All stratified rates](bb72-width-results.csv) · [Fault-count strata](bb72-width-strata.csv) · [Rare replay and bounds](bb72-width-rare-replay.csv) · [Protocol](BB72-WIDTH.md)
 
 ![Logical and block failure versus path width](bb72-width-iid.png)
