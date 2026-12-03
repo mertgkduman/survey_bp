@@ -97,24 +97,26 @@ def audited_tile(directory,index,manifest_sha,pool,sampler,take,variant=None,*,i
     return (included if include_outcomes else included.sum(axis=0)),marker["sha256"]
 
 
-def audit(root,task):
+def audit(root,task,*,prefix=False):
     case,lane=divmod(task,AUDIT_LANES)
     directory=phase(root,case)
     manifest_path=directory/"manifest.json"
-    complete_path=directory/"complete.json"
+    checkpoint_path=directory/("preaudit-prefix.json" if prefix else "complete.json")
     manifest=read_json(manifest_path)
-    complete=read_json(complete_path)
+    checkpoint=read_json(checkpoint_path)
     binding=digest(manifest_path)
-    final_sha=digest(complete_path)
-    if complete["manifest_sha256"]!=binding or min(x[0] for x in complete["counts"])<TARGET:
-        raise ValueError("an audited point has not reached the required logical-error count")
-    audit_dir=directory/"audits"
+    checkpoint_sha=digest(checkpoint_path)
+    auditor_sha=digest(Path(__file__))
+    reached=min(x[0] for x in checkpoint["counts"])>=TARGET
+    if checkpoint["manifest_sha256"]!=binding or reached==prefix:
+        raise ValueError("checkpoint does not match its audited threshold status")
+    audit_dir=directory/("preaudits" if prefix else "audits")
     audit_dir.mkdir(exist_ok=True)
     destination=audit_dir/f"{lane:02d}.json"
     if destination.exists():
         old=read_json(destination)
-        if (old["complete_sha256"]!=final_sha or old["manifest_sha256"]!=binding
-                or old["auditor_sha256"]!=digest(Path(__file__))):
+        if (old["complete_sha256"]!=checkpoint_sha or old["manifest_sha256"]!=binding
+                or old["auditor_sha256"]!=auditor_sha):
             raise ValueError("completed audit lane has different ancestry")
         return
     verified=np.zeros((len(WIDTHS),len(METRICS)),np.int64)
@@ -122,7 +124,24 @@ def audit(root,task):
     last_logical=None
     shots=0
     chain=[]
-    if lane<complete["blocks"]:
+    pending=range(lane,checkpoint["blocks"],AUDIT_LANES)
+    cache=directory/"preaudits"/f"{lane:02d}.json"
+    if not prefix and cache.is_file():
+        old=read_json(cache)
+        preaudit=directory/"preaudit-prefix.json"
+        audited_blocks=read_json(preaudit)["blocks"]
+        if (old["case"]!=case or old["lane"]!=lane or old["manifest_sha256"]!=binding
+                or old["auditor_sha256"]!=auditor_sha or old["complete_sha256"]!=digest(preaudit)
+                or old["last_logical"] is not None or old["shots"]!=len(old["events"])*SHOTS
+                or audited_blocks>=checkpoint["blocks"]
+                or [i for i,_ in old["events"]]!=list(range(lane,audited_blocks,AUDIT_LANES))):
+            raise ValueError("preaudit did not verify a full prefix of this stopping ledger")
+        chain=old["events"]
+        shots=old["shots"]
+        verified+=old["counts"]
+        paired+=old["paired"]
+        pending=pending[len(chain):]
+    if pending:
         sampler=RepresentativeSampler(root,manifest)
         pools={None:DecoderPool(root,case)}
         backends={}
@@ -132,8 +151,9 @@ def audit(root,task):
         if (root/"native"/"deeper"/"variant.json").is_file():
             from bb72_continuation_deeper import pool as deeper_pool, verify
             backends[verify(root)]=deeper_pool
-        for index in range(lane,complete["blocks"],AUDIT_LANES):
-            keep=complete["last_shots"] if index==complete["blocks"]-1 else SHOTS
+        for index in pending:
+            last=not prefix and index==checkpoint["blocks"]-1
+            keep=checkpoint["last_shots"] if last else SHOTS
             marker=read_json(event_path(directory,index).with_suffix(".json"))
             backend=marker.get("certificate_variant_sha256")
             if backend not in pools:
@@ -144,14 +164,14 @@ def audit(root,task):
                                       include_outcomes=True)
             verified+=outcomes.sum(axis=0)
             paired+=paired_outcomes(outcomes)
-            if index==complete["blocks"]-1:
+            if last:
                 last_logical=outcomes[-1,:,0].astype(int).tolist()
             shots+=keep
             chain.append((index,sha))
             if len(chain)%64==0:
                 print(case,lane,len(chain),shots,flush=True)
-    atomic(destination,dict(case=case,lane=lane,manifest_sha256=binding,complete_sha256=final_sha,
-           auditor_sha256=digest(Path(__file__)),shots=shots,counts=verified.tolist(),events=chain,
+    atomic(destination,dict(case=case,lane=lane,manifest_sha256=binding,complete_sha256=checkpoint_sha,
+           auditor_sha256=auditor_sha,shots=shots,counts=verified.tolist(),events=chain,
            paired=paired.tolist(),last_logical=last_logical))
     print("audited",case,lane,shots,flush=True)
 
@@ -160,8 +180,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
     parser.add_argument("task",type=int,choices=range(len(CASES)*AUDIT_LANES))
+    parser.add_argument("--prefix",action="store_true")
     args=parser.parse_args()
-    audit(args.root,args.task)
+    audit(args.root,args.task,prefix=args.prefix)
 
 
 if __name__=="__main__":

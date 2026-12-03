@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 from scipy.sparse import vstack
 
-from width import ANCHORS, generate
 from audit import independent_forms, parity_basis, read_json
+from width import ANCHORS, generate
 from campaign import setup, seal
 from run import atomic, block_seed, cases, digest
 from bp_registry.canonical.nonbinary import CompiledNonbinaryBP, NonbinaryBpControls
