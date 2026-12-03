@@ -1162,6 +1162,8 @@ def build_catalog(repository: Path) -> dict[str, Any]:
         from .paper_references import add_paper_references
         _add_wursthorn_results(catalog, repository)
         add_paper_references(catalog, repository)
+    from .precision_repeats import apply_precision_repeats
+    apply_precision_repeats(catalog, repository, _asset)
     return validate_catalog(catalog)
 
 

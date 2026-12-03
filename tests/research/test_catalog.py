@@ -25,7 +25,9 @@ def test_catalog_uses_retained_summary_evidence_without_raw_ledger_promotion(tmp
     assert any(point["metadata"]["source_point_type"] == "upper_95_one_sided" and not point["metadata"]["is_rate_estimate"]
                for point in source)
     bb72 = datasets["bb72-fair-beam-relay-v2"]
-    assert any(point["n"] == 512 and point["failures"] == 96 for point in bb72["points"])
+    assert {point["n"] for point in bb72["points"]} == {2048, 5120}
+    originals = [point["metadata"]["precision_repeat"]["original"] for point in bb72["points"]]
+    assert any(point["n"] == 512 and point["failures"] == 96 for point in originals)
     raw = next(asset for asset in datasets["yao-vanilla-a5-b2"]["assets"] if asset["kind"] == "jsonl_zstd")
     assert raw["availability"] == "tracked"
     assert raw["url"] == raw["path"]
@@ -141,7 +143,9 @@ def test_bb72_effective_controls_and_grouped_curves_are_preserved() -> None:
     bpsf_config = decoders[bpsf["decoder_id"]]["configuration"]["effective_configuration"]
     assert bpsf_config["update"] == "min_sum" and bpsf_config["damping_gamma"] == 0.5
     assert bpsf_config["bpsf_controls"]["test_cap"] == 4
-    assert all(point["metadata"]["raw_asset"]["availability"] == "tracked" for point in bpsf["points"])
+    assert all(point["metadata"]["precision_repeat"]["original_raw_asset"]["availability"] == "tracked"
+               for point in bpsf["points"])
+    assert all(point["metadata"]["source_evidence_path"].endswith("measurements.json") for point in bpsf["points"])
     fair = next(series for series in catalog["result_series"] if series["dataset_id"] == "bb72-fair-beam-relay-v2"
                 and series["source_decoder_id"] == "beam-g1000-i10")
     fair_config = decoders[fair["decoder_id"]]["configuration"]["effective_configuration"]

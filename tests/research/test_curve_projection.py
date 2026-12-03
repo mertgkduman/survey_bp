@@ -113,6 +113,28 @@ def test_adding_a_cohort_preserves_the_curve_view_identity():
     assert after["projection"]["source_series_ids"] == ["a", "b"]
 
 
+def test_fixed_shot_repeat_keeps_original_curve_and_its_other_rates():
+    from copy import deepcopy
+
+    original = with_rates(row("a", seed=1, evidence="original.json"))
+    for point in original["points"]:
+        point["metadata"]["sampling_method"] = "iid_failure_target_or_shot_cap"
+    updated = deepcopy(original)
+    repeated = updated["points"][1]
+    repeated.update(n=100, failures=9, y=.09, ci_low=.045, ci_high=.165)
+    repeated["metadata"].update(
+        seed=None,
+        source_evidence_path="repeat.json",
+        sampling_method="independent_fixed_shot_repeat",
+        precision_repeat={"curve_role": "iid_failure_target_or_shot_cap"},
+    )
+    old_curve, = active_view(catalog([original]))["curves"]
+    new_curve, = active_view(catalog([updated]))["curves"]
+    assert new_curve["curve_id"] == old_curve["curve_id"]
+    assert [point["n"] for point in new_curve["points"]] == [10, 100]
+    assert new_curve["points"][1]["ci_high"] == .165
+
+
 def active_view(value):
     script = """require('./web/research/decoder-display.js');require('./web/research/curve-projection.js');const c=JSON.parse(require('fs').readFileSync(0,'utf8'));const v=ResearchCurves.active(c,DecoderDisplay.labels(c));console.log(JSON.stringify({...v,decoderIds:[...v.decoderIds]}));"""
     return json.loads(subprocess.check_output(["node", "-e", script], input=json.dumps(value), cwd=ROOT, text=True))

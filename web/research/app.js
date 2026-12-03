@@ -532,7 +532,7 @@ function tableRows(card){
    ...(includeOsd?[fmt(p.osd_invocation_fraction),fmt(p.mean_osd_candidate_evaluations),known(p.mean_osd_seconds)?`${fmt(p.mean_osd_seconds)} s`:'Unavailable']:[]),
    ...(includeBudget?[known(p.metadata?.runtime_ratio_to_bp_osd0)?`${fmt(p.metadata.runtime_ratio_to_bp_osd0)}×`:'Unavailable']:[]),
    memoryBasisMeans(p,'mean_decode_ms',' ms')??(known(p.mean_seconds)?`${fmt(p.mean_seconds)} s · ${p.runtime_scope||'see run details'}`:'Unavailable'),
-   `${s.evidence} · ${p.status||''}`,weighted?'Weighted estimate; proposal counts':p.raw_asset?.availability||'Retained summary',
+   `${s.evidence} · ${p.status||''}`,weighted?'Weighted estimate; proposal counts':p.precision_repeat?'Fixed-shot repeat':p.raw_asset?.availability||'Retained summary',
   ];
  });
 }
@@ -595,7 +595,7 @@ function runDetails(card,box){const details=el('details',{class:'run-details'});
    const d=record('datasets',member.dataset_id),decoder=record('decoders',member.decoder_id),exp=S.catalog.experiments.find(e=>e.dataset_ids?.includes(member.dataset_id));if(!d||!decoder)continue;
    const evidence=el('details',{class:'evidence-member'});evidence.append(el('summary',{},`${d.label||member.dataset_id}${member.seed!=null?', seed = '+member.seed:''}`),el('p',{},d.caveat||d.description||s.evidence));
    const config=el('details');config.append(el('summary',{},'Exact decoder settings'),el('pre',{},JSON.stringify(decoder.configuration||decoder,null,2)));evidence.append(config);
-   const links=el('p'),assets=[...(d.assets||[]),decoder.asset,...s.points.map(p=>p.raw_asset).filter(Boolean)];const seen=new Set();for(const a of assets){if(!a||seen.has(a.path||a.url))continue;seen.add(a.path||a.url);const url=sourceURL(a);if(url)links.append(el('a',{href:url,target:'_blank',rel:'noopener'},a.label||a.path));else links.append(el('span',{class:'muted'},`${a.label||a.kind}: ${a.availability||'unavailable'}. `));}evidence.append(links);
+   const links=el('p'),assets=[...(d.assets||[]),decoder.asset,...s.points.map(p=>p.raw_asset??p.precision_repeat?.original_raw_asset).filter(Boolean)];const seen=new Set();for(const a of assets){if(!a||seen.has(a.path||a.url))continue;seen.add(a.path||a.url);const url=sourceURL(a);if(url)links.append(el('a',{href:url,target:'_blank',rel:'noopener'},a.label||a.path));else links.append(el('span',{class:'muted'},`${a.label||a.kind}: ${a.availability||'unavailable'}. `));}evidence.append(links);
    if(member.evidence_paths?.length)evidence.append(el('pre',{},member.evidence_paths.join('\n')));
    const archive=S.evidenceStorage?.[member.dataset_id];
    if(archive){

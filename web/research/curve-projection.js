@@ -40,7 +40,7 @@ const implementationIdentity=(series,decoders)=>{
 };
 const pathList=p=>text(p?.metadata?.source_evidence_path||p?.metadata?.summary_path).split(';').filter(Boolean).sort();
 const member=(series,point)=>({series_id:series.series_id,decoder_id:series.decoder_id,dataset_id:series.dataset_id,label:series.label,seed:point?.metadata?.seed??null,evidence_paths:pathList(point),asset_paths:(series.assets||[]).map(a=>a.path).filter(Boolean)});
-const role=p=>p?.metadata?.cohort_kind||p?.metadata?.sampling_method||p?.metadata?.estimator||p?.metadata?.source_point_type||'fixed_iid';
+const role=p=>p?.metadata?.precision_repeat?.curve_role||p?.metadata?.cohort_kind||p?.metadata?.sampling_method||p?.metadata?.estimator||p?.metadata?.source_point_type||'fixed_iid';
 const evaluator=p=>p?.metadata?.denominator_definition||'retained_terminal_outcome';
 const viewKey=(series,p)=>[series.code_id,series.channel_kind||'unknown',series.display_identity||series.label,series.implementation_identity||'unknown_implementation',role(p),evaluator(p),...(p.x_semantics&&p.x_semantics!=='physical_error_probability'?[p.x_semantics]:[])].join('\u001f');
 const pointKey=(series,p)=>[viewKey(series,p),p.x].join('\u001f');

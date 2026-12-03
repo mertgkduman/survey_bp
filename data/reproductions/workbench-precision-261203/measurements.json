@@ -1,0 +1,3936 @@
+{
+  "audit_sha256": "f7ea819d0187093c7c5eee75416ea531d83fd829c81c0051783a0629e8239704",
+  "points": [
+    {
+      "measurement": {
+        "ci_high": 0.08093989292232891,
+        "ci_low": 0.05664821931724149,
+        "failures": 118,
+        "mean_directed_edge_updates": 17696.424452133793,
+        "mean_iterations": 18.281430219146483,
+        "mean_seconds": 0.008253992291810843,
+        "mean_work": 18.281430219146483,
+        "n": 1734,
+        "type_i": 118,
+        "type_ii": 0,
+        "y": 0.06805074971164937
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.06978085351787774,
+        "classical_block_errors": 121,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.10110875261791002,
+        "ci_low": 0.042781121281999845,
+        "failures": 20,
+        "n": 289,
+        "y": 0.06920415224913495
+      },
+      "repeat_id": "code-capacity-000",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric11-binary_ms-p01000/summary.json"
+      },
+      "x": 0.01
+    },
+    {
+      "measurement": {
+        "ci_high": 0.24968999946069906,
+        "ci_low": 0.1899875812631943,
+        "failures": 168,
+        "mean_directed_edge_updates": 52887.083333333336,
+        "mean_iterations": 54.635416666666664,
+        "mean_seconds": 0.023818665643229167,
+        "mean_work": 54.635416666666664,
+        "n": 768,
+        "type_i": 168,
+        "type_ii": 0,
+        "y": 0.21875
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.23307291666666666,
+        "classical_block_errors": 179,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.2587491121769975,
+        "ci_low": 0.1147413937582979,
+        "failures": 20,
+        "n": 110,
+        "y": 0.18181818181818182
+      },
+      "repeat_id": "code-capacity-001",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric11-binary_ms-p02000/summary.json"
+      },
+      "x": 0.02
+    },
+    {
+      "measurement": {
+        "ci_high": 0.041917761373119575,
+        "ci_low": 0.031104300328513995,
+        "failures": 173,
+        "mean_directed_edge_updates": 20771.869346733667,
+        "mean_iterations": 10.72927135678392,
+        "mean_seconds": 0.04025691321273032,
+        "mean_work": 10.72927135678392,
+        "n": 4776,
+        "type_i": 173,
+        "type_ii": 0,
+        "y": 0.03622278056951424
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.038525963149078725,
+        "classical_block_errors": 184,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.037071062164754115,
+        "ci_low": 0.015413403853945247,
+        "failures": 20,
+        "n": 796,
+        "y": 0.02512562814070352
+      },
+      "repeat_id": "code-capacity-002",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric11-qbp_ms-p01500/summary.json"
+      },
+      "x": 0.015
+    },
+    {
+      "measurement": {
+        "ci_high": 0.24697035310964602,
+        "ci_low": 0.18751932275684297,
+        "failures": 166,
+        "mean_directed_edge_updates": 106253.125,
+        "mean_iterations": 54.8828125,
+        "mean_seconds": 0.14066196986458335,
+        "mean_work": 54.8828125,
+        "n": 768,
+        "type_i": 166,
+        "type_ii": 0,
+        "y": 0.21614583333333334
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.2421875,
+        "classical_block_errors": 186,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.2755060414622239,
+        "ci_low": 0.12282893122170677,
+        "failures": 20,
+        "n": 103,
+        "y": 0.1941747572815534
+      },
+      "repeat_id": "code-capacity-003",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric11-qbp_ms-p04500/summary.json"
+      },
+      "x": 0.045
+    },
+    {
+      "measurement": {
+        "ci_high": 0.09904702306931445,
+        "ci_low": 0.06800933220888095,
+        "failures": 105,
+        "mean_directed_edge_updates": 40199.67924528302,
+        "mean_iterations": 29.733490566037737,
+        "mean_seconds": 0.012713389458333333,
+        "mean_work": 29.733490566037737,
+        "n": 1272,
+        "type_i": 105,
+        "type_ii": 0,
+        "y": 0.08254716981132075
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.08333333333333333,
+        "classical_block_errors": 106,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.13704748934667615,
+        "ci_low": 0.058581243731330994,
+        "failures": 20,
+        "n": 212,
+        "y": 0.09433962264150944
+      },
+      "repeat_id": "code-capacity-004",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric13-binary_ms-p01000/summary.json"
+      },
+      "x": 0.01
+    },
+    {
+      "measurement": {
+        "ci_high": 0.34393774392423815,
+        "ci_low": 0.2773214429562413,
+        "failures": 238,
+        "mean_directed_edge_updates": 143725.69791666666,
+        "mean_iterations": 106.30598958333333,
+        "mean_seconds": 0.04427434055598958,
+        "mean_work": 106.30598958333333,
+        "n": 768,
+        "type_i": 238,
+        "type_ii": 0,
+        "y": 0.3098958333333333
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.3190104166666667,
+        "classical_block_errors": 245,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.36255589054950893,
+        "ci_low": 0.16643339001862884,
+        "failures": 20,
+        "n": 77,
+        "y": 0.2597402597402597
+      },
+      "repeat_id": "code-capacity-005",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric13-binary_ms-p02000/summary.json"
+      },
+      "x": 0.02
+    },
+    {
+      "measurement": {
+        "ci_high": 0.05187843761787946,
+        "ci_low": 0.03541051651858749,
+        "failures": 106,
+        "mean_directed_edge_updates": 44917.17723577236,
+        "mean_iterations": 16.61138211382114,
+        "mean_seconds": 0.060894428426829274,
+        "mean_work": 16.61138211382114,
+        "n": 2460,
+        "type_i": 106,
+        "type_ii": 0,
+        "y": 0.043089430894308944
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.04552845528455285,
+        "classical_block_errors": 112,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.07159632537332632,
+        "ci_low": 0.030047494733842696,
+        "failures": 20,
+        "n": 410,
+        "y": 0.04878048780487805
+      },
+      "repeat_id": "code-capacity-006",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric13-qbp_ms-p01500/summary.json"
+      },
+      "x": 0.015
+    },
+    {
+      "measurement": {
+        "ci_high": 0.18389278874464862,
+        "ci_low": 0.13127896309574877,
+        "failures": 120,
+        "mean_directed_edge_updates": 149036.875,
+        "mean_iterations": 55.1171875,
+        "mean_seconds": 0.19451615013020834,
+        "mean_work": 55.1171875,
+        "n": 768,
+        "type_i": 120,
+        "type_ii": 0,
+        "y": 0.15625
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.1796875,
+        "classical_block_errors": 138,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.3457769711402679,
+        "ci_low": 0.15780861682761133,
+        "failures": 20,
+        "n": 81,
+        "y": 0.24691358024691357
+      },
+      "repeat_id": "code-capacity-007",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric13-qbp_ms-p03000/summary.json"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 0.13826629980218022,
+        "ci_low": 0.09539925744487114,
+        "failures": 104,
+        "mean_directed_edge_updates": 96874.0,
+        "mean_iterations": 53.818888888888885,
+        "mean_seconds": 0.03470861693333333,
+        "mean_work": 53.818888888888885,
+        "n": 900,
+        "type_i": 104,
+        "type_ii": 0,
+        "y": 0.11555555555555555
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.11666666666666667,
+        "classical_block_errors": 105,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.19195235960413748,
+        "ci_low": 0.08338380663952641,
+        "failures": 20,
+        "n": 150,
+        "y": 0.13333333333333333
+      },
+      "repeat_id": "code-capacity-008",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric15-binary_ms-p01000/summary.json"
+      },
+      "x": 0.01
+    },
+    {
+      "measurement": {
+        "ci_high": 0.3997432088713895,
+        "ci_low": 0.3304677858504076,
+        "failures": 280,
+        "mean_directed_edge_updates": 297965.625,
+        "mean_iterations": 165.53645833333334,
+        "mean_seconds": 0.09875207524088542,
+        "mean_work": 165.53645833333334,
+        "n": 768,
+        "type_i": 280,
+        "type_ii": 0,
+        "y": 0.3645833333333333
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.3802083333333333,
+        "classical_block_errors": 292,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.4706475575190316,
+        "ci_low": 0.22490093436633676,
+        "failures": 20,
+        "n": 58,
+        "y": 0.3448275862068966
+      },
+      "repeat_id": "code-capacity-009",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric15-binary_ms-p02000/summary.json"
+      },
+      "x": 0.02
+    },
+    {
+      "measurement": {
+        "ci_high": 0.07950787135828015,
+        "ci_low": 0.05490645033220807,
+        "failures": 110,
+        "mean_directed_edge_updates": 114730.43478260869,
+        "mean_iterations": 31.869565217391305,
+        "mean_seconds": 0.18808850773671498,
+        "mean_work": 31.869565217391305,
+        "n": 1656,
+        "type_i": 110,
+        "type_ii": 0,
+        "y": 0.06642512077294686
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.07065217391304347,
+        "classical_block_errors": 117,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.10579326706364349,
+        "ci_low": 0.04482201443287886,
+        "failures": 20,
+        "n": 276,
+        "y": 0.07246376811594203
+      },
+      "repeat_id": "code-capacity-010",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric15-qbp_ms-p01500/summary.json"
+      },
+      "x": 0.015
+    },
+    {
+      "measurement": {
+        "ci_high": 0.2360744754034373,
+        "ci_low": 0.17766369324585382,
+        "failures": 158,
+        "mean_directed_edge_updates": 343401.5625,
+        "mean_iterations": 95.38932291666667,
+        "mean_seconds": 0.34574834050260417,
+        "mean_work": 95.38932291666667,
+        "n": 768,
+        "type_i": 158,
+        "type_ii": 0,
+        "y": 0.20572916666666666
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.23567708333333334,
+        "classical_block_errors": 181,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.316453469299049,
+        "ci_low": 0.1429948758235286,
+        "failures": 20,
+        "n": 89,
+        "y": 0.2247191011235955
+      },
+      "repeat_id": "code-capacity-011",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric15-qbp_ms-p03000/summary.json"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 0.05352032544357515,
+        "ci_low": 0.03901576437587014,
+        "failures": 153,
+        "mean_directed_edge_updates": 5936.503597122302,
+        "mean_iterations": 9.161270983213429,
+        "mean_seconds": 0.0015038452772781774,
+        "mean_work": 9.161270983213429,
+        "n": 3336,
+        "type_i": 153,
+        "type_ii": 0,
+        "y": 0.045863309352517985
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.047661870503597124,
+        "classical_block_errors": 159,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.05294619039467142,
+        "ci_low": 0.022108030566278476,
+        "failures": 20,
+        "n": 556,
+        "y": 0.03597122302158273
+      },
+      "repeat_id": "code-capacity-012",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric9-binary_ms-p01000/summary.json"
+      },
+      "x": 0.01
+    },
+    {
+      "measurement": {
+        "ci_high": 0.3265599489926826,
+        "ci_low": 0.26097638638491844,
+        "failures": 225,
+        "mean_directed_edge_updates": 31800.09375,
+        "mean_iterations": 49.07421875,
+        "mean_seconds": 0.0076009966796875,
+        "mean_work": 49.07421875,
+        "n": 768,
+        "type_i": 225,
+        "type_ii": 0,
+        "y": 0.29296875
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.3098958333333333,
+        "classical_block_errors": 238,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.37156485488821084,
+        "ci_low": 0.1711105391444591,
+        "failures": 20,
+        "n": 75,
+        "y": 0.26666666666666666
+      },
+      "repeat_id": "code-capacity-013",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric9-binary_ms-p03000/summary.json"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 0.027786860655018505,
+        "ci_low": 0.020580561444904083,
+        "failures": 173,
+        "mean_directed_edge_updates": 7376.34608985025,
+        "mean_iterations": 5.691625069328897,
+        "mean_seconds": 0.007079171229339989,
+        "mean_work": 5.691625069328897,
+        "n": 7212,
+        "type_i": 173,
+        "type_ii": 0,
+        "y": 0.02398779811425402
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.024958402662229616,
+        "classical_block_errors": 180,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.02459528798455058,
+        "ci_low": 0.010192352626522681,
+        "failures": 20,
+        "n": 1202,
+        "y": 0.016638935108153077
+      },
+      "repeat_id": "code-capacity-014",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric9-qbp_ms-p01500/summary.json"
+      },
+      "x": 0.015
+    },
+    {
+      "measurement": {
+        "ci_high": 0.09417707010744727,
+        "ci_low": 0.06973905304599776,
+        "failures": 163,
+        "mean_directed_edge_updates": 19890.754491017964,
+        "mean_iterations": 15.347804391217565,
+        "mean_seconds": 0.01565893743762475,
+        "mean_work": 15.347804391217565,
+        "n": 2004,
+        "type_i": 163,
+        "type_ii": 0,
+        "y": 0.0813373253493014
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.09481037924151696,
+        "classical_block_errors": 190,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.08766992360305365,
+        "ci_low": 0.03695642197586583,
+        "failures": 20,
+        "n": 334,
+        "y": 0.059880239520958084
+      },
+      "repeat_id": "code-capacity-015",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric9-qbp_ms-p03000/summary.json"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 0.29702803642483483,
+        "ci_low": 0.23343934248753911,
+        "failures": 203,
+        "mean_directed_edge_updates": 59243.0625,
+        "mean_iterations": 45.712239583333336,
+        "mean_seconds": 0.04452073180078125,
+        "mean_work": 45.712239583333336,
+        "n": 768,
+        "type_i": 203,
+        "type_ii": 0,
+        "y": 0.2643229166666667
+      },
+      "metadata": {
+        "classical_block_error_rate": 0.33984375,
+        "classical_block_errors": 261,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.5104410436885751,
+        "ci_low": 0.24787219846491212,
+        "failures": 20,
+        "n": 53,
+        "y": 0.37735849056603776
+      },
+      "repeat_id": "code-capacity-016",
+      "selector": {
+        "dataset_id": "roffe-2020-figure3-canonical-bp",
+        "source_evidence_path": "data/reproductions/roffe-2005-07016-bp/results/toric9-qbp_ms-p06000/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.09948773232226388,
+        "ci_low": 0.06904750980244036,
+        "failures": 111,
+        "mean_directed_edge_updates": 24552528.0,
+        "mean_iterations": 1249.111111111111,
+        "mean_seconds": 0.7400186664947448,
+        "mean_work": 1249.111111111111,
+        "n": 1332,
+        "type_i": 17,
+        "type_ii": 94,
+        "y": 0.08333333333333333
+      },
+      "metadata": {
+        "certified_branches_pruned": 0,
+        "classical_block_error_rate": 0.08333333333333333,
+        "classical_block_errors": 111,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.13100136118262845,
+        "ci_low": 0.05589984274529286,
+        "failures": 20,
+        "n": 222,
+        "y": 0.09009009009009009
+      },
+      "repeat_id": "code-capacity-017",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle274-qbp-p06000/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.01372709081139292,
+        "ci_low": 0.009522711417264493,
+        "failures": 119,
+        "mean_directed_edge_updates": 1480297.9733642153,
+        "mean_iterations": 1013.9027214823393,
+        "mean_seconds": 0.032258270743968344,
+        "mean_work": 1013.9027214823393,
+        "n": 10362,
+        "type_i": 119,
+        "type_ii": 0,
+        "y": 0.011484269446052886
+      },
+      "metadata": {
+        "certified_branches_pruned": 0,
+        "classical_block_error_rate": 0.011580775911986103,
+        "classical_block_errors": 120,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.017137361805594747,
+        "ci_low": 0.007087791968854556,
+        "failures": 20,
+        "n": 1727,
+        "y": 0.011580775911986103
+      },
+      "repeat_id": "code-capacity-018",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-binary_sp-p01300/summary.json"
+      },
+      "x": 0.013
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0867794372440922,
+        "ci_low": 0.06249018522077677,
+        "failures": 138,
+        "mean_directed_edge_updates": 7731462.079314041,
+        "mean_iterations": 5295.521972132905,
+        "mean_seconds": 0.20379009556323685,
+        "mean_work": 5295.521972132905,
+        "n": 1866,
+        "type_i": 112,
+        "type_ii": 26,
+        "y": 0.07395498392282958
+      },
+      "metadata": {
+        "certified_branches_pruned": 0,
+        "classical_block_error_rate": 0.07395498392282958,
+        "classical_block_errors": 138,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.09405997913041986,
+        "ci_low": 0.039720474201859764,
+        "failures": 20,
+        "n": 311,
+        "y": 0.06430868167202572
+      },
+      "repeat_id": "code-capacity-019",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-binary_sp-p03000/summary.json"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 0.15911298562035972,
+        "ci_low": 0.11278283450358033,
+        "failures": 118,
+        "mean_directed_edge_updates": 7668688.333333333,
+        "mean_iterations": 5252.526255707762,
+        "mean_seconds": 0.10257875768150684,
+        "mean_work": 5252.526255707762,
+        "n": 876,
+        "type_i": 51,
+        "type_ii": 67,
+        "y": 0.13470319634703196
+      },
+      "metadata": {
+        "certified_branches_pruned": 0,
+        "classical_block_error_rate": 0.13470319634703196,
+        "classical_block_errors": 118,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.19704233375586017,
+        "ci_low": 0.08572599407825089,
+        "failures": 20,
+        "n": 146,
+        "y": 0.136986301369863
+      },
+      "repeat_id": "code-capacity-020",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-binary_sp-p04000/summary.json"
+      },
+      "x": 0.04
+    },
+    {
+      "measurement": {
+        "ci_high": 0.060550747844056056,
+        "ci_low": 0.0413114408063863,
+        "failures": 105,
+        "mean_directed_edge_updates": 9501452.04980843,
+        "mean_iterations": 3253.9219348659003,
+        "mean_seconds": 0.25686883890181994,
+        "mean_work": 3253.9219348659003,
+        "n": 2088,
+        "type_i": 77,
+        "type_ii": 28,
+        "y": 0.05028735632183908
+      },
+      "metadata": {
+        "certified_branches_pruned": 0,
+        "classical_block_error_rate": 0.05028735632183908,
+        "classical_block_errors": 105,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.084188406334839,
+        "ci_low": 0.035454668268334384,
+        "failures": 20,
+        "n": 348,
+        "y": 0.05747126436781609
+      },
+      "repeat_id": "code-capacity-021",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-qbp-p04500/summary.json"
+      },
+      "x": 0.045
+    },
+    {
+      "measurement": {
+        "ci_high": 0.11323843625948726,
+        "ci_low": 0.07903264472711233,
+        "failures": 113,
+        "mean_directed_edge_updates": 11931400.202020202,
+        "mean_iterations": 4086.09595959596,
+        "mean_seconds": 0.4762843563063973,
+        "mean_work": 4086.09595959596,
+        "n": 1188,
+        "type_i": 55,
+        "type_ii": 58,
+        "y": 0.09511784511784512
+      },
+      "metadata": {
+        "certified_branches_pruned": 0,
+        "classical_block_error_rate": 0.09595959595959595,
+        "classical_block_errors": 114,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.14651342253520513,
+        "ci_low": 0.06279867028928145,
+        "failures": 20,
+        "n": 198,
+        "y": 0.10101010101010101
+      },
+      "repeat_id": "code-capacity-022",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-qbp-p06000/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0072247119865050365,
+        "ci_low": 0.005022593748762378,
+        "failures": 121,
+        "mean_directed_edge_updates": 7573.1733,
+        "mean_iterations": 5.76345,
+        "mean_seconds": 0.0005168886242,
+        "mean_work": 5.76345,
+        "n": 20000,
+        "type_i": 1,
+        "type_ii": 120,
+        "y": 0.00605
+      },
+      "metadata": {
+        "certified_branches_pruned": 19685,
+        "classical_block_error_rate": 0.00605,
+        "classical_block_errors": 121,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.008544903574384812,
+        "ci_low": 0.003526093803315372,
+        "failures": 20,
+        "n": 3468,
+        "y": 0.0057670126874279125
+      },
+      "repeat_id": "code-capacity-023",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-unicycle_sp-p02000/summary.json"
+      },
+      "x": 0.02
+    },
+    {
+      "measurement": {
+        "ci_high": 0.03618113434444767,
+        "ci_low": 0.02569641586736511,
+        "failures": 133,
+        "mean_directed_edge_updates": 389427.9779005525,
+        "mean_iterations": 296.36832412523023,
+        "mean_seconds": 0.015616501132136279,
+        "mean_work": 296.36832412523023,
+        "n": 4344,
+        "type_i": 4,
+        "type_ii": 129,
+        "y": 0.03061694290976059
+      },
+      "metadata": {
+        "certified_branches_pruned": 4034,
+        "classical_block_error_rate": 0.03061694290976059,
+        "classical_block_errors": 133,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.04073529055989418,
+        "ci_low": 0.016953522651815222,
+        "failures": 20,
+        "n": 724,
+        "y": 0.027624309392265192
+      },
+      "repeat_id": "code-capacity-024",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-unicycle_sp-p03000/summary.json"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 0.10589453876980782,
+        "ci_low": 0.07417691178642943,
+        "failures": 116,
+        "mean_directed_edge_updates": 3487206.6359447003,
+        "mean_iterations": 2653.8863287250383,
+        "mean_seconds": 0.1062809109892473,
+        "mean_work": 2653.8863287250383,
+        "n": 1302,
+        "type_i": 1,
+        "type_ii": 115,
+        "y": 0.0890937019969278
+      },
+      "metadata": {
+        "certified_branches_pruned": 1075,
+        "classical_block_error_rate": 0.0890937019969278,
+        "classical_block_errors": 116,
+        "classical_uncertainty": "fixed-shot classification, separate from logical failure"
+      },
+      "original": {
+        "ci_high": 0.13395629413126195,
+        "ci_low": 0.05720913062834554,
+        "failures": 20,
+        "n": 217,
+        "y": 0.09216589861751152
+      },
+      "repeat_id": "code-capacity-025",
+      "selector": {
+        "dataset_id": "mackay-unicycle-paper-rates",
+        "source_evidence_path": "data/reproductions/mackay-0304161-paper-rates/results/unicycle74-unicycle_sp-p04000/summary.json"
+      },
+      "x": 0.04
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0134732813353646,
+        "ci_low": 0.008976115246823638,
+        "failures": 97,
+        "mean_iterations": 133.92612859097127,
+        "mean_seconds": 0.059828497179890555,
+        "mean_work": 133.92612859097127,
+        "n": 8772,
+        "type_i": 96,
+        "type_ii": 1,
+        "y": 0.011057911536707706
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.020234381250382755,
+        "ci_low": 0.008375517841616682,
+        "failures": 20,
+        "n": 1462,
+        "y": 0.013679890560875513
+      },
+      "repeat_id": "code-capacity-026",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r10-p060/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.09719009399838645,
+        "ci_low": 0.07136377746473996,
+        "failures": 154,
+        "mean_iterations": 210.04343105320305,
+        "mean_seconds": 0.08571679924538546,
+        "mean_work": 210.04343105320305,
+        "n": 1842,
+        "type_i": 154,
+        "type_ii": 0,
+        "y": 0.08360477741585233
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.09526756401634529,
+        "ci_low": 0.040243947639023225,
+        "failures": 20,
+        "n": 307,
+        "y": 0.06514657980456026
+      },
+      "repeat_id": "code-capacity-027",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r10-p070/summary.json"
+      },
+      "x": 0.07
+    },
+    {
+      "measurement": {
+        "ci_high": 0.31449801193158655,
+        "ci_low": 0.2496918514815348,
+        "failures": 216,
+        "mean_iterations": 391.6666666666667,
+        "mean_seconds": 0.16721222041927084,
+        "mean_work": 391.6666666666667,
+        "n": 768,
+        "type_i": 216,
+        "type_ii": 0,
+        "y": 0.28125
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.323311378250187,
+        "ci_low": 0.14643063039406334,
+        "failures": 20,
+        "n": 87,
+        "y": 0.22988505747126436
+      },
+      "repeat_id": "code-capacity-028",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r10-p080/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.013909171377037274,
+        "ci_low": 0.010379919691830804,
+        "failures": 184,
+        "mean_iterations": 104.5841519318926,
+        "mean_seconds": 0.04276549033117224,
+        "mean_work": 104.5841519318926,
+        "n": 15270,
+        "type_i": 184,
+        "type_ii": 0,
+        "y": 0.012049770792403405
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.011638602193397168,
+        "ci_low": 0.004806620301227932,
+        "failures": 20,
+        "n": 2545,
+        "y": 0.007858546168958742
+      },
+      "repeat_id": "code-capacity-029",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r2-p040/summary.json"
+      },
+      "x": 0.04
+    },
+    {
+      "measurement": {
+        "ci_high": 0.08254849700113046,
+        "ci_low": 0.0618994460907864,
+        "failures": 179,
+        "mean_iterations": 116.26602564102564,
+        "mean_seconds": 0.05682899528125,
+        "mean_work": 116.26602564102564,
+        "n": 2496,
+        "type_i": 179,
+        "type_ii": 0,
+        "y": 0.07171474358974358
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.07057474607296424,
+        "ci_low": 0.029610481609522177,
+        "failures": 20,
+        "n": 416,
+        "y": 0.04807692307692308
+      },
+      "repeat_id": "code-capacity-030",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r2-p060/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.3970969213115485,
+        "ci_low": 0.32792586293134096,
+        "failures": 278,
+        "mean_iterations": 141.92708333333334,
+        "mean_seconds": 0.07245466812760418,
+        "mean_work": 141.92708333333334,
+        "n": 768,
+        "type_i": 278,
+        "type_ii": 0,
+        "y": 0.3619791666666667
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.3582117319831839,
+        "ci_low": 0.16418971961401796,
+        "failures": 20,
+        "n": 78,
+        "y": 0.2564102564102564
+      },
+      "repeat_id": "code-capacity-031",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r2-p080/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.02468397359430652,
+        "ci_low": 0.01671119931949655,
+        "failures": 104,
+        "mean_iterations": 125.81468394189243,
+        "mean_seconds": 0.05597603553180212,
+        "mean_work": 125.81468394189243,
+        "n": 5094,
+        "type_i": 104,
+        "type_ii": 0,
+        "y": 0.020416175893207697
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.034768830537452604,
+        "ci_low": 0.014447302240974999,
+        "failures": 20,
+        "n": 849,
+        "y": 0.023557126030624265
+      },
+      "repeat_id": "code-capacity-032",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r5-p060/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.3586021243408062,
+        "ci_low": 0.2911919194396476,
+        "failures": 249,
+        "mean_iterations": 251.30208333333334,
+        "mean_seconds": 0.12337736619661457,
+        "mean_work": 251.30208333333334,
+        "n": 768,
+        "type_i": 249,
+        "type_ii": 0,
+        "y": 0.32421875
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.34182011882105273,
+        "ci_low": 0.15579071279561826,
+        "failures": 20,
+        "n": 82,
+        "y": 0.24390243902439024
+      },
+      "repeat_id": "code-capacity-033",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r5-p080/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.008081242740276343,
+        "ci_low": 0.005565166982309998,
+        "failures": 115,
+        "mean_iterations": 169.23257176332748,
+        "mean_seconds": 0.08741051801575864,
+        "mean_work": 169.23257176332748,
+        "n": 17070,
+        "type_i": 115,
+        "type_ii": 0,
+        "y": 0.006736965436438196
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.010413211145541452,
+        "ci_low": 0.00429916423454393,
+        "failures": 20,
+        "n": 2845,
+        "y": 0.007029876977152899
+      },
+      "repeat_id": "code-capacity-034",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r50-p060/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.06629833955649427,
+        "ci_low": 0.046365974768770975,
+        "failures": 119,
+        "mean_iterations": 444.8501872659176,
+        "mean_seconds": 0.2316563582991573,
+        "mean_work": 444.8501872659176,
+        "n": 2136,
+        "type_i": 119,
+        "type_ii": 0,
+        "y": 0.05571161048689138
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.08232032665623146,
+        "ci_low": 0.03465008396617387,
+        "failures": 20,
+        "n": 356,
+        "y": 0.056179775280898875
+      },
+      "repeat_id": "code-capacity-035",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r50-p070/summary.json"
+      },
+      "x": 0.07
+    },
+    {
+      "measurement": {
+        "ci_high": 0.2916410068079665,
+        "ci_low": 0.22845027552145758,
+        "failures": 199,
+        "mean_iterations": 1481.5104166666667,
+        "mean_seconds": 0.7559163219713542,
+        "mean_work": 1481.5104166666667,
+        "n": 768,
+        "type_i": 199,
+        "type_ii": 0,
+        "y": 0.2591145833333333
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.309878629049686,
+        "ci_low": 0.1397170146267253,
+        "failures": 20,
+        "n": 91,
+        "y": 0.21978021978021978
+      },
+      "repeat_id": "code-capacity-036",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t100_r50-p080/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.005693580920534221,
+        "ci_low": 0.0037547416671635542,
+        "failures": 93,
+        "mean_iterations": 114.6815,
+        "mean_seconds": 0.0529216123846,
+        "mean_work": 114.6815,
+        "n": 20000,
+        "type_i": 89,
+        "type_ii": 4,
+        "y": 0.00465
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.007686064508938401,
+        "ci_low": 0.003170976696068806,
+        "failures": 20,
+        "n": 3856,
+        "y": 0.005186721991701245
+      },
+      "repeat_id": "code-capacity-037",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t10_r882-p060/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.05432838376998654,
+        "ci_low": 0.0396510190905033,
+        "failures": 154,
+        "mean_iterations": 614.8790078644888,
+        "mean_seconds": 0.28125801218572294,
+        "mean_work": 614.8790078644888,
+        "n": 3306,
+        "type_i": 149,
+        "type_ii": 5,
+        "y": 0.04658197217180883
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.053422788426848465,
+        "ci_low": 0.022309909366527554,
+        "failures": 20,
+        "n": 551,
+        "y": 0.036297640653357534
+      },
+      "repeat_id": "code-capacity-038",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t10_r882-p070/summary.json"
+      },
+      "x": 0.07
+    },
+    {
+      "measurement": {
+        "ci_high": 0.2360744754034373,
+        "ci_low": 0.17766369324585382,
+        "failures": 158,
+        "mean_iterations": 2188.4244791666665,
+        "mean_seconds": 1.065648577174479,
+        "mean_work": 2188.4244791666665,
+        "n": 768,
+        "type_i": 157,
+        "type_ii": 1,
+        "y": 0.20572916666666666
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.28069795797361247,
+        "ci_low": 0.1253537450775481,
+        "failures": 20,
+        "n": 101,
+        "y": 0.19801980198019803
+      },
+      "repeat_id": "code-capacity-039",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t10_r882-p080/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.007618321863415802,
+        "ci_low": 0.005133529937452248,
+        "failures": 103,
+        "mean_iterations": 54.989259123642135,
+        "mean_seconds": 0.026387702564201147,
+        "mean_work": 54.989259123642135,
+        "n": 16386,
+        "type_i": 101,
+        "type_ii": 2,
+        "y": 0.0062858537776150376
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.010847196548730256,
+        "ci_low": 0.004478847851601364,
+        "failures": 20,
+        "n": 2731,
+        "y": 0.007323324789454412
+      },
+      "repeat_id": "code-capacity-040",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t1_r882-p060/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.06217757424555625,
+        "ci_low": 0.043971108559009424,
+        "failures": 127,
+        "mean_iterations": 115.35277088502895,
+        "mean_seconds": 0.06532077264557486,
+        "mean_work": 115.35277088502895,
+        "n": 2418,
+        "type_i": 127,
+        "type_ii": 0,
+        "y": 0.05252274607113317
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.07282618099493836,
+        "ci_low": 0.03057393408556607,
+        "failures": 20,
+        "n": 403,
+        "y": 0.04962779156327544
+      },
+      "repeat_id": "code-capacity-041",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t1_r882-p070/summary.json"
+      },
+      "x": 0.07
+    },
+    {
+      "measurement": {
+        "ci_high": 0.2537663172088735,
+        "ci_low": 0.19369314047364808,
+        "failures": 171,
+        "mean_iterations": 285.71875,
+        "mean_seconds": 0.11595891250390625,
+        "mean_work": 285.71875,
+        "n": 768,
+        "type_i": 169,
+        "type_ii": 2,
+        "y": 0.22265625
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.309878629049686,
+        "ci_low": 0.1397170146267253,
+        "failures": 20,
+        "n": 91,
+        "y": 0.21978021978021978
+      },
+      "repeat_id": "code-capacity-042",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/b1-bpgd_t1_r882-p080/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.047257253848122925,
+        "ci_low": 0.033573220513426365,
+        "failures": 132,
+        "mean_iterations": 744.7515151515152,
+        "mean_seconds": 0.7569116816227273,
+        "mean_work": 744.7515151515152,
+        "n": 3300,
+        "type_i": 27,
+        "type_ii": 105,
+        "y": 0.04
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.053519139398743094,
+        "ci_low": 0.02235072838534017,
+        "failures": 20,
+        "n": 550,
+        "y": 0.03636363636363636
+      },
+      "repeat_id": "code-capacity-043",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/c2-bpgd_t10_r1922-p070/summary.json"
+      },
+      "x": 0.07
+    },
+    {
+      "measurement": {
+        "ci_high": 0.003916151780460446,
+        "ci_low": 0.002333787163523983,
+        "failures": 61,
+        "mean_iterations": 29.5382,
+        "mean_seconds": 0.0340371146256,
+        "mean_work": 29.5382,
+        "n": 20000,
+        "type_i": 6,
+        "type_ii": 55,
+        "y": 0.00305
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.0067937995995267855,
+        "ci_low": 0.0028022078540808843,
+        "failures": 20,
+        "n": 4363,
+        "y": 0.0045840018336007335
+      },
+      "repeat_id": "code-capacity-044",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/c2-qbp-p105/summary.json"
+      },
+      "x": 0.105
+    },
+    {
+      "measurement": {
+        "ci_high": 0.01953124744711919,
+        "ci_low": 0.012486743127878853,
+        "failures": 80,
+        "mean_iterations": 108.80365566037736,
+        "mean_seconds": 0.11292848924213837,
+        "mean_work": 108.80365566037736,
+        "n": 5088,
+        "type_i": 16,
+        "type_ii": 64,
+        "y": 0.015723270440251572
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.03480961913280157,
+        "ci_low": 0.014464408241664738,
+        "failures": 20,
+        "n": 848,
+        "y": 0.02358490566037736
+      },
+      "repeat_id": "code-capacity-045",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/c2-qbp-p120/summary.json"
+      },
+      "x": 0.12
+    },
+    {
+      "measurement": {
+        "ci_high": 0.1100948162162971,
+        "ci_low": 0.0770488890949498,
+        "failures": 115,
+        "mean_iterations": 979.6481481481482,
+        "mean_seconds": 1.0099953602093397,
+        "mean_work": 979.6481481481482,
+        "n": 1242,
+        "type_i": 48,
+        "type_ii": 67,
+        "y": 0.09259259259259259
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.14028458494276633,
+        "ci_low": 0.06002081689272114,
+        "failures": 20,
+        "n": 207,
+        "y": 0.0966183574879227
+      },
+      "repeat_id": "code-capacity-046",
+      "selector": {
+        "dataset_id": "yao-bpgd-completion",
+        "source_evidence_path": "data/reproductions/yao-2312-10950-bpgd-completion/results/c2-qbp-p135/summary.json"
+      },
+      "x": 0.135
+    },
+    {
+      "measurement": {
+        "ci_high": 0.014505071610403212,
+        "ci_low": 0.010386677369081282,
+        "failures": 142,
+        "mean_directed_edge_updates": 102992.18722887385,
+        "mean_iterations": 13.847128231823703,
+        "mean_seconds": 0.0012529683123373243,
+        "mean_work": 13.847128231823703,
+        "n": 11526,
+        "type_i": 142,
+        "type_ii": 0,
+        "y": 0.012319972236682283
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.00106857,
+          "0.95": 0.0017641355,
+          "0.99": 0.008480771
+        }
+      },
+      "original": {
+        "ci_high": 0.015410605841877466,
+        "ci_low": 0.006370730682217597,
+        "failures": 20,
+        "n": 1921,
+        "y": 0.010411244143675169
+      },
+      "repeat_id": "code-capacity-047",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/beam128-p0600/confirmation/5e68c1099a79880588541401/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.18942275122745003,
+        "ci_low": 0.13612409101353365,
+        "failures": 124,
+        "mean_directed_edge_updates": 345403.984375,
+        "mean_iterations": 46.48828125,
+        "mean_seconds": 0.003954149147135416,
+        "mean_work": 46.48828125,
+        "n": 768,
+        "type_i": 124,
+        "type_ii": 0,
+        "y": 0.16145833333333334
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0019064045,
+          "0.95": 0.012961978249999999,
+          "0.99": 0.019960368670000006
+        }
+      },
+      "original": {
+        "ci_high": 0.2419240370390643,
+        "ci_low": 0.10671288740114958,
+        "failures": 20,
+        "n": 118,
+        "y": 0.1694915254237288
+      },
+      "repeat_id": "code-capacity-048",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/beam128-p0800/confirmation/cdac1a71330d5a598dd70aa8/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.03174758518385707,
+        "ci_low": 0.023332008698768277,
+        "failures": 164,
+        "mean_directed_edge_updates": 117195.74758574758,
+        "mean_iterations": 15.758241758241759,
+        "mean_seconds": 0.0017445501565101565,
+        "mean_work": 15.758241758241759,
+        "n": 6006,
+        "type_i": 164,
+        "type_ii": 0,
+        "y": 0.027306027306027308
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0016751265,
+          "0.95": 0.00326611475,
+          "0.99": 0.004114825449999997
+        }
+      },
+      "original": {
+        "ci_high": 0.0295124016250978,
+        "ci_low": 0.012245979969949614,
+        "failures": 20,
+        "n": 1001,
+        "y": 0.01998001998001998
+      },
+      "repeat_id": "code-capacity-049",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/beam32-p0600/confirmation/db7c96e0ee0aa5a13e02275d/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.36658596546312167,
+        "ci_low": 0.2987725921426392,
+        "failures": 255,
+        "mean_directed_edge_updates": 246442.94270833334,
+        "mean_iterations": 33.151041666666664,
+        "mean_seconds": 0.0014061828671875,
+        "mean_work": 33.151041666666664,
+        "n": 768,
+        "type_i": 255,
+        "type_ii": 0,
+        "y": 0.33203125
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.001407771,
+          "0.95": 0.0023258208500000002,
+          "0.99": 0.0024190038800000003
+        }
+      },
+      "original": {
+        "ci_high": 0.5896627838939661,
+        "ci_low": 0.29644392386585827,
+        "failures": 20,
+        "n": 45,
+        "y": 0.4444444444444444
+      },
+      "repeat_id": "code-capacity-050",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/beam32-p0800/confirmation/66dfbaef15fbef4825b436b2/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.015289858052918588,
+        "ci_low": 0.009903110454541758,
+        "failures": 85,
+        "mean_directed_edge_updates": 61175.13986013986,
+        "mean_iterations": 8.222465034965035,
+        "mean_seconds": 0.00046565583479020976,
+        "mean_work": 8.222465034965035,
+        "n": 6864,
+        "type_i": 85,
+        "type_ii": 0,
+        "y": 0.012383449883449884
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0004201975,
+          "0.95": 0.0007444830999999998,
+          "0.99": 0.0015389354899999993
+        }
+      },
+      "original": {
+        "ci_high": 0.02583748178202638,
+        "ci_low": 0.010710645243949983,
+        "failures": 20,
+        "n": 1144,
+        "y": 0.017482517482517484
+      },
+      "repeat_id": "code-capacity-051",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/bp-p0400/confirmation/79ba8bebf6dc95c84aa86312/summary.json"
+      },
+      "x": 0.04
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0755922541557434,
+        "ci_low": 0.05479585305002342,
+        "failures": 145,
+        "mean_directed_edge_updates": 116397.54010695187,
+        "mean_iterations": 15.644830659536542,
+        "mean_seconds": 0.0010232055695187166,
+        "mean_work": 15.644830659536542,
+        "n": 2244,
+        "type_i": 145,
+        "type_ii": 0,
+        "y": 0.06461675579322639
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.000862275,
+          "0.95": 0.00222766695,
+          "0.99": 0.0027552092900000034
+        }
+      },
+      "original": {
+        "ci_high": 0.07840577054304504,
+        "ci_low": 0.032966813315125854,
+        "failures": 20,
+        "n": 374,
+        "y": 0.053475935828877004
+      },
+      "repeat_id": "code-capacity-052",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/bp-p0600/confirmation/79ba8bebf6dc95c84aa86312/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.3652560441682965,
+        "ci_low": 0.2975084256737323,
+        "failures": 254,
+        "mean_directed_edge_updates": 248590.9375,
+        "mean_iterations": 33.412760416666664,
+        "mean_seconds": 0.0017982465130208332,
+        "mean_work": 33.412760416666664,
+        "n": 768,
+        "type_i": 254,
+        "type_ii": 0,
+        "y": 0.3307291666666667
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.001639011,
+          "0.95": 0.00326312885,
+          "0.99": 0.0033528730300000005
+        }
+      },
+      "original": {
+        "ci_high": 0.493762138240782,
+        "ci_low": 0.23813837921348285,
+        "failures": 20,
+        "n": 55,
+        "y": 0.36363636363636365
+      },
+      "repeat_id": "code-capacity-053",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/bp-p0800/confirmation/79ba8bebf6dc95c84aa86312/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.1062064903254891,
+        "ci_low": 0.07126083220655809,
+        "failures": 93,
+        "mean_directed_edge_updates": 241954.1242937853,
+        "mean_iterations": 32.52071563088512,
+        "mean_seconds": 0.0037550741393596984,
+        "mean_work": 32.52071563088512,
+        "n": 1062,
+        "type_i": 0,
+        "type_ii": 93,
+        "y": 0.08757062146892655
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0012934145,
+          "0.95": 0.006202248699999993,
+          "0.99": 0.006666616210000001
+        }
+      },
+      "original": {
+        "ci_high": 0.16344400327327366,
+        "ci_low": 0.07040189100432585,
+        "failures": 20,
+        "n": 177,
+        "y": 0.11299435028248588
+      },
+      "repeat_id": "code-capacity-054",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/cs10-p0800/confirmation/876d870df9d0841291a07b93/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.009740962760738625,
+        "ci_low": 0.006795027085715001,
+        "failures": 123,
+        "mean_directed_edge_updates": 117414.01355121563,
+        "mean_iterations": 15.781453434303176,
+        "mean_seconds": 0.0010992426361100041,
+        "mean_work": 15.781453434303176,
+        "n": 15054,
+        "type_i": 0,
+        "type_ii": 123,
+        "y": 0.008170585890793145
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0005859105,
+          "0.95": 0.001542093699999997,
+          "0.99": 0.0024586660099999986
+        }
+      },
+      "original": {
+        "ci_high": 0.01180530706537967,
+        "ci_low": 0.004875681013941599,
+        "failures": 20,
+        "n": 2509,
+        "y": 0.007971303308090873
+      },
+      "repeat_id": "code-capacity-055",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/osd0-p0600/confirmation/69e7a16e91b319fa04e6258d/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.18665898497252315,
+        "ci_low": 0.13370030031625624,
+        "failures": 122,
+        "mean_directed_edge_updates": 246760.0,
+        "mean_iterations": 33.166666666666664,
+        "mean_seconds": 0.004311509114583333,
+        "mean_work": 33.166666666666664,
+        "n": 768,
+        "type_i": 0,
+        "type_ii": 122,
+        "y": 0.15885416666666666
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0015637355,
+          "0.95": 0.0037443461,
+          "0.99": 0.00424627999
+        }
+      },
+      "original": {
+        "ci_high": 0.2254259174632824,
+        "ci_low": 0.09892711412983618,
+        "failures": 20,
+        "n": 127,
+        "y": 0.15748031496062992
+      },
+      "repeat_id": "code-capacity-056",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/osd0-p0800/confirmation/69e7a16e91b319fa04e6258d/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.009078744136914365,
+        "ci_low": 0.006199585892128578,
+        "failures": 110,
+        "mean_directed_edge_updates": 90697.43421052632,
+        "mean_iterations": 6.095257675438597,
+        "mean_seconds": 0.003012832608004386,
+        "mean_work": 6.095257675438597,
+        "n": 14592,
+        "type_i": 110,
+        "type_ii": 0,
+        "y": 0.007538377192982456
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0026107145,
+          "0.95": 0.004748531399999996,
+          "0.99": 0.012428327360000026
+        }
+      },
+      "original": {
+        "ci_high": 0.012178407795069264,
+        "ci_low": 0.005030267156150345,
+        "failures": 20,
+        "n": 2432,
+        "y": 0.008223684210526315
+      },
+      "repeat_id": "code-capacity-057",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/qbp-p0600/confirmation/43f20595d88e232668f7e5c0/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.034326953260172446,
+        "ci_low": 0.024590285959010038,
+        "failures": 140,
+        "mean_directed_edge_updates": 152777.3,
+        "mean_iterations": 10.267291666666667,
+        "mean_seconds": 0.004939048952291666,
+        "mean_work": 10.267291666666667,
+        "n": 4800,
+        "type_i": 140,
+        "type_ii": 0,
+        "y": 0.029166666666666667
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.004268301,
+          "0.95": 0.010700798400000008,
+          "0.99": 0.014831272050000012
+        }
+      },
+      "original": {
+        "ci_high": 0.03688672546974083,
+        "ci_low": 0.015336005275369331,
+        "failures": 20,
+        "n": 800,
+        "y": 0.025
+      },
+      "repeat_id": "code-capacity-058",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/qbp-p0800/confirmation/43f20595d88e232668f7e5c0/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.24016372251614448,
+        "ci_low": 0.18135623952515947,
+        "failures": 161,
+        "mean_directed_edge_updates": 291438.75,
+        "mean_iterations": 19.5859375,
+        "mean_seconds": 0.00938687981640625,
+        "mean_work": 19.5859375,
+        "n": 768,
+        "type_i": 161,
+        "type_ii": 0,
+        "y": 0.20963541666666666
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0082153465,
+          "0.95": 0.0155639105,
+          "0.99": 0.01791038236000004
+        }
+      },
+      "original": {
+        "ci_high": 0.316453469299049,
+        "ci_low": 0.1429948758235286,
+        "failures": 20,
+        "n": 89,
+        "y": 0.2247191011235955
+      },
+      "repeat_id": "code-capacity-059",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/qbp-p1000/confirmation/43f20595d88e232668f7e5c0/summary.json"
+      },
+      "x": 0.1
+    },
+    {
+      "measurement": {
+        "ci_high": 0.08459612226391525,
+        "ci_low": 0.0589601985865804,
+        "failures": 115,
+        "mean_directed_edge_updates": 293622.81481481483,
+        "mean_iterations": 19.732716049382717,
+        "mean_seconds": 0.012942261614814814,
+        "mean_work": 19.732716049382717,
+        "n": 1620,
+        "type_i": 0,
+        "type_ii": 115,
+        "y": 0.07098765432098765
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0084055355,
+          "0.95": 0.02097276885,
+          "0.99": 0.023401135179999998
+        }
+      },
+      "original": {
+        "ci_high": 0.1081048777072488,
+        "ci_low": 0.04583113372265664,
+        "failures": 20,
+        "n": 270,
+        "y": 0.07407407407407407
+      },
+      "repeat_id": "code-capacity-060",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/qbp_cs10-p1000/confirmation/eca4964da72bd46abce26b2e/summary.json"
+      },
+      "x": 0.1
+    },
+    {
+      "measurement": {
+        "ci_high": 0.6961678865046443,
+        "ci_low": 0.628097196680927,
+        "failures": 509,
+        "mean_directed_edge_updates": 452619.375,
+        "mean_iterations": 30.41796875,
+        "mean_seconds": 0.024160473584635418,
+        "mean_work": 30.41796875,
+        "n": 768,
+        "type_i": 0,
+        "type_ii": 509,
+        "y": 0.6627604166666666
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0209720855,
+          "0.95": 0.02273176425,
+          "0.99": 0.025608527880000044
+        }
+      },
+      "original": {
+        "ci_high": 0.6662109938869034,
+        "ci_low": 0.34780220935734085,
+        "failures": 20,
+        "n": 39,
+        "y": 0.5128205128205128
+      },
+      "repeat_id": "code-capacity-061",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/qbp_cs10-p1200/confirmation/eca4964da72bd46abce26b2e/summary.json"
+      },
+      "x": 0.12
+    },
+    {
+      "measurement": {
+        "ci_high": 0.09351287126534584,
+        "ci_low": 0.06537304543501289,
+        "failures": 116,
+        "mean_directed_edge_updates": 288799.0243902439,
+        "mean_iterations": 19.408536585365855,
+        "mean_seconds": 0.012005062557588077,
+        "mean_work": 19.408536585365855,
+        "n": 1476,
+        "type_i": 0,
+        "type_ii": 116,
+        "y": 0.07859078590785908
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0083517175,
+          "0.95": 0.01701443825,
+          "0.99": 0.01824723925
+        }
+      },
+      "original": {
+        "ci_high": 0.11845755410767336,
+        "ci_low": 0.050367091703811775,
+        "failures": 20,
+        "n": 246,
+        "y": 0.08130081300813008
+      },
+      "repeat_id": "code-capacity-062",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/qbp_osd0-p1000/confirmation/9683981a7f9e971572830591/summary.json"
+      },
+      "x": 0.1
+    },
+    {
+      "measurement": {
+        "ci_high": 0.7037554535534566,
+        "ci_low": 0.6360741635320613,
+        "failures": 515,
+        "mean_directed_edge_updates": 450255.625,
+        "mean_iterations": 30.259114583333332,
+        "mean_seconds": 0.0208265763828125,
+        "mean_work": 30.259114583333332,
+        "n": 768,
+        "type_i": 0,
+        "type_ii": 515,
+        "y": 0.6705729166666666
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.017197134,
+          "0.95": 0.018774402899999997,
+          "0.99": 0.0214317971
+        }
+      },
+      "original": {
+        "ci_high": 0.711728556209243,
+        "ci_low": 0.3809767940893837,
+        "failures": 20,
+        "n": 36,
+        "y": 0.5555555555555556
+      },
+      "repeat_id": "code-capacity-063",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/qbp_osd0-p1200/confirmation/9683981a7f9e971572830591/summary.json"
+      },
+      "x": 0.12
+    },
+    {
+      "measurement": {
+        "ci_high": 0.025193002074008142,
+        "ci_low": 0.01819350789568333,
+        "failures": 148,
+        "mean_directed_edge_updates": 110158.01393728223,
+        "mean_iterations": 14.806184668989546,
+        "mean_seconds": 0.0012271286489547038,
+        "mean_work": 14.806184668989546,
+        "n": 6888,
+        "type_i": 148,
+        "type_ii": 0,
+        "y": 0.02148664343786295
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0009699365,
+          "0.95": 0.0015670885499999986,
+          "0.99": 0.009199399200000001
+        }
+      },
+      "original": {
+        "ci_high": 0.02574779900561678,
+        "ci_low": 0.010673214536968671,
+        "failures": 20,
+        "n": 1148,
+        "y": 0.017421602787456445
+      },
+      "repeat_id": "code-capacity-064",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/relay128-p0600/confirmation/491fae0e387314942f8953fd/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.27544546047377216,
+        "ci_low": 0.21351770083913685,
+        "failures": 187,
+        "mean_directed_edge_updates": 435985.9375,
+        "mean_iterations": 58.600260416666664,
+        "mean_seconds": 0.004025234727864584,
+        "mean_work": 58.600260416666664,
+        "n": 768,
+        "type_i": 187,
+        "type_ii": 0,
+        "y": 0.24348958333333334
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.0015876605,
+          "0.95": 0.012693862099999993,
+          "0.99": 0.0172327751
+        }
+      },
+      "original": {
+        "ci_high": 0.3198459193995849,
+        "ci_low": 0.14469231001666003,
+        "failures": 20,
+        "n": 88,
+        "y": 0.22727272727272727
+      },
+      "repeat_id": "code-capacity-065",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/relay128-p0800/confirmation/491fae0e387314942f8953fd/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.015525435525450347,
+        "ci_low": 0.00997494257712248,
+        "failures": 82,
+        "mean_directed_edge_updates": 56725.16956920257,
+        "mean_iterations": 7.624350748548732,
+        "mean_seconds": 0.0004946687687137183,
+        "mean_work": 7.624350748548732,
+        "n": 6546,
+        "type_i": 82,
+        "type_ii": 0,
+        "y": 0.012526733883287504
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.000441131,
+          "0.95": 0.00084827825,
+          "0.99": 0.0018305122500000008
+        }
+      },
+      "original": {
+        "ci_high": 0.02708761106113964,
+        "ci_low": 0.011232595398645783,
+        "failures": 20,
+        "n": 1091,
+        "y": 0.01833180568285976
+      },
+      "repeat_id": "code-capacity-066",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/relay32-p0400/confirmation/bb7ff2b69e38703ee45f8609/summary.json"
+      },
+      "x": 0.04
+    },
+    {
+      "measurement": {
+        "ci_high": 0.20870481294087892,
+        "ci_low": 0.1531555141580765,
+        "failures": 138,
+        "mean_directed_edge_updates": 149652.5,
+        "mean_iterations": 20.114583333333332,
+        "mean_seconds": 0.00118864972265625,
+        "mean_work": 20.114583333333332,
+        "n": 768,
+        "type_i": 138,
+        "type_ii": 0,
+        "y": 0.1796875
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.000919954,
+          "0.95": 0.00255311695,
+          "0.99": 0.0032232467700000003
+        }
+      },
+      "original": {
+        "ci_high": 0.2254259174632824,
+        "ci_low": 0.09892711412983618,
+        "failures": 20,
+        "n": 127,
+        "y": 0.15748031496062992
+      },
+      "repeat_id": "code-capacity-067",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/relay32-p0600/confirmation/bb7ff2b69e38703ee45f8609/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.024628773748496747,
+        "ci_low": 0.01838960632609759,
+        "failures": 183,
+        "mean_directed_edge_updates": 93126.6899930021,
+        "mean_iterations": 12.517028224865873,
+        "mean_seconds": 0.0005579218290179613,
+        "mean_work": 12.517028224865873,
+        "n": 8574,
+        "type_i": 183,
+        "type_ii": 0,
+        "y": 0.021343596920923722
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.000487191,
+          "0.95": 0.0010276027999999993,
+          "0.99": 0.0016245674200000032
+        }
+      },
+      "original": {
+        "ci_high": 0.02070022676446583,
+        "ci_low": 0.008569397077246507,
+        "failures": 20,
+        "n": 1429,
+        "y": 0.013995801259622114
+      },
+      "repeat_id": "code-capacity-068",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/tuned_bp-p0600/confirmation/ec1985ba0238dcd26e4a3619/summary.json"
+      },
+      "x": 0.06
+    },
+    {
+      "measurement": {
+        "ci_high": 0.2360744754034373,
+        "ci_low": 0.17766369324585382,
+        "failures": 158,
+        "mean_directed_edge_updates": 196627.1875,
+        "mean_iterations": 26.428385416666668,
+        "mean_seconds": 0.0016368408763020833,
+        "mean_work": 26.428385416666668,
+        "n": 768,
+        "type_i": 158,
+        "type_ii": 0,
+        "y": 0.20572916666666666
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.001350858,
+          "0.95": 0.00328862465,
+          "0.99": 0.0049794177200000065
+        }
+      },
+      "original": {
+        "ci_high": 0.3131317634341264,
+        "ci_low": 0.14133689846537045,
+        "failures": 20,
+        "n": 90,
+        "y": 0.2222222222222222
+      },
+      "repeat_id": "code-capacity-069",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/tuned_bp-p0800/confirmation/66586328b25732e133618128/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.010848706414041225,
+        "ci_low": 0.007239897550763405,
+        "failures": 98,
+        "mean_directed_edge_updates": 121487.52864157119,
+        "mean_iterations": 8.164484451718494,
+        "mean_seconds": 0.0036127463990725584,
+        "mean_work": 8.164484451718494,
+        "n": 10998,
+        "type_i": 98,
+        "type_ii": 0,
+        "y": 0.008910711038370612
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.003297749,
+          "0.95": 0.005982715899999994,
+          "0.99": 0.011338460980000012
+        }
+      },
+      "original": {
+        "ci_high": 0.01614868930712646,
+        "ci_low": 0.006677150843571954,
+        "failures": 20,
+        "n": 1833,
+        "y": 0.010911074740861976
+      },
+      "repeat_id": "code-capacity-070",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/tuned_qbp-p0800/confirmation/30dca643b8a39cdfadd4dfa7/summary.json"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.14768553543669302,
+        "ci_low": 0.10005095997172682,
+        "failures": 94,
+        "mean_directed_edge_updates": 242575.0,
+        "mean_iterations": 16.302083333333332,
+        "mean_seconds": 0.006094510389322917,
+        "mean_work": 16.302083333333332,
+        "n": 768,
+        "type_i": 94,
+        "type_ii": 0,
+        "y": 0.12239583333333333
+      },
+      "metadata": {
+        "latency_quantiles_seconds": {
+          "0.5": 0.005181471,
+          "0.95": 0.01201301495,
+          "0.99": 0.012422685660000002
+        }
+      },
+      "original": {
+        "ci_high": 0.24592251248522312,
+        "ci_low": 0.10861266894743644,
+        "failures": 20,
+        "n": 116,
+        "y": 0.1724137931034483
+      },
+      "repeat_id": "code-capacity-071",
+      "selector": {
+        "dataset_id": "panteleev-lp1054-full-stack",
+        "source_evidence_path": "data/reproductions/panteleev-2012-04068-lifted-product/results/tuned_qbp-p1000/confirmation/30dca643b8a39cdfadd4dfa7/summary.json"
+      },
+      "x": 0.1
+    },
+    {
+      "measurement": {
+        "ci_high": 2.2758299018242494e-05,
+        "ci_low": 1.713800984432002e-05,
+        "failures": 198,
+        "mean_directed_edge_updates": 0,
+        "mean_iterations": 0,
+        "n": 10000000,
+        "type_i": 0,
+        "type_ii": 198,
+        "y": 1.98e-05
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 3.4511059748926735e-05,
+        "ci_low": 1.4580081129205912e-05,
+        "failures": 23,
+        "n": 1000000,
+        "y": 2.3e-05
+      },
+      "repeat_id": "wursthorn-000",
+      "selector": {
+        "dataset_id": "wursthorn-asced-comparison",
+        "point_id": "146"
+      },
+      "x": 0.015
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0005286861682158328,
+        "ci_low": 0.0004776193379696666,
+        "failures": 1508,
+        "mean_directed_edge_updates": 0,
+        "mean_iterations": 0,
+        "n": 3000000,
+        "type_i": 0,
+        "type_ii": 1508,
+        "y": 0.0005026666666666667
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.0006020173931748712,
+        "ci_low": 0.000494833723237668,
+        "failures": 400,
+        "n": 731085,
+        "y": 0.0005471320024347374
+      },
+      "repeat_id": "wursthorn-001",
+      "selector": {
+        "dataset_id": "wursthorn-asced-comparison",
+        "point_id": "147"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 3.5710076684322977e-06,
+        "ci_low": 1.5377258715537135e-06,
+        "failures": 24,
+        "mean_directed_edge_updates": 0,
+        "mean_iterations": 0,
+        "n": 10000000,
+        "type_i": 0,
+        "type_ii": 24,
+        "y": 2.4e-06
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 7.224661569693315e-06,
+        "ci_low": 2.4220937031600326e-07,
+        "failures": 2,
+        "n": 1000000,
+        "y": 2e-06
+      },
+      "repeat_id": "wursthorn-002",
+      "selector": {
+        "dataset_id": "wursthorn-asced-comparison",
+        "point_id": "156"
+      },
+      "x": 0.015
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0001052827452896472,
+        "ci_low": 8.303448695045182e-05,
+        "failures": 281,
+        "mean_directed_edge_updates": 0,
+        "mean_iterations": 0,
+        "n": 3000000,
+        "type_i": 0,
+        "type_ii": 281,
+        "y": 9.366666666666666e-05
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.00011833039346928083,
+        "ci_low": 7.866114756309707e-05,
+        "failures": 97,
+        "n": 1000000,
+        "y": 9.7e-05
+      },
+      "repeat_id": "wursthorn-003",
+      "selector": {
+        "dataset_id": "wursthorn-asced-comparison",
+        "point_id": "157"
+      },
+      "x": 0.03
+    },
+    {
+      "measurement": {
+        "ci_high": 0.1772755265419825,
+        "ci_low": 0.14499139676497289,
+        "failures": 329,
+        "mean_seconds": 0.04394732184375,
+        "mean_work": 956.05224609375,
+        "n": 2048,
+        "y": 0.16064453125
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.19484667872315029,
+        "ci_low": 0.12945057269205582,
+        "failures": 82,
+        "n": 512,
+        "y": 0.16015625
+      },
+      "repeat_id": "fair-000",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "beam-g0500-i05"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.48330235952885386,
+        "ci_low": 0.43965978015999924,
+        "failures": 945,
+        "mean_seconds": 0.27671118099853514,
+        "mean_work": 6047.19140625,
+        "n": 2048,
+        "y": 0.46142578125
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.49738558580435405,
+        "ci_low": 0.40940855879752974,
+        "failures": 232,
+        "n": 512,
+        "y": 0.453125
+      },
+      "repeat_id": "fair-001",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "beam-g1000-i10"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.17930343415748887,
+        "ci_low": 0.14686401845587407,
+        "failures": 333,
+        "mean_seconds": 0.04581211791162109,
+        "mean_work": 985.81640625,
+        "n": 2048,
+        "y": 0.16259765625
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.19274871387482798,
+        "ci_low": 0.12766593985452807,
+        "failures": 81,
+        "n": 512,
+        "y": 0.158203125
+      },
+      "repeat_id": "fair-002",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "relay-g0500-i20"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.1980242006726957,
+        "ci_low": 0.16422327597667485,
+        "failures": 370,
+        "mean_seconds": 0.15973811141455077,
+        "mean_work": 3487.32421875,
+        "n": 2048,
+        "y": 0.1806640625
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.22405495022498748,
+        "ci_low": 0.15460085771235707,
+        "failures": 96,
+        "n": 512,
+        "y": 0.1875
+      },
+      "repeat_id": "fair-003",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "relay-g1000-i10"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.47920667891737645,
+        "ci_low": 0.45169213912889866,
+        "failures": 2383,
+        "mean_seconds": 0.09646061138730469,
+        "mean_work": 2052.1505859375,
+        "n": 5120,
+        "y": 0.4654296875
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.48869902049029024,
+        "ci_low": 0.43335575824660094,
+        "failures": 590,
+        "n": 1280,
+        "y": 0.4609375
+      },
+      "repeat_id": "fair-004",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "beam-g0500-i05"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.817378856977344,
+        "ci_low": 0.7955516743332656,
+        "failures": 4130,
+        "mean_seconds": 0.48774918478535156,
+        "mean_work": 10243.42265625,
+        "n": 5120,
+        "y": 0.806640625
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.826076872873412,
+        "ci_low": 0.7818892613291929,
+        "failures": 1030,
+        "n": 1280,
+        "y": 0.8046875
+      },
+      "repeat_id": "fair-005",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "beam-g1000-i05"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.4811622904854826,
+        "ci_low": 0.4536405490486672,
+        "failures": 2393,
+        "mean_seconds": 0.09141071855019531,
+        "mean_work": 2005.0453125,
+        "n": 5120,
+        "y": 0.4673828125
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.48400101123264233,
+        "ci_low": 0.4287003438358578,
+        "failures": 584,
+        "n": 1280,
+        "y": 0.45625
+      },
+      "repeat_id": "fair-006",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "relay-g0500-i20"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5204256580087052,
+        "ci_low": 0.4928480155237135,
+        "failures": 2594,
+        "mean_seconds": 0.312577997705664,
+        "mean_work": 6693.8484375,
+        "n": 5120,
+        "y": 0.506640625
+      },
+      "metadata": {},
+      "original": {
+        "ci_high": 0.5300932433763981,
+        "ci_low": 0.4745834705008958,
+        "failures": 643,
+        "n": 1280,
+        "y": 0.50234375
+      },
+      "repeat_id": "fair-007",
+      "selector": {
+        "dataset_id": "bb72-fair-beam-relay-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "relay-g1000-i10"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.2106378476293711,
+        "ci_low": 0.1759881358947838,
+        "failures": 395,
+        "mean_directed_edge_updates": 1788.5390625,
+        "mean_seconds": 0.037462724588378904,
+        "mean_work": 894.26953125,
+        "n": 2048,
+        "y": 0.19287109375
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.23855509256175966,
+        "ci_low": 0.167281249152031,
+        "failures": 103,
+        "n": 512,
+        "y": 0.201171875
+      },
+      "repeat_id": "bpsf-000",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g0500-bp20"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.20912563125400635,
+        "ci_low": 0.17457492727100865,
+        "failures": 392,
+        "mean_directed_edge_updates": 2273.6953125,
+        "mean_seconds": 0.04770449277636719,
+        "mean_work": 1136.84765625,
+        "n": 2048,
+        "y": 0.19140625
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.23648755790861087,
+        "ci_low": 0.16546580761202204,
+        "failures": 102,
+        "n": 512,
+        "y": 0.19921875
+      },
+      "repeat_id": "bpsf-001",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g0500-bp40"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.18234376364442764,
+        "ci_low": 0.14967448837244413,
+        "failures": 339,
+        "mean_directed_edge_updates": 1976.2734375,
+        "mean_seconds": 0.05838502625927734,
+        "mean_work": 988.13671875,
+        "n": 2048,
+        "y": 0.16552734375
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.2157393201572248,
+        "ci_low": 0.14738509617423887,
+        "failures": 92,
+        "n": 512,
+        "y": 0.1796875
+      },
+      "repeat_id": "bpsf-002",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g0500-bpsf20plus4x5"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.494060076337311,
+        "ci_low": 0.45035564303707587,
+        "failures": 967,
+        "mean_directed_edge_updates": 4360.078125,
+        "mean_seconds": 0.08485826532373048,
+        "mean_work": 2180.0390625,
+        "n": 2048,
+        "y": 0.47216796875
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.5208294744415161,
+        "ci_low": 0.43256757234850535,
+        "failures": 244,
+        "n": 512,
+        "y": 0.4765625
+      },
+      "repeat_id": "bpsf-003",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g1000-bp20"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.494060076337311,
+        "ci_low": 0.45035564303707587,
+        "failures": 967,
+        "mean_directed_edge_updates": 8363.671875,
+        "mean_seconds": 0.2748243621328125,
+        "mean_work": 4181.8359375,
+        "n": 2048,
+        "y": 0.47216796875
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.5208294744415161,
+        "ci_low": 0.43256757234850535,
+        "failures": 244,
+        "n": 512,
+        "y": 0.4765625
+      },
+      "repeat_id": "bpsf-004",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g1000-bp40"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.35042516863431206,
+        "ci_low": 0.3092434491571533,
+        "failures": 675,
+        "mean_directed_edge_updates": 7399.8984375,
+        "mean_seconds": 0.3359959534233398,
+        "mean_work": 3699.94921875,
+        "n": 2048,
+        "y": 0.32958984375
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.39466052879366215,
+        "ci_low": 0.3101896744588339,
+        "failures": 180,
+        "n": 512,
+        "y": 0.3515625
+      },
+      "repeat_id": "bpsf-005",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g1000-bpsf20plus4x5"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.1975190817562671,
+        "ci_low": 0.1637532563477672,
+        "failures": 369,
+        "mean_directed_edge_updates": 2070.140625,
+        "mean_seconds": 0.2025615987836914,
+        "mean_work": 1035.0703125,
+        "n": 2048,
+        "y": 0.18017578125
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.21989994473225252,
+        "ci_low": 0.15099013384578147,
+        "failures": 94,
+        "n": 512,
+        "y": 0.18359375
+      },
+      "repeat_id": "bpsf-006",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g0500-bp20"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.1924653761932761,
+        "ci_low": 0.15905558438390127,
+        "failures": 359,
+        "mean_directed_edge_updates": 2737.546875,
+        "mean_seconds": 0.2585155442861328,
+        "mean_work": 1368.7734375,
+        "n": 2048,
+        "y": 0.17529296875
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.2157393201572248,
+        "ci_low": 0.14738509617423887,
+        "failures": 92,
+        "n": 512,
+        "y": 0.1796875
+      },
+      "repeat_id": "bpsf-007",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g0500-bp40"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.18436964558792604,
+        "ci_low": 0.15154914287074245,
+        "failures": 343,
+        "mean_directed_edge_updates": 2608.875,
+        "mean_seconds": 0.25204253458154297,
+        "mean_work": 1304.4375,
+        "n": 2048,
+        "y": 0.16748046875
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.2157393201572248,
+        "ci_low": 0.14738509617423887,
+        "failures": 92,
+        "n": 512,
+        "y": 0.1796875
+      },
+      "repeat_id": "bpsf-008",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g0500-bpsf20plus4x5"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.22322528575262338,
+        "ci_low": 0.18777927923279808,
+        "failures": 420,
+        "mean_directed_edge_updates": 2137.4296875,
+        "mean_seconds": 0.19985931151367187,
+        "mean_work": 1068.71484375,
+        "n": 2048,
+        "y": 0.205078125
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.23648755790861087,
+        "ci_low": 0.16546580761202204,
+        "failures": 102,
+        "n": 512,
+        "y": 0.19921875
+      },
+      "repeat_id": "bpsf-009",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g1000-bp20"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.21265355016793674,
+        "ci_low": 0.17787300168424747,
+        "failures": 399,
+        "mean_directed_edge_updates": 3112.59375,
+        "mean_seconds": 0.27705385821826173,
+        "mean_work": 1556.296875,
+        "n": 2048,
+        "y": 0.19482421875
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.22820447056448379,
+        "ci_low": 0.15821713041289975,
+        "failures": 98,
+        "n": 512,
+        "y": 0.19140625
+      },
+      "repeat_id": "bpsf-010",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g1000-bp40"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.18335680410930127,
+        "ci_low": 0.15061171578468063,
+        "failures": 341,
+        "mean_directed_edge_updates": 2671.9453125,
+        "mean_seconds": 0.2644908078510742,
+        "mean_work": 1335.97265625,
+        "n": 2048,
+        "y": 0.16650390625
+      },
+      "metadata": {
+        "runtime_available_shots": 2048,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.20531222879879468,
+        "ci_low": 0.13839835044417326,
+        "failures": 87,
+        "n": 512,
+        "y": 0.169921875
+      },
+      "repeat_id": "bpsf-011",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g1000-bpsf20plus4x5"
+      },
+      "x": 0.05
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5122283531119056,
+        "ci_low": 0.4846484295849675,
+        "failures": 2552,
+        "mean_directed_edge_updates": 3332.559375,
+        "mean_seconds": 0.077660420278125,
+        "mean_work": 1666.2796875,
+        "n": 5120,
+        "y": 0.4984375
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.5035600776915505,
+        "ci_low": 0.44811388127852075,
+        "failures": 609,
+        "n": 1280,
+        "y": 0.47578125
+      },
+      "repeat_id": "bpsf-012",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g0500-bp20"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5075425245088914,
+        "ci_low": 0.4799646062834583,
+        "failures": 2528,
+        "mean_directed_edge_updates": 4389.8625,
+        "mean_seconds": 0.10576745978749999,
+        "mean_work": 2194.93125,
+        "n": 5120,
+        "y": 0.49375
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.49965162202151536,
+        "ci_low": 0.44422781517205995,
+        "failures": 604,
+        "n": 1280,
+        "y": 0.471875
+      },
+      "repeat_id": "bpsf-013",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g0500-bp40"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.48585490088785743,
+        "ci_low": 0.45831759028064945,
+        "failures": 2417,
+        "mean_directed_edge_updates": 4127.709375,
+        "mean_seconds": 0.15059483794628906,
+        "mean_work": 2063.8546875,
+        "n": 5120,
+        "y": 0.4720703125
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.4808676553678358,
+        "ci_low": 0.4255980844638065,
+        "failures": 580,
+        "n": 1280,
+        "y": 0.453125
+      },
+      "repeat_id": "bpsf-014",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g0500-bpsf20plus4x5"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.8229174609832295,
+        "ci_low": 0.8013346692479321,
+        "failures": 4159,
+        "mean_directed_edge_updates": 7115.428125,
+        "mean_seconds": 0.1679001543248047,
+        "mean_work": 3557.7140625,
+        "n": 5120,
+        "y": 0.8123046875
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.8253302057390699,
+        "ci_low": 0.7810770892960326,
+        "failures": 1029,
+        "n": 1280,
+        "y": 0.80390625
+      },
+      "repeat_id": "bpsf-015",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g1000-bp20"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.8225356053073006,
+        "ci_low": 0.8009357251350324,
+        "failures": 4157,
+        "mean_directed_edge_updates": 14075.353125,
+        "mean_seconds": 0.3648869672658203,
+        "mean_work": 7037.6765625,
+        "n": 5120,
+        "y": 0.8119140625
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.8253302057390699,
+        "ci_low": 0.7810770892960326,
+        "failures": 1029,
+        "n": 1280,
+        "y": 0.80390625
+      },
+      "repeat_id": "bpsf-016",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g1000-bp40"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.6922673057346153,
+        "ci_low": 0.6665121460230535,
+        "failures": 3479,
+        "mean_directed_edge_updates": 13133.390625,
+        "mean_seconds": 0.6050255766472656,
+        "mean_work": 6566.6953125,
+        "n": 5120,
+        "y": 0.6794921875
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.689161592853904,
+        "ci_low": 0.6366486788077468,
+        "failures": 849,
+        "n": 1280,
+        "y": 0.66328125
+      },
+      "repeat_id": "bpsf-017",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "ms-g1000-bpsf20plus4x5"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5299845216631243,
+        "ci_low": 0.5024188577671957,
+        "failures": 2643,
+        "mean_directed_edge_updates": 4757.23125,
+        "mean_seconds": 0.4858274099947265,
+        "mean_work": 2378.615625,
+        "n": 5120,
+        "y": 0.5162109375
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.5293139579214334,
+        "ci_low": 0.473803851330897,
+        "failures": 642,
+        "n": 1280,
+        "y": 0.5015625
+      },
+      "repeat_id": "bpsf-018",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g0500-bp20"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5194499816088166,
+        "ci_low": 0.4918716811114555,
+        "failures": 2589,
+        "mean_directed_edge_updates": 7851.009375,
+        "mean_seconds": 0.810507537952539,
+        "mean_work": 3925.5046875,
+        "n": 5120,
+        "y": 0.5056640625
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.521517432452481,
+        "ci_low": 0.46601133057666094,
+        "failures": 632,
+        "n": 1280,
+        "y": 0.49375
+      },
+      "repeat_id": "bpsf-019",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g0500-bp40"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5122283531119056,
+        "ci_low": 0.4846484295849675,
+        "failures": 2552,
+        "mean_directed_edge_updates": 7760.1375,
+        "mean_seconds": 0.9288981635439453,
+        "mean_work": 3880.06875,
+        "n": 5120,
+        "y": 0.4984375
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.5183969532104775,
+        "ci_low": 0.4628961914101826,
+        "failures": 628,
+        "n": 1280,
+        "y": 0.490625
+      },
+      "repeat_id": "bpsf-020",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g0500-bpsf20plus4x5"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5432415578756413,
+        "ci_low": 0.5157091681767169,
+        "failures": 2711,
+        "mean_directed_edge_updates": 4455.928125,
+        "mean_seconds": 0.45542396808789065,
+        "mean_work": 2227.9640625,
+        "n": 5120,
+        "y": 0.5294921875
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.5409962299206637,
+        "ci_low": 0.48550514833574193,
+        "failures": 657,
+        "n": 1280,
+        "y": 0.51328125
+      },
+      "repeat_id": "bpsf-021",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g1000-bp20"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.5325197039203393,
+        "ci_low": 0.5049589035781457,
+        "failures": 2656,
+        "mean_directed_edge_updates": 7591.55625,
+        "mean_seconds": 0.793592126950586,
+        "mean_work": 3795.778125,
+        "n": 5120,
+        "y": 0.51875
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:profile-minus-setup:v1",
+        "runtime_scope": "canonical_decode_attempt"
+      },
+      "original": {
+        "ci_high": 0.5339886694233391,
+        "ci_low": 0.47848256754751906,
+        "failures": 648,
+        "n": 1280,
+        "y": 0.50625
+      },
+      "repeat_id": "bpsf-022",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g1000-bp40"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.4950410964218544,
+        "ci_low": 0.4674802960796607,
+        "failures": 2464,
+        "mean_directed_edge_updates": 6862.471875,
+        "mean_seconds": 0.8432280771861328,
+        "mean_work": 3431.2359375,
+        "n": 5120,
+        "y": 0.48125
+      },
+      "metadata": {
+        "runtime_available_shots": 5120,
+        "runtime_method": "time.perf_counter_ns:phase5-controller:v1",
+        "runtime_scope": "canonical_intervention_controller"
+      },
+      "original": {
+        "ci_high": 0.4918296794032125,
+        "ci_low": 0.43646071560746186,
+        "failures": 594,
+        "n": 1280,
+        "y": 0.4640625
+      },
+      "repeat_id": "bpsf-023",
+      "selector": {
+        "dataset_id": "bb72-bpsf-factorial-v2",
+        "input_id": "bb72",
+        "source_decoder_id": "spa-g1000-bpsf20plus4x5"
+      },
+      "x": 0.08
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0009378949310605749,
+        "ci_low": 0.0005834664875255857,
+        "failures": null,
+        "n": null,
+        "y": 0.0007455950680822875
+      },
+      "metadata": {
+        "x_errors": 88,
+        "x_mean_decode_ms": 170.57953956264512,
+        "x_mean_directed_edge_updates": 21974833.64154528,
+        "x_mean_iterations": 358.22303145450707,
+        "x_nonconvergence": 18,
+        "x_shots": 18948,
+        "x_type_i": 17,
+        "x_type_ii": 71,
+        "z_errors": 99,
+        "z_mean_decode_ms": 188.16911060396384,
+        "z_mean_directed_edge_updates": 22732985.79137691,
+        "z_mean_iterations": 370.58205841446454,
+        "z_nonconvergence": 21,
+        "z_shots": 23008,
+        "z_type_i": 21,
+        "z_type_ii": 78
+      },
+      "original": {
+        "ci_high": 0.0010041251161343801,
+        "ci_low": 0.00036400032708577514,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 4737,
+        "y": 0.0006415944122111914,
+        "z_errors": 20,
+        "z_shots": 5752
+      },
+      "repeat_id": "prior-000",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb144-memory-x",
+        "source_decoder_id": "priortilt-paper-priortilt"
+      },
+      "x": 0.004
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0015303889218698154,
+        "ci_low": 0.0009311443554548605,
+        "failures": null,
+        "n": null,
+        "y": 0.0012041887561372465
+      },
+      "metadata": {
+        "x_errors": 87,
+        "x_mean_decode_ms": 70.66729520158479,
+        "x_mean_directed_edge_updates": 8930767.698256735,
+        "x_mean_iterations": 145.58502377179082,
+        "x_nonconvergence": 23,
+        "x_shots": 12620,
+        "x_type_i": 22,
+        "x_type_ii": 65,
+        "z_errors": 83,
+        "z_mean_decode_ms": 71.629558701748,
+        "z_mean_directed_edge_updates": 9352999.717407137,
+        "z_mean_iterations": 152.46804442825928,
+        "z_nonconvergence": 19,
+        "z_shots": 10984,
+        "z_type_i": 19,
+        "z_type_ii": 64
+      },
+      "original": {
+        "ci_high": 0.0017752883955670755,
+        "ci_low": 0.0006444103881943024,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 3155,
+        "y": 0.001135205450832965,
+        "z_errors": 20,
+        "z_shots": 2746
+      },
+      "repeat_id": "prior-001",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb144-memory-x",
+        "source_decoder_id": "priortilt-paper-relay"
+      },
+      "x": 0.004
+    },
+    {
+      "measurement": {
+        "ci_high": 0.0019415191746409727,
+        "ci_low": 0.001225583991190022,
+        "failures": null,
+        "n": null,
+        "y": 0.0015540296896997593
+      },
+      "metadata": {
+        "x_errors": 113,
+        "x_mean_decode_ms": 121.65331566824484,
+        "x_mean_directed_edge_updates": 18793023.255495433,
+        "x_mean_iterations": 306.5102299628001,
+        "x_nonconvergence": 76,
+        "x_shots": 11828,
+        "x_type_i": 76,
+        "x_type_ii": 37,
+        "z_errors": 86,
+        "z_mean_decode_ms": 123.02492606165397,
+        "z_mean_directed_edge_updates": 18600157.00423012,
+        "z_mean_iterations": 303.3637901861252,
+        "z_nonconvergence": 60,
+        "z_shots": 9456,
+        "z_type_i": 58,
+        "z_type_ii": 28
+      },
+      "original": {
+        "ci_high": 0.0019835379856972435,
+        "ci_low": 0.0007202833006612306,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 2957,
+        "y": 0.0012686540546097752,
+        "z_errors": 20,
+        "z_shots": 2364
+      },
+      "repeat_id": "prior-002",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb144-memory-x",
+        "source_decoder_id": "priortilt-paper-beam"
+      },
+      "x": 0.004
+    },
+    {
+      "measurement": {
+        "ci_high": 0.005488422986557345,
+        "ci_low": 0.0030508298217333378,
+        "failures": null,
+        "n": null,
+        "y": 0.004144581861012957
+      },
+      "metadata": {
+        "x_errors": 65,
+        "x_mean_decode_ms": 513.902711325,
+        "x_mean_directed_edge_updates": 59776542.83076923,
+        "x_mean_iterations": 974.4480769230769,
+        "x_nonconvergence": 13,
+        "x_shots": 2600,
+        "x_type_i": 13,
+        "x_type_ii": 52,
+        "z_errors": 56,
+        "z_mean_decode_ms": 534.4861028352474,
+        "z_mean_directed_edge_updates": 63854226.82685512,
+        "z_mean_iterations": 1040.9204946996467,
+        "z_nonconvergence": 12,
+        "z_shots": 2264,
+        "z_type_i": 12,
+        "z_type_ii": 44
+      },
+      "original": {
+        "ci_high": 0.008555739405202501,
+        "ci_low": 0.003143112967795064,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 650,
+        "y": 0.005508743317930598,
+        "z_errors": 20,
+        "z_shots": 566
+      },
+      "repeat_id": "prior-003",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb144-memory-x",
+        "source_decoder_id": "priortilt-paper-priortilt"
+      },
+      "x": 0.005
+    },
+    {
+      "measurement": {
+        "ci_high": 0.009278385942655766,
+        "ci_low": 0.005145486049766235,
+        "failures": null,
+        "n": null,
+        "y": 0.007003513873742882
+      },
+      "metadata": {
+        "x_errors": 57,
+        "x_mean_decode_ms": 426.05030400158734,
+        "x_mean_directed_edge_updates": 55267049.14285714,
+        "x_mean_iterations": 900.936507936508,
+        "x_nonconvergence": 26,
+        "x_shots": 1260,
+        "x_type_i": 26,
+        "x_type_ii": 31,
+        "z_errors": 61,
+        "z_mean_decode_ms": 367.11132442811703,
+        "z_mean_directed_edge_updates": 51411423.02290076,
+        "z_mean_iterations": 838.0839694656488,
+        "z_nonconvergence": 21,
+        "z_shots": 1572,
+        "z_type_i": 21,
+        "z_type_ii": 40
+      },
+      "original": {
+        "ci_high": 0.014707772543219422,
+        "ci_low": 0.005465077919249811,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 315,
+        "y": 0.009531887394482814,
+        "z_errors": 20,
+        "z_shots": 393
+      },
+      "repeat_id": "prior-004",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb144-memory-x",
+        "source_decoder_id": "priortilt-paper-relay"
+      },
+      "x": 0.005
+    },
+    {
+      "measurement": {
+        "ci_high": 0.012462633684410954,
+        "ci_low": 0.0073344824735423605,
+        "failures": null,
+        "n": null,
+        "y": 0.009669537193575656
+      },
+      "metadata": {
+        "x_errors": 67,
+        "x_mean_decode_ms": 651.9392374651786,
+        "x_mean_directed_edge_updates": 87970818.37142856,
+        "x_mean_iterations": 1434.9830357142857,
+        "x_nonconvergence": 60,
+        "x_shots": 1120,
+        "x_type_i": 60,
+        "x_type_ii": 7,
+        "z_errors": 76,
+        "z_mean_decode_ms": 631.1470681812131,
+        "z_mean_directed_edge_updates": 87485700.94822486,
+        "z_mean_iterations": 1427.069526627219,
+        "z_nonconvergence": 64,
+        "z_shots": 1352,
+        "z_type_i": 64,
+        "z_type_ii": 12
+      },
+      "original": {
+        "ci_high": 0.016757290736880804,
+        "ci_low": 0.006249849135369599,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 280,
+        "y": 0.010883347421808959,
+        "z_errors": 20,
+        "z_shots": 338
+      },
+      "repeat_id": "prior-005",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb144-memory-x",
+        "source_decoder_id": "priortilt-paper-beam"
+      },
+      "x": 0.005
+    },
+    {
+      "measurement": {
+        "ci_high": 1.8173632443782373e-05,
+        "ci_low": 1.1492884317330186e-05,
+        "failures": null,
+        "n": null,
+        "y": 1.4557508135068754e-05
+      },
+      "metadata": {
+        "x_errors": 98,
+        "x_mean_decode_ms": 4.446814836106999,
+        "x_mean_directed_edge_updates": 583431.5685930089,
+        "x_mean_iterations": 18.604322978093396,
+        "x_nonconvergence": 29,
+        "x_shots": 1594040,
+        "x_type_i": 29,
+        "x_type_ii": 69,
+        "z_errors": 102,
+        "z_mean_decode_ms": 4.418347560265392,
+        "z_mean_directed_edge_updates": 581320.1052622967,
+        "z_mean_iterations": 18.536993152496706,
+        "z_nonconvergence": 29,
+        "z_shots": 1466812,
+        "z_type_i": 28,
+        "z_type_ii": 74
+      },
+      "original": {
+        "ci_high": 1.822946218000058e-05,
+        "ci_low": 6.596872729460543e-06,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 398510,
+        "y": 1.163633294417265e-05,
+        "z_errors": 20,
+        "z_shots": 366703
+      },
+      "repeat_id": "prior-006",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb70-memory-x",
+        "source_decoder_id": "priortilt-paper-priortilt"
+      },
+      "x": 0.002
+    },
+    {
+      "measurement": {
+        "ci_high": 3.3048984967214655e-05,
+        "ci_low": 2.0729118928965076e-05,
+        "failures": null,
+        "n": null,
+        "y": 2.636822475924096e-05
+      },
+      "metadata": {
+        "x_errors": 83,
+        "x_mean_decode_ms": 2.9222822477307973,
+        "x_mean_directed_edge_updates": 373872.910607169,
+        "x_mean_iterations": 11.921967812728603,
+        "x_nonconvergence": 47,
+        "x_shots": 683500,
+        "x_type_i": 47,
+        "x_type_ii": 36,
+        "z_errors": 115,
+        "z_mean_decode_ms": 3.172834141196529,
+        "z_mean_directed_edge_updates": 406434.29506531614,
+        "z_mean_iterations": 12.960277266113398,
+        "z_nonconvergence": 70,
+        "z_shots": 992404,
+        "z_type_i": 67,
+        "z_type_ii": 48
+      },
+      "original": {
+        "ci_high": 3.440501311596837e-05,
+        "ci_low": 1.2450755185220376e-05,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 170875,
+        "y": 2.196188383677033e-05,
+        "z_errors": 20,
+        "z_shots": 248101
+      },
+      "repeat_id": "prior-007",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb70-memory-x",
+        "source_decoder_id": "priortilt-paper-relay"
+      },
+      "x": 0.002
+    },
+    {
+      "measurement": {
+        "ci_high": 3.561287657622185e-05,
+        "ci_low": 2.019606397333205e-05,
+        "failures": null,
+        "n": null,
+        "y": 2.7117090246367536e-05
+      },
+      "metadata": {
+        "x_errors": 58,
+        "x_mean_decode_ms": 3.3631904138232924,
+        "x_mean_directed_edge_updates": 455317.0644168398,
+        "x_mean_iterations": 14.522442447110697,
+        "x_nonconvergence": 12,
+        "x_shots": 471740,
+        "x_type_i": 11,
+        "x_type_ii": 47,
+        "z_errors": 76,
+        "z_mean_decode_ms": 3.37349929973102,
+        "z_mean_directed_edge_updates": 454791.5548285731,
+        "z_mean_iterations": 14.505411469255334,
+        "z_nonconvergence": 16,
+        "z_shots": 627556,
+        "z_type_i": 16,
+        "z_type_ii": 60
+      },
+      "original": {
+        "ci_high": 5.170749989087027e-05,
+        "ci_low": 1.8712729681938322e-05,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 117935,
+        "y": 3.3007067123998774e-05,
+        "z_errors": 20,
+        "z_shots": 156889
+      },
+      "repeat_id": "prior-008",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-bb70-memory-x",
+        "source_decoder_id": "priortilt-paper-beam"
+      },
+      "x": 0.002
+    },
+    {
+      "measurement": {
+        "ci_high": 2.419818434124743e-05,
+        "ci_low": 1.4492110157589545e-05,
+        "failures": null,
+        "n": null,
+        "y": 1.8891409589874535e-05
+      },
+      "metadata": {
+        "x_errors": 63,
+        "x_mean_decode_ms": 9.398098901462639,
+        "x_mean_directed_edge_updates": 1360642.071988389,
+        "x_mean_iterations": 20.908508082678544,
+        "x_nonconvergence": 8,
+        "x_shots": 799240,
+        "x_type_i": 8,
+        "x_type_ii": 55,
+        "z_errors": 102,
+        "z_mean_decode_ms": 9.242085953886994,
+        "z_mean_directed_edge_updates": 1370863.5200098709,
+        "z_mean_iterations": 21.06557747879204,
+        "z_nonconvergence": 9,
+        "z_shots": 1118448,
+        "z_type_i": 9,
+        "z_type_ii": 93
+      },
+      "original": {
+        "ci_high": 2.987350137203079e-05,
+        "ci_low": 1.081078820447458e-05,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 199810,
+        "y": 1.906919763377626e-05,
+        "z_errors": 20,
+        "z_shots": 279612
+      },
+      "repeat_id": "prior-009",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-gb102-memory-x",
+        "source_decoder_id": "priortilt-paper-priortilt"
+      },
+      "x": 0.002
+    },
+    {
+      "measurement": {
+        "ci_high": 3.454263962750121e-05,
+        "ci_low": 2.045525867025502e-05,
+        "failures": null,
+        "n": null,
+        "y": 2.683601711504177e-05
+      },
+      "metadata": {
+        "x_errors": 79,
+        "x_mean_decode_ms": 7.692354227625752,
+        "x_mean_directed_edge_updates": 1014818.5616919169,
+        "x_mean_iterations": 15.59435985143397,
+        "x_nonconvergence": 17,
+        "x_shots": 626792,
+        "x_type_i": 17,
+        "x_type_ii": 62,
+        "z_errors": 75,
+        "z_mean_decode_ms": 7.539602311951059,
+        "z_mean_directed_edge_updates": 1000985.80260289,
+        "z_mean_iterations": 15.381796708508357,
+        "z_nonconvergence": 12,
+        "z_shots": 649432,
+        "z_type_i": 12,
+        "z_type_ii": 63
+      },
+      "original": {
+        "ci_high": 4.365829629288809e-05,
+        "ci_low": 1.5799571007606672e-05,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 156698,
+        "y": 2.7868735010660542e-05,
+        "z_errors": 20,
+        "z_shots": 162358
+      },
+      "repeat_id": "prior-010",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-gb102-memory-x",
+        "source_decoder_id": "priortilt-paper-relay"
+      },
+      "x": 0.002
+    },
+    {
+      "measurement": {
+        "ci_high": 3.453610155893074e-05,
+        "ci_low": 2.0449434255146497e-05,
+        "failures": null,
+        "n": null,
+        "y": 2.6829837281401272e-05
+      },
+      "metadata": {
+        "x_errors": 78,
+        "x_mean_decode_ms": 6.74139089505769,
+        "x_mean_directed_edge_updates": 1058184.2955111105,
+        "x_mean_iterations": 16.26139293417912,
+        "x_nonconvergence": 3,
+        "x_shots": 626792,
+        "x_type_i": 3,
+        "x_type_ii": 75,
+        "z_errors": 76,
+        "z_mean_decode_ms": 6.392128428780842,
+        "z_mean_directed_edge_updates": 1057346.6038014758,
+        "z_mean_iterations": 16.248512546348195,
+        "z_nonconvergence": 1,
+        "z_shots": 649432,
+        "z_type_i": 1,
+        "z_type_ii": 75
+      },
+      "original": {
+        "ci_high": 4.365829629288809e-05,
+        "ci_low": 1.5799571007606672e-05,
+        "failures": null,
+        "n": null,
+        "x_errors": 20,
+        "x_shots": 156698,
+        "y": 2.7868735010660542e-05,
+        "z_errors": 20,
+        "z_shots": 162358
+      },
+      "repeat_id": "prior-011",
+      "selector": {
+        "dataset_id": "priortilt-figure-1-canonical",
+        "input_id": "priortilt-gb102-memory-x",
+        "source_decoder_id": "priortilt-paper-beam"
+      },
+      "x": 0.002
+    }
+  ],
+  "schema": "workbench-fixed-shot-repeats-v1"
+}
