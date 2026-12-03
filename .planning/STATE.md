@@ -403,6 +403,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261203-hqb | Sweep tuned BB72 aSCED through 256 paths | 2026-12-03 | 6a032304, 2f31ab07, 89321441 | All 32 points audited, low-rate logical bounds retained | [261203-hqb](./quick/261203-hqb-resolve-tuned-bb72-asced-curves-through-/) |
 | 261202-o6i | Compare aSCED path counts, graph counts and affine depth on mixed DEMs | 2026-12-02 | ccbddcfe, d3486da4 | 370 measurements and both figures verified | [261202-o6i](./quick/261202-o6i-compare-asced-path-counts-graph-diversit/) |
 | 261202-jbo | Remove campaign studies section from workbench | 2026-12-02 | — | Browser and workbench checks passed | [261202-jbo](./quick/261202-jbo-remove-campaign-studies-section/) |
 | 261201-hlh | Restore Wursthorn paper curves and study standalone aSCED on mixed DEMs | 2026-12-01 | 025c5131, 18d17579 | Curves and three-circuit study verified | [261201-hlh](./quick/261201-hlh-restore-wursthorn-measured-curves-and-te/) |

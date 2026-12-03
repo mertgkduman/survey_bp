@@ -1,0 +1,181 @@
+{
+  "measurements": [
+    {
+      "case": 0,
+      "contribution": 8.815442691198091e-07,
+      "contribution_upper95": 2.3313515497341147e-06,
+      "k": 1,
+      "mass": 0.001203601775438246,
+      "observed": 12,
+      "p": 0.0003,
+      "physical_rate_lower95": 2.0997590715908706e-07,
+      "shots": 16384
+    },
+    {
+      "case": 0,
+      "contribution": 7.346202242665076e-07,
+      "contribution_upper95": 2.0982355230574626e-06,
+      "k": 4,
+      "mass": 0.001203601775438246,
+      "observed": 10,
+      "p": 0.0003,
+      "physical_rate_lower95": 1.472662281202648e-07,
+      "shots": 16384
+    },
+    {
+      "case": 0,
+      "contribution": 5.876961794132061e-07,
+      "contribution_upper95": 1.8564994311559969e-06,
+      "k": 8,
+      "mass": 0.001203601775438246,
+      "observed": 8,
+      "p": 0.0003,
+      "physical_rate_lower95": 9.214116113315194e-08,
+      "shots": 16384
+    },
+    {
+      "case": 0,
+      "contribution": 5.876961794132061e-07,
+      "contribution_upper95": 1.8564994311559969e-06,
+      "k": 16,
+      "mass": 0.001203601775438246,
+      "observed": 8,
+      "p": 0.0003,
+      "physical_rate_lower95": 9.214116113315194e-08,
+      "shots": 16384
+    },
+    {
+      "case": 0,
+      "contribution": 1.4692404485330152e-07,
+      "contribution_upper95": 1.026886874768448e-06,
+      "k": 32,
+      "mass": 0.001203601775438246,
+      "observed": 2,
+      "p": 0.0003,
+      "physical_rate_lower95": 9.506499023466518e-10,
+      "shots": 16384
+    },
+    {
+      "case": 0,
+      "contribution": 7.346202242665076e-08,
+      "contribution_upper95": 8.490143147734398e-07,
+      "k": 64,
+      "mass": 0.001203601775438246,
+      "observed": 1,
+      "p": 0.0003,
+      "physical_rate_lower95": 8.096098499218524e-12,
+      "shots": 16384
+    },
+    {
+      "case": 0,
+      "contribution": 7.346202242665076e-08,
+      "contribution_upper95": 8.490143147734398e-07,
+      "k": 128,
+      "mass": 0.001203601775438246,
+      "observed": 1,
+      "p": 0.0003,
+      "physical_rate_lower95": 8.096098499218524e-12,
+      "shots": 16384
+    },
+    {
+      "case": 0,
+      "contribution": 7.346202242665076e-08,
+      "contribution_upper95": 8.490143147734398e-07,
+      "k": 256,
+      "mass": 0.001203601775438246,
+      "observed": 1,
+      "p": 0.0003,
+      "physical_rate_lower95": 8.096098499218524e-12,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 2.6384449228725025e-06,
+      "contribution_upper95": 6.101372655252801e-06,
+      "k": 1,
+      "mass": 0.0025428400950790048,
+      "observed": 17,
+      "p": 0.0005,
+      "physical_rate_lower95": 8.255179673436225e-07,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 2.3280396378286787e-06,
+      "contribution_upper95": 5.638863825217662e-06,
+      "k": 4,
+      "mass": 0.0025428400950790048,
+      "observed": 15,
+      "p": 0.0005,
+      "physical_rate_lower95": 6.654227012665643e-07,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 2.6384449228725025e-06,
+      "contribution_upper95": 6.101372655252801e-06,
+      "k": 8,
+      "mass": 0.0025428400950790048,
+      "observed": 17,
+      "p": 0.0005,
+      "physical_rate_lower95": 8.255179673436225e-07,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 2.017634352784855e-06,
+      "contribution_upper95": 5.166233853229541e-06,
+      "k": 16,
+      "mass": 0.0025428400950790048,
+      "observed": 13,
+      "p": 0.0005,
+      "physical_rate_lower95": 5.147884926875185e-07,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 1.0864184976533834e-06,
+      "contribution_upper95": 3.6580316090581807e-06,
+      "k": 32,
+      "mass": 0.0025428400950790048,
+      "observed": 7,
+      "p": 0.0005,
+      "physical_rate_lower95": 1.4388710918172824e-07,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 4.6560792756573574e-07,
+      "contribution_upper95": 2.503095612085515e-06,
+      "k": 64,
+      "mass": 0.0025428400950790048,
+      "observed": 3,
+      "p": 0.0005,
+      "physical_rate_lower95": 1.1859315893435907e-08,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 0.0,
+      "contribution_upper95": 1.3064914718429706e-06,
+      "k": 128,
+      "mass": 0.0025428400950790048,
+      "observed": 0,
+      "p": 0.0005,
+      "physical_rate_lower95": 0.0,
+      "shots": 16384
+    },
+    {
+      "case": 1,
+      "contribution": 0.0,
+      "contribution_upper95": 1.3064914718429706e-06,
+      "k": 256,
+      "mass": 0.0025428400950790048,
+      "observed": 0,
+      "p": 0.0005,
+      "physical_rate_lower95": 0.0,
+      "shots": 16384
+    }
+  ],
+  "survey_sha256": "2831500101afa39e992f18e81d779bfd062110d405e0a5b7f936b740f97d3d7d"
+}

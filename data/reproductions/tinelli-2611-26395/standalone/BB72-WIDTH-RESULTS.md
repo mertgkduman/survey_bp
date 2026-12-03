@@ -15,6 +15,8 @@ The table gives measured logical error probabilities. Entries beginning with ≤
 
 The replay column counts failures on the selected shots where at least one of the old 400-sweep OSD decoders was wrong. The replay uses the full old shot denominator to establish a lower bound on the unconditional rate. The conditional IID estimate uses the new fault-count stream.
 
+The targeted three-fault study used 16,384 samples per lowest rate. At 0.0003 the single path observed 12 logical errors and 256 paths observed one. At 0.0005 the counts were 17 and zero. These samples measure the contribution from triples connected by shared detector support. [Three-fault outcomes](bb72-width-three-fault.json)
+
 ## Paired block failures
 
 Compared with one tuned path, 256 paths repaired 80, 109, 1,001 and 3,715 block failures on the multiple-fault shots at the four increasing noise rates. There were two new block failures at 0.002. The pointwise paired 95% intervals favor 256 paths at every rate. At 0.002 the paired comparison of 128 and 256 paths repaired 12 wrong logical predictions and introduced two, with a difference interval that includes zero.

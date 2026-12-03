@@ -27,4 +27,6 @@ The paired comparison uses that same stream to count repairs and new failures. I
 
 The prior 400-sweep campaign supplies an additional lower bound. The replay visits every old shot on which any of its four OSD arms emitted the wrong logical outcome. The count of those shots that the current decoder also misses is an intersection over the full prior cohort. Its lower confidence bound also bounds the unconditional error rate from below. The replay uses the standalone decoder and the original old shot denominator. [Prior 400-sweep study](../followup/deep-400-results.md)
 
+At the two lowest rates, a targeted sample conditions on three physical fault locations connected through shared detector support. It draws centered wedges uniformly and accepts triangles with probability one third, so every connected triple has equal probability. The connected triple count and binomial three-fault probability give its unconditional mass. [Three-fault outcomes](bb72-width-three-fault.json)
+
 The evidence root is `/work/mg551/nbdem-bb72-width-precision-261203`. The frozen input and code inventories, job IDs, physical sampler, candidate traces and audit receipts are retained there.

@@ -6,4 +6,6 @@ The completed audit covered 5,425 shards and 274,464 randomized multiple-fault d
 
 At 0.002 the 256-path arm observed 15 IID logical errors, with estimated probability 0.000228 and a pointwise 95% interval from 0.0000611 to 0.000570. The three lower rates give upper limits at 256 paths. Selective replay of previous audited OSD failure shots supplies an independent logical-error lower bound at all four rates.
 
+The targeted three-fault run audited 32,768 further draws. It observed one full-width logical error in the connected triple subset at 0.0003 and zero at 0.0005. The paired block-failure difference favored 256 paths at all four rates with pointwise 95% intervals below zero. Absolute lower-rate logical precision is still open.
+
 [Measured BB72 curves and auditable counts](../../../data/reproductions/tinelli-2611-26395/standalone/BB72-WIDTH-RESULTS.md)
