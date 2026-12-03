@@ -357,7 +357,7 @@
       ],
       "source_figure": null,
       "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
-      "note": "The six tuned BP arms use matched shots. Each point starts with 4,096 shots. The audited extensions add fresh paired shots as they reach the ten-error target.",
+      "note": "The six tuned BP arms use matched shots. Each point starts with 4,096 shots. The audited extensions add fresh paired shots as they reach the ten-error target. All plotted points reached ten wrong logical predictions per decoder.",
       "reproduction_rules": [],
       "guest_rules": [
         {
@@ -400,7 +400,7 @@
       ],
       "source_figure": null,
       "source_path": "data/reproductions/tinelli-2611-26395/followup/asced-resolved.csv",
-      "note": "The four aSCED arms use their own matched shots. Each point combines the original 4,096 shots with a fresh audited extension that reached the ten-error target.",
+      "note": "The four aSCED arms use their own matched shots. Each point combines the original 4,096 shots with a fresh audited extension that reached the ten-error target. All plotted points reached ten wrong logical predictions per decoder.",
       "reproduction_rules": [],
       "guest_rules": [
         {
@@ -555,10 +555,9 @@
     },
     "tinelli-2611-26395-v1": {
       "coverage": {
-        "summary": "Table II and all 54 published Figure 3 ordinates have audited local measurements. Every local Figure 3 point, aSCED point and 400-sweep point reached ten wrong logical predictions.",
+        "summary": "Table II and all 54 Figure 3 ordinates have audited local measurements. Every local source and follow-up measurement has at least ten wrong logical predictions.",
         "remaining_experiments": [
-          "Finish the two lowest-rate BB72 tuned BP cohorts at the ten-error target.",
-          "Resolve the remaining differences from Figure 3. The linked study report documents the posterior and native LDPC checks."
+          "Resolve the remaining differences from the published Figure 3 estimates. The linked results document the native LDPC and posterior-order checks."
         ]
       }
     }
