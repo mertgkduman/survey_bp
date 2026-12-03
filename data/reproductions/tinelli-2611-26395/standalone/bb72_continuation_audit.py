@@ -13,12 +13,24 @@ from factorial import read_json
 from run import atomic, digest
 
 AUDIT_LANES = 24
+ADJACENT = tuple(zip(range(1, len(WIDTHS) - 1), range(2, len(WIDTHS))))
+PAIRS = tuple((0, i) for i in range(1, len(WIDTHS))) + ADJACENT
+PAIR_METRICS = (0, 2)
 
 
-def audited_tile(directory,index,manifest_sha,pool,sampler,take):
+def paired_outcomes(outcomes):
+    left, right = np.asarray(PAIRS).T
+    reference = outcomes[:, left][:, :, PAIR_METRICS]
+    candidate = outcomes[:, right][:, :, PAIR_METRICS]
+    return np.stack(((reference & ~candidate).sum(axis=0),
+                     (~reference & candidate).sum(axis=0)), axis=-1)
+
+
+def audited_tile(directory,index,manifest_sha,pool,sampler,take,variant=None,*,include_outcomes=False):
     path=event_path(directory,index)
     marker=read_json(path.with_suffix(".json"))
     if (marker["block"]!=index or marker["manifest_sha256"]!=manifest_sha
+            or marker.get("certificate_variant_sha256")!=variant
             or marker["sha256"]!=digest(path)):
         raise ValueError("the width continuation ledger differs from its frozen identity")
     raw,faults=sampler.sample(index)
@@ -73,7 +85,16 @@ def audited_tile(directory,index,manifest_sha,pool,sampler,take):
         outcomes=reconstruct(raw,inverse,observe,valid)
         if not np.array_equal(outcomes,event["outcomes"]) or outcomes.sum(axis=0).tolist()!=marker["counts"]:
             raise ValueError("false logical, detector or block tally")
-    return outcomes[:take].sum(axis=0),marker["sha256"]
+        replay=set(np.unique(inverse[:take][outcomes[:take,-1,0]]).tolist())
+        if index % 401 == 0:
+            replay.add(index % n)
+        for item in sorted(replay):
+            trace,selected,_,_=pool.decoder.decode(unique[item],use_certificate=False)
+            if (not np.array_equal(trace[selected]["logical"],observe[item])
+                    or not np.array_equal(trace[selected]["valid"],valid[item])):
+                raise ValueError("full canonical replay changed a logical or detector outcome")
+    included=outcomes[:take]
+    return (included if include_outcomes else included.sum(axis=0)),marker["sha256"]
 
 
 def audit(root,task):
@@ -97,21 +118,38 @@ def audit(root,task):
             raise ValueError("completed audit lane has different ancestry")
         return
     verified=np.zeros((len(WIDTHS),len(METRICS)),np.int64)
+    paired=np.zeros((len(PAIRS),len(PAIR_METRICS),2),np.int64)
+    last_logical=None
     shots=0
     chain=[]
     if lane<complete["blocks"]:
         pool=DecoderPool(root,case)
         sampler=RepresentativeSampler(root,manifest)
+        native=None
+        variant=None
         for index in range(lane,complete["blocks"],AUDIT_LANES):
             keep=complete["last_shots"] if index==complete["blocks"]-1 else SHOTS
-            counts,sha=audited_tile(directory,index,binding,pool,sampler,keep)
-            verified+=counts
+            marker=read_json(event_path(directory,index).with_suffix(".json"))
+            backend=marker.get("certificate_variant_sha256")
+            if backend is not None and native is None:
+                from bb72_continuation_native import pool as native_pool, verify_variant
+                variant=verify_variant(root)
+                native=native_pool(root,case)
+            if backend is not None and backend!=variant:
+                raise ValueError("an unqualified certificate variant wrote a ledger")
+            outcomes,sha=audited_tile(directory,index,binding,native if backend else pool,sampler,keep,
+                                      backend,include_outcomes=True)
+            verified+=outcomes.sum(axis=0)
+            paired+=paired_outcomes(outcomes)
+            if index==complete["blocks"]-1:
+                last_logical=outcomes[-1,:,0].astype(int).tolist()
             shots+=keep
             chain.append((index,sha))
             if len(chain)%64==0:
                 print(case,lane,len(chain),shots,flush=True)
     atomic(destination,dict(case=case,lane=lane,manifest_sha256=binding,complete_sha256=final_sha,
-           auditor_sha256=digest(Path(__file__)),shots=shots,counts=verified.tolist(),events=chain))
+           auditor_sha256=digest(Path(__file__)),shots=shots,counts=verified.tolist(),events=chain,
+           paired=paired.tolist(),last_logical=last_logical))
     print("audited",case,lane,shots,flush=True)
 
 
