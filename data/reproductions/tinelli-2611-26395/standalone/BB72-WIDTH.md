@@ -29,4 +29,4 @@ The prior 400-sweep campaign supplies an additional lower bound. The replay visi
 
 At the two lowest rates, a targeted sample conditions on three physical fault locations connected through shared detector support. It draws centered wedges uniformly and accepts triangles with probability one third, so every connected triple has equal probability. The connected triple count and binomial three-fault probability give its unconditional mass. [Three-fault outcomes](bb72-width-three-fault.json)
 
-The evidence root is `/work/mg551/nbdem-bb72-width-precision-261203`. The frozen input and code inventories, job IDs, physical sampler, candidate traces and audit receipts are retained there.
+The evidence root is `/work/mg551/nbdem-bb72-width-precision-261203`. The verified archive retains the frozen input and code inventories, job IDs, physical sampler, candidate traces and audit receipts. [Archive locator and checksums](bb72-width-archive.json)
