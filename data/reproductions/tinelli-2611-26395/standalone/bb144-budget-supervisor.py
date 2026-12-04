@@ -1,6 +1,6 @@
 """Submit another sample wave or audited reduction for the BB144 campaign."""
-import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 
@@ -8,6 +8,7 @@ root, python, code = map(Path, sys.argv[1:4])
 audit_attempts = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 driver = code / "bb144_budget_dispatch.py"
 worker = code / "bb144-worker.sh"
+controller = shlex.join(map(str, [python, Path(__file__).resolve(), root, python, code]))
 
 
 def submit(name, options, command):
@@ -31,10 +32,10 @@ sys.path.insert(0, str(code))
 import bb144_budget_dispatch as budgets
 dispatch = budgets.base
 
-if dispatch.report(root):
+directories = [dispatch.experiment.phase(root, case) for case in range(len(dispatch.experiment.RATES))]
+if all((directory / "complete.json").is_file() for directory in directories):
     missing = []
-    for case in range(len(dispatch.experiment.RATES)):
-        directory = dispatch.experiment.phase(root, case)
+    for case, directory in enumerate(directories):
         for lane in range(dispatch.AUDIT_LANES):
             if not (directory / "audits" / f"{lane:02d}.json").exists():
                 missing.append(str(case * dispatch.AUDIT_LANES + lane))
@@ -44,7 +45,7 @@ if dispatch.report(root):
         audit = submit("bb144-budget-audit", [f"--array={','.join(missing)}%320", "--time=08:00:00", "--requeue"],
                        ["--wrap", f'exec "{python}" "{driver}" "{root}" audit $SLURM_ARRAY_TASK_ID'])
         submit("bb144-budget-supervisor", [f"--dependency=afterany:{audit}", "--time=00:20:00"],
-               [code / "bb144-budget-supervisor.sh", root, python, code, str(audit_attempts + 1)])
+               ["--wrap", f"{controller} {audit_attempts + 1}"])
     else:
         submit("bb144-budget-final", ["--time=01:00:00"], ["--wrap", f'exec "{python}" "{driver}" "{root}" report --final'])
 else:
@@ -52,4 +53,4 @@ else:
                                      "--signal=B:USR1@90", "--requeue"],
                     [worker, root, python, driver])
     submit("bb144-budget-supervisor", [f"--dependency=afterany:{sample}", "--time=00:20:00"],
-           [code / "bb144-budget-supervisor.sh", root, python, code])
+           ["--wrap", controller])
