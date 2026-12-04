@@ -39,8 +39,8 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def write(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n")
+def write(path, value, **formatting):
+    path.write_text(json.dumps(value, allow_nan=False, indent=2, **formatting) + "\n")
 
 
 def digest(path):
@@ -159,11 +159,11 @@ def assemble(directory, checkout, frozen):
     subprocess.run(["git", "add", str(CSV), str(RECEIPT), str(PROTOCOL), str(EXTENSION)], cwd=checkout, check=True)
     registry["normalized_catalogs"].append(EXTENSION.as_posix())
     write(checkout / SOURCES, registry)
-    write(checkout / FIGURES, figures)
+    write(checkout / FIGURES, figures, ensure_ascii=False)
     static = extend_catalog(static, {"normalized_catalogs": [EXTENSION.as_posix()]}, checkout)
     saved_figures = next(s for s in static["extension_sources"] if s["path"] == FIGURES.as_posix())
     saved_figures["sha256"] = digest(checkout / FIGURES)
-    write(checkout / STATIC, validate_catalog(static))
+    write(checkout / STATIC, validate_catalog(static), sort_keys=True)
     print(f"Registered {len(rows)} audited measurements in Figure 3")
 
 
