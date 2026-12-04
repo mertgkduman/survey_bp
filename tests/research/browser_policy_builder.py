@@ -19,8 +19,9 @@ def verify(url):
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url + "#builder")
-        expect(page.locator("#catalog-status")).to_contain_text("measured")
+        expect(page.locator("#catalog-status")).to_contain_text("measured", timeout=30000)
         spec_preview = page.locator("#spec-preview")
+        algorithm = page.locator("#algorithm-content")
 
         def validate():
             page.locator("#validate-spec").click()
@@ -39,6 +40,10 @@ def verify(url):
         expect(page.locator("#build-alpha")).to_be_hidden()
         page.locator("#build-rule").select_option("min_sum")
         expect(page.locator("#build-alpha")).to_be_visible()
+        page.locator("#build-alpha").fill("0.8")
+        expect(algorithm.locator(".is-highlighted")).to_contain_text("α = 0.8")
+        page.locator("#build-damping").fill("0.25")
+        expect(algorithm.locator(".is-highlighted")).to_contain_text("d = 0.25")
         assert validate()["decoder"]["policy"]["zero_syndrome_shortcut"] is True
 
         reset()
@@ -51,7 +56,16 @@ def verify(url):
         page.locator("#build-family").select_option("bp4")
         page.locator("#build-controller-mbp4").select_option("on")
         page.locator("#build-mbp4-schedule").select_option("qbp_variable_serial")
+        expect(algorithm).to_contain_text("MBP4")
         assert validate()["decoder"]["mbp4"]["schedule"] == "qbp_variable_serial"
+
+        reset()
+        page.locator("#build-controller-relay").select_option("on")
+        expect(algorithm).to_contain_text("declared relay legs")
+        page.locator("#build-controller-beam").select_option("on")
+        expect(algorithm).to_contain_text("Select one decoding controller")
+        page.locator("#build-controller-beam").select_option("off")
+        expect(algorithm).to_contain_text("declared relay legs")
 
         reset()
         page.locator("#build-family").select_option("bp4")
@@ -66,6 +80,13 @@ def verify(url):
         )
         bindings = validate()["decoder"]["shared_policy"]["memory"]["bindings"]
         assert [binding["kind"] for binding in bindings] == ["affine_prior", "posterior_momentum", "v2c_damping"]
+        text = algorithm.inner_text()
+        assert text.index("Mix channel prior") < text.index("check-to-variable") < text.index("posterior momentum") < text.index("damping")
+        page.locator("#build-memory-posterior_momentum-gamma").fill("0.45")
+        expect(algorithm.locator(".is-highlighted")).to_contain_text("γ = 0.45")
+        page.locator("#build-memory-posterior_momentum").select_option("off")
+        expect(algorithm).not_to_contain_text("Apply posterior momentum")
+        page.locator("#build-memory-posterior_momentum").select_option("on")
         page.locator("#kernel-guide summary").click()
         expect(page.locator("#kernel-guide")).to_contain_text("Posterior momentum")
         expect(page.locator("#kernel-guide")).to_contain_text("zero syndrome")
@@ -88,6 +109,16 @@ def verify(url):
         assert validate()["decoder"]["shared_policy"]["controller"] == "single"
         page.locator("#build-variant").select_option("guided_decimation")
         assert validate()["decoder"]["shared_policy"]["controller"] == "guided_decimation"
+
+        reset()
+        page.locator("#build-regime").select_option("circuit")
+        page.locator("#build-family").select_option("circuit_mixed_dem_bp")
+        page.locator("#build-mixed-method").select_option("asced")
+        page.locator("#build-mixed-affine").select_option("2")
+        page.locator("#build-rule").select_option("min_sum")
+        expect(algorithm).to_contain_text("4 affine assignments")
+        expect(algorithm).to_contain_text("minimum joint prior cost")
+        assert validate()["decoder"]["asced"]["affine_rows"] == 2
 
         reset()
         prior = next(option for option in page.locator("#build-preset option").all()

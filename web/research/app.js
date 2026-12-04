@@ -859,8 +859,8 @@ function visualSpec(){
   provenance:{relation:'canonical_adaptation',source_spec_id:valueOf('build-preset')||(circuit&&valueOf('build-circuit')?'circuit:'+valueOf('build-circuit'):null),notes:'New experiment; no existing performance result is inherited.'}
  };
 }
-function preview(){clearRequest();let inputError='';try{S.spec=S.custom?copy(S.custom):visualSpec();$('spec-preview').textContent=JSON.stringify(S.spec,null,2);}catch(e){S.spec=null;inputError=e.message;$('spec-preview').textContent=inputError;}for(const input of document.querySelectorAll('#builder-form input,#builder-form select,#builder-form textarea')){if(!['custom-spec','build-preset','build-search'].includes(input.id)&&S.custom)input.disabled=true;}for(const id of['download-package','download-json','request-results'])$(id).disabled=true;$('builder-feedback').className='muted';$('builder-feedback').textContent=S.blocked||(S.custom?'Exact saved/custom JSON mode. Visual controls are disabled; edit the JSON below or return to the visual builder to create a new configuration.':'Validate the configuration to enable downloads and result requests.');return inputError;}
-function validateCurrent(){const inputError=preview();let errors=[];try{errors=S.blocked?[S.blocked]:S.spec?ResearchValidation.validate(S.spec,S.contract):[inputError||'Correct the input JSON.'];}catch(e){errors=[e.message];}const ok=!errors.length;$('builder-feedback').className=ok?'success':'error';$('builder-feedback').textContent=ok?'Configuration checked. Python repeats matrix / Stim and kernel compatibility validation before sampling.':errors.join(' ');for(const id of['download-package','download-json','request-results'])$(id).disabled=!ok;return ok;}
+function preview(){clearRequest();let inputError='';try{S.spec=S.custom?copy(S.custom):visualSpec();$('spec-preview').textContent=JSON.stringify(S.spec,null,2);}catch(e){S.spec=null;inputError=e.message;$('spec-preview').textContent=inputError;}ResearchAlgorithm.render(S.blocked?null:S.spec,S.blocked||inputError);for(const input of document.querySelectorAll('#builder-form input,#builder-form select,#builder-form textarea')){if(!['custom-spec','build-preset','build-search'].includes(input.id)&&S.custom)input.disabled=true;}for(const id of['download-package','download-json','request-results'])$(id).disabled=true;$('builder-feedback').className='muted';$('builder-feedback').textContent=S.blocked||(S.custom?'Exact saved/custom JSON mode. Visual controls are disabled; edit the JSON below or return to the visual builder to create a new configuration.':'Validate the configuration to enable downloads and result requests.');return inputError;}
+function validateCurrent(){const inputError=preview();let errors=[];try{errors=S.blocked?[S.blocked]:S.spec?ResearchValidation.validate(S.spec,S.contract):[inputError||'Correct the input JSON.'];}catch(e){errors=[e.message];}const ok=!errors.length;if(!ok)ResearchAlgorithm.render(null,errors.join(' '));$('builder-feedback').className=ok?'success':'error';$('builder-feedback').textContent=ok?'Configuration checked. Python repeats matrix / Stim and kernel compatibility validation before sampling.':errors.join(' ');for(const id of['download-package','download-json','request-results'])$(id).disabled=!ok;return ok;}
 function useSaved(decoder,codeId){resetBuilder();$('build-preset').value=decoder.decoder_id;const config=decoder.configuration||{},policy=config.effective_policy;const request=config.experiment||decoder.experiment_spec||config.portable_experiment;
  if(request?.schema==='research-experiment-v1'){S.custom=copy(request);S.custom.id=request.id+'-edited';S.custom.provenance={relation:'canonical_adaptation',source_spec_id:decoder.decoder_id,notes:'Derived from a saved run; this is a new experiment.'};$('custom-spec').value=JSON.stringify(S.custom,null,2);}
  else if(decoder.decoder_id==='priortilt-paper-priortilt'){
@@ -993,15 +993,16 @@ function wire(){
   if(S.addingPaper)$('select-additional-paper').focus();
  };
  $('builder-form').onsubmit=event=>event.preventDefault();
- for(const input of document.querySelectorAll('#builder-form input,#builder-form select,#builder-form textarea')){
-  if(['custom-spec','build-search','request-payload'].includes(input.id))continue;
-  input.addEventListener('input',()=>{
-   if(input.id==='build-preset')return;
-   if(input.id==='build-rates')renderPointBudgets();
-   preview();
-  });
-  input.addEventListener('change',()=>builderChange(input));
- }
+ const builderInput=event=>{
+  const input=event.target;
+  if(!input.matches('input,select,textarea')||['custom-spec','build-search','request-payload'].includes(input.id))return;
+  if(event.type==='change'){builderChange(input);return;}
+  if(input.id==='build-preset')return;
+  if(input.id==='build-rates')renderPointBudgets();
+  preview();
+ };
+ $('builder-form').addEventListener('input',builderInput);
+ $('builder-form').addEventListener('change',builderInput);
  $('build-code').addEventListener('change',()=>loadMatrix());
  $('build-circuit').addEventListener('change',()=>loadCircuit());
  $('validate-spec').onclick=validateCurrent;
