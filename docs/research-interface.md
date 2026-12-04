@@ -274,6 +274,12 @@ reported scope; they do not establish an across-machine speed comparison.
 
 ## Create a new experiment
 
+The decoder builder shows an algorithm derived from the current experiment
+configuration. It updates when policies or parameters change. Focusing a
+coefficient highlights the associated step in red, with a text label identifying
+the active setting. A rejected combination displays the validation error in
+place of an algorithm.
+
 The visual builder exposes compiled plain binary CSS BP, joint Pauli Q-BP, and
 the existing v2 Q-BPGD path, with explicit physical probabilities, decoder prior,
 sampling seed, rate sweep, and computational caps. Selecting a frozen

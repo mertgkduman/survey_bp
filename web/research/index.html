@@ -5,7 +5,7 @@
 <meta name="description" content="View BP-based QLDPC experiment results, reproduce them locally, and build new comparisons.">
 <title>BP-based QLDPC decoding workbench · v2</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="style.css">
-<script defer src="vendor/katex/katex.min.js"></script><script defer src="zip.js"></script><script defer src="contract-ui.js"></script><script defer src="result-import.js"></script><script defer src="decoder-display.js"></script><script defer src="curve-projection.js"></script><script defer src="paper-figures.js"></script><script defer src="plot-data.js"></script><script defer src="builder-policies.js"></script><script defer src="app.js"></script>
+<script defer src="vendor/katex/katex.min.js"></script><script defer src="zip.js"></script><script defer src="contract-ui.js"></script><script defer src="result-import.js"></script><script defer src="decoder-display.js"></script><script defer src="curve-projection.js"></script><script defer src="paper-figures.js"></script><script defer src="plot-data.js"></script><script defer src="builder-policies.js"></script><script defer src="algorithm-view.js"></script><script defer src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
@@ -108,6 +108,12 @@ cd /path/to/survey_bp
 </div></details>
 <details id="decimation-controls" hidden><summary>Guided-decimation budget</summary><div class="fields"><label>Sweeps per round<input id="build-per-round" type="number" min="1" value="10"></label><label>Maximum rounds<input id="build-rounds" type="number" min="1" value="2"></label><label>Fixation ε<input id="build-epsilon" type="number" min="0" step="any" value="0.0000000001"></label></div></details>
 <p id="decoder-help" class="muted small"></p>
+<section id="algorithm-view" class="algorithm-view" aria-labelledby="algorithm-heading">
+<h3 id="algorithm-heading">Decoder algorithm</h3>
+<p class="small muted">The steps update with your configuration. Select a coefficient to highlight its step.</p>
+<div id="algorithm-content"></div>
+<p id="algorithm-highlight" class="small algorithm-highlight" aria-live="polite"></p>
+</section>
 <aside id="kernel-guide" class="kernel-guide" aria-label="Canonical decoder update rules"></aside>
 </fieldset>
 <fieldset><legend id="input-legend">Code</legend>
