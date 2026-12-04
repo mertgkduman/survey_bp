@@ -24,12 +24,13 @@ const curveForDecoder=id=>series().find(s=>evidenceMembers(s).some(m=>m.decoder_
 function selected(card){return available(card).filter(s=>(card.chosen?card.chosen.has(curveIdentity(s)):!card.decoder||curveIdentity(s)===card.decoder));}
 function points(card){return selected(card).filter(s=>!card.hidden.has(s.series_id)).flatMap(s=>s.points.map(p=>({s,p})));}
 function bound(p){return ResearchPlot.upperBound(p);}
-const metricFields={rate:'y',iterations:'mean_iterations',edge_updates:'mean_directed_edge_updates',work:'mean_work',time:'mean_seconds'};
-const metricNames={type_i_fraction:'Type I / all failures',iterations:'Mean iterations / shot',edge_updates:'Mean directed edge updates / shot',time:'Mean decoding time · s',work:'Mean work / shot'};
+const metricFields={rate:'y',logical_rate:'y',iterations:'mean_iterations',edge_updates:'mean_directed_edge_updates',work:'mean_work',time:'mean_seconds'};
+const metricNames={logical_rate:'Logical observation error rate',type_i_fraction:'Type I / all failures',iterations:'Mean iterations / shot',edge_updates:'Mean directed edge updates / shot',time:'Mean decoding time · s',work:'Mean work / shot'};
+const isRateMetric=metric=>metric==='rate'||metric==='logical_rate';
 const namedWorkUnits=new Set(['iterations','BP4 iterations','BP4 sweeps','circuit DEM-BP sweeps','binary_component_sweeps','bp4_joint_sweeps','circuit_dem_bp_sweeps','directed edge updates']);
 const otherWork=p=>known(p.mean_work)&&!namedWorkUnits.has(p.work_unit);
 function value(card,p){return card.metric==='type_i_fraction'?(known(p.type_i)&&known(p.failures)&&p.failures>0?p.type_i/p.failures:null):p[metricFields[card.metric]];}
-function plotValue(card,p){return card.metric==='rate'&&bound(p)&&p.y===0?p.ci_high:value(card,p);}
+function plotValue(card,p){return isRateMetric(card.metric)&&bound(p)&&p.y===0?p.ci_high:value(card,p);}
 function addPlot(){const card={id:S.cards.length?Math.max(...S.cards.map(c=>c.id))+1:1,input:S.cards.length?'b2':'a5',decoder:'',hidden:new Set(),metric:'rate'};const initial=series().find(s=>s.code_id===card.input&&s.source_decoder_id==='bp4_v2'&&s.dataset_id==='yao-vanilla-a5-b2');card.decoder=initial?curveIdentity(initial):curveIdentity(series().find(s=>s.code_id===card.input)||{})||'';S.cards.push(card);renderCards();}
 function inputChoices(){const view=activeView();return [...new Map([...view.codes.map(x=>[x.code_id,x.label]),...view.circuits.map(x=>[x.circuit_id,x.comparison_label||`${x.label} · circuit`])]).entries()];}
 function figureViews(){return S.figureViews||(S.figureViews=ResearchFigures.views(S.catalog,S.display));}
@@ -312,7 +313,11 @@ function renderCards(){
   const metricLabel=el('label',{class:'metric'},'Metric'),metric=el('select',{'aria-label':`Metric for plot ${card.id}`});
   const visiblePoints=points(card),basis=visiblePoints.length?visiblePoints:choices.flatMap(s=>s.points.map(p=>({s,p})));
   const units=[...new Set(basis.filter(({p})=>otherWork(p)).map(({p})=>p.work_unit))];
-  const metricChoices=[['rate',figure?.figure_id==='wursthorn-fig-4'?'Type I / all failures':'Logical / observable failure rate']];
+  let rateLabel='Logical / observable failure rate';
+  if(figure?.figure_id==='wursthorn-fig-4')rateLabel='Type I / all failures';
+  if(figure?.paired_bp_tuning)rateLabel='Block failure rate';
+  const metricChoices=[['rate',rateLabel]];
+  if(figure?.paired_bp_tuning)metricChoices.push(['logical_rate',metricNames.logical_rate]);
   if(!figure&&basis.some(({p})=>known(p.type_i)&&known(p.failures)&&p.failures>0))metricChoices.push(['type_i_fraction',metricNames.type_i_fraction]);
   for(const id of ['iterations','edge_updates'])if(basis.some(({p})=>known(p[metricFields[id]])))metricChoices.push([id,metricNames[id]]);
   if(units.length===1)metricChoices.push(['work',`Mean work · ${units[0]}`]);
@@ -368,10 +373,17 @@ function drawPlot(card,box,curves,panel){
  box.append(figure);
 
  const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';
- const log=card.metric==='rate'&&!fraction;
+ const log=isRateMetric(card.metric)&&!fraction;
  const axisMode=ResearchPlot.axis(scaleCurves,card.axis||'auto');
  const plotX=(s,p)=>ResearchPlot.coordinate(s,p,axisMode);
- const all=curves.flatMap(s=>s.points.map(p=>({s,p})));
+ const all=curves.flatMap(s=>s.points.map(p=>{
+  const logical=p.metadata?.logical_observation;
+  if(card.metric==='logical_rate'&&logical){
+   p={...p,y:logical.rate,ci_low:logical.ci_low,ci_high:logical.ci_high,
+    failures:p.metadata.logical_errors,metric:metricNames.logical_rate};
+  }
+  return {s,p};
+ }));
  const scalePoints=all.filter(({s})=>!shown.length||!card.hidden.has(s.series_id));
  const activeUnits=new Set(scalePoints.filter(({p})=>known(p.mean_work)).map(({p})=>p.work_unit));
  const rows=all.filter(({p})=>{
@@ -463,7 +475,8 @@ function drawPlot(card,box,curves,panel){
     group.append(svg('line',{class:bound(p)?'bound-error-bar':'error-bar',x1:x,x2:x,y1:lower,y2:upper,stroke:color}),svg('line',{x1:x-4,x2:x+4,y1:upper,y2:upper,stroke:color}));
     if(!bound(p))group.append(svg('line',{x1:x-4,x2:x+4,y1:lower,y2:lower,stroke:color}));
    }
-   const isBound=log&&bound(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}`;
+   const controls=s.source_decoder_id==='tuned'&&p.metadata?.bp_controls;
+   const isBound=log&&bound(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}${controls?' · '+bpTuningSettings(controls):''}`;
    const point=isBound?svg('path',{d:`M${x-5},${y-4}L${x+5},${y-4}L${x},${y+5}Z`,fill:'white',stroke:color}):svg('circle',{cx:x,cy:y,r:4,fill:color,stroke:'white'});point.setAttribute('class','point');point.setAttribute('tabindex',hidden?'-1':'0');point.setAttribute('role','button');point.setAttribute('aria-label',description);point.append(svg('title',{},description));point.onfocus=()=>{caption.textContent=description;};point.onclick=()=>toggleCurve(card,s);point.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();caption.textContent=description;}else if(e.key===' '){e.preventDefault();toggleCurve(card,s);}};group.append(point);
   }
   chart.append(group);
@@ -535,6 +548,35 @@ function tableRows(card){
   ];
  });
 }
+function bpTuningSettings({rule,damping,alpha,beta}){
+ if(rule==='sum-product'&&alpha===1&&beta===0)return `Damping only · d = ${damping}`;
+ const check=rule==='min-sum'?'Min-sum':'Sum-product';
+ return `${check} · d = ${damping} · α = ${alpha} · β = ${beta}`;
+}
+function resultTable(card){
+ const figure=figureFor(card);
+ if(!figure?.paired_bp_tuning||!isRateMetric(card.metric))return {columns:headers(card),rows:tableRows(card)};
+ const pairs=new Map(),panels=new Map(figure.panels.map((panel,index)=>[panel.input_id,{index,label:panel.label}]));
+ for(const {s,p} of points(card)){
+  const circuit=s.circuit_id||s.code_id,key=JSON.stringify([circuit,p.x]);
+  if(!pairs.has(key))pairs.set(key,{...panels.get(circuit),rate:p.x,n:p.n});
+  pairs.get(key)[s.source_decoder_id]=p;
+ }
+ const logical=card.metric==='logical_rate';
+ const failures=p=>logical?p?.metadata?.logical_errors:p?.failures;
+ const show=n=>known(n)?count(n):'—';
+ const rows=[...pairs.values()].sort((a,b)=>a.index-b.index||a.rate-b.rate).map(pair=>{
+  const {source_100:source,tuned}=pair;
+  const before=failures(source),after=failures(tuned),controls=tuned?.metadata?.bp_controls;
+  const reduction=before>0&&known(after)?`${(100*(before-after)/before).toFixed(1)}%`:'—';
+  return [pair.label,String(pair.rate),count(pair.n),show(source?.failures),show(tuned?.failures),
+   show(source?.metadata?.logical_errors),show(tuned?.metadata?.logical_errors),reduction,
+   controls?bpTuningSettings(controls):'—'];
+ });
+ const columns=['Circuit','Physical p','Paired shots','Source BP block failures','Tuned BP block failures',
+  'Source BP logical errors','Tuned BP logical errors',logical?'Logical error reduction':'Block failure reduction','Tuned BP settings'];
+ return {columns,rows,paired:true};
+}
 function drawMacKayTable(card,box){
  const rows=points(card);
  const section=el('section',{class:'mackay-results','aria-label':'Construction U block error results'});
@@ -564,9 +606,10 @@ function drawTable(card,box){
  if(points(card).some(({p})=>known(p.x_mean_decode_ms)||known(p.z_mean_decode_ms))){
   box.append(el('p',{class:'small muted'},'X and Z work and timing are means per shot for each memory basis. Times include decoder instrumentation and reflect the CPU allocation used for each run.'));
  }
- const columns=headers(card);
+ const {columns,rows,paired}=resultTable(card);
+ if(paired)box.append(el('p',{class:'small muted'},'A block fails if the output is inconsistent with the detectors or predicts the wrong logical outcome. Logical errors count wrong logical predictions on every shot.'));
  const wrap=el('div',{class:'table-wrap',tabindex:'0','aria-label':`Results table for plot ${card.id}`});
- const table=el('table',{class:'results-table',style:`min-width:${15+8*(columns.length-1)}rem`}),head=el('thead'),tr=el('tr');
+ const table=el('table',{class:paired?'results-table bp-tuning-table':'results-table',style:`min-width:${paired?67:15+8*(columns.length-1)}rem`}),head=el('thead'),tr=el('tr');
  const definitions={
   [metricNames.iterations]:'Executed sweeps summed across decoder components and rounds, averaged over all sampled shots.',
   [metricNames.edge_updates]:'Variable-to-check plus check-to-variable updates, averaged over all sampled shots.',
@@ -579,14 +622,14 @@ function drawTable(card,box){
  }
  head.append(tr);table.append(head);
  const body=el('tbody');
- for(const row of tableRows(card)){
+ for(const row of rows){
   const tr=el('tr');
   row.forEach((cell,index)=>tr.append(el('td',{title:cell,...(definitions[columns[index]]?{class:'work-average'}:{})},cell)));
   body.append(tr);
  }
  table.append(body);wrap.append(table);box.append(wrap);
 }
-function exportTable(card){const csv=[headers(card),...tableRows(card)].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')+'\n';save(`plot-${card.id}-results.csv`,csv,'text/csv');}
+function exportTable(card){const {columns,rows}=resultTable(card);const csv=[columns,...rows].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')+'\n';save(`plot-${card.id}-results.csv`,csv,'text/csv');}
 function evidenceMembers(s){return s.provenance_members?.length?s.provenance_members:[{series_id:s.series_id,decoder_id:s.decoder_id,dataset_id:s.dataset_id,label:s.label}];}
 function runDetails(card,box){const details=el('details',{class:'run-details'});details.append(el('summary',{},'Run details and reproduction'));details.open=card.detailsOpen===true;details.ontoggle=()=>{card.detailsOpen=details.open;};const members=visible(card);if(!members.length)details.append(el('p',{class:'muted'},'No visible curves. Enable a curve to inspect its run details.'));
  for(const s of members){const section=el('div');section.append(el('h4',{},s.label));if(s.projection)section.append(el('p',{class:'small'},s.projection.rationale||`Evidence view: ${s.projection.method}.`));

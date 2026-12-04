@@ -473,13 +473,13 @@
     },
     {
       "circuit_id": "tinelli-surface-memory-z",
-      "comparison_label": "Surface code \u00b7 Z memory",
-      "label": "Surface code \u00b7 Z memory"
+      "comparison_label": "Surface code d=5 \u00b7 Z memory",
+      "label": "Surface code d=5 \u00b7 Z memory"
     },
     {
       "circuit_id": "tinelli-color-memory-z",
-      "comparison_label": "Color code \u00b7 Z memory",
-      "label": "Color code \u00b7 Z memory"
+      "comparison_label": "Color code d=5 \u00b7 Z memory",
+      "label": "Color code d=5 \u00b7 Z memory"
     },
     {
       "circuit_id": "tinelli-bb72-memory-z",
@@ -19273,7 +19273,7 @@
           "label": "Study report",
           "local_storage_path": null,
           "path": "data/reproductions/tinelli-2611-26395/RESOLUTION.md",
-          "sha256": "5d170e496fd4ba0fb91c750d11e9f45c9cba40078706589be036dda95269b9a8",
+          "sha256": "eef1df3020a028d45ebcb19f0de22802b2b2acf1a5d99929e368e3990366bd2d",
           "url": "data/reproductions/tinelli-2611-26395/RESOLUTION.md"
         }
       ],
@@ -20989,6 +20989,24 @@
           "path": "data/reproductions/tinelli-2611-26395/followup/RESULTS.md",
           "sha256": "70cd053f08dc88725b57902f21e000a37aad887e3e6deccf2245ee88a97e50f2",
           "url": "data/reproductions/tinelli-2611-26395/followup/RESULTS.md"
+        },
+        {
+          "availability": "tracked",
+          "kind": "csv",
+          "label": "Original 4,096-shot results",
+          "local_storage_path": null,
+          "path": "data/reproductions/tinelli-2611-26395/followup/tuned-audit.csv",
+          "sha256": "470d078bc1a3f0afffe173d3a70d5fc6d0098e0050b0bc7a0005e752090fd0ab",
+          "url": "data/reproductions/tinelli-2611-26395/followup/tuned-audit.csv"
+        },
+        {
+          "availability": "tracked",
+          "kind": "csv",
+          "label": "Frozen BP settings",
+          "local_storage_path": null,
+          "path": "data/reproductions/tinelli-2611-26395/followup/selection.csv",
+          "sha256": "b81f0bd56e6e7776508abc9456305005f29185a8fc5a94309185c3bb9b3407c5",
+          "url": "data/reproductions/tinelli-2611-26395/followup/selection.csv"
         }
       ],
       "caveat": "Audited retained circuit-memory results.",
@@ -21005,6 +21023,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 27294464,
@@ -21012,9 +21037,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 303163,
             "logical_errors": 101933,
+            "logical_observation": {
+              "ci_high": 0.0037909610519333363,
+              "ci_low": 0.003677623111248485,
+              "rate": 0.0037340064823932107
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 303163,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21036,6 +21067,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 5120000,
@@ -21043,9 +21081,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 106754,
             "logical_errors": 46596,
+            "logical_observation": {
+              "ci_high": 0.00929111700514032,
+              "ci_low": 0.008898692373610245,
+              "rate": 0.009093506444844125
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 106754,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21067,6 +21111,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 437248,
@@ -21074,9 +21125,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 27945,
             "logical_errors": 12755,
+            "logical_observation": {
+              "ci_high": 0.03002608354242943,
+              "ci_low": 0.027802301913551934,
+              "rate": 0.028900358903712297
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 27945,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21098,6 +21155,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 24832,
@@ -21105,9 +21169,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 5425,
             "logical_errors": 2488,
+            "logical_observation": {
+              "ci_high": 0.09290574203021101,
+              "ci_low": 0.07942641981113642,
+              "rate": 0.0860066371681416
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 5425,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21253,6 +21323,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.0,
+              "beta": 0.0,
+              "damping": 0.576684,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 27294464,
@@ -21260,9 +21336,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 21388,
             "logical_errors": 256,
+            "logical_observation": {
+              "ci_high": 1.2517755261850857e-05,
+              "ci_low": 6.812719859071272e-06,
+              "rate": 9.377784029633798e-06
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 21388,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21284,6 +21366,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.0,
+              "beta": 0.0,
+              "damping": 0.512401,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 5120000,
@@ -21291,9 +21379,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 11335,
             "logical_errors": 321,
+            "logical_observation": {
+              "ci_high": 8.045867235275827e-05,
+              "ci_low": 4.767754699858675e-05,
+              "rate": 6.264519634292566e-05
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 11335,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21315,6 +21409,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.148472,
+              "beta": 0.360711,
+              "damping": 0.210839,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 437248,
@@ -21322,9 +21422,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 4471,
             "logical_errors": 213,
+            "logical_observation": {
+              "ci_high": 0.0006434081408842825,
+              "ci_low": 0.0003511333169638197,
+              "rate": 0.0004826167343387471
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 4471,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21346,6 +21452,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.246857,
+              "beta": 0.395445,
+              "damping": 0.342709,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 24832,
@@ -21353,9 +21465,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1003,
             "logical_errors": 38,
+            "logical_observation": {
+              "ci_high": 0.0023860025192944103,
+              "ci_low": 0.0006235479925194591,
+              "rate": 0.0013136061946902656
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1003,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21749,6 +21867,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 358912,
@@ -21756,9 +21881,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 5414,
             "logical_errors": 4063,
+            "logical_observation": {
+              "ci_high": 0.011975946390162783,
+              "ci_low": 0.010443785744271166,
+              "rate": 0.011192590796897038
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 5414,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21780,6 +21911,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 79872,
@@ -21787,9 +21925,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 2765,
             "logical_errors": 2038,
+            "logical_observation": {
+              "ci_high": 0.02657810068664974,
+              "ci_low": 0.022098502636080316,
+              "rate": 0.024271150914634148
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 2765,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21811,6 +21955,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 14592,
@@ -21818,9 +21969,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1453,
             "logical_errors": 1027,
+            "logical_observation": {
+              "ci_high": 0.061940452433549814,
+              "ci_low": 0.04848633311124829,
+              "rate": 0.05495505136986301
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1453,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21842,6 +21999,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 3328,
@@ -21849,9 +22013,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1195,
             "logical_errors": 776,
+            "logical_observation": {
+              "ci_high": 0.11898297270261293,
+              "ci_low": 0.09115856260866347,
+              "rate": 0.10452586206896551
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1195,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -21873,6 +22043,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 512,
@@ -21880,9 +22057,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1636,
             "logical_errors": 913,
+            "logical_observation": {
+              "ci_high": 0.22141860165297095,
+              "ci_low": 0.1761469871548106,
+              "rate": 0.19813368055555555
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1636,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22059,6 +22242,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.059084,
+              "beta": 0.0,
+              "damping": 0.626178,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 358912,
@@ -22066,9 +22255,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 211,
             "logical_errors": 61,
+            "logical_observation": {
+              "ci_high": 0.0002808554387801848,
+              "ci_low": 9.04361945580098e-05,
+              "rate": 0.00016804037376586743
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 211,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22090,6 +22285,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.0,
+              "beta": 0.0,
+              "damping": 0.623891,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 79872,
@@ -22097,9 +22298,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 214,
             "logical_errors": 77,
+            "logical_observation": {
+              "ci_high": 0.0014305742662299014,
+              "ci_low": 0.0005440139431806684,
+              "rate": 0.0009170160060975609
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 214,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22121,6 +22328,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.086764,
+              "beta": 0.42636,
+              "damping": 0.59184,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 14592,
@@ -22128,9 +22341,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 197,
             "logical_errors": 63,
+            "logical_observation": {
+              "ci_high": 0.005381297550374509,
+              "ci_low": 0.0019360637654675628,
+              "rate": 0.0033711472602739726
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 197,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22152,6 +22371,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.19217,
+              "beta": 0.173811,
+              "damping": 0.598549,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 3328,
@@ -22159,9 +22384,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 219,
             "logical_errors": 109,
+            "logical_observation": {
+              "ci_high": 0.02083784763709117,
+              "ci_low": 0.009862035447003765,
+              "rate": 0.014682112068965518
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 219,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22183,6 +22414,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.156776,
+              "beta": 0.167186,
+              "damping": 0.474262,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 512,
@@ -22190,9 +22427,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 556,
             "logical_errors": 232,
+            "logical_observation": {
+              "ci_high": 0.06374759492758776,
+              "ci_low": 0.0388796789297817,
+              "rate": 0.050347222222222224
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 556,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22679,6 +22922,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2045440,
@@ -22686,9 +22936,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 4703,
             "logical_errors": 201,
+            "logical_observation": {
+              "ci_high": 0.00013325000813120192,
+              "ci_low": 6.970589213147335e-05,
+              "rate": 9.807097801648764e-05
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 4703,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22710,6 +22966,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 745472,
@@ -22717,9 +22980,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 4251,
             "logical_errors": 291,
+            "logical_observation": {
+              "ci_high": 0.0004989664532006928,
+              "ci_low": 0.00029521520774883114,
+              "rate": 0.0003882236168032787
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 4251,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22741,6 +23010,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 83712,
@@ -22748,9 +23024,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1350,
             "logical_errors": 154,
+            "logical_observation": {
+              "ci_high": 0.0024192306138970288,
+              "ci_low": 0.0012231117979587865,
+              "rate": 0.001753826530612245
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1350,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22772,6 +23054,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 16896,
@@ -22779,9 +23068,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 872,
             "logical_errors": 128,
+            "logical_observation": {
+              "ci_high": 0.00853713491629764,
+              "ci_low": 0.004171493371472704,
+              "rate": 0.006097560975609756
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 872,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22803,6 +23098,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2048,
@@ -22810,9 +23112,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 853,
             "logical_errors": 188,
+            "logical_observation": {
+              "ci_high": 0.03993949735906252,
+              "ci_low": 0.022801004644254854,
+              "rate": 0.030598958333333332
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 853,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -22989,6 +23297,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.069743,
+              "beta": 0.626666,
+              "damping": 0.483246,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2045440,
@@ -22996,9 +23310,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 715,
             "logical_errors": 156,
+            "logical_observation": {
+              "ci_high": 0.00010753499869773412,
+              "ci_low": 5.1506588235735307e-05,
+              "rate": 7.611478890831875e-05
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 715,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -23020,6 +23340,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.211205,
+              "beta": 0.678056,
+              "damping": 0.410838,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 745472,
@@ -23027,9 +23353,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 959,
             "logical_errors": 204,
+            "logical_observation": {
+              "ci_high": 0.0003663957423837571,
+              "ci_low": 0.0001956506803442778,
+              "rate": 0.00027215676229508194
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 959,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -23051,6 +23383,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.114441,
+              "beta": 0.218123,
+              "damping": 0.389609,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 83712,
@@ -23058,9 +23396,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 417,
             "logical_errors": 101,
+            "logical_observation": {
+              "ci_high": 0.001702919631797529,
+              "ci_low": 0.0007323180851857813,
+              "rate": 0.0011502368804664723
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 417,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -23082,6 +23426,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.152357,
+              "beta": 0.737643,
+              "damping": 0.4647,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 16896,
@@ -23089,9 +23439,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 413,
             "logical_errors": 101,
+            "logical_observation": {
+              "ci_high": 0.007010773642531751,
+              "ci_low": 0.0031265935717410607,
+              "rate": 0.004811356707317073
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 413,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -23113,6 +23469,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.158586,
+              "beta": 0.0,
+              "damping": 0.390046,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2048,
@@ -23120,9 +23482,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 456,
             "logical_errors": 134,
+            "logical_observation": {
+              "ci_high": 0.029869304166159998,
+              "ci_low": 0.015321408545348494,
+              "rate": 0.021809895833333332
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 456,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -259201,7 +259569,7 @@
         "budget_note": "No executable recipe is registered for this comparison context; inspect its retained source evidence.",
         "commands": [],
         "kind": "retained_source_only",
-        "original_instruction_path": "data/reproductions/tinelli-2611-26395/grid-v1-audited.csv"
+        "original_instruction_path": "data/reproductions/tinelli-2611-26395/figure-3-best-audited.csv"
       }
     },
     {
@@ -259232,7 +259600,7 @@
         "budget_note": "No executable recipe is registered for this comparison context; inspect its retained source evidence.",
         "commands": [],
         "kind": "retained_source_only",
-        "original_instruction_path": "data/reproductions/tinelli-2611-26395/followup/tuned-audit.csv"
+        "original_instruction_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv"
       }
     },
     {
@@ -260827,7 +261195,7 @@
     },
     {
       "path": "research/catalog/paper-figures.json",
-      "sha256": "2575a98b123bb1a3f17148d7c3a9a8a71aba01078bf0c3571f635ff3b10715c3"
+      "sha256": "bcecd2ebe1ab7a244bd9a3be901e39eaa1cc0259df0680de3523ef372e98a4ea"
     },
     {
       "path": "data/reproductions/mackay-0304161-paper-rates/source_points.json",
@@ -260846,12 +261214,12 @@
       "sha256": "9c0c33ababd02386300f3e24902a0bf1e1fbc0cb3033399aa8084a6588c80038"
     },
     {
-      "path": "data/reproductions/yao-2312-10950-non-osd/source_points.json",
-      "sha256": "f42c214770997ae514a4fb0347b52776cb93a8fa800483a4a2215905711aada9"
-    },
-    {
       "path": "data/reproductions/wursthorn-2605-06547/paper-points.csv",
       "sha256": "ded57a9fda48c69afd7617f819c0c55a6671f28d4060465cdbd289778e13238d"
+    },
+    {
+      "path": "data/reproductions/yao-2312-10950-non-osd/source_points.json",
+      "sha256": "f42c214770997ae514a4fb0347b52776cb93a8fa800483a4a2215905711aada9"
     }
   ],
   "limitations": [
@@ -263234,6 +263602,46 @@
       ],
       "source_figure": "3",
       "source_path": "data/reproductions/tinelli-2611-26395/paper-figure-3.csv"
+    },
+    {
+      "code_ids": [
+        "tinelli-bb72-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-surface-memory-z"
+      ],
+      "figure_id": "tinelli-bp-core-holdout",
+      "guest_paper_id": "tinelli-2611-26395-v1",
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-tuned",
+          "source_decoder_ids": [
+            "source_100",
+            "tuned"
+          ]
+        }
+      ],
+      "label": "BP-core tuning \u00b7 100 sweeps",
+      "note": "Both mixed-alphabet BP arms decode the same shots at each rate with a 100-sweep cap and post-processing disabled. The original 4,096 shots and the audited extensions give each arm at least ten wrong logical predictions at all 14 settings. Error bars show pointwise 95% confidence sequences.",
+      "paired_bp_tuning": true,
+      "panels": [
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 \u00b7 Z memory"
+        },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color d=5 \u00b7 Z memory"
+        },
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface d=5 \u00b7 Z memory"
+        }
+      ],
+      "paper_id": "tinelli-2611-26395-v1",
+      "reproduction_rules": [],
+      "show_additional_by_default": true,
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv"
     },
     {
       "code_ids": [
@@ -286737,6 +287145,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 27294464,
@@ -286744,9 +287159,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 303163,
             "logical_errors": 101933,
+            "logical_observation": {
+              "ci_high": 0.0037909610519333363,
+              "ci_low": 0.003677623111248485,
+              "rate": 0.0037340064823932107
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 303163,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -286768,6 +287189,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 5120000,
@@ -286775,9 +287203,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 106754,
             "logical_errors": 46596,
+            "logical_observation": {
+              "ci_high": 0.00929111700514032,
+              "ci_low": 0.008898692373610245,
+              "rate": 0.009093506444844125
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 106754,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -286799,6 +287233,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 437248,
@@ -286806,9 +287247,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 27945,
             "logical_errors": 12755,
+            "logical_observation": {
+              "ci_high": 0.03002608354242943,
+              "ci_low": 0.027802301913551934,
+              "rate": 0.028900358903712297
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 27945,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -286830,6 +287277,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 24832,
@@ -286837,9 +287291,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 5425,
             "logical_errors": 2488,
+            "logical_observation": {
+              "ci_high": 0.09290574203021101,
+              "ci_low": 0.07942641981113642,
+              "rate": 0.0860066371681416
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 5425,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287009,6 +287469,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.0,
+              "beta": 0.0,
+              "damping": 0.576684,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 27294464,
@@ -287016,9 +287482,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 21388,
             "logical_errors": 256,
+            "logical_observation": {
+              "ci_high": 1.2517755261850857e-05,
+              "ci_low": 6.812719859071272e-06,
+              "rate": 9.377784029633798e-06
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 21388,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287040,6 +287512,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.0,
+              "beta": 0.0,
+              "damping": 0.512401,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 5120000,
@@ -287047,9 +287525,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 11335,
             "logical_errors": 321,
+            "logical_observation": {
+              "ci_high": 8.045867235275827e-05,
+              "ci_low": 4.767754699858675e-05,
+              "rate": 6.264519634292566e-05
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 11335,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287071,6 +287555,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.148472,
+              "beta": 0.360711,
+              "damping": 0.210839,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 437248,
@@ -287078,9 +287568,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 4471,
             "logical_errors": 213,
+            "logical_observation": {
+              "ci_high": 0.0006434081408842825,
+              "ci_low": 0.0003511333169638197,
+              "rate": 0.0004826167343387471
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 4471,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287102,6 +287598,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.246857,
+              "beta": 0.395445,
+              "damping": 0.342709,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 24832,
@@ -287109,9 +287611,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1003,
             "logical_errors": 38,
+            "logical_observation": {
+              "ci_high": 0.0023860025192944103,
+              "ci_low": 0.0006235479925194591,
+              "rate": 0.0013136061946902656
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1003,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287553,6 +288061,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 358912,
@@ -287560,9 +288075,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 5414,
             "logical_errors": 4063,
+            "logical_observation": {
+              "ci_high": 0.011975946390162783,
+              "ci_low": 0.010443785744271166,
+              "rate": 0.011192590796897038
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 5414,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287584,6 +288105,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 79872,
@@ -287591,9 +288119,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 2765,
             "logical_errors": 2038,
+            "logical_observation": {
+              "ci_high": 0.02657810068664974,
+              "ci_low": 0.022098502636080316,
+              "rate": 0.024271150914634148
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 2765,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287615,6 +288149,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 14592,
@@ -287622,9 +288163,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1453,
             "logical_errors": 1027,
+            "logical_observation": {
+              "ci_high": 0.061940452433549814,
+              "ci_low": 0.04848633311124829,
+              "rate": 0.05495505136986301
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1453,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287646,6 +288193,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 3328,
@@ -287653,9 +288207,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1195,
             "logical_errors": 776,
+            "logical_observation": {
+              "ci_high": 0.11898297270261293,
+              "ci_low": 0.09115856260866347,
+              "rate": 0.10452586206896551
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1195,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287677,6 +288237,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 512,
@@ -287684,9 +288251,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1636,
             "logical_errors": 913,
+            "logical_observation": {
+              "ci_high": 0.22141860165297095,
+              "ci_low": 0.1761469871548106,
+              "rate": 0.19813368055555555
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1636,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287887,6 +288460,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.059084,
+              "beta": 0.0,
+              "damping": 0.626178,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 358912,
@@ -287894,9 +288473,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 211,
             "logical_errors": 61,
+            "logical_observation": {
+              "ci_high": 0.0002808554387801848,
+              "ci_low": 9.04361945580098e-05,
+              "rate": 0.00016804037376586743
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 211,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287918,6 +288503,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.0,
+              "beta": 0.0,
+              "damping": 0.623891,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 79872,
@@ -287925,9 +288516,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 214,
             "logical_errors": 77,
+            "logical_observation": {
+              "ci_high": 0.0014305742662299014,
+              "ci_low": 0.0005440139431806684,
+              "rate": 0.0009170160060975609
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 214,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287949,6 +288546,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.086764,
+              "beta": 0.42636,
+              "damping": 0.59184,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 14592,
@@ -287956,9 +288559,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 197,
             "logical_errors": 63,
+            "logical_observation": {
+              "ci_high": 0.005381297550374509,
+              "ci_low": 0.0019360637654675628,
+              "rate": 0.0033711472602739726
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 197,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -287980,6 +288589,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.19217,
+              "beta": 0.173811,
+              "damping": 0.598549,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 3328,
@@ -287987,9 +288602,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 219,
             "logical_errors": 109,
+            "logical_observation": {
+              "ci_high": 0.02083784763709117,
+              "ci_low": 0.009862035447003765,
+              "rate": 0.014682112068965518
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 219,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288011,6 +288632,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.156776,
+              "beta": 0.167186,
+              "damping": 0.474262,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 512,
@@ -288018,9 +288645,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 556,
             "logical_errors": 232,
+            "logical_observation": {
+              "ci_high": 0.06374759492758776,
+              "ci_low": 0.0388796789297817,
+              "rate": 0.050347222222222224
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 556,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288555,6 +289188,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2045440,
@@ -288562,9 +289202,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 4703,
             "logical_errors": 201,
+            "logical_observation": {
+              "ci_high": 0.00013325000813120192,
+              "ci_low": 6.970589213147335e-05,
+              "rate": 9.807097801648764e-05
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 4703,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288586,6 +289232,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 745472,
@@ -288593,9 +289246,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 4251,
             "logical_errors": 291,
+            "logical_observation": {
+              "ci_high": 0.0004989664532006928,
+              "ci_low": 0.00029521520774883114,
+              "rate": 0.0003882236168032787
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 4251,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288617,6 +289276,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 83712,
@@ -288624,9 +289290,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 1350,
             "logical_errors": 154,
+            "logical_observation": {
+              "ci_high": 0.0024192306138970288,
+              "ci_low": 0.0012231117979587865,
+              "rate": 0.001753826530612245
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 1350,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288648,6 +289320,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 16896,
@@ -288655,9 +289334,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 872,
             "logical_errors": 128,
+            "logical_observation": {
+              "ci_high": 0.00853713491629764,
+              "ci_low": 0.004171493371472704,
+              "rate": 0.006097560975609756
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 872,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288679,6 +289364,13 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1,
+              "beta": 0,
+              "cap": 100,
+              "damping": 0,
+              "rule": "sum-product"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2048,
@@ -288686,9 +289378,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 853,
             "logical_errors": 188,
+            "logical_observation": {
+              "ci_high": 0.03993949735906252,
+              "ci_low": 0.022801004644254854,
+              "rate": 0.030598958333333332
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 853,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288889,6 +289587,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.069743,
+              "beta": 0.626666,
+              "damping": 0.483246,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2045440,
@@ -288896,9 +289600,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 715,
             "logical_errors": 156,
+            "logical_observation": {
+              "ci_high": 0.00010753499869773412,
+              "ci_low": 5.1506588235735307e-05,
+              "rate": 7.611478890831875e-05
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 715,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288920,6 +289630,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.211205,
+              "beta": 0.678056,
+              "damping": 0.410838,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 745472,
@@ -288927,9 +289643,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 959,
             "logical_errors": 204,
+            "logical_observation": {
+              "ci_high": 0.0003663957423837571,
+              "ci_low": 0.0001956506803442778,
+              "rate": 0.00027215676229508194
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 959,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288951,6 +289673,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.114441,
+              "beta": 0.218123,
+              "damping": 0.389609,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 83712,
@@ -288958,9 +289686,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 417,
             "logical_errors": 101,
+            "logical_observation": {
+              "ci_high": 0.001702919631797529,
+              "ci_low": 0.0007323180851857813,
+              "rate": 0.0011502368804664723
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 417,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -288982,6 +289716,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.152357,
+              "beta": 0.737643,
+              "damping": 0.4647,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 16896,
@@ -288989,9 +289729,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 413,
             "logical_errors": 101,
+            "logical_observation": {
+              "ci_high": 0.007010773642531751,
+              "ci_low": 0.0031265935717410607,
+              "rate": 0.004811356707317073
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 413,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"
@@ -289013,6 +289759,12 @@
           "mean_seconds": null,
           "mean_work": null,
           "metadata": {
+            "bp_controls": {
+              "alpha": 1.158586,
+              "beta": 0.0,
+              "damping": 0.390046,
+              "rule": "min-sum"
+            },
             "cohort": "original holdout and independent extension",
             "cohort_kind": "tinelli-tuned",
             "continuation_shots": 2048,
@@ -289020,9 +289772,15 @@
             "denominator_definition": "sampled Z-memory shots",
             "detector_failures": 456,
             "logical_errors": 134,
+            "logical_observation": {
+              "ci_high": 0.029869304166159998,
+              "ci_low": 0.015321408545348494,
+              "rate": 0.021809895833333332
+            },
             "logical_target": "reached",
             "metric": "Block failure rate",
             "nonconvergence": 456,
+            "original_shots": 4096,
             "source_evidence_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
             "source_figure": null,
             "uncertainty_method": "confidence sequence"

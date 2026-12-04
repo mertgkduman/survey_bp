@@ -1,17 +1,38 @@
 """Retained Tinelli Figure 3 and separately audited follow-up cohorts."""
 from collections import defaultdict
 import csv
+import json
 from pathlib import Path
 
 BASE = 'data/reproductions/tinelli-2611-26395'
 PAPER = 'tinelli-2611-26395-v1'
 CODES = {k: f'tinelli-{k}-memory-z' for k in ('surface', 'color', 'bb72')}
+BP_CORE_ARMS = {'source_100', 'tuned'}
 ARMS = {
  'grid': {'binary_bp':'Binary BP', 'mixed_bp':'Mixed-alphabet BP', 'binary_osd':'Binary BP + OSD-CS-7', 'mixed_osd':'Mixed-alphabet BP + OSD-CS-7'},
  'tuned': {'source_100':'Source BP · 100 sweeps', 'source_99':'Source BP · 99 sweeps', 'tuned':'Tuned BP · 100 sweeps', 'source_100_osd':'Source BP + OSD · 100 sweeps', 'source_99_osd':'Source BP + OSD · 99 sweeps', 'tuned_osd':'Tuned BP + OSD · 100 sweeps'},
  'asced': {'tuned':'Tuned BP · aSCED cohort', 'overcomplete':'Overcomplete · aSCED cohort', 'asced_2x50':'aSCED 2 × 50', 'asced_4x25':'aSCED 4 × 25'},
  'deep': {'untuned_bp':'Untuned BP · 400 sweeps', 'untuned_bp_osd':'Untuned BP + OSD · 400 sweeps', 'tuned_bp':'Tuned BP · 400 sweeps', 'tuned_bp_osd':'Tuned BP + OSD · 400 sweeps', 'asced_2x200':'aSCED 2 × 200', 'asced_4x100':'aSCED 4 × 100', 'asced_2x200_osd':'aSCED 2 × 200 + OSD', 'asced_4x100_osd':'aSCED 4 × 100 + OSD'},
 }
+
+
+def verify_bp_core_pairs(rows: list[dict]) -> None:
+    pairs = defaultdict(list)
+    for row in rows:
+        if row['arm'] not in BP_CORE_ARMS:
+            continue
+        key = (row['code'], float(row['p']))
+        n, original, continuation = (int(row[k]) for k in ('shots', 'original_shots', 'continuation_shots'))
+        if (row['logical_target'] != 'reached' or not 10 <= int(row['logical_errors']) <= int(row['failures']) <= n
+                or original != 4096 or continuation < 0 or n != original + continuation
+                or any(int(row[k]) for k in ('osd_calls', 'osd_candidates'))):
+            raise ValueError(f'Incomplete Tinelli BP-core measurement for {key}, {row["arm"]}')
+        pairs[key].append((row['arm'], n, continuation))
+    if len(pairs) != 14 or any(
+            len(pair) != 2 or {arm for arm, _, _ in pair} != BP_CORE_ARMS or pair[0][1:] != pair[1][1:]
+            for pair in pairs.values()):
+        raise ValueError('Tinelli BP-core comparison needs two matched arms at each of the 14 rates')
+
 
 def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
     catalog['papers'].append({'paper_id': PAPER, 'title': 'Non-Binary Detector Error Models', 'identity': 'arXiv:2611.26395v1', 'kind': 'paper', 'source_url': 'https://arxiv.org/abs/2611.26395v1', 'evidence_path': f'{BASE}/README.md'})
@@ -25,6 +46,8 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
     for tag, file, report, title, status in configs:
         path=f'{BASE}/{file}'; dataset=f'tinelli-{tag}'
         with (root / path).open(newline='') as f: rows=list(csv.DictReader(f))
+        if tag == 'tuned':
+            verify_bp_core_pairs(rows)
         groups=defaultdict(list)
         for row in rows:
             arm=row['method' if tag=='grid' else 'arm']; code=row['code']; n=int(row['shots'])
@@ -44,6 +67,14 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
                 metadata['cohort'] = row['cohort']
             if row.get('continuation_shots'):
                 metadata['continuation_shots'] = int(row['continuation_shots'])
+            if tag == 'tuned' and arm in BP_CORE_ARMS:
+                metadata['original_shots'] = int(row['original_shots'])
+                metadata['bp_controls'] = json.loads(row['controls'])
+                metadata['logical_observation'] = {
+                    'rate': float(row['logical_error_rate']),
+                    'ci_low': float(row['logical_error_low']),
+                    'ci_high': float(row['logical_error_high']),
+                }
             point={'x':float(row['p']), 'y':y, 'n':n, 'failures':failures, 'ci_low':float(row['ci95_low']), 'ci_high':float(row['ci95_high']), 'status':'complete', 'metric':metric, 'mean_work':None, 'work_unit':None, 'type_i':None, 'type_ii':None, 'mean_iterations':int(row['iterations'])/n, 'mean_seconds':float(row['cpu_mean_us'])*1e-6 if row.get('cpu_mean_us') else None, 'metadata':metadata}
             if tag=='grid' and row.get('paper_ler'): point['source_value']=float(row['paper_ler'])
             groups[(code,arm)].append(point)
@@ -54,4 +85,11 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
         for (code,arm), points in groups.items():
             did=f'tinelli-{tag}-{arm}'
             catalog['result_series'].append({'dataset_id':dataset, 'code_id':CODES[code], 'circuit_id':CODES[code], 'decoder_id':did, 'source_decoder_id':arm, 'label':ARMS[tag][arm], 'channel_kind':'embedded_circuit', 'points':points, 'series_id':f'{dataset}-{code}-{arm}'})
-        catalog['datasets'].append({'dataset_id':dataset, 'label':title, 'paper_id':PAPER, 'evidence_status':status, 'source_path':path, 'points':[point for points in groups.values() for point in points], 'assets':[asset(root,path,label='Audited results',kind='csv'),asset(root,f'{BASE}/{report}',label='Study report',kind='report')], 'caveat':'Audited retained circuit-memory results.'})
+        assets = [asset(root, path, label='Audited results', kind='csv'),
+                  asset(root, f'{BASE}/{report}', label='Study report', kind='report')]
+        if tag == 'tuned':
+            assets.extend([
+                asset(root, f'{BASE}/followup/tuned-audit.csv', label='Original 4,096-shot results', kind='csv'),
+                asset(root, f'{BASE}/followup/selection.csv', label='Frozen BP settings', kind='csv'),
+            ])
+        catalog['datasets'].append({'dataset_id':dataset, 'label':title, 'paper_id':PAPER, 'evidence_status':status, 'source_path':path, 'points':[point for points in groups.values() for point in points], 'assets':assets, 'caveat':'Audited retained circuit-memory results.'})

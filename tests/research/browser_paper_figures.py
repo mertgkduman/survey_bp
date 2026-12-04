@@ -31,8 +31,35 @@ def verify(output,url):
         assert 'Logical observation error rate' in deep.inner_text()
         assert 'interim' not in deep.inner_text().lower()
         assert page.locator('.paper-heading a').first.get_attribute('href') == 'https://arxiv.org/abs/2611.26395v1'
+        paired = page.locator('[data-figure=tinelli-bp-core-holdout]')
+        assert paired.locator('.figure-panel h4').all_text_contents() == [
+            'BB72 · Z memory', 'Color d=5 · Z memory', 'Surface d=5 · Z memory']
+        assert paired.locator('.point').count() == paired.locator('.error-bar').count() == 28
+        assert paired.locator('.paper-star').count() == 0
+        assert paired.locator('tbody tr').count() == 14
+        assert paired.get_by_role('columnheader', name='Block failure reduction').count() == 1
+        assert paired.locator('tbody tr td:last-child').evaluate_all(
+            'cells => cells.every(cell => cell.scrollWidth <= cell.clientWidth)')
+        metric = paired.get_by_role('combobox', name='Metric for plot', exact=False)
+        metric.select_option('logical_rate')
+        assert paired.get_by_role('columnheader', name='Logical error reduction').count() == 1
+        assert paired.locator('.point').count() == paired.locator('.error-bar').count() == 28
+        assert paired.locator('.point[aria-label*="failures 101,933"]').count() == 1
+        assert paired.get_by_role('button', name='Damping only · d = 0.576684', exact=False).count() == 1
+        with page.expect_download() as download:
+            paired.get_by_role('button', name='Export visible table', exact=True).click()
+        path = output/'tinelli-paired.csv'
+        download.value.save_as(path)
+        with path.open() as stream:
+            exported = list(csv.DictReader(stream))
+        assert len(exported) == 14
+        assert sum(int(row['Paired shots'].replace(',', '')) for row in exported) == 36_284_672
+        assert min(int(row[f'{arm} BP logical errors'].replace(',', ''))
+                   for row in exported for arm in ('Source', 'Tuned')) == 38
+        assert sum(row['Tuned BP settings'].startswith('Damping only') for row in exported) == 3
         page.locator('#select-paper').select_option('')
         checks.append('Tinelli shows all 308 measured rows across separate source, tuned BP, aSCED and final 400-sweep plots')
+        checks.append('Tinelli compares both 100-sweep BP arms at 14 resolved rates in block-failure and logical-error plots and CSV')
         custom_input=page.locator('[data-plot]').first.locator('[data-select=input]').input_value()
         page.locator('#select-paper').select_option('yao-2312-10950-v2')
         assert page.locator('[data-figure]').count()==7

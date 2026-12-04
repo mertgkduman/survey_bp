@@ -224,3 +224,23 @@ def test_tinelli_source_and_followup_scopes():
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
     assert {p['metric'] for s in series if s['dataset_id'] != 'tinelli-deep' for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
+    paired = figures['tinelli-bp-core-holdout']
+    assert paired['paired_bp_tuning'] and not paired.get('reference_curves')
+    rule, = paired['guest_rules']
+    assert rule == {'dataset_id': 'tinelli-tuned', 'source_decoder_ids': ['source_100', 'tuned']}
+    arms = {arm: {(s['circuit_id'], p['x']): p for s in series
+                  if s['dataset_id'] == rule['dataset_id'] and s['source_decoder_id'] == arm for p in s['points']}
+            for arm in rule['source_decoder_ids']}
+    source, tuned = arms['source_100'], arms['tuned']
+    assert source.keys() == tuned.keys() and len(tuned) == 14
+    assert sum(p['n'] for p in source.values()) == 36_284_672
+    for key, before in source.items():
+        after = tuned[key]
+        assert before['n'] == after['n']
+        for point in (before, after):
+            metadata = point['metadata']
+            observable = metadata['logical_observation']
+            assert 38 <= metadata['logical_errors'] <= point['failures']
+            assert metadata['original_shots'] + metadata['continuation_shots'] == point['n']
+            assert observable['ci_low'] <= observable['rate'] <= observable['ci_high']
+            assert observable['rate'] == metadata['logical_errors'] / point['n']

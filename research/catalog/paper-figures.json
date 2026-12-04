@@ -332,6 +332,46 @@
       "guest_paper_id": "tinelli-2611-26395-v1"
     },
     {
+      "figure_id": "tinelli-bp-core-holdout",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "BP-core tuning · 100 sweeps",
+      "panels": [
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color d=5 · Z memory"
+        },
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface d=5 · Z memory"
+        }
+      ],
+      "show_additional_by_default": true,
+      "paired_bp_tuning": true,
+      "code_ids": [
+        "tinelli-bb72-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-surface-memory-z"
+      ],
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
+      "note": "Both mixed-alphabet BP arms decode the same shots at each rate with a 100-sweep cap and post-processing disabled. The original 4,096 shots and the audited extensions give each arm at least ten wrong logical predictions at all 14 settings. Error bars show pointwise 95% confidence sequences.",
+      "reproduction_rules": [],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-tuned",
+          "source_decoder_ids": [
+            "source_100",
+            "tuned"
+          ]
+        }
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
       "figure_id": "tinelli-tuned-100",
       "paper_id": "tinelli-2611-26395-v1",
       "label": "100-sweep follow-up · Tuned BP",
