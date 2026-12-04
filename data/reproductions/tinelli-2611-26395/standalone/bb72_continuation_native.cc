@@ -9,10 +9,14 @@
 #ifndef BB72_CERTIFICATE_MAX_COST_FACTOR
 #define BB72_CERTIFICATE_MAX_COST_FACTOR 7.
 #endif
+#ifndef CERTIFICATE_DETECTORS
+#define CERTIFICATE_DETECTORS 432
+#endif
 
 namespace {
-using Word = std::array<uint64_t, 7>;
-constexpr int detectors = 432;
+constexpr int detectors = CERTIFICATE_DETECTORS;
+constexpr int detector_words = (detectors + 63) / 64;
+using Word = std::array<uint64_t, detector_words>;
 constexpr double maximum_cost_factor = BB72_CERTIFICATE_MAX_COST_FACTOR;
 static_assert(maximum_cost_factor > 0. && maximum_cost_factor < 16.);
 
@@ -33,12 +37,12 @@ bool empty(const Word& a) {
 }
 Word xor_word(const Word& a, const Word& b) {
     Word c;
-    for (int i=0; i<7; ++i) c[i]=a[i]^b[i];
+    for (int i=0; i<detector_words; ++i) c[i]=a[i]^b[i];
     return c;
 }
 template <class F>
 void each_bit(const Word& word,F fn) {
-    for (int j=0; j<7; ++j) {
+    for (int j=0; j<detector_words; ++j) {
         uint64_t x=word[j];
         while (x) {
             const int off=__builtin_ctzll(x);
@@ -59,7 +63,7 @@ struct Model {
     Model(int count,const uint64_t* words,const double* weights,const uint16_t* obs,const int32_t* owner) {
         for (int i=0;i<count;++i) {
             State s{};
-            std::copy_n(words+7*i,7,s.word.begin());
+            std::copy_n(words+detector_words*i,detector_words,s.word.begin());
             s.cost=weights[i]; s.obs=obs[i]; s.owner=owner[i];
             states.push_back(s);
         }
@@ -76,7 +80,7 @@ struct Model {
             word.push_back(i);
             each_bit(s.word,[&](int bit) {
                 incidence[bit].push_back(i);
-                for (int j=0;j<7;++j) overlaps[bit][j]|=s.word[j];
+                for (int j=0;j<detector_words;++j) overlaps[bit][j]|=s.word[j];
             });
         }
         std::stable_sort(null_pairs.begin(),null_pairs.end(),[](const Pairs& a,const Pairs& b){return a.cost<b.cost;});
@@ -96,7 +100,7 @@ struct Model {
             });
             if (!degree) return std::numeric_limits<double>::infinity();
             bound+=states[incidence[best].front()].cost;
-            for (int i=0;i<7;++i) possible[i]&=~overlaps[best][i];
+            for (int i=0;i<detector_words;++i) possible[i]&=~overlaps[best][i];
         }
         return bound;
     }
@@ -154,6 +158,7 @@ extern "C" void* make_model(int n,const uint64_t* words,const double* cost,const
     return new Model(n,words,cost,obs,owner);
 }
 extern "C" void destroy_model(void* p) {delete static_cast<Model*>(p);}
+extern "C" int certificate_detector_count() {return detectors;}
 extern "C" double certificate_cost_limit() {return maximum_cost_factor;}
 extern "C" bool same_logical(void* p,const uint64_t* words,uint16_t obs,double budget,int limit) {
     const Model& m=*static_cast<Model*>(p);
@@ -161,6 +166,6 @@ extern "C" bool same_logical(void* p,const uint64_t* words,uint16_t obs,double b
     int32_t owners[16]{};
     int visits=0;
     Word target;
-    std::copy_n(words,7,target.begin());
+    std::copy_n(words,detector_words,target.begin());
     return !m.rival(target,obs,budget,owners,0,visits,limit);
 }

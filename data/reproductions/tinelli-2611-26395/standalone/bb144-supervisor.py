@@ -1,0 +1,52 @@
+"""Submit another sample wave or audited reduction for the BB144 campaign."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+root, python, code = map(Path, sys.argv[1:4])
+driver = code / "bb144_dispatch.py"
+worker = code / "bb144-worker.sh"
+supervisor = Path(__file__).resolve()
+
+
+def submit(name, options, command):
+    result = subprocess.run(
+        ["sbatch", "--parsable", "-A", "pfisterlab", "-p", "common,scavenger",
+         "--cpus-per-task=1", "--mem=4G", f"--job-name={name}",
+         f"--output={root}/logs/{name}-%A-%a.log", *options, *map(str, command)],
+        check=True, capture_output=True, text=True,
+    )
+    job = result.stdout.strip().split(";")[0]
+    if not job.isdecimal():
+        raise ValueError(result.stdout)
+    with (root / "jobs.tsv").open("a") as file:
+        print(name, job, sep="\t", file=file)
+    print(name, job, flush=True)
+    return job
+
+
+(root / "logs").mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(code))
+import bb144_dispatch as dispatch
+
+if dispatch.report(root):
+    missing = []
+    for case in range(len(dispatch.experiment.RATES)):
+        directory = dispatch.experiment.phase(root, case)
+        for lane in range(dispatch.AUDIT_LANES):
+            if not (directory / "audits" / f"{lane:02d}.json").exists():
+                missing.append(str(case * dispatch.AUDIT_LANES + lane))
+    if missing:
+        audit = submit("bb144-audit", [f"--array={','.join(missing)}%320", "--time=08:00:00", "--requeue"],
+                       ["--wrap", f'exec "{python}" "{driver}" "{root}" audit $SLURM_ARRAY_TASK_ID'])
+        submit("bb144-supervisor", [f"--dependency=afterany:{audit}", "--time=00:20:00"],
+               [code / "bb144-supervisor.sh", root, python, code])
+    else:
+        submit("bb144-final", ["--time=01:00:00"], ["--wrap", f'exec "{python}" "{driver}" "{root}" report --final'])
+else:
+    sample = submit("bb144-sample", ["--array=0-379%376", "--time=08:00:00", "--time-min=00:25:00",
+                                     "--signal=B:USR1@90", "--requeue"],
+                    [worker, root, python, driver])
+    submit("bb144-supervisor", [f"--dependency=afterany:{sample}", "--time=00:20:00"],
+           [code / "bb144-supervisor.sh", root, python, code])
