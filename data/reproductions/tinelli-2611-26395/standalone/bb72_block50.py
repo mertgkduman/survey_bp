@@ -166,7 +166,30 @@ def dispatch(root, review, python):
         temporary.replace(table)
         atomic(table.with_suffix(".json"), dict(status="passed", metric="block", target=TARGET,
             cases=receipts, rows=len(rows), csv_sha256=digest(table)))
+    write_progress(root, review, receipts)
     return len(rows) == len(CASES)
+
+
+def write_progress(root, review, receipts):
+    lines = ["# Figure 3 BB72 K=256 block-failure progress", "",
+             "| Physical p | Block failures through the reported prefix | New shared shots | Status |",
+             "|---:|---:|---:|---|"]
+    for case in CASES:
+        directory = phase(root, case)
+        manifest = read_json(directory / "manifest.json")
+        cutoff = phase(review, case) / "complete.json"
+        if cutoff.is_file():
+            totals = read_json(cutoff)
+            lanes = len(list((cutoff.parent / "audits").glob("*.json")))
+            status = "audited" if str(case) in receipts else f"target reached, {lanes}/{LANES} audit lanes complete"
+        else:
+            totals = load_if_present(directory / "progress.json", {"counts": manifest["prior_counts"], "new_shots": 0})
+            status = "sampling"
+        lines.append(f"| {manifest['p']:g} | {totals['counts'][ARM][BLOCK]} | {totals['new_shots']:,} | {status} |")
+    destination = review / "BB72-K256-PROGRESS.md"
+    pending = destination.with_suffix(".tmp")
+    pending.write_text("\n".join(lines) + "\n")
+    pending.replace(destination)
 
 
 def run(root, python, repository):
