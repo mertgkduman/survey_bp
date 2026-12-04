@@ -44,9 +44,10 @@ if all((original.phase(root, case) / "complete.json").is_file() for case in rang
     if missing:
         if audit_attempts >= 3:
             raise RuntimeError("the 32-sweep audit did not finish in three waves")
-        prefix_auditor = code / "bb144_32_preaudit.py"
+        prefix_auditor = next((code / name for name in ("bb144_32_prefix_extend.py", "bb144_32_preaudit.py")
+                               if (code / name).is_file()), None)
         command = (shlex.join([str(python), str(prefix_auditor), "audit", str(root)])
-                   if prefix_auditor.is_file() else shlex.join([str(python), str(driver), str(root), "audit"]))
+                   if prefix_auditor else shlex.join([str(python), str(driver), str(root), "audit"]))
         job = submit("bb144-audit", [f"--array={','.join(missing)}%320", "--time=08:00:00", "--requeue"],
                      ["--wrap", f"exec {command} $SLURM_ARRAY_TASK_ID"])
         follow(job, audit_attempts + 1)

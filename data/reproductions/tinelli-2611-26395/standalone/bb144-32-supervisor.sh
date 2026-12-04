@@ -10,4 +10,5 @@ if [[ "${1:-}" = /* ]]; then
     shift
 fi
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$root/frozen/src:$code${PYTHONPATH:+:$PYTHONPATH}"
 exec "$python" "$controller" "$root" "$python" "$code" "$@"
