@@ -1,0 +1,5 @@
+# Tune soft aSCED bias and affine depth on BB144
+
+1. Build 256 nested affine graphs per rate using disjoint categorical groups and verify their rank modulo the detector and observable rows. Preserve the first two rows of the original 64 graphs. Add one degree-one binary auxiliary variable per affine row and check the effect of its log-odds and its exclusion from original-model likelihood and scoring.
+2. At BB144 physical rates 0.003 and 0.005, screen depths 2, 8, 32 and 64 and common nonnegative log-odds. Keep the original tuned BP parameters, 60 sweeps per path and 256 graph trajectories fixed. Rank the screen on shared development shots and select on separate unfiltered shots.
+3. Compare the selected soft setting with exhaustive aSCED at K = 256, hard-zero on the selected soft bank at L = 256 and tuned BP on fresh paired unfiltered shots. Audit the ledgers and actual directed messages including auxiliary edges. Extend unresolved rates on a prespecified sample schedule until each arm has ten block failures or reaches the cap. Report the achieved resolution.
