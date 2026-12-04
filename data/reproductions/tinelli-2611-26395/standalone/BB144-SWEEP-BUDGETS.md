@@ -10,4 +10,6 @@ The fraction of evaluated 32-sweep affine paths that reached the ceiling rose fr
 
 At 0.001, the sampler resumed the same shot sequence with the deeper likelihood proof used for the 32-sweep campaign. The proofs matched the selected detector validity and logical predictions for all 18 arms on 32 fresh qualification shots and eight previously untruncated pilot shots. Four fresh shots also passed full separate 60- and 80-sweep replay. The original and extended proof blocks carry their own provenance and the auditor checks each with its recorded proof. [Qualification](</work/mg551/bb144-budgets-261203/extended/qualification.json>) · [Paired pilot comparison](</work/mg551/bb144-budgets-261203/extended/pilot-audit.json>)
 
+The audited rates table gives side-by-side counts, confidence bounds, and paired changes for each rate that has passed its exact-prefix audit. [Audited rates to date](</work/mg551/bb144-budgets-261203/bb144-budget-audited-rates.csv>) · [Audit receipt](</work/mg551/bb144-budgets-261203/bb144-budget-audited-rates-receipt.json>)
+
 The Slurm job history and frozen inputs are under `/work/mg551/bb144-budgets-261203`. [Campaign jobs](</work/mg551/bb144-budgets-261203/jobs.tsv>)
