@@ -740,60 +740,6 @@
       "source_note": "See the execution route and declared experiment configuration for compatibility."
     },
     {
-      "id": "pdbp_field_mix",
-      "label": "PDBP field mixing",
-      "category": "memory",
-      "equations": [
-        "L_v^{(t+1)}=(1-\\gamma)L_{v,\\mathrm{fresh}}^{(t+1)}+\\gamma L_v^{(t)}"
-      ],
-      "notation": "Mix the complete fresh effective field with the previous field.",
-      "parameters": [],
-      "execution_status": "builder_supported",
-      "execution": {
-        "custom_builder": {
-          "status": "supported_with_restrictions",
-          "scope": "Available for compatible binary CSS and detector-error-model configurations subject to policy-specific operands and validation."
-        },
-        "registered_study": {
-          "status": "canonical_adaptation",
-          "scope": "The available controller and policy routes carry their declared adaptation and provenance."
-        },
-        "circuit": {
-          "status": "supported_with_restrictions",
-          "scope": "Available on compatible binary detector-error-model configurations with declared parameters and original-problem evaluation."
-        }
-      },
-      "source_url": "",
-      "source_note": "See the execution route and declared experiment configuration for compatibility."
-    },
-    {
-      "id": "pdprime_delta_mix",
-      "label": "PD-prime delta mixing",
-      "category": "memory",
-      "equations": [
-        "L_v^{(t+1)}=L_v^{(t)}+(1-\\gamma)\\sum_{c\\in N(v)}(m_{c\\to v}^{(t+1)}-m_{c\\to v}^{(t)})"
-      ],
-      "notation": "Apply the check-to-variable message delta to the stored field. Requires fixed prior and first field position.",
-      "parameters": [],
-      "execution_status": "builder_supported",
-      "execution": {
-        "custom_builder": {
-          "status": "supported_with_restrictions",
-          "scope": "Available for compatible binary CSS and detector-error-model configurations subject to policy-specific operands and validation."
-        },
-        "registered_study": {
-          "status": "canonical_adaptation",
-          "scope": "The available controller and policy routes carry their declared adaptation and provenance."
-        },
-        "circuit": {
-          "status": "supported_with_restrictions",
-          "scope": "Available on compatible binary detector-error-model configurations with declared parameters and original-problem evaluation."
-        }
-      },
-      "source_url": "",
-      "source_note": "See the execution route and declared experiment configuration for compatibility."
-    },
-    {
       "id": "posterior_momentum",
       "label": "Posterior momentum",
       "category": "memory",

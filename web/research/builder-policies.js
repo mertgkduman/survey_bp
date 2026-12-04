@@ -15,8 +15,6 @@ const controllerDefinitions={
 };
 const memoryDefinitions=[
  ['affine_prior','Uniform posterior memory','prior','uniform_posterior_memory',{alpha:.1}],
- ['pdprime_delta_mix','PD-prime delta mixing','belief','pdprime_delta_mix',{gamma:.5}],
- ['pdbp_field_mix','PD-BP field mixing','belief','pdbp_field_mix',{gamma:.5}],
  ['posterior_momentum','Posterior momentum','posterior','posterior_momentum',{alpha:.4,gamma:.5}]
 ];
 const localSchedules=['layered','check_node_serial','variable_node_serial'];
