@@ -42,8 +42,13 @@ def exact_work(sampler, decoder):
 
 
 def legacy(root, case):
-    ten = Path(read_json(root / "legacy.json")["root"])
-    manifest = read_json(ten / "continuation" / f"{case:02}" / "manifest.json")
+    binding = read_json(root / "legacy.json")
+    ten = Path(binding["root"])
+    audit = ten / "bb72-ten-receipt.json"
+    path = ten / "continuation" / f"{case:02}" / "manifest.json"
+    if digest(audit) != binding["audit_sha256"] or digest(path) != read_json(audit)["manifests"][str(case)]:
+        raise ValueError("earlier BB72 physical and decoder manifest changed")
+    manifest = read_json(path)
     work = root / "bb72-ten-work.csv"
     receipt = read_json(work.with_suffix(".json"))
     if (receipt["status"] != "passed" or receipt["source_table_sha256"] != digest(ten / "bb72-ten-errors.csv")
@@ -86,8 +91,10 @@ def check_block(ledger, marker, raw, faults, decoder, take, replay):
     if digest(ledger) != marker["sha256"]:
         raise ValueError("sealed width event hash changed")
     bits = np.unpackbits(raw, count=decoder.nd + decoder.no, axis=1, bitorder="little")
-    unique, inverse = np.unique(bits[:, :decoder.nd], axis=0, return_inverse=True)
+    keys = np.packbits(bits[:, :decoder.nd], axis=1, bitorder="little")
+    unique_keys, inverse = np.unique(keys, axis=0, return_inverse=True)
     inverse = inverse.reshape(-1)
+    unique = np.unpackbits(unique_keys, count=decoder.nd, axis=1, bitorder="little")
     truth = observation_word(bits[:, decoder.nd:])
     with np.load(ledger, allow_pickle=False) as event:
         if any(not np.array_equal(event[k], value) for k, value in (
@@ -155,7 +162,8 @@ def audit(root, case, lane):
         raise ValueError("audit needs a matching completed common prefix")
     destination = directory / "audits" / f"{lane:02}.json"
     if destination.exists():
-        if read_json(destination)["stop_sha256"] != digest(stop_path):
+        saved = read_json(destination)
+        if saved["stop_sha256"] != digest(stop_path) or saved.get("auditor_sha256") != digest(Path(__file__)):
             raise ValueError("foreign audit receipt")
         return
     sampler, decoder = Sampler(directory, manifest), Decoder(root, manifest)
@@ -175,7 +183,8 @@ def audit(root, case, lane):
         if block == stop["blocks"] - 1:
             last = flags[-1, :, 0].astype(int).tolist()
     destination.parent.mkdir(exist_ok=True)
-    atomic(destination, dict(case=case, lane=lane, stop_sha256=digest(stop_path), shots=shots,
+    atomic(destination, dict(case=case, lane=lane, stop_sha256=digest(stop_path),
+           auditor_sha256=digest(Path(__file__)), shots=shots,
            counts=totals.tolist(), sweeps=work.tolist(), chain=chain, last=last))
 
 
