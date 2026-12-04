@@ -10,17 +10,16 @@ Confirmation uses fresh independent Stim shots shared by all arms at a given rat
 
 ## Audited stopping counts
 
-The four higher rates passed the outcome and exact-prefix audits. The lowest rate continues sampling with the same 32-sweep cap and fixed tuned settings.
+All five rates passed the outcome and exact-prefix audits. At 0.001, the tenth K=256 logical error was independently replayed at the stopping shot of 6,591,323.
 
 | Physical noise | Shots | Default BP | Tuned BP | K=4 | K=8 | K=16 | K=32 | K=64 | K=128 | K=256 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.001 | 6,591,323 | 228,707 | 4,685 | 2,335 | 1,420 | 655 | 297 | 108 | 36 | 10 |
 | 0.002 | 23,973 | 3,103 | 333 | 272 | 215 | 137 | 87 | 43 | 19 | 10 |
 | 0.003 | 683 | 202 | 56 | 51 | 44 | 38 | 24 | 16 | 12 | 10 |
 | 0.004 | 117 | 60 | 24 | 24 | 19 | 16 | 16 | 14 | 11 | 10 |
 | 0.005 | 63 | 42 | 26 | 25 | 23 | 21 | 20 | 20 | 17 | 10 |
 
-[Completed-rate audit receipt](</work/mg551/bb144-mixed-261203/bb144-completed-rates-receipt.json>)
-
-[Live BB144 results and counts](</work/mg551/bb144-mixed-261203/BB144-MIXED-PROGRESS.md>)
+[Audited BB144 results and confidence bounds](</work/mg551/bb144-mixed-261203/bb144-results.csv>) · [Final audit receipt](</work/mg551/bb144-mixed-261203/bb144-results-receipt.json>)
 
 The [60- and 80-sweep follow-up](BB144-SWEEP-BUDGETS.md) uses the same circuits and tuned settings on a new shared confirmation sample after the 32-sweep audit.
