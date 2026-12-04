@@ -6,6 +6,8 @@ The BB72 precision study keeps the tuned per-rate settings and runs standalone B
 
 The audited follow-up records at least ten logical errors at every BB72 width and rate. [Measured curves and paired results](BB72-TEN-ERRORS.md) · [Continuation protocol](BB72-TEN-ERRORS-PROTOCOL.md)
 
+The BB144 comparison uses default BP, tuned BP and aSCED through 256 paths on five noise rates of the 12-round Z-memory circuit. [BB144 protocol and live results](BB144-MIXED.md)
+
 This controlled study tests whether affine splitting helps BP on Tinelli's surface d5, color d5 and BB72 memory circuits. The original mixed-alphabet variables, categorical priors, detector rows and logical maps define each problem. Every arm emits its own correction from BP on the specified graphs. Detector consistency and wrong logical predictions are scored independently on every sampled shot.
 
 ## Design
