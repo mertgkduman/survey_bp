@@ -8,6 +8,8 @@ import sys
 root, python, code = map(Path, sys.argv[1:4])
 audit_attempts = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 driver = code / "bb144_32_dispatch.py"
+controller = Path(__file__).resolve()
+coordinator = controller.with_suffix(".sh")
 
 from bb144_32_dispatch import base, original
 
@@ -29,7 +31,7 @@ def submit(name, options, command):
 
 def follow(job, next_attempt=0):
     submit("bb144-supervisor", [f"--dependency=afterany:{job}", "--time=00:20:00"],
-           [code / "bb144-32-supervisor.sh", root, python, code, str(next_attempt)])
+           [coordinator, root, python, code, controller, str(next_attempt)])
 
 
 if not (root / "extended" / "pilot-audit.json").is_file():
@@ -42,7 +44,9 @@ if all((original.phase(root, case) / "complete.json").is_file() for case in rang
     if missing:
         if audit_attempts >= 3:
             raise RuntimeError("the 32-sweep audit did not finish in three waves")
-        command = shlex.join([str(python), str(driver), str(root), "audit"])
+        prefix_auditor = code / "bb144_32_preaudit.py"
+        command = (shlex.join([str(python), str(prefix_auditor), "audit", str(root)])
+                   if prefix_auditor.is_file() else shlex.join([str(python), str(driver), str(root), "audit"]))
         job = submit("bb144-audit", [f"--array={','.join(missing)}%320", "--time=08:00:00", "--requeue"],
                      ["--wrap", f"exec {command} $SLURM_ARRAY_TASK_ID"])
         follow(job, audit_attempts + 1)
