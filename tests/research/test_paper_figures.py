@@ -222,7 +222,8 @@ def test_tinelli_source_and_followup_scopes():
     assert not deep['reproduction_rules'] and not deep.get('reference_curves')
     series = [s for s in catalog['result_series'] if s['dataset_id'].startswith('tinelli-')]
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
-    assert {p['metric'] for s in series if s['dataset_id'] not in ('tinelli-deep', 'tinelli-bb72-ten', 'tinelli-width50')
+    logical_studies = {'tinelli-deep', 'tinelli-bb72-ten', 'tinelli-width50', 'tinelli-d5-width50'}
+    assert {p['metric'] for s in series if s['dataset_id'] not in logical_studies
             for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
     widths = figures['tinelli-bb72-ten']
@@ -238,11 +239,13 @@ def test_tinelli_source_and_followup_scopes():
     overlay = next(f for f in views(catalog) if f['figure_id'] == original['figure_id'])
     additional = [s for s in overlay['curves'] if s['paper_group'] == 'additional']
     expanded = 'tinelli-width50' in figures
-    assert len(additional) == (24 if expanded else 8)
-    if expanded:
-        updated = [s for s in series if s['dataset_id'] == 'tinelli-width50']
+    d5 = 'tinelli-d5-width50' in figures
+    assert len(additional) == (24 if expanded or d5 else 8)
+    if expanded or d5:
+        wanted, expected = ('tinelli-width50', 24) if expanded else ('tinelli-d5-width50', 16)
+        updated = [s for s in series if s['dataset_id'] == wanted]
         points = [p for s in updated for p in s['points']]
-        assert len(updated) == 24 and len(points) == 112
+        assert len(updated) == expected and len(points) == (112 if expanded else 80)
         assert all(p['failures'] >= 50 and p['metric'] == 'Logical observation error rate'
                    and p['type_i'] + p['type_ii'] == p['failures'] for p in points)
     for s in additional:

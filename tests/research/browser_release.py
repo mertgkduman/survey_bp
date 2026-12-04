@@ -72,10 +72,12 @@ def check_release(url, output):
         expect(figure3.locator("tbody tr")).to_have_count(56)
         width50 = page.locator("[data-figure=tinelli-width50]")
         has_width50 = width50.count() == 1
+        d5 = page.locator("[data-figure=tinelli-d5-width50]")
+        has_d5 = d5.count() == 1
         additional.check()
-        expect(figure3.locator("tbody tr")).to_have_count(168 if has_width50 else 88)
+        expect(figure3.locator("tbody tr")).to_have_count(168 if has_width50 or has_d5 else 88)
         k256 = figure3.locator("tbody tr").filter(has_text="K=256")
-        expect(k256).to_have_count(14 if has_width50 else 4)
+        expect(k256).to_have_count(14 if has_width50 or has_d5 else 4)
         expect(k256.first).to_contain_text("Block failure rate")
         expect(k256.first).to_contain_text("sweeps")
         additional.uncheck()
@@ -83,6 +85,12 @@ def check_release(url, output):
             expect(width50.locator("tbody tr")).to_have_count(112)
             expect(width50.locator("tbody tr").filter(has_text="K=256")).to_have_count(14)
             expect(width50).to_contain_text("50 logical errors")
+        if has_d5:
+            expect(d5.locator("tbody tr")).to_have_count(80)
+            k256_logical = d5.locator("tbody tr").filter(has_text="K=256")
+            expect(k256_logical).to_have_count(10)
+            assert all(int(row.locator("td").nth(5).inner_text().replace(",", "")) >= 50 for row in k256_logical.all())
+            expect(d5).to_contain_text("50 logical errors")
         widths = page.locator("[data-figure=tinelli-bb72-ten]")
         expect(widths.locator("tbody tr")).to_have_count(32)
         expect(widths.locator(".curve-group[data-decoder=tinelli-bb72-ten-k256][data-visible=true] .point")).to_have_count(4)
