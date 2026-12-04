@@ -26,6 +26,35 @@ def submit(root, python, mode, case, array=None):
     return subprocess.check_output(args, text=True).strip().split(";")[0]
 
 
+def write_progress(root, menus=()):
+    receipt = load_if_present(root / "width50-audited.json", {"cases": {}})
+    lines = ["# Tinelli width measurements through K=256", "",
+             "| Circuit | Physical p | New shared shots | Logical errors by increasing width | Status |",
+             "|---|---:|---:|---|---|"]
+    for case, (code, p) in enumerate(cases()):
+        directory = phase(root, case)
+        manifest = read_json(directory / "manifest.json")
+        last = load_if_present(directory / "complete.json", None)
+        pending = load_if_present(directory / "progress.json", None)
+        measure = last or pending or {"counts": manifest["prior_counts"], "new_shots": 0}
+        if str(case) in receipt["cases"]:
+            state = "audited"
+        elif last:
+            checked = sum((directory / "audits" / f"{lane:02}.json").exists() for lane in range(LANES))
+            state = f"target reached, {checked}/{LANES} audit lanes complete"
+        elif (directory / "capped.json").exists():
+            state = "shot cap reached"
+        else:
+            state = "sampling" if (directory / "qualification.json").exists() else "qualifying"
+        lines.append(f"| {code} | {p:g} | {measure['new_shots']:,} | "
+                     f"{', '.join(str(x[0]) for x in measure['counts'])} | {state} |")
+    lines.extend(["", f"Target is {TARGET} wrong logical predictions per width.", "", *menus])
+    dest = root / "WIDTH50-PROGRESS.md"
+    pending_file = dest.with_suffix(".tmp")
+    pending_file.write_text("\n".join(lines) + "\n")
+    pending_file.replace(dest)
+
+
 def supervise(root, python):
     (root / "logs").mkdir(exist_ok=True)
     lock = claim(root / "supervisor.lock")
@@ -69,26 +98,7 @@ def supervise(root, python):
             csv_receipt = load_if_present(root / "width50-audited.json", {"cases": {}})
             if len(csv_receipt["cases"]) != ready:
                 report(root)
-                csv_receipt = read_json(root / "width50-audited.json")
-            lines = ["# Tinelli width measurements through K=256", "",
-                     "| Circuit | Physical p | New shared shots | Logical errors by increasing width | Status |",
-                     "|---|---:|---:|---|---|"]
-            for case, (code, p) in enumerate(cases()):
-                directory = phase(root, case)
-                manifest = read_json(directory / "manifest.json")
-                last = load_if_present(directory / "complete.json", None)
-                pending = load_if_present(directory / "progress.json", None)
-                measure = last or pending or {"counts":manifest["prior_counts"],"new_shots":0}
-                state = "audited" if str(case) in csv_receipt["cases"] else "auditing" if last else (
-                    "shot cap reached" if (directory / "capped.json").exists() else "sampling"
-                    if (directory / "qualification.json").exists() else "qualifying")
-                lines.append(f"| {code} | {p:g} | {measure['new_shots']:,} | "
-                             f"{', '.join(str(x[0]) for x in measure['counts'])} | {state} |")
-            lines.extend(["", f"Target is {TARGET} wrong logical predictions per width.", "", *menus])
-            dest = root / "WIDTH50-PROGRESS.md"
-            pending_file = dest.with_suffix(".tmp")
-            pending_file.write_text("\n".join(lines)+"\n")
-            pending_file.replace(dest)
+            write_progress(root, menus)
             if ready + capped == len(cases()) or ready + capped + len(menus) == len(cases()):
                 if ready != len(cases()):
                     raise SystemExit("one or more points stopped before a completed audit")
