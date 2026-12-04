@@ -8,7 +8,7 @@ status: executing
 stopped_at: Advanced BP kernel tuning running. Confirmation jobs and collector 62150056 depend on training.
 last_updated: "2026-11-30T06:22:46.200430+00:00"
 last_activity: 2026-12-03
-last_activity_desc: "Completed quick 261203-sd9 and verified the paired Tinelli BP curves and CSV export."
+last_activity_desc: "Completed quick 261203-urm and verified the resolved paired Tinelli BP curves on GitHub Pages."
 state_head: 82e2a1e5ed105d463c9cb4d45b2112096f7bfb13
 progress:
   total_phases: 15
@@ -36,8 +36,8 @@ Total Phases: 15
 Current Plan: 17
 Total Plans in Phase: 25
 Status: Executing Phase 11
-Last activity: 2026-12-03 — completed quick 261203-sd9 for paired Tinelli BP curves
-Last Activity Description: Chromium verified the Tinelli BP holdout curves, settings and CSV export for all 14 paired comparisons.
+Last activity: 2026-12-03 — completed quick 261203-urm for resolved paired Tinelli BP curves
+Last Activity Description: All 28 points reached the logical-error target. Chromium verified both plot metrics and the paired table on GitHub Pages.
 
 Prior advanced decoder activity (2026-11-19):
 Last Activity Description: Launched 11 advanced decoder anchor pairs at 20 CPUs per point. XZ PriorTilt, RelayBP-1 and BeamSearch on BB144/.003 and BB70, GB102/.001, plus XYZ PriorTilt and RelayBP-5 on BB144/.003. Original 18060/18080 XZ and 36060/36080 XYZ caps and Beam340 per-path cap and width32 verified. Screen difficult syndromes using neutral BP40, then nine damping settings, scale/offset refinement, held-out selection and unfiltered confirmation. Passed 72 neutral equivalence checks, non-neutral trace audits, range guard, end-to-end pilot and 95 regressions. Screen 62150027/28/30/31, tuning arrays 62150032/36/48/52, collector 62150056. Verified running screens and tuning tasks. Original XYZ/XZ and ordinary follow-up runs preserved.
@@ -405,6 +405,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261203-urm | Publish the resolved paired Tinelli BP curves on GitHub | 2026-12-03 | 1b813680 | Live curves and table verified | [261203-urm](./quick/261203-urm-publish-the-resolved-paired-tinelli-bp-c/) |
 | 261203-sd9 | Show paired Tinelli BP-core tuning results in the workbench | 2026-12-03 | d39a42a2 | Tinelli curves and CSV verified in Chromium | [261203-sd9](./quick/261203-sd9-show-paired-tinelli-bp-core-tuning-resul/) |
 | 261203-tkj | Add audited BB72 curves to HTML and launch the BB144 mixed-DEM comparison | 2026-12-03 | f628d7e4, 1d2a6a6c | Workbench verified and BB144 production launched | [261203-tkj](./quick/261203-tkj-add-audited-bb72-curves-to-html-and-star/) |
 | 261203-o76 | Resolve the tuned BB72 widths to ten representative logical errors | 2026-12-03 | 06bc7ae3 | All 32 points audited | [261203-o76](./quick/261203-o76-run-bb72-tuned-width-cohorts-to-ten-repr/) |
