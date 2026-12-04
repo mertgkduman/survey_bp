@@ -1,4 +1,5 @@
 """Submit another sample wave or audited reduction for the BB144 campaign."""
+import json
 from pathlib import Path
 import shlex
 import subprocess
@@ -30,7 +31,18 @@ def submit(name, options, command):
 (root / "logs").mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(code))
 import bb144_budget_dispatch as budgets
+from run import digest
+
 dispatch = budgets.base
+extended = root / "extended"
+enable = extended / "production-enabled.json"
+if enable.is_file():
+    driver = code / "bb144_budget_extended_dispatch.py"
+    expected = dict(status="passed", dispatcher_sha256=digest(driver),
+                    variant_sha256=digest(extended / "variant.json"),
+                    pilot_sha256=digest(extended / "pilot-audit.json"))
+    if json.loads(enable.read_text()) != expected:
+        raise ValueError("the production certificate differs from its audited pilot")
 
 directories = [dispatch.experiment.phase(root, case) for case in range(len(dispatch.experiment.RATES))]
 if all((directory / "complete.json").is_file() for directory in directories):
