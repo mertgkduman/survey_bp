@@ -406,6 +406,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261204-j9d | Publish the audited Tinelli color and surface width sweeps | 2026-12-04 | 841b2dd8, d8300d11 | 80 live points verified and BB72 restart order fixed | [261204-j9d](./quick/261204-j9d-publish-the-audited-tinelli-d5-width-swe/) |
 | 261203-vko | Publish missing audited Tinelli ensemble curves | 2026-12-03 | 529bc118 | All 32 points and three report links verified live | [261203-vko](./quick/261203-vko-publish-missing-audited-tinelli-ensemble/) |
 | 261203-urm | Publish the resolved paired Tinelli BP curves on GitHub | 2026-12-03 | 1b813680 | Live curves and table verified | [261203-urm](./quick/261203-urm-publish-the-resolved-paired-tinelli-bp-c/) |
 | 261203-sd9 | Show paired Tinelli BP-core tuning results in the workbench | 2026-12-03 | d39a42a2 | Tinelli curves and CSV verified in Chromium | [261203-sd9](./quick/261203-sd9-show-paired-tinelli-bp-core-tuning-resul/) |
