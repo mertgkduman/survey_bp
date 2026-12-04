@@ -20,6 +20,8 @@ The workbench's **BP-core tuning** view compares the 100-sweep source and tuned 
 
 The audited 400-sweep study reached its logical-error target at all 14 rates. It records exact stopping at the first qualifying shot. [400-sweep results](followup/deep-400-results.md)
 
+The workbench also shows tuned BP and seven aSCED widths through K=256 on BB72. All 32 points use audited representative multiple-fault samples and include the exact zero- and one-fault contributions. The standalone fixed-shot studies cover BB72, color d5, and surface d5. Their reports include K=256 measurements at the high-rate anchors and give the outcome counts and bounds. [BB72 results](standalone/BB72-TEN-ERRORS.md) · [Standalone fixed-shot results](standalone/RESULTS.md) · [Path-allocation results](standalone/FACTORIAL-RESULTS.md)
+
 ## Evidence and replay
 
 The 100-sweep and Figure 3 extensions use `/work/mg551/nbdem-resolution-261202`. This directory contains the frozen decoder source, seeds, input identities, Slurm task tables, verified block outputs and audit receipts. The Figure 3 replay freezes the 100-check kernel identified in the confirmation manifest. The tuned and affine routes use the implementation and controls identified in the original 100-sweep evidence. The final reducer regenerates each Stim block, checks the selected decoder output against the original detector and observable maps, verifies work and seals the completed cohort. Confidence sequences account for the observation-based stopping rule.

@@ -1,0 +1,14 @@
+{
+  "path": "/hpc/group/pfisterlab/mg551/storage/nbdem-bb72-width-evidence-261203/nbdem-bb72-width-precision-261203.tar.zst",
+  "bytes": 302031685,
+  "sha256": "c60d4df34f8338b4289d6dc2c77680fd13d614fe33186c09840032d42fc6fcc4",
+  "verification": "GNU tar compare against sealed source",
+  "receipts": {
+    "design.json": "14106e3298da603f00ad88baea31eb841b0112fe899b88d187441ca62ad9f295",
+    "qualification.json": "bca989a45382dbc40dbd5704f674e98664402c101aa11d012ebbbfd2e35c500a",
+    "bb72-width-receipt.json": "4ac672f5fb8b44e87ee97364401d76f7bd35107ed126bd02766f0ebc642aceae",
+    "bb72-width-iid-receipt.json": "bf366d7e0b4488952cb9d9b2f519058192e730dc72a13017d2d0e016b717026c",
+    "connected-result.json": "7063133164808927657bd8738a6aaf8d0467b66e787f871563fb77ec7244ab34",
+    "physical-projection-audit.json": "6950fabb15b1431b6e54d53be8e982697e7dc3a231f05550625564267af3f8e6"
+  }
+}

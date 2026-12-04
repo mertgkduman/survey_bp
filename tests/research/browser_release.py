@@ -62,6 +62,12 @@ def check_release(url, output):
         page.goto(url + "?paper=tinelli-2611-26395-v1#results")
         expect(page.locator("#select-paper")).to_have_value("tinelli-2611-26395-v1", timeout=30000)
         expect(page.locator("[data-figure=tinelli-figure-3] .paper-star")).to_have_count(54)
+        widths = page.locator("[data-figure=tinelli-bb72-ten]")
+        expect(widths.locator("tbody tr")).to_have_count(32)
+        expect(widths.locator(".curve-group[data-decoder=tinelli-bb72-ten-k256][data-visible=true] .point")).to_have_count(4)
+        reports = page.get_by_role("navigation", name="Supplemental results").get_by_role("link")
+        expect(reports).to_have_count(3)
+        assert all(page.request.get(link.get_attribute("href")).ok for link in reports.all())
         paired = page.locator("[data-figure=tinelli-bp-core-holdout]")
         expect(paired.locator("tbody tr")).to_have_count(14)
         expect(paired.locator(".error-bar")).to_have_count(28)
@@ -86,4 +92,4 @@ if __name__ == "__main__":
                 check_release(f"http://127.0.0.1:{server.server_port}/survey_bp/web/research/", scratch)
             finally:
                 server.shutdown()
-    print("Mobile Pages path, lazy loading, independent retries, campaign CSV, builder and paired Tinelli curves verified.")
+    print("Mobile Pages path, lazy loading, retries, campaign CSV, builder and Tinelli width curves verified.")

@@ -1,0 +1,54 @@
+{
+  "banks": [
+    {
+      "case": 3,
+      "family": "bp",
+      "graphs": 64,
+      "joint_rank": 438,
+      "sha256": "3e8396fc1f8d69efa8c09811d61cc8b147460be3f0dab4a0bf5ec9963cccd09a",
+      "weight": 6
+    },
+    {
+      "case": 3,
+      "family": "obp",
+      "graphs": 64,
+      "joint_rank": 438,
+      "sha256": "3693097589bd7db89b7fea290838b5c16cb4b9a1fd45b262a0a7b17c4ac3e98d",
+      "weight": 6
+    },
+    {
+      "case": 8,
+      "family": "bp",
+      "graphs": 64,
+      "joint_rank": 91,
+      "sha256": "2b4e64d253d8bce07a5258041d72b5556282fec195a5b67c38b1f6edca174c7c",
+      "weight": 4
+    },
+    {
+      "case": 8,
+      "family": "obp",
+      "graphs": 64,
+      "joint_rank": 91,
+      "sha256": "f31a48b6282c4b6eebbec6c02d3d4358758af12990a5b7c37f13133926d954fa",
+      "weight": 6
+    },
+    {
+      "case": 13,
+      "family": "bp",
+      "graphs": 64,
+      "joint_rank": 121,
+      "sha256": "05494564aece5c57eaaab69bc5d76ffcaa2beb89ebfc90f0e4dbf4b7d5079185",
+      "weight": 6
+    },
+    {
+      "case": 13,
+      "family": "obp",
+      "graphs": 64,
+      "joint_rank": 121,
+      "sha256": "8af11707023d41c5188b15b427a8bae062bee9a5a4ebb13ada58f3c5ec13cff7",
+      "weight": 6
+    }
+  ],
+  "method": "independent packed-integer GF(2) joint detector-observable rank gate",
+  "status": "passed"
+}

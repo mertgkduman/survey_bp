@@ -332,6 +332,41 @@
       "guest_paper_id": "tinelli-2611-26395-v1"
     },
     {
+      "figure_id": "tinelli-bb72-ten",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "BB72 · Tuned BP and aSCED through K=256",
+      "panels": [
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        }
+      ],
+      "show_additional_by_default": true,
+      "code_ids": [
+        "tinelli-bb72-memory-z"
+      ],
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-ten-errors.csv",
+      "note": "Tuned BP and aSCED use 32 sweeps per path. Each of the 32 points has at least ten logical errors on shared draws conditioned on two or more faults. Rate estimates include the exact zero- and one-fault contributions. Error bars show pointwise 95% confidence sequences.",
+      "reproduction_rules": [],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-bb72-ten",
+          "source_decoder_ids": [
+            "k1",
+            "k4",
+            "k8",
+            "k16",
+            "k32",
+            "k64",
+            "k128",
+            "k256"
+          ]
+        }
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
       "figure_id": "tinelli-bp-core-holdout",
       "paper_id": "tinelli-2611-26395-v1",
       "label": "BP-core tuning · 100 sweeps",

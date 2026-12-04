@@ -1,0 +1,25 @@
+{
+  "cases": [
+    3,
+    8,
+    13
+  ],
+  "families": [
+    "bp",
+    "obp"
+  ],
+  "outcomes_sha256": "57493c0698a37dc14ab7781a40fdcdc30de90d5c0d33f27d5d3a511b308c242e",
+  "pairs_sha256": "22ad257c2d0552657f6ecda9e6ba6718782be7d4e464136e7da25fda82ea97d9",
+  "results_sha256": "0f2462f77d55371c1da2b6caf8d5b9cf557590f8b7d8ac54fa9cd9a0958bc4ab",
+  "segments_audited": 384,
+  "shots_per_case": 256,
+  "status": "passed",
+  "timing": "sum of warm per-path wall calls across segmented jobs; excludes selection and setup; not directly comparable to standalone full-decode latency",
+  "uncertainty": "fixed-sample exact binomial intervals and conservative paired Hoeffding intervals, unadjusted for multiple comparisons",
+  "widths": [
+    4,
+    16,
+    64,
+    256
+  ]
+}

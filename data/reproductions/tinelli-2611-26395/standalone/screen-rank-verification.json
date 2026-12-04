@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "cases": [
+    3,
+    8,
+    13
+  ],
+  "arms": 66,
+  "design_rows": 84,
+  "shots_per_arm": 256,
+  "rank_gate": "independent packed-integer GF(2) elimination",
+  "frozen_choices_sha256": "9c730f9862509daf43b1d66cb0c765efb9bc6f3fb2b3c849c423554417f31bd6",
+  "auditor_sha256": "9577d0b24297a00611cfcb78dc42e2867fa619025dfbf55903f8580df96b9492"
+}

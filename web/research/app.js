@@ -3,7 +3,7 @@
 'use strict';
 const $=id=>document.getElementById(id), copy=x=>JSON.parse(JSON.stringify(x));
 const S={catalog:null,contract:null,template:null,policy:null,cards:[],custom:null,blocked:'',spec:null,imports:[],display:new Map(),paperIds:[],addingPaper:false,customCards:[],figureViews:null};
-const colors=['#087d78','#b47412','#5066aa','#ac4447','#608333','#8058a2'];
+const colors=['#087d78','#b47412','#5066aa','#ac4447','#608333','#8058a2','#32444f','#b33c78'];
 const known=x=>typeof x==='number'&&Number.isFinite(x);
 const fmt=x=>known(x)?(x===0?'0':Math.abs(x)<.001?x.toExponential(3):Number(x.toPrecision(5)).toString()):'Unavailable';
 const count=x=>known(x)?x.toLocaleString('en-US'):'Not reported';
@@ -208,6 +208,12 @@ function paperSections(grid){
    remove.onclick=()=>{S.paperIds=S.paperIds.filter(p=>p!==id);renderCards();};heading.append(remove);
   }
   section.append(heading);
+  const resultReports=el('nav',{class:'paper-result-reports','aria-label':'Supplemental results'});
+  for(const report of paper.result_reports||[]){
+   const href=sourceURL(report);
+   if(href)resultReports.append(el('a',{href,target:'_blank',rel:'noopener'},report.label));
+  }
+  if(resultReports.childElementCount)section.append(resultReports);
   const coverage=paper.coverage;
   if(coverage?.remaining_experiments?.length){
    const label='coverage-'+id,aside=el('aside',{class:'paper-coverage','aria-labelledby':label});

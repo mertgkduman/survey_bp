@@ -57,9 +57,26 @@ def verify(output,url):
         assert min(int(row[f'{arm} BP logical errors'].replace(',', ''))
                    for row in exported for arm in ('Source', 'Tuned')) == 38
         assert sum(row['Tuned BP settings'].startswith('Damping only') for row in exported) == 3
+        widths = page.locator('[data-figure=tinelli-bb72-ten]')
+        assert widths.locator('.curve-group[data-visible=true]').count() == 8
+        assert widths.locator('tbody tr').count() == widths.locator('.error-bar').count() == 32
+        k256 = widths.locator('.curve-group[data-decoder=tinelli-bb72-ten-k256][data-visible=true]')
+        assert k256.locator('.point').count() == 4
+        with page.expect_download() as download:
+            widths.get_by_role('button', name='Export visible table', exact=True).click()
+        path = output/'tinelli-bb72-widths.csv'
+        download.value.save_as(path)
+        with path.open() as stream:
+            exported = list(csv.DictReader(stream))
+        assert len(exported) == 32
+        assert [int(r['Wrong logical predictions']) for r in exported if 'K=256' in r['Series']] == [10, 10, 10, 15]
+        reports = page.get_by_role('navigation', name='Supplemental results').get_by_role('link')
+        assert reports.count() == 3
+        assert all(page.request.get(link.get_attribute('href')).ok for link in reports.all())
         page.locator('#select-paper').select_option('')
         checks.append('Tinelli shows all 308 measured rows across separate source, tuned BP, aSCED and final 400-sweep plots')
         checks.append('Tinelli compares both 100-sweep BP arms at 14 resolved rates in block-failure and logical-error plots and CSV')
+        checks.append('Tinelli shows all eight audited BB72 widths, exports the four K=256 endpoints and links three published reports')
         custom_input=page.locator('[data-plot]').first.locator('[data-select=input]').input_value()
         page.locator('#select-paper').select_option('yao-2312-10950-v2')
         assert page.locator('[data-figure]').count()==7

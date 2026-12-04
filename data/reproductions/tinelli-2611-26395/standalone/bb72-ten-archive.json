@@ -1,0 +1,8 @@
+{
+  "path": "/hpc/group/pfisterlab/mg551/storage/nbdem-bb72-ten-evidence-261203/nbdem-bb72-ten-261203.tar.zst",
+  "bytes": 634688511,
+  "sha256": "7dab1025308e508cf32a180541133fc1e3ad248c97fcb50fb12ca7039e564cd4",
+  "inventory_sha256": "f9407259847ea8553a740cf09ecfd8e64f9f208d16a22f4b6b810681ee59e51d",
+  "result_receipt_sha256": "0bb48c7e4d938d51a2a3076ae9f56e27bacf0241c5da4e377dcf37f04411b369",
+  "verification": "GNU tar compare against sealed source"
+}

@@ -100,6 +100,7 @@ textarea[readonly] { background:#f7faf9; }
 .table-wrap .results-table tbody :is(th,td) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .table-wrap .bp-tuning-table :is(th,td):first-child { width:11rem; }
 .table-wrap .bp-tuning-table :is(th,td):last-child { width:15rem; white-space:normal; overflow-wrap:anywhere; }
+.paper-result-reports { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:0 0 1rem; font-size:.9rem; }
 
 /* Audited campaign evidence is distinct from the measured curve browser. */
 .campaign-section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:1.25rem; margin:1.3rem 0 2rem; }

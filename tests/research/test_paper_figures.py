@@ -222,8 +222,22 @@ def test_tinelli_source_and_followup_scopes():
     assert not deep['reproduction_rules'] and not deep.get('reference_curves')
     series = [s for s in catalog['result_series'] if s['dataset_id'].startswith('tinelli-')]
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
-    assert {p['metric'] for s in series if s['dataset_id'] != 'tinelli-deep' for p in s['points']} == {'Block failure rate'}
+    assert {p['metric'] for s in series if s['dataset_id'] not in ('tinelli-deep', 'tinelli-bb72-ten')
+            for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
+    widths = figures['tinelli-bb72-ten']
+    width_rule, = widths['guest_rules']
+    width_arms = {s['source_decoder_id']: s['points'] for s in series if s['dataset_id'] == width_rule['dataset_id']}
+    assert set(width_rule['source_decoder_ids']) == set(width_arms) == {
+        f'k{k}' for k in (1, 4, 8, 16, 32, 64, 128, 256)}
+    for points in width_arms.values():
+        assert [p['x'] for p in points] == [.0003, .0005, .001, .002]
+        assert all(p['failures'] >= 10 and p['ci_low'] <= p['y'] <= p['ci_high']
+                   and p['metric'] == 'Logical observation error rate' for p in points)
+    assert [p['failures'] for p in width_arms['k256']] == [10, 10, 10, 15]
+    paper = next(p for p in catalog['papers'] if p['paper_id'] == widths['paper_id'])
+    assert {Path(r['path']).name for r in paper['result_reports'] if r['availability'] == 'tracked'} == {
+        'BB72-TEN-ERRORS.md', 'RESULTS.md', 'FACTORIAL-RESULTS.md'}
     paired = figures['tinelli-bp-core-holdout']
     assert paired['paired_bp_tuning'] and not paired.get('reference_curves')
     rule, = paired['guest_rules']

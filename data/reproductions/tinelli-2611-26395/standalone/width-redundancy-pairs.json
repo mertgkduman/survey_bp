@@ -1,0 +1,6 @@
+{
+  "note": "Color BP and OBP weights differ; equal weight rows use identical affine forms.",
+  "source_outcomes_sha256": "57493c0698a37dc14ab7781a40fdcdc30de90d5c0d33f27d5d3a511b308c242e",
+  "status": "passed",
+  "table_sha256": "1fd407803d97c9e7afd65f4753375222ed6bdb5c73abb168729733e5bc55a780"
+}

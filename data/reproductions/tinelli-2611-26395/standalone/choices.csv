@@ -1,0 +1,13 @@
+code,view,family,arm
+bb72,aggregate128,bp,bp-k4-w6-t32
+bb72,aggregate128,obp,obp-k4-w6-t32
+bb72,depth32,bp,bp-k4-w6-t32
+bb72,depth32,obp,obp-k4-w6-t32
+color,aggregate128,bp,bp-k4-w4-t32
+color,aggregate128,obp,obp-k16-w6-t8
+color,depth32,bp,bp-k16-w4-t32
+color,depth32,obp,obp-k16-w6-t32
+surface,aggregate128,bp,bp-k4-w4-t32
+surface,aggregate128,obp,obp-k16-w6-t8
+surface,depth32,bp,bp-k16-w6-t32
+surface,depth32,obp,obp-k16-w6-t32
