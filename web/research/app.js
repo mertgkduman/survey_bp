@@ -322,6 +322,7 @@ function renderCards(){
   let rateLabel='Logical / observable failure rate';
   if(figure?.figure_id==='wursthorn-fig-4')rateLabel='Type I / all failures';
   if(figure?.paired_bp_tuning)rateLabel='Block failure rate';
+  if(figure?.rate_label)rateLabel=figure.rate_label;
   const metricChoices=[['rate',rateLabel]];
   if(figure?.paired_bp_tuning)metricChoices.push(['logical_rate',metricNames.logical_rate]);
   if(!figure&&basis.some(({p})=>known(p.type_i)&&known(p.failures)&&p.failures>0))metricChoices.push(['type_i_fraction',metricNames.type_i_fraction]);

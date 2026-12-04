@@ -305,7 +305,9 @@
       ],
       "source_figure": "3",
       "source_path": "data/reproductions/tinelli-2611-26395/paper-figure-3.csv",
-      "note": "Audited 100-sweep controls and published reference points. Figure 3 block failure includes detector nonconvergence. The table shows wrong logical predictions separately. At the lowest surface rate the paper omits both OSD reference points.",
+      "block_failure_datasets": ["tinelli-bb72-ten"],
+      "rate_label": "Block failure rate",
+      "note": "Block failure includes detector mismatch or a wrong logical prediction. Type I counts detector mismatches and Type II counts wrong predictions with matched detectors. Enable Additional curves to include the 32-sweep-per-path BB72 comparison. At the lowest surface rate the paper omits both OSD reference points.",
       "reproduction_rules": [
         {
           "dataset_id": "tinelli-grid",
@@ -327,6 +329,10 @@
             "binary_osd",
             "mixed_osd"
           ]
+        },
+        {
+          "dataset_id": "tinelli-bb72-ten",
+          "source_decoder_ids": ["k1", "k4", "k8", "k16", "k32", "k64", "k128", "k256"]
         }
       ],
       "guest_paper_id": "tinelli-2611-26395-v1"
@@ -347,7 +353,7 @@
       ],
       "source_figure": null,
       "source_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-ten-errors.csv",
-      "note": "Tuned BP and aSCED use 32 sweeps per path. Each of the 32 points has at least ten logical errors on shared draws conditioned on two or more faults. Rate estimates include the exact zero- and one-fault contributions. Error bars show pointwise 95% confidence sequences.",
+      "note": "Tuned BP and aSCED use 32 sweeps per path. Each point has at least ten logical errors on shared draws conditioned on two or more faults. Type I logical errors have a detector mismatch and Type II logical errors match the detectors. Rate and mean-sweep estimates include the exact zero- and one-fault contributions. Error bars show pointwise 95% confidence sequences.",
       "reproduction_rules": [],
       "guest_rules": [
         {

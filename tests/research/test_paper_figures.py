@@ -234,6 +234,15 @@ def test_tinelli_source_and_followup_scopes():
         assert [p['x'] for p in points] == [.0003, .0005, .001, .002]
         assert all(p['failures'] >= 10 and p['ci_low'] <= p['y'] <= p['ci_high']
                    and p['metric'] == 'Logical observation error rate' for p in points)
+        assert all(p['type_i'] + p['type_ii'] == p['failures'] and p['mean_iterations'] > 0 for p in points)
+    overlay = next(f for f in views(catalog) if f['figure_id'] == original['figure_id'])
+    additional = [s for s in overlay['curves'] if s['paper_group'] == 'additional']
+    assert len(additional) == 8
+    for s in additional:
+        assert all(p['type_i'] == p['metadata']['block_observation']['type_i']
+                   and p['type_i'] + p['type_ii'] == p['failures']
+                   and p['metric'] == 'Block failure rate'
+                   and p['y'] == p['metadata']['block_observation']['y'] for p in s['points'])
     assert [p['failures'] for p in width_arms['k256']] == [10, 10, 10, 15]
     paper = next(p for p in catalog['papers'] if p['paper_id'] == widths['paper_id'])
     assert {Path(r['path']).name for r in paper['result_reports'] if r['availability'] == 'tracked'} == {

@@ -19,7 +19,12 @@ function inFigureScope(figure,series,point){
  }
  return source==null||figure.source_figure==null||source===String(figure.source_figure);
 }
-function figurePoint(figure,point){
+function figurePoint(figure,series,point){
+ if(figure.block_failure_datasets?.includes(series.dataset_id)){
+  const block=point.metadata?.block_observation;
+  if(!block)return null;
+  return {...point,...block,metric:'Block failure rate',metadata:{...point.metadata,metric:'Block failure rate'}};
+ }
  if(figure.figure_id!=='wursthorn-fig-4')return point;
  // This statistic is undefined when no failures were observed.
  if(!(point.failures>0))return null;
@@ -44,7 +49,7 @@ function views(catalog,display){
     points:series.points
      .filter(point=>inFigureScope(figure,series,point)
       &&reproduction(figure,series,point)===(group==='paper'))
-     .map(point=>figurePoint(figure,point)).filter(point=>point!==null),
+     .map(point=>figurePoint(figure,series,point)).filter(point=>point!==null),
    }));
    for(const curve of ResearchCurves.project({...catalog,result_series:scoped},display)){
     const id=curve.curve_id+'--'+figure.figure_id+'--'+group;

@@ -87,6 +87,9 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
                 }
             point={'x':float(row['p']), 'y':y, 'n':n, 'failures':failures, 'ci_low':float(row['ci95_low']), 'ci_high':float(row['ci95_high']), 'status':'complete', 'metric':metric, 'mean_work':None, 'work_unit':None, 'type_i':None, 'type_ii':None, 'mean_iterations':int(row['iterations'])/n, 'mean_seconds':float(row['cpu_mean_us'])*1e-6 if row.get('cpu_mean_us') else None, 'metadata':metadata}
             if tag=='grid' and row.get('paper_ler'): point['source_value']=float(row['paper_ler'])
+            if tag != 'deep' and 'detector_failures' in metadata:
+                point['type_i'] = metadata['detector_failures']
+                point['type_ii'] = failures - point['type_i']
             groups[(code,arm)].append(point)
         for arm,label in ARMS[tag].items():
             if not any(a==arm for _,a in groups): continue
@@ -126,6 +129,19 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
         denominators = {int(row['conditional_shots']) for row in rows if float(row['p']) == rate}
         if len(denominators) != 1:
             raise ValueError(f'BB72 widths do not share the same shots at p={rate:g}')
+    work_path = f'{BASE}/standalone/bb72-ten-work.csv'
+    work_receipt = f'{BASE}/standalone/bb72-ten-work.json'
+    work = {}
+    if (root / work_path).is_file():
+        measured = json.loads((root / work_receipt).read_text())
+        if (measured['status'] != 'passed' or measured['source_table_sha256'] != receipt['csv_sha256']
+                or measured['work_table_sha256'] != sha256((root / work_path).read_bytes()).hexdigest()):
+            raise ValueError('BB72 work table does not match the audited result')
+        with (root / work_path).open(newline='') as stream:
+            work_rows = list(csv.DictReader(stream))
+        work = {(int(row['k']), float(row['p'])): row for row in work_rows}
+        if len(work_rows) != len(rows) or work.keys() != expected:
+            raise ValueError('BB72 work table has incomplete or duplicated points')
     dataset = 'tinelli-bb72-ten'
     all_points = []
     for width in widths:
@@ -138,13 +154,24 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
         for row in rows:
             if int(row['k']) != width:
                 continue
-            points.append({'x':float(row['p']), 'y':float(row['logical_rate']),
-                'n':int(row['conditional_shots']), 'failures':int(row['logical_errors']),
+            rate, n = float(row['p']), int(row['conditional_shots'])
+            logical, detector, block = (int(row[k]) for k in ('logical_errors', 'detector_errors', 'block_errors'))
+            type_ii = block - detector
+            if not 0 <= type_ii <= logical <= block <= n:
+                raise ValueError('inconsistent BB72 logical and detector error counts')
+            measured = work.get((width, rate))
+            if measured and int(measured['conditional_shots']) != n:
+                raise ValueError('BB72 work used a different conditional sample')
+            points.append({'x':rate, 'y':float(row['logical_rate']),
+                'n':n, 'failures':logical,
                 'ci_low':float(row['logical_lo95']), 'ci_high':float(row['logical_hi95']),
                 'status':'complete', 'metric':'Logical observation error rate', 'mean_work':None,
-                'work_unit':None, 'type_i':None, 'type_ii':None, 'mean_iterations':None, 'mean_seconds':None,
+                'work_unit':None, 'type_i':logical-type_ii, 'type_ii':type_ii,
+                'mean_iterations':float(measured['mean_sweeps']) if measured else None, 'mean_seconds':None,
                 'metadata':{'source_evidence_path':path, 'metric':'Logical observation error rate',
-                    'logical_errors':int(row['logical_errors']), 'logical_target':'reached',
+                    'logical_errors':logical, 'logical_target':'reached',
+                    'block_observation':{'y':float(row['block_rate']), 'ci_low':float(row['block_lo95']),
+                        'ci_high':float(row['block_hi95']), 'failures':block, 'type_i':detector, 'type_ii':type_ii},
                     'denominator_definition':'representative shots conditioned on at least two faults',
                     'uncertainty_method':'pointwise 95% confidence sequences with exact zero- and one-fault contributions',
                     'cohort_kind':dataset}})
@@ -160,3 +187,8 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
                   asset(root,f'{BASE}/standalone/bb72-ten-paired.csv',label='Paired differences',kind='csv'),
                   asset(root,f'{BASE}/standalone/BB72-TEN-ERRORS-PROTOCOL.md',label='Replay protocol',kind='report')],
         'caveat':'Paired representative multiple-fault draws with exact zero- and one-fault contributions.'})
+    if work:
+        catalog['datasets'][-1]['assets'].extend([
+            asset(root, work_path, label='Audited mean BP sweeps', kind='csv'),
+            asset(root, work_receipt, label='Sweep audit receipt', kind='receipt'),
+        ])
