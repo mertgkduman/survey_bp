@@ -7,7 +7,7 @@ from weakref import finalize
 
 import numpy as np
 
-from bb144_mixed import Decoder, packed
+from bb144_mixed import Decoder
 from run import atomic, digest
 
 QUALIFICATION_CASES = 64
@@ -82,14 +82,17 @@ class Extended(Decoder):
 
 
 def qualify(root, case):
-    from bb144_mixed import SHOTS, phase, read, sample
+    from bb144_mixed import read, sample
     standard = Decoder(root, case)
-    extended = Extended(root, case, qualified=False)
+    reference_certificate = standard.certificate
+    extended_certificate = ExtendedCertificate(standard, root / "extended" / "certificate.so")
     detectors, _ = sample(standard.circuit, "qualification", case, 731, QUALIFICATION_CASES)
     checks = []
     for syndrome in detectors:
+        standard.certificate = reference_certificate
         _, left, ltrace, _ = standard.decode(syndrome)
-        _, right, rtrace, proof = extended.decode(syndrome)
+        standard.certificate = extended_certificate
+        _, right, rtrace, proof = standard.decode(syndrome)
         if (not np.array_equal(ltrace[left]["valid"], rtrace[right]["valid"])
                 or not np.array_equal(ltrace[left]["logical"], rtrace[right]["logical"])):
             raise ValueError("extended certificate changed a representative logical outcome")
@@ -104,7 +107,8 @@ def qualify(root, case):
             selected = np.flatnonzero((ledger["proof"] == 0) & ledger["trace"][:, 2]["valid"])
             for shot in selected:
                 syndrome = ledger["detectors"][shot]
-                _, chosen, trace, proof = extended.decode(syndrome)
+                standard.certificate = extended_certificate
+                _, chosen, trace, proof = standard.decode(syndrome)
                 old = ledger["trace"][shot, ledger["winners"][shot]]
                 if (not np.array_equal(old["valid"], trace[chosen]["valid"])
                         or not np.array_equal(old["logical"], trace[chosen]["logical"])):
