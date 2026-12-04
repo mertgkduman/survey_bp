@@ -145,7 +145,7 @@ function paperCompanions(id){
   mbp4:'MBP4',beam:'BeamSearch',bpsf:'BP-SF',mbbp:'Multiple-bases BP',unicycle:'Construction U',
   'uniform-memory':'Uniform posterior memory',layered:'Layered check schedule','check-serial':'Check-node serial',
   'variable-serial':'Variable-node serial','group-shuffled':'Group-shuffled',residual:'Residual schedule',
-  pdbp:'PDBP field mixing',pdprime:'PD-prime delta mixing',momentum:'Posterior momentum',impulse:'Impulse decoding',
+  momentum:'Posterior momentum',impulse:'Impulse decoding',
   freezing:'Temporary freezing','sign-flip':'Posterior sign flipping',restart:'Restart belief'};
  const details=el('details',{class:'paper-companions'}),box=el('div',{class:'run-details'});
  details.append(el('summary',{},'Tuned policy comparisons'),box);
@@ -172,7 +172,7 @@ function paperCompanions(id){
     const head=el('tr');
     for(const label of ['Policy','Device','Failures / shots','Mean time / shot','Mean time / iteration','Total iterations','Total BP operations','Total decode time','Evidence'])head.append(el('th',{scope:'col'},label));
     const thead=el('thead'),body=el('tbody');thead.append(head);table.append(thead,body);
-    for(const arm of point.arms){
+    for(const arm of point.arms.filter(arm=>!['pdbp','pdprime'].includes(arm.policy))){
      const devices=Object.entries(arm.backends);
      if(!devices.length)devices.push(['—',{status:arm.reason}]);
      for(const [device,v] of devices){
