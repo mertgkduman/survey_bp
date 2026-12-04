@@ -83,13 +83,13 @@ const known=v=>typeof v==="number"&&Number.isFinite(v);
         check(!("shared_policy" in d),"Supply one canonical policy route.");
         check(p && Number.isSafeInteger(p.initial) && Number.isSafeInteger(p.round_len) && Number.isSafeInteger(p.rounds)
           && p.round_len>0 && p.initial>=p.round_len && p.rounds>=0 && p.initial+p.rounds*p.round_len<=spec.budgets.max_iterations,
-          "PriorTilt requires a total sweep cap covering initial + rounds × round length.");
+          "PriorTilt requires an iteration budget covering the initial BP iterations and all configured rounds.");
       }else{
         const p=d.shared_policy;
         check(!("prior_tilt" in d),"Supply one canonical policy route.");
         check(p?.version==="binary-policy-v1"&&["single",...(contract.shared_policy_controllers||[])].includes(p.controller),"Unknown canonical binary policy or controller.");
         if(p?.controller==="single")check(p.max_iterations===spec.budgets.max_iterations,"The shared policy iteration cap must match the total budget.");
-        if(p?.controller==="guided_decimation")check(p.options?.round_limit*p.options?.sweeps_per_round<=spec.budgets.max_iterations,"BPGD rounds × sweeps exceed the total iteration budget.");
+        if(p?.controller==="guided_decimation")check(p.options?.round_limit*p.options?.sweeps_per_round<=spec.budgets.max_iterations,"BPGD rounds × BP iterations per round exceed the total iteration budget.");
         if(p?.schedule==="layered")check(Array.isArray(p.partitions)&&p.partitions.length>0,"Layered scheduling requires check partitions.");
         if(p?.memory?.bindings?.some((b,i)=>b.kind==="pdprime_delta_mix"&&i!==0))errors.push("PD-prime delta mixing requires a fixed prior and the first field position.");
         if(p?.memory&&["residual","group_shuffled"].includes(p.schedule))errors.push("The selected schedule requires unmodified memory.");
@@ -116,7 +116,7 @@ const known=v=>typeof v==="number"&&Number.isFinite(v);
       if(sweep&&spec.problem.circuit?.kind==='inline_stim')for(const point of spec.rate_points)try{sweepStim(spec.problem.circuit.text,sweep.source_probability,point.physical_p,contract);}catch(e){errors.push(e.message);}
       check((d.family === "circuit_mixed_dem_bp" && d.implementation === "compiled_nonbinary" && ((d.rule === "spa" && d.numerical_profile === "mixed-dem-spa-f64-v1") || (d.rule === "min_sum" && d.numerical_profile === "mixed-dem-min-sum-f64-v1")) && d.tie_break === "zero" && d.max_iterations > 0) || (d.family === "circuit_dem_bp" && (d.implementation === "canonical_sinter" || portable) && contract.rules_by_family.circuit_dem_bp.includes(d.rule) && d.numerical_profile === contract.circuit_rule_profiles[d.rule]), "The detector-kernel rule and profile do not agree.");
       if(d.mixed_controls){const c=d.mixed_controls;closed(c,["damping","alpha","beta"],"Mixed DEM controls");check(known(c.damping)&&c.damping>=0&&c.damping<1&&known(c.alpha)&&c.alpha>0&&c.alpha<=2&&known(c.beta)&&c.beta>=0&&c.beta<=25&&(d.rule!=="spa"||(c.alpha===1&&c.beta===0)),"Invalid mixed DEM check controls.");}
-      if(d.asced){const a=d.asced;closed(a,["affine_rows","row_weight","extra_checks"],"aSCED settings");check([1,2].includes(a.affine_rows)&&Number.isSafeInteger(a.row_weight)&&a.row_weight>0&&Number.isSafeInteger(a.extra_checks)&&a.extra_checks>=0&&a.extra_checks<=16384&&d.max_iterations>=2**a.affine_rows,"Invalid mixed DEM aSCED settings or sweep budget.");}
+      if(d.asced){const a=d.asced;closed(a,["affine_rows","row_weight","extra_checks"],"aSCED settings");check([1,2].includes(a.affine_rows)&&Number.isSafeInteger(a.row_weight)&&a.row_weight>0&&Number.isSafeInteger(a.extra_checks)&&a.extra_checks>=0&&a.extra_checks<=16384&&d.max_iterations>=2**a.affine_rows,"Invalid mixed DEM aSCED settings or BP iteration budget.");}
       check(!("policy" in d) && !["damping", "resolution", "variant"].some(k => k in d), "Circuit damping, resolution overlays, and interventions are unsupported.");
       check(spec.channel.kind === "embedded_circuit" && spec.problem.dem?.decompose_errors === false, "Circuit noise comes from Stim text and requires decompose_errors=false.");
       check(spec.problem.circuit?.kind === "registered" || (spec.problem.circuit?.kind === "inline_stim" && typeof spec.problem.circuit.text === "string" && spec.problem.circuit.text.trim().length > 0), "Supply Stim text or a registered circuit.");

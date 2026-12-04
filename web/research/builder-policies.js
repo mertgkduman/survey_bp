@@ -2,10 +2,10 @@
 (()=>{
 'use strict';
 const controllerDefinitions={
- relay:['RelayBP','relay_disordered_memory'],
- beam:['BeamSearch','beam_search'],
+ relay:['Relay-BP','relay_disordered_memory'],
+ beam:['Beam search','beam_search'],
  prior_tilt:['PriorTilt','prior_tilt'],
- mbp4:['Modified BP4','modified_bp4'],
+ mbp4:['BP4 with memory (MBP4)','modified_bp4'],
  syndrome_flip:['BP-SF','bpsf_degeneracy_cutting'],
  impulse:['Impulse decoding','impulse_decoding'],
  freezing:['Freezing','freezing'],
@@ -38,7 +38,7 @@ function mount(contract){
  }
  field('Schedule','build-schedule','select',[['flooding','Flooding'],['layered','Layered'],['check_node_serial','Check-node serial'],['variable_node_serial','Variable-node serial'],['group_shuffled','Group shuffled'],['residual','Residual']]);
  field('Check partitions, JSON','build-partitions','textarea').placeholder='[[0], [1], …]';
- field('Randomized traversal','build-randomized','select',[['','Off'],['configuration','Fixed for the configuration'],['attempt','Per attempt'],['sweep','Per sweep']]);
+ field('Randomized traversal','build-randomized','select',[['','Off'],['configuration','Fixed for the configuration'],['attempt','Per attempt'],['sweep','Per BP iteration']]);
  for(const [key,title,, ,parameters] of memoryDefinitions){
   toggleField(title,'build-memory-'+key);
   for(const [coefficient,initial] of Object.entries(parameters)){
@@ -50,8 +50,8 @@ function mount(contract){
   if(controllerDefinitions[key]&&!byId('build-controller-'+key))toggleField(controllerDefinitions[key][0],'build-controller-'+key);
  }
  if(contract.mbp4){
-  toggleField('Modified BP4','build-controller-mbp4');
-  const alpha=field('MBP4 α','build-mbp4-alpha','input');
+  toggleField(controllerDefinitions.mbp4[0],'build-controller-mbp4');
+  const alpha=field('MBP4 α · check-sum divisor','build-mbp4-alpha','input');
   alpha.type='number';alpha.min='0.001';alpha.step='any';alpha.defaultValue='.9';
   field('MBP4 schedule','build-mbp4-schedule','select',[['qbp_flooding','Flooding'],['qbp_variable_serial','Variable-node serial']]);
  }
@@ -111,7 +111,7 @@ function sync(contract,family){
  if(controller)stages.push(controller==='qbpgd'?'Q-BPGD':controller==='guided_decimation'?'BPGD':controllerDefinitions[controller][0]);
  target.hidden=!selected.identifiers.length;
  target.textContent=selected.controllers.length>1?'Choose one controller for a decoder. Each controller owns the BP attempt sequence.':
-  (controller?'BP update and controller order · ':'Within each sweep · ')+stages.join(' → ');
+  (controller?'BP update and controller order · ':'Within each BP iteration · ')+stages.join(' → ');
  return selected;
 }
 

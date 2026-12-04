@@ -10,11 +10,11 @@
         "m_{c\\to v}^{(t+1)}=F_c(\\{m_{u\\to c}^{(t)}:u\\in N(c)\\setminus\\{v\\}\\},s_c)",
         "m_{v\\to c}^{(t+1)}=G_v(\\lambda_v,\\{m_{d\\to v}^{(t+1)}:d\\in N(v)\\setminus\\{c\\}\\})"
       ],
-      "notation": "c and v are check and variable nodes; N(\\cdot) is a Tanner-graph neighbourhood; s_c is the observed syndrome bit; F_c and G_v are the chosen check and variable updates.",
+      "notation": "c and v index check and variable nodes. N denotes a Tanner graph neighborhood. F and G are the check and variable updates.",
       "parameters": [
         {
           "symbol": "max_iterations",
-          "meaning": "Maximum full flooding sweeps per attempt; Q-BPGD additionally has a round limit."
+          "meaning": "Maximum BP iterations per attempt. One flooding iteration updates all checks and then all variables."
         },
         {
           "symbol": "stop_on_convergence",
@@ -46,12 +46,12 @@
       "equations": [
         "m_{v\\to c}^{(t+1)}=d\\,m_{v\\to c}^{(t)}+(1-d)\\,\\widetilde m_{v\\to c}^{(t+1)}"
       ],
-      "notation": "d is the committed-old-message weight and \\widetilde m is the freshly computed V2C message. The stored damped output, not an undamped proposal, is the next old operand.",
+      "notation": "d weights the previous committed variable-to-check message. The tilde marks the fresh proposal. The damped output becomes the previous message at the next update.",
       "parameters": [
         {
           "symbol": "damping",
           "range": "0 <= d < 1",
-          "meaning": "Old-message weight in bp-flooding-policy-v1; d=0 leaves the fresh message unchanged."
+          "meaning": "Previous variable-to-check message weight. d = 0 uses the fresh message."
         }
       ],
       "execution_status": "builder_supported",
@@ -71,28 +71,28 @@
       },
       "source_url": "https://arxiv.org/html/2411.08177v2#S4.SS2",
       "source_label": "Damping source discussion",
-      "source_note": "The cited damping treatment is a source reference; the builder's exact V2C lifecycle is the local contract above."
+      "source_note": "Gökduman et al. weight the fresh message by γ in their damping equation. The builder uses d = 1 − γ."
     },
     {
       "id": "normalized_offset_min_sum",
       "label": "Normalized and offset min-sum",
       "category": "check update",
       "equations": [
-        "m_{c\\to v}=(-1)^{s_c}\\!\\prod_{u\\in N(c)\\setminus\\{v\\}}\\operatorname{sign}(m_{u\\to c})\\min_{u\\in N(c)\\setminus\\{v\\}}|m_{u\\to c}|",
-        "m_{c\\to v}^{\\mathrm{NMS}}=\\alpha m_{c\\to v}",
-        "m_{c\\to v}^{\\mathrm{OMS}}=\\operatorname{sat}\\!\\left((-1)^{s_c}\\prod\\operatorname{sign}(m_{u\\to c})\\max\\!\\left(0,\\min|m_{u\\to c}|-\\beta\\right)\\right)"
+        "S_{cv}=(-1)^{s_c}\\!\\prod_{u\\in N(c)\\setminus\\{v\\}}\\operatorname{sgn}(m_{u\\to c}),\\qquad M_{cv}=\\min_{u\\in N(c)\\setminus\\{v\\}}|m_{u\\to c}|",
+        "m_{c\\to v}^{\\mathrm{MS}}=S_{cv}M_{cv},\\qquad m_{c\\to v}^{\\mathrm{NMS}}=S_{cv}\\alpha M_{cv}",
+        "m_{c\\to v}^{\\mathrm{OMS}}=S_{cv}\\max(0,M_{cv}-\\beta)"
       ],
-      "notation": "q_{u\\to c} is an incoming check LLR; alpha is a positive scale; beta is a nonnegative offset. The first formula is the undiscounted min-sum check update.",
+      "notation": "m(u → c) is an incoming variable-to-check LLR. S is the outgoing sign and M the smallest incoming magnitude, both excluding the destination variable. The formulas show check messages before any configured clipping or rounding.",
       "parameters": [
         {
           "symbol": "alpha",
           "range": "alpha > 0",
-          "meaning": "Normalized-min-sum scale; it is meaningful only for min-sum."
+          "meaning": "Multiplier of the check-message magnitude in normalized min-sum."
         },
         {
           "symbol": "beta",
           "range": "beta >= 0",
-          "meaning": "Offset-min-sum magnitude subtraction; it is meaningful only for min-sum."
+          "meaning": "Magnitude subtracted in offset min-sum before flooring at zero."
         },
         {
           "symbol": "check_rule",
@@ -119,7 +119,7 @@
         }
       },
       "source_url": null,
-      "source_note": "These equations document the canonical min-sum policy; no method-specific source paper is asserted."
+      "source_note": "The combined scale and offset are applied in the order shown in the selected kernel guide."
     },
     {
       "id": "message_resolution",
@@ -188,17 +188,14 @@
       "label": "Uniform posterior memory",
       "category": "state memory",
       "equations": [
-        "\\lambda_{v,\\mathrm{eff}}^{(\\ell+1)}=(1-\\gamma)\\lambda_{v,\\mathrm{channel}}+\\gamma L_v^{(\\ell)}"
+        "\\lambda_{v,\\mathrm{eff}}^{(t+1)}=(1-\\alpha)\\lambda_{v,\\mathrm{channel}}+\\alpha L_v^{(t)}"
       ],
-      "notation": "ell indexes complete BP legs. The next leg's effective prior blends the channel prior with the previous leg's posterior using one uniform gamma; this is a cross-leg prior transfer, not ordinary within-leg V2C damping.",
+      "notation": "The builder updates the effective prior at the start of each BP iteration. One α applies to every variable. Relay-BP also has a separate rule for passing the final posterior between legs.",
       "parameters": [
         {
-          "symbol": "gamma",
-          "meaning": "Uniform cross-leg memory weight. Its admissible domain is policy-specific; do not apply the custom builder's damping range to it."
-        },
-        {
-          "symbol": "legs",
-          "meaning": "Number of sequential BP legs; messages/history transfer only if the named study explicitly says so."
+          "symbol": "α",
+          "range": "0 ≤ α ≤ 1",
+          "meaning": "Weight on the previous posterior LLR in the effective prior."
         }
       ],
       "execution_status": "builder_supported",
@@ -216,12 +213,13 @@
           "scope": "Available on compatible binary detector-error-model configurations with declared parameters and original-problem evaluation."
         }
       },
-      "source_url": null,
-      "source_note": "Local canonical memory notation; it is deliberately separated from the distinct MBP4 mechanism below."
+      "source_url": "https://arxiv.org/html/2506.01779v2#S2",
+      "source_note": "The builder uses α for the uniform posterior weight. Müller et al. use a common γ across variables for Mem-BP in Eq. (4).",
+      "source_label": "Mem-BP and DMem-BP, Eq. (4)"
     },
     {
       "id": "modified_bp4",
-      "label": "Modified BP4 (MBP4)",
+      "label": "BP4 with memory (MBP4)",
       "category": "quaternary update",
       "equations": [
         "L_v^a=\\lambda_v^a+\\alpha^{-1}\\sum_{c\\in N(v)}A_{cv}(a)m_{c\\to v}",
@@ -232,7 +230,7 @@
         {
           "symbol": "alpha",
           "range": "alpha > 0",
-          "meaning": "Fixed inhibition/memory coefficient in the admitted MBP4 mechanism."
+          "meaning": "Divisor of the incoming anticommuting check-message sum. The destination contribution is subtracted at unit weight."
         },
         {
           "symbol": "schedule",
@@ -259,8 +257,8 @@
         }
       },
       "source_url": "https://arxiv.org/abs/2104.13659",
-      "source_label": "Modified BP4 primary source",
-      "source_note": "Kuo and Lai's Modified BP4 source; implementation identity and source-experiment qualification remain separate.",
+      "source_label": "Kuo and Lai, MBP4 Algorithm 1",
+      "source_note": "See the MBP4 recurrence and fixed inhibition in Kuo and Lai, Eqs. (17)–(18).",
       "literature": [
         {
           "title": "Exploiting degeneracy in belief propagation decoding of quantum codes",
@@ -276,7 +274,7 @@
     },
     {
       "id": "relay_disordered_memory",
-      "label": "RelayBP disordered memory",
+      "label": "Relay-BP disordered memory",
       "category": "state memory",
       "equations": [
         "\\lambda_{v,\\mathrm{eff}}^{(\\ell+1)}=(1-\\gamma_v^{(\\ell)})\\lambda_{v,\\mathrm{channel}}+\\gamma_v^{(\\ell)}L_v^{(\\ell)}",
@@ -329,21 +327,21 @@
     },
     {
       "id": "binary_guided_decimation",
-      "label": "Binary guided decimation (BPGD)",
+      "label": "Binary BP guided decimation (BPGD)",
       "category": "intervention",
       "equations": [
         "v^\\star=\\operatorname*{arg\\,max}_{v\\in U}|L_v|",
         "\\lambda_{v^\\star}\\leftarrow A\\,\\operatorname{sgn}_+(L_{v^\\star}),\\qquad A=25"
       ],
-      "notation": "U is the undecimated set and L_v is the post-BP reliability. The project controller declares sgn_+(0)=+1 and a continuing-message lifecycle; the source's zero boundary and final-round treatment are not qualified as author-code exact.",
+      "notation": "U is the set of undecimated variables. L is the posterior LLR and its magnitude is the reliability score. The canonical controller continues its current messages and uses a positive prior LLR at a zero posterior LLR.",
       "parameters": [
         {
           "symbol": "sweeps_per_round (T)",
-          "meaning": "BP sweeps between decimation decisions."
+          "meaning": "BP iterations per round. The controller can stop early on a syndrome match."
         },
         {
           "symbol": "round_limit (R)",
-          "meaning": "Maximum number of variable fixations."
+          "meaning": "Maximum number of decimation rounds."
         },
         {
           "symbol": "finite_bias_magnitude (A)",
@@ -380,17 +378,17 @@
       "notation": "P_v is the current four-state posterior and U is the remaining qubits. The builder takes the first index among exact posterior ties, replaces that prior by the normalized literal vector, and continues the committed QBP message state. These are declared interpretations, not author-code identity.",
       "parameters": [
         {
-          "symbol": "iterations_per_round",
-          "meaning": "Positive number of QBP sweeps before each selection."
+          "symbol": "iterations_per_round (T)",
+          "meaning": "Q-BP iterations per round. Check the candidate against the syndrome at the end of each round."
         },
         {
-          "symbol": "epsilon",
+          "symbol": "epsilon (ε)",
           "range": "0 < epsilon < 1",
-          "meaning": "Literal nonselected Pauli mass before common-sum normalization."
+          "meaning": "Prior weight of each other Pauli before normalization. The selected Pauli has weight 1 − ε."
         },
         {
           "symbol": "round_limit",
-          "meaning": "Positive cap on selected qubits; absent means at most the code length."
+          "meaning": "Maximum number of decimation rounds, also bounded by the number of qubits."
         }
       ],
       "execution_status": "builder_supported",
@@ -424,7 +422,7 @@
       "parameters": [
         {
           "symbol": "baseline_sweeps",
-          "meaning": "Initial BP sweeps used to collect oscillation information."
+          "meaning": "Initial BP iterations used to collect oscillation information."
         },
         {
           "symbol": "attempt_sweeps, top_k, max_weight, test_cap",
@@ -465,7 +463,7 @@
     },
     {
       "id": "beam_search",
-      "label": "BeamSearch branching",
+      "label": "Beam search branching",
       "category": "branching controller",
       "equations": [
         "\\mathcal B_{r+1}=\\operatorname{Top}_{B}\\!\\left(\\bigcup_{b\\in\\mathcal B_r}\\operatorname{branch}(b,v_b)\\right)",
@@ -530,7 +528,7 @@
       "parameters": [
         {
           "symbol": "iterations_per_branch",
-          "meaning": "44,100 sweeps per hypothesis; both branches count toward the 88,200 total ceiling."
+          "meaning": "44,100 BP iterations per hypothesis; both branches count toward the 88,200 total ceiling."
         },
         {
           "symbol": "tie_break",
@@ -569,7 +567,7 @@
       "parameters": [
         {
           "symbol": "initial_iterations, iterations_per_round, rounds",
-          "meaning": "Initial BP budget, modified round length, and number of rounds."
+          "meaning": "Initial BP iterations, BP iterations per tilt round, and maximum tilt rounds."
         },
         {
           "symbol": "theta, pi, c1, c2",
@@ -905,7 +903,8 @@
       "id": "generalized_bicycle",
       "label": "Generalized bicycle",
       "code_ids": [
-        "a5"
+        "a5",
+        "gb126"
       ],
       "circuit_code_ids": [],
       "circuits": [],
@@ -1011,7 +1010,8 @@
         "toric9",
         "toric11",
         "toric13",
-        "toric15"
+        "toric15",
+        "toric128"
       ],
       "circuit_code_ids": [],
       "circuits": [],
@@ -1051,11 +1051,11 @@
     },
     {
       "symbol": "\\lambda_{v,\\mathrm{channel}},L_v",
-      "meaning": "Channel prior LLR and current posterior LLR. Positive values favor no error."
+      "meaning": "Channel prior LLR and posterior LLR. Positive values favor no error. In Q-BP, a Pauli superscript denotes an LLR relative to identity."
     },
     {
       "symbol": "d,\\alpha,\\beta",
-      "meaning": "Old-message damping weight, min-sum scale, and min-sum offset."
+      "meaning": "Previous variable-to-check message weight d. In min-sum, α scales the magnitude and β subtracts from it. Other policies define their own α."
     },
     {
       "symbol": "\\gamma_v",

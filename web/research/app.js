@@ -715,17 +715,22 @@ function kernelGuide(selection){
  const ms=controllerMinSum||valueOf('build-rule')==='min_sum';
  target.replaceChildren();
  const detail=el('details');detail.open=wasOpen;detail.append(el('summary',{},circuit?'Circuit BP kernel and numerical rules':joint?'Q-BP kernel and numerical rules':'BP kernel and numerical rules'));
- detail.append(el('p',{class:'small'},'A zero syndrome returns the identity correction with zero sweeps. For other syndromes the decoder tests the correction against the original checks.'));
+ detail.append(el('p',{class:'small'},'For a zero syndrome, the shortcut returns the identity correction before the first BP iteration. The decoder tests candidates against the original syndrome.'));
  equation(detail,ms?(mixed?String.raw`\hat m_{c\to v}^{(t+1)}=(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\!\operatorname{sgn}(m_{u\to c}^{(t)})\;\max\!\left(0,\alpha\min_{u\in\partial c\setminus v}|m_{u\to c}^{(t)}|-\beta\right)`:String.raw`\hat m_{c\to v}^{(t+1)}=(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\!\operatorname{sgn}(m_{u\to c}^{(t)})\;\alpha\max\!\left(0,\min_{u\in\partial c\setminus v}|m_{u\to c}^{(t)}|-\beta\right)`):String.raw`\hat m_{c\to v}^{(t+1)}=2\operatorname{atanh}\!\left[(-1)^{s_c}\!\prod_{u\in\partial c\setminus v}\tanh\!\left(\frac{m_{u\to c}^{(t)}}{2}\right)\right]`);
  if(!circuit&&joint){
-  equation(detail,String.raw`m_v^a=\log\frac{P_v(I)}{P_v(a)}+\sum_{c\in\partial v}A_{cv}(a)\hat m_{c\to v},\qquad a\in\{X,Y,Z\}`);
-  equation(detail,String.raw`m_{v\to c}=\log\frac{\sum_{P:[P,g_{cv}]=0}\exp B_{v\to c}(P)}{\sum_{P:\{P,g_{cv}\}=0}\exp B_{v\to c}(P)}`);
-  detail.append(el('p',{class:'small'},'A is 1 for anticommuting Paulis. Exclude the destination check before projection. Three identity-referenced LLRs retain a four-Pauli belief; check messages are scalar. Encoding and prior order: I, X, Y, Z. Strict Pauli decisions test I, then X, then Z using strict comparisons, otherwise choose Y.'));
+  const scale=controller==='mbp4'?String.raw`\alpha^{-1}`:'';
+  equation(detail,String.raw`L_v^a=\lambda_v^a+${scale}\sum_{c\in\partial v}A_{cv}(a)\hat m_{c\to v},\qquad \lambda_v^a=\log\frac{\pi_v(I)}{\pi_v(a)}`);
+  equation(detail,String.raw`L_{v\to c}^a=L_v^a-A_{cv}(a)\hat m_{c\to v},\qquad L_{v\to c}^I=0`);
+  equation(detail,String.raw`m_{v\to c}=\log\frac{\sum_{a:A_{cv}(a)=0}\exp(-L_{v\to c}^a)}{\sum_{a:A_{cv}(a)=1}\exp(-L_{v\to c}^a)}`);
+  detail.append(el('p',{class:'small'},'πᵥ is the Pauli prior. A is 1 when Pauli a anticommutes with the stabilizer label on the edge. L holds the three identity-referenced LLRs for X, Y, and Z. Each edge message m is a scalar commute-versus-anticommute LLR.'));
+  if(controller==='mbp4')detail.append(el('p',{class:'small'},'MBP4 divides the incoming check sum by α and subtracts the unscaled destination contribution. Kuo and Lai call this subtraction fixed inhibition.'));
+  else if(valueOf('build-hard')==='strict_pauli')detail.append(el('p',{class:'small'},'The strict comparison rule tests I, X, then Z and otherwise chooses Y.'));
+  else detail.append(el('p',{class:'small'},'The minimum Pauli LLR rule includes I with LLR zero.'));
  }else if(mixed){
   equation(detail,String.raw`m_{v\to c}=\log\frac{\sum_{x:b_{cv}(x)=0}\pi_v(x)\exp\left(-\sum_{c'\ne c}b_{c'v}(x)\hat m_{c'\to v}\right)}{\sum_{x:b_{cv}(x)=1}\pi_v(x)\exp\left(-\sum_{c'\ne c}b_{c'v}(x)\hat m_{c'\to v}\right)}`);
   detail.append(el('p',{class:'small'},'Each fault group retains its joint categorical prior. Each edge projects a state to the parity it contributes to that detector. The hard decision selects the most probable group state.'));
  }else{
-  equation(detail,String.raw`m_v=\lambda_v+\sum_{c\in\partial v}\hat m_{c\to v},\qquad m_{v\to c}=m_v-\hat m_{c\to v},\qquad\lambda_v=\log\frac{1-q_v}{q_v}`);
+  equation(detail,String.raw`L_v=\lambda_v+\sum_{c\in\partial v}\hat m_{c\to v},\qquad m_{v\to c}=L_v-\hat m_{c\to v},\qquad\lambda_v=\log\frac{1-q_v}{q_v}`);
   detail.append(el('p',{class:'small'},circuit?'q is the independent mechanism probability from the detector error model. Corrections predict logical observables from sampled detectors.':'Separate X/Z component graphs; depolarizing priors use component probability 2p₀/3, while the physical channel remains X, Y, Z each p/3. A negative LLR selects 1; ties select 0.'));
  }
  if(controller==='prior_tilt')detail.append(el('p',{class:'small'},'PriorTilt uses min-sum with α = 1 and β = 0, and maps a zero posterior to 1.'));
@@ -734,7 +739,7 @@ function kernelGuide(selection){
  else if(ms)detail.append(el('p',{class:'small'},`Min-sum scale α = ${valueOf('build-alpha')}, offset β = ${valueOf('build-beta')}.`));
  const policies=new Map(S.policy.policies.map(policy=>[policy.id,policy]));
  for(const id of new Set(selection.identifiers)){
-  if(id==='normalized_offset_min_sum')continue;
+  if(id==='normalized_offset_min_sum'||id==='modified_bp4')continue;
   const policy=policies.get(id);
   if(!policy)continue;
   const block=el('section',{class:'selected-policy'});
@@ -777,7 +782,7 @@ function syncBuilder(){
  const selection=ResearchBuilderPolicies.sync(S.contract,family);
  if(mixed){selection.controllers=[];selection.memory=[];selection.identifiers=[];selection.schedule='flooding';selection.guided=false;}
  $('decoder-help').textContent=gd
-  ?(bp4?'Q-BPGD uses joint Pauli beliefs.':'BPGD fixes the most reliable binary variable between BP rounds.')
+  ?(bp4?'Q-BPGD checks the syndrome at the end of each round. ε is the prior weight of each alternative Pauli before normalization.':'BPGD checks the syndrome after each BP iteration and decimates between rounds.')
   :family==='circuit_mixed_dem_bp'?'Choose BP or aSCED and a sum-product or min-sum check update. The iteration cap is shared across aSCED paths. The circuit producer requires C++20.':circuit?'Circuit priors come from the detector error model.':'Binary BP uses separate X/Z components. Q-BP uses joint Pauli beliefs.';
  const all=valueOf('build-stop-mode')==='all';
  $('stopping-help').textContent=`Each rate has its own budgets. ${all?'All targets must be reached.':'Stop at the first enabled limit or target.'} ${circuit?'Circuit Type I = observable failure without detector fit. Type II = observable failure with detector fit.':'Type I = syndrome-inconsistent correction. Type II = syndrome-consistent logical failure.'}`;

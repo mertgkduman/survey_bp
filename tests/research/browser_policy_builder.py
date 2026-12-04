@@ -50,14 +50,30 @@ def verify(url):
         reset()
         page.locator("#build-variant").select_option("guided_decimation")
         expect(page.locator("#build-variant option:checked")).to_have_text("On")
-        assert validate()["decoder"]["shared_policy"]["controller"] == "guided_decimation"
+        page.locator("#decimation-controls").evaluate("details => details.open = true")
+        per_round = page.get_by_label("BP iterations per round", exact=True)
+        per_round.fill("7")
+        expect(algorithm.locator(".is-highlighted")).to_contain_text("For up to 7 BP iterations")
+        shared_policy = validate()["decoder"]["shared_policy"]
+        assert shared_policy["controller"] == "guided_decimation"
+        assert shared_policy["options"]["sweeps_per_round"] == 7
         page.locator("#build-family").select_option("bp4")
-        assert validate()["decoder"]["variant"] == "qbpgd"
+        expect(algorithm).to_contain_text("Run 7 Q-BP iterations")
+        expect(algorithm).to_contain_text("At the end of the round, return the candidate")
+        page.get_by_label("Pauli prior weight ε", exact=True).fill("0.001")
+        expect(algorithm.locator(".is-highlighted")).to_contain_text("Normalize by 1 + 2ε (ε = 0.001)")
+        decoder = validate()["decoder"]
+        assert decoder["variant"] == "qbpgd"
+        assert decoder["qbpgd"]["iterations_per_round"] == 7
+        assert decoder["qbpgd"]["epsilon"] == 0.001
         reset()
         page.locator("#build-family").select_option("bp4")
         page.locator("#build-controller-mbp4").select_option("on")
         page.locator("#build-mbp4-schedule").select_option("qbp_variable_serial")
-        expect(algorithm).to_contain_text("MBP4")
+        expect(algorithm).to_contain_text("variable-node serial BP iteration")
+        expect(algorithm).to_contain_text("Apply fixed inhibition")
+        page.locator("#kernel-guide summary").click()
+        expect(page.locator("#kernel-guide")).to_contain_text("divides the incoming check sum by α")
         assert validate()["decoder"]["mbp4"]["schedule"] == "qbp_variable_serial"
 
         reset()
@@ -101,7 +117,7 @@ def verify(url):
         page.locator("#build-memory-posterior_momentum").hover()
         expect(page.locator("#algorithm-highlight")).to_contain_text("is off")
         page.locator("#build-memory-posterior_momentum").select_option("on")
-        page.locator("#kernel-guide summary").click()
+        page.locator("#kernel-guide details").evaluate("details => details.open = true")
         expect(page.locator("#kernel-guide")).to_contain_text("Posterior momentum")
         expect(page.locator("#kernel-guide")).to_contain_text("zero syndrome")
         expect(page.locator("#kernel-guide .policy-literature")).to_have_count(0)
@@ -143,6 +159,9 @@ def verify(url):
 
         page.locator("[data-nav=policies]").click()
         expect(page.locator("#policy-glossary .katex").first).to_be_visible()
+        expect(page.locator("#policy-binary_guided_decimation")).to_contain_text("BP iterations per round")
+        expect(page.locator("#policy-normalized_offset_min_sum .katex")).to_have_count(3)
+        expect(page.locator("#policy-uniform_posterior_memory .katex")).to_have_count(1)
         for name in ("prior_tilt", "relay_disordered_memory", "beam_search"):
             literature = page.locator(f"#policy-{name} .policy-literature")
             assert not literature.evaluate("details => details.open")

@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const titles={
-  guided_decimation:'Guided decimation', relay:'RelayBP', beam:'BeamSearch',
+  guided_decimation:'BPGD', relay:'Relay-BP', beam:'Beam search',
   syndrome_flip:'BP-SF', impulse:'Impulse decoding', freezing:'Freezing',
   sign_flip:'Sign flipping', restart_belief:'Restart Belief', mbbp:'Multiple-bases BP'
  };
@@ -23,10 +23,18 @@
   'build-memory-posterior_momentum-gamma':'momentum γ',
   'build-mbp4-alpha':'MBP4 α', 'build-mixed-affine':'affine rows',
   'build-mixed-weight':'affine row weight', 'build-mixed-checks':'redundant checks',
-  'build-per-round':'sweeps per round', 'build-rounds':'maximum rounds',
-  'build-epsilon':'fixation ε', 'build-controller-options':'controller parameters',
+  'build-per-round':'BP iterations per round', 'build-rounds':'maximum decimation rounds',
+  'build-epsilon':'Pauli prior weight ε', 'build-controller-options':'controller parameters',
   'build-format':'message resolution', 'build-scale':'fixed-point scale',
   'build-scope':'rounding scope', 'build-coefficients':'coefficient precision'
+ };
+ const scheduleLabels={
+  qbp_flooding:'flooding', check_node_serial:'check-node serial',
+  variable_node_serial:'variable-node serial', qbp_variable_serial:'variable-node serial',
+  group_shuffled:'group-shuffled'
+ };
+ const hardDecisionLabels={
+  strict_pauli:'strict Pauli comparisons', min_llr:'minimum Pauli LLR'
  };
  const value=x=>x == null ? 'not set' : typeof x==='number' ? String(Number(x.toPrecision(8))) : String(x);
  const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
@@ -42,7 +50,7 @@
    found ||= active;
   });
   const control=document.getElementById(id || '');
-  const label=labels[id] || control?.closest('label')?.textContent.trim().split('\n')[0].trim() || 'this setting';
+  const label=labels[id] || control?.closest('label')?.firstChild?.textContent.trim() || 'this setting';
   const inactive=control?.value==='off' && (id.startsWith('build-memory-') || id.startsWith('build-controller-'));
   const message=found ? `Editing ${label} — related step highlighted.` : inactive ? `${label} is off; enable it to add its algorithm step.` : '';
   const status=document.getElementById('algorithm-highlight');
@@ -75,7 +83,7 @@
   const cap=d.max_iterations ?? spec.budgets?.max_iterations;
   const name=d.implementation==='prior_tilt'?'PriorTilt':d.implementation==='mbp4'?'MBP4':
    d.variant==='qbpgd'?'Q-BPGD':controller!=='single'?(titles[controller] || controller):
-   d.asced?'Grouped DEM aSCED':mixed?'Grouped DEM BP':joint?'Joint-Pauli BP':circuit?'Binary DEM BP':'Binary CSS BP';
+   d.asced?'Grouped DEM aSCED':mixed?'Grouped DEM BP':joint?'Q-BP (joint Pauli)':circuit?'Binary DEM BP':'Binary CSS BP';
   const lines=[];
   const add=(text,depth=0,ids=[])=>lines.push({text,depth,ids});
   const budget=['build-iterations'], controllerOptions=['build-controller-options', `build-controller-${d.implementation==='prior_tilt'?'prior_tilt':controller}`];
@@ -85,24 +93,32 @@
   if(d.asced){
    add('If the original detector syndrome is zero, return the identity correction.');
    add(`Construct the overcomplete graph with ${value(d.asced.extra_checks)} redundant checks and ${value(d.asced.affine_rows)} affine row(s) of weight ${value(d.asced.row_weight)}.`,0,['build-mixed-method','build-mixed-checks','build-mixed-affine','build-mixed-weight']);
-   add(`For each of the ${2**d.asced.affine_rows} affine assignments, divide the total budget of ${value(cap)} sweeps across paths and run GroupedBP.`,0,['build-mixed-method','build-mixed-affine',...budget]);
+   add(`Divide the total budget of ${value(cap)} BP iterations across the ${2**d.asced.affine_rows} affine assignments.`,0,['build-mixed-method','build-mixed-affine',...budget]);
+   add('Run GroupedBP once per assignment with its share of the budget.',0,['build-mixed-method','build-mixed-affine']);
    add('Among converged paths, select the candidate with minimum joint prior cost; if none converged, use assignment zero.');
    add('Check the selected candidate against the original detectors and return it.');
   } else if(d.implementation==='prior_tilt'){
    const p=d.prior_tilt;
-   add(`Run initial min-sum BP for up to ${value(p.initial)} sweeps; return on a valid candidate.`,0,controllerOptions);
+   add(`Run up to ${value(p.initial)} initial min-sum BP iterations. Return on a syndrome match.`,0,controllerOptions);
    add(`For each of up to ${value(p.rounds)} tilt rounds:`,0,controllerOptions);
-   add('Use the previous posterior and message extrema to sample and apply prior offsets.',1,controllerOptions);
-   add(`Run up to ${value(p.round_len)} min-sum sweeps; return if the original checks match.`,1,controllerOptions);
+   add('Use the preceding round’s posterior LLR sums and message extrema to sample prior offsets.',1,controllerOptions);
+   add(`Keep the offsets fixed and continue min-sum BP for up to ${value(p.round_len)} iterations. Return on a syndrome match.`,1,controllerOptions);
    add('Return the final candidate.');
   } else if(d.variant==='qbpgd' || controller==='guided_decimation'){
    const p=d.variant==='qbpgd'?d.qbpgd:shared.options || {};
-   add(`For each of up to ${value(p.round_limit)} rounds:`,0,['build-variant','build-rounds']);
-   add(`For up to ${value(p.iterations_per_round ?? p.sweeps_per_round)} BP sweeps:`,1,['build-variant','build-per-round',...budget]);
-   if(controller==='guided_decimation')add(`Update the messages using V2C damping d = ${value(damping)}.`,2,['build-damping']);
-   else add('Update the joint-Pauli messages.',2);
-   add('Return if the candidate matches the original checks.',2);
-   add(joint?`Select the most reliable unfixed qubit and bias its Pauli prior (ε = ${value(p.epsilon)}).`:'Select the most reliable unfixed variable and bias its prior.',1,['build-variant','build-epsilon']);
+   const perRound=['build-variant','build-per-round',...budget];
+   add(`For each of up to ${value(p.round_limit)} decimation rounds:`,0,['build-variant','build-rounds']);
+   if(joint){
+    add(`Run ${value(p.iterations_per_round)} Q-BP iterations with the current priors and messages.`,1,perRound);
+    add('At the end of the round, return the candidate if it matches the original syndrome.',1);
+    add('Choose the undecimated qubit and Pauli with the highest posterior probability.',1,['build-variant']);
+    add(`Give that Pauli prior weight 1 − ε and each other Pauli weight ε. Normalize by 1 + 2ε (ε = ${value(p.epsilon)}).`,1,['build-variant','build-epsilon']);
+   }else{
+    add(`For up to ${value(p.sweeps_per_round)} BP iterations:`,1,perRound);
+    add(`Update the messages using V2C damping d = ${value(damping)}.`,2,['build-damping']);
+    add('Return if the candidate matches the original syndrome.',2);
+    add(`Select the undecimated variable with the largest |Lᵥ| and bias its prior LLR to ±${value(p.finite_bias_magnitude)} using the sign of Lᵥ.`,1,['build-variant']);
+   }
    add('After the final fixation, return the last candidate.');
   } else if(controller==='relay'){
    add(`For each of the ${value(shared.options?.legs?.length)} declared relay legs, apply its prior and memory settings and run BP.`,0,controllerOptions);
@@ -132,8 +148,8 @@
     add(mixed?'If the detector syndrome is zero, return the identity correction.':'Initialize beliefs from the priors; return an initial candidate if the configured shortcut admits it.');
    }
    const base=d.asced?1:0;
-   const scheduled=schedule==='flooding'||schedule==='qbp_flooding'?'flooding':schedule.replaceAll('_',' ');
-   add(`For each ${scheduled} sweep, up to ${d.asced?'the path budget':value(cap)+' iterations'}:`,base,[...budget,'build-schedule']);
+   const scheduled=scheduleLabels[schedule] || schedule.replaceAll('_',' ');
+   add(`For each ${scheduled} BP iteration, up to ${d.asced?'the path budget':value(cap)}:`,base,[...budget,'build-schedule']);
    const inner=base+1;
    for(const binding of prior)add(`Uniform posterior memory: Mix channel prior and previous posterior, prior ← (1 − α)·channel + α·previous posterior (α = ${value(binding.parameters.alpha)}).`,inner,['build-memory-affine_prior','build-memory-affine_prior-alpha']);
    if(schedule!=='flooding'&&schedule!=='qbp_flooding'){
@@ -142,15 +158,15 @@
     const rule=d.rule==='min_sum'||policy.check_rule==='min_sum'||['min_sum','normalized_min_sum','offset_min_sum'].includes(shared.rule) ? 'min-sum' : 'sum-product';
     const a=controls.alpha ?? policy.alpha ?? (shared.rule==='normalized_min_sum'?shared.parameter?.value:1);
     const beta=controls.beta ?? policy.beta ?? (shared.rule==='offset_min_sum'?shared.parameter?.value:0);
-    add(rule==='min-sum' ? `Update check-to-variable messages with min-sum, magnitude ← ${mixed?'max(0, α·min − β)':'α·max(0, min − β)'} (α = ${value(a)}, β = ${value(beta)}).` : 'Update check-to-variable messages r ← sum-product(q, syndrome).',inner,['build-rule','build-alpha','build-beta']);
+    add(rule==='min-sum' ? `Update check-to-variable messages with min-sum, magnitude ← ${mixed?'max(0, α·min − β)':'α·max(0, min − β)'} (α = ${value(a)}, β = ${value(beta)}).` : 'Update check-to-variable LLRs m(c → v) by sum-product.',inner,['build-rule','build-alpha','build-beta']);
     if(policy.resolution && policy.resolution.format!=='float64')add(`Round check messages at the configured ${value(policy.resolution.scope)} boundaries (${value(policy.resolution.format)}).`,inner,['build-format','build-scale','build-scope','build-coefficients']);
-    add(mixed?'Combine categorical fault-group priors and check messages into state beliefs.':d.implementation==='mbp4'?`Combine Pauli priors with the incoming check sum divided by MBP4 α = ${value(d.mbp4.alpha)}.`:joint?'Combine Pauli priors and check messages into joint beliefs.':'Combine priors and check messages: Lᵥ ← priorᵥ + Σ rᶜ→ᵥ.',inner,d.implementation==='mbp4'?['build-controller-mbp4','build-mbp4-alpha']:[]);
+    add(mixed?'Combine categorical fault-group priors and check messages into state beliefs.':d.implementation==='mbp4'?`Add the anticommuting check-message sum divided by MBP4 α = ${value(d.mbp4.alpha)} to each Pauli prior LLR.`:joint?'Add the anticommuting check-message sum to each Pauli prior LLR.':'Compute posterior LLRs Lᵥ by adding the incoming check messages to the prior LLR λᵥ.',inner,d.implementation==='mbp4'?['build-controller-mbp4','build-mbp4-alpha']:[]);
    }
    for(const binding of posterior)add(`Apply posterior momentum: velocity ← γ·velocity + (1 − γ)·(old − fresh); belief ← old − α·velocity (α = ${value(binding.parameters.alpha)}, γ = ${value(binding.parameters.gamma)}).`,inner,['build-memory-posterior_momentum','build-memory-posterior_momentum-alpha','build-memory-posterior_momentum-gamma']);
    if(policy.resolution?.format!=='float64'&&policy.resolution?.scope==='all_state')add('Round beliefs before forming the hard decision.',inner,['build-format','build-scale','build-scope']);
-   add(joint?`Form the Pauli hard decision (${value(policy.hard_decision || 'decoder-defined')}).`:'Form the hard-decision candidate.',inner,['build-hard']);
+   add(joint?`Form the Pauli hard decision (${hardDecisionLabels[policy.hard_decision] || 'kernel rule'}).`:'Form the hard-decision candidate.',inner,['build-hard']);
    if(mixed)add('If the candidate matches the current target checks, return it.',inner);
-   add(d.implementation==='mbp4'?'Form variable-to-check messages by subtracting the unscaled destination check message.':d.implementation==='qbp_variable_serial'?'Update variable-to-check messages using the fixed undamped rule.':`Update variable-to-check messages with damping: q ← (1 − d)·q_fresh + d·q_old (d = ${value(damping)}).`,inner,['build-damping','build-mbp4-alpha']);
+   add(d.implementation==='mbp4'?'Apply fixed inhibition by subtracting the unscaled destination check contribution.':d.implementation==='qbp_variable_serial'?'Update variable-to-check messages using the undamped rule.':`Apply V2C damping, m(v → c) ← (1 − d)·fresh + d·previous (d = ${value(damping)}).`,inner,['build-damping','build-mbp4-alpha']);
    const resolution=policy.resolution;
    if(resolution && resolution.format!=='float64')add(`Apply outgoing-message rounding at the configured ${value(resolution.scope)} boundaries.`,inner,['build-format','build-scale','build-scope','build-coefficients']);
    if(!mixed && d.stop_on_convergence!==false)add('If the candidate matches the original checks, return it.',inner);

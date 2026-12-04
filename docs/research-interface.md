@@ -275,10 +275,12 @@ reported scope; they do not establish an across-machine speed comparison.
 ## Create a new experiment
 
 The decoder builder shows an algorithm derived from the current experiment
-configuration. It updates when policies or parameters change. Focusing a
-coefficient highlights the associated step in red, with a text label identifying
-the active setting. A rejected combination displays the validation error in
-place of an algorithm.
+configuration. Hovering or focusing a control highlights its associated steps.
+Hovering a step highlights the associated controls. The builder labels the
+decimation budget “BP iterations per round,” following Yao et al. A flooding
+iteration is one full check update followed by one full variable update.
+Existing experiment specifications use `sweeps_per_round` for binary BPGD and
+`iterations_per_round` for Q-BPGD. [Yao et al., Algorithms 1 and 3](https://arxiv.org/abs/2312.10950v2)
 
 The visual builder exposes compiled plain binary CSS BP, joint Pauli Q-BP, and
 the existing v2 Q-BPGD path, with explicit physical probabilities, decoder prior,
