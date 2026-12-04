@@ -15,6 +15,7 @@ from bb144_mixed import Decoder as GraphDecoder, packed, seal
 from bb144_native import LogicalCertificate
 from bb144_support import physical_inventory, qualify as qualify_physical
 from bb72_continuation import claim, load_if_present
+from bb72_continuation_certificate import ExtendedLogicalCertificate
 from bb72_continuation_native import NativeLogicalCertificate
 from bb72_faults import fixed_count
 from bb72_precision import CAP, TRACE_DTYPE, WIDTHS, Decoder as BB72Decoder
@@ -179,7 +180,8 @@ class Decoder(GraphDecoder):
         if manifest["code"] == "bb72":
             self.bb72 = BB72Decoder(root, case)
             if use_certificate:
-                self.bb72.certificate = NativeLogicalCertificate(self.bb72.certificate, library)
+                reference = ExtendedLogicalCertificate(self.bb72.certificate)
+                self.bb72.certificate = NativeLogicalCertificate(reference, library)
             return
         bank = read_json(bank_file)
         self.controls = NonbinaryBpControls(**bank["controls"])
