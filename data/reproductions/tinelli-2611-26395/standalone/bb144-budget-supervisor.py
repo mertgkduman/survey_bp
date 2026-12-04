@@ -73,7 +73,8 @@ if all((directory / "complete.json").is_file() for directory in directories):
         submit("bb144-budget-supervisor", [f"--dependency=afterany:{audit}", "--time=00:20:00"],
                ["--wrap", f"{controller} {audit_attempts + 1}"])
     else:
-        submit("bb144-budget-final", ["--time=01:00:00"], ["--wrap", f'exec "{python}" "{driver}" "{root}" report --final'])
+        submit("bb144-budget-final", ["--time=08:00:00", "--requeue"],
+               ["--wrap", f'exec "{python}" "{driver}" "{root}" report --final'])
 else:
     sample = submit("bb144-budget-sample", ["--array=0-379%376", "--time=08:00:00", "--time-min=00:25:00",
                                      "--signal=B:USR1@90", "--requeue"],
