@@ -222,7 +222,7 @@ def test_tinelli_source_and_followup_scopes():
     assert not deep['reproduction_rules'] and not deep.get('reference_curves')
     series = [s for s in catalog['result_series'] if s['dataset_id'].startswith('tinelli-')]
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
-    assert {p['metric'] for s in series if s['dataset_id'] not in ('tinelli-deep', 'tinelli-bb72-ten')
+    assert {p['metric'] for s in series if s['dataset_id'] not in ('tinelli-deep', 'tinelli-bb72-ten', 'tinelli-width50')
             for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
     widths = figures['tinelli-bb72-ten']
@@ -237,7 +237,14 @@ def test_tinelli_source_and_followup_scopes():
         assert all(p['type_i'] + p['type_ii'] == p['failures'] and p['mean_iterations'] > 0 for p in points)
     overlay = next(f for f in views(catalog) if f['figure_id'] == original['figure_id'])
     additional = [s for s in overlay['curves'] if s['paper_group'] == 'additional']
-    assert len(additional) == 8
+    expanded = 'tinelli-width50' in figures
+    assert len(additional) == (24 if expanded else 8)
+    if expanded:
+        updated = [s for s in series if s['dataset_id'] == 'tinelli-width50']
+        points = [p for s in updated for p in s['points']]
+        assert len(updated) == 24 and len(points) == 112
+        assert all(p['failures'] >= 50 and p['metric'] == 'Logical observation error rate'
+                   and p['type_i'] + p['type_ii'] == p['failures'] for p in points)
     for s in additional:
         assert all(p['type_i'] == p['metadata']['block_observation']['type_i']
                    and p['type_i'] + p['type_ii'] == p['failures']
