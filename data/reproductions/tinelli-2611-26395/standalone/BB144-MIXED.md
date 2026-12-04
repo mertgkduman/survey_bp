@@ -8,4 +8,16 @@ Each noise rate uses separate screening, training, selection and confirmation se
 
 Confirmation uses fresh independent Stim shots shared by all arms at a given rate. Each rate retains the first chronological common prefix in which every arm has at least ten wrong logical observations. Outcomes, terminal candidates and per-path work are sealed before advancing the prefix. The audit regenerates shot inputs, checks original parity projections and selected paths, and reproduces the exact stopping shot.
 
+## First three rates to reach the target
+
+The logical counts and exact stopping shots below were checked by regenerating the original Stim shots and projecting the recorded categorical candidates. The separate full-path replays continue during the campaign.
+
+| Physical noise | Shots | Default BP | Tuned BP | K=4 | K=8 | K=16 | K=32 | K=64 | K=128 | K=256 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.003 | 683 | 202 | 56 | 51 | 44 | 38 | 24 | 16 | 12 | 10 |
+| 0.004 | 117 | 60 | 24 | 24 | 19 | 16 | 16 | 14 | 11 | 10 |
+| 0.005 | 63 | 42 | 26 | 25 | 23 | 21 | 20 | 20 | 17 | 10 |
+
+[Projection check and stopping receipts](</work/mg551/bb144-mixed-261203/bb144-early-projection-check.json>)
+
 [Live BB144 results and counts](</work/mg551/bb144-mixed-261203/BB144-MIXED-PROGRESS.md>)
