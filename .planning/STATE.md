@@ -230,7 +230,7 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 - Quick task 261202-jy0 publishes separate source, tuned BP, aSCED, and 400-sweep plots. The Figure 3 and 100-sweep extensions continue sampling for the ten-error target with independent cohort audits. [Resolution and discrepancy checks](../data/reproductions/tinelli-2611-26395/RESOLUTION.md)
 - Quick task 261202-o6i audited 370 standalone BP and OBP path-allocation measurements across surface d5, color d5 and BB72. The two-splitter ensembles tied or beat both deeper allocations in all 28 circuit, rate and family comparisons at 64 paths. [Measured curves and paired results](../data/reproductions/tinelli-2611-26395/standalone/FACTORIAL.md)
 - Quick task 261203-hqb audited all four tuned BB72 rates through 256 paths. The shared 32-sweep-per-path run measured 15 wrong logical predictions at 256 paths and physical noise 0.002. The three lower full-width rates have upper limits and separate rare-event lower bounds. [BB72 measured curves](../data/reproductions/tinelli-2611-26395/standalone/BB72-WIDTH-RESULTS.md)
-- Quick task 261203-o76 continues the same BB72 decoder on paired representative draws until each width records ten wrong logical predictions. The 0.002 cohort already qualifies. Sampling and audit checkpoints for the other rates are recorded in the continuation protocol. [BB72 continuation](../data/reproductions/tinelli-2611-26395/standalone/BB72-TEN-ERRORS-PROTOCOL.md)
+- Quick task 261203-o76 added 12,576,873 representative draws and independently verified at least ten logical errors at every tuned BB72 width and noise rate. The 256-path arm improves on the matched single-path control at all four rates. The paired intervals for 128 versus 256 paths include zero throughout. [Audited BB72 curves](../data/reproductions/tinelli-2611-26395/standalone/BB72-TEN-ERRORS.md)
 
 ### Paper policy companion campaign
 
@@ -404,6 +404,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261203-o76 | Resolve the tuned BB72 widths to ten representative logical errors | 2026-12-03 | 06bc7ae3 | All 32 points audited | [261203-o76](./quick/261203-o76-run-bb72-tuned-width-cohorts-to-ten-repr/) |
 | 261203-h2e | Improve error-bar precision across nine measured paper views | 2026-12-03 | — | 120 narrower intervals verified | [261203-h2e](./quick/261203-h2e-improve-precision-of-measured-curves-acr/) |
 | 261203-hqb | Sweep tuned BB72 aSCED through 256 paths | 2026-12-03 | 6a032304, 2f31ab07, 89321441 | All 32 points audited, low-rate logical bounds retained | [261203-hqb](./quick/261203-hqb-resolve-tuned-bb72-asced-curves-through-/) |
 | 261202-o6i | Compare aSCED path counts, graph counts and affine depth on mixed DEMs | 2026-12-02 | ccbddcfe, d3486da4 | 370 measurements and both figures verified | [261202-o6i](./quick/261202-o6i-compare-asced-path-counts-graph-diversit/) |
