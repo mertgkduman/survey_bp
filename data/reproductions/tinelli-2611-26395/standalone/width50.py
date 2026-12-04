@@ -317,6 +317,7 @@ def advance(directory, manifest, binding):
 
 
 def work(root, case, lane):
+    """Resume a Slurm lane against the shared sequence of sealed blocks."""
     directory = phase(root, case)
     source = directory / "manifest.json"
     manifest, binding = read_json(source), digest(source)
@@ -332,8 +333,8 @@ def work(root, case, lane):
             return
         head = load_if_present(directory / "progress.json", {"blocks": 0})["blocks"]
         end = min(MAX_BLOCKS, head + 384)
-        offset = min(end, head + lane % 32)
-        for block in (*range(offset, end), *range(head, offset)):
+        # Fill gaps left by expired workers before sampling farther ahead.
+        for block in range(head, end):
             ledger = event_path(directory, block)
             done = ledger.with_suffix(".json")
             if done.exists():
