@@ -50,12 +50,26 @@ if all((directory / "complete.json").is_file() for directory in directories):
     for case, directory in enumerate(directories):
         for lane in range(dispatch.AUDIT_LANES):
             if not (directory / "audits" / f"{lane:02d}.json").exists():
-                missing.append(str(case * dispatch.AUDIT_LANES + lane))
+                missing.append(case * dispatch.AUDIT_LANES + lane)
     if missing:
-        if audit_attempts >= 3:
-            raise RuntimeError("audit incomplete after three waves")
-        audit = submit("bb144-budget-audit", [f"--array={','.join(missing)}%320", "--time=08:00:00", "--requeue"],
-                       ["--wrap", f'exec "{python}" "{driver}" "{root}" audit $SLURM_ARRAY_TASK_ID'])
+        if audit_attempts >= 5:
+            raise RuntimeError("audit incomplete after five waves")
+        command = shlex.join(map(str, [python, driver, root, "audit"]))
+        tasks = missing
+        shards = code / "bb144_budget_audit_shards.py"
+        if enable.is_file() and shards.is_file() and min(missing) < dispatch.AUDIT_LANES and audit_attempts < 4:
+            other_cases = [task for task in missing if task >= dispatch.AUDIT_LANES]
+            if other_cases:
+                tasks = other_cases
+            else:
+                from bb144_budget_audit_shards import SHARDS
+                remaining = [lane * SHARDS + piece for lane in missing for piece in range(SHARDS)
+                             if not (directories[0] / "audit-shards" / f"{lane:02d}-{piece}.json").is_file()]
+                mode, tasks = ("shard", remaining) if remaining else ("reduce", missing)
+                command = shlex.join(map(str, [python, shards, mode, root]))
+        task_ids = ",".join(map(str, tasks))
+        audit = submit("bb144-budget-audit", [f"--array={task_ids}%320", "--time=08:00:00", "--requeue"],
+                       ["--wrap", f"exec {command} $SLURM_ARRAY_TASK_ID"])
         submit("bb144-budget-supervisor", [f"--dependency=afterany:{audit}", "--time=00:20:00"],
                ["--wrap", f"{controller} {audit_attempts + 1}"])
     else:
