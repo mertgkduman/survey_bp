@@ -15,7 +15,7 @@ controller = shlex.join(map(str, [python, Path(__file__).resolve(), root, python
 def submit(name, options, command):
     result = subprocess.run(
         ["sbatch", "--parsable", "-A", "pfisterlab", "-p", "common,scavenger",
-         "--cpus-per-task=1", "--mem=4G", f"--job-name={name}",
+         "--cpus-per-task=1", "--mem=2G", f"--job-name={name}",
          f"--output={root}/logs/{name}-%A-%a.log", *options, *map(str, command)],
         check=True, capture_output=True, text=True,
     )
