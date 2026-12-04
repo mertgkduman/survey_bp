@@ -236,3 +236,18 @@ def test_tinelli_source_and_followup_scopes():
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
     assert {p['metric'] for s in series if s['dataset_id'] != 'tinelli-deep' for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
+    paired = figures['tinelli-bp-core-holdout']
+    assert paired['paired_bp_tuning'] and not paired.get('reference_curves')
+    rule, = paired['guest_rules']
+    holdout = [s for s in series if s['dataset_id'] == rule['dataset_id']]
+    assert len(holdout) == 6
+    by_arm = {arm: {(s['circuit_id'], p['x']): p for s in holdout if s['source_decoder_id'] == arm
+                    for p in s['points']} for arm in rule['source_decoder_ids']}
+    source, tuned = by_arm['source_100'], by_arm['tuned']
+    assert source.keys() == tuned.keys() and len(tuned) == 14
+    assert {p['n'] for points in by_arm.values() for p in points.values()} == {4096}
+    assert sum(p['failures'] for p in source.values()) == 4694
+    assert sum(p['failures'] for p in tuned.values()) == 1326
+    for key, p in tuned.items():
+        comparison = p['metadata']['paired_bp_tuning']
+        assert source[key]['failures'] - p['failures'] == comparison['rescued'] - comparison['added'] > 0

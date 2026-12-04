@@ -312,7 +312,10 @@ function renderCards(){
   const metricLabel=el('label',{class:'metric'},'Metric'),metric=el('select',{'aria-label':`Metric for plot ${card.id}`});
   const visiblePoints=points(card),basis=visiblePoints.length?visiblePoints:choices.flatMap(s=>s.points.map(p=>({s,p})));
   const units=[...new Set(basis.filter(({p})=>otherWork(p)).map(({p})=>p.work_unit))];
-  const metricChoices=[['rate',figure?.figure_id==='wursthorn-fig-4'?'Type I / all failures':'Logical / observable failure rate']];
+  let rateLabel='Logical / observable failure rate';
+  if(figure?.figure_id==='wursthorn-fig-4')rateLabel='Type I / all failures';
+  if(figure?.paired_bp_tuning)rateLabel='Block failure rate';
+  const metricChoices=[['rate',rateLabel]];
   if(!figure&&basis.some(({p})=>known(p.type_i)&&known(p.failures)&&p.failures>0))metricChoices.push(['type_i_fraction',metricNames.type_i_fraction]);
   for(const id of ['iterations','edge_updates'])if(basis.some(({p})=>known(p[metricFields[id]])))metricChoices.push([id,metricNames[id]]);
   if(units.length===1)metricChoices.push(['work',`Mean work · ${units[0]}`]);
@@ -463,7 +466,8 @@ function drawPlot(card,box,curves,panel){
     group.append(svg('line',{class:bound(p)?'bound-error-bar':'error-bar',x1:x,x2:x,y1:lower,y2:upper,stroke:color}),svg('line',{x1:x-4,x2:x+4,y1:upper,y2:upper,stroke:color}));
     if(!bound(p))group.append(svg('line',{x1:x-4,x2:x+4,y1:lower,y2:lower,stroke:color}));
    }
-   const isBound=log&&bound(p),schedule=DecoderDisplay.pointSchedule(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}${schedule?'; '+schedule:''}`;
+   const controls=p.metadata?.paired_bp_tuning?.controls;
+   const isBound=log&&bound(p),schedule=DecoderDisplay.pointSchedule(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}${schedule?'; '+schedule:''}${controls?' · '+bpTuningSettings(controls):''}`;
    const point=isBound?svg('path',{d:`M${x-5},${y-4}L${x+5},${y-4}L${x},${y+5}Z`,fill:'white',stroke:color}):svg('circle',{cx:x,cy:y,r:4,fill:color,stroke:'white'});point.setAttribute('class','point');point.setAttribute('tabindex',hidden?'-1':'0');point.setAttribute('role','button');point.setAttribute('aria-label',description);point.append(svg('title',{},description));point.onfocus=()=>{caption.textContent=description;};point.onclick=()=>toggleCurve(card,s);point.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();caption.textContent=description;}else if(e.key===' '){e.preventDefault();toggleCurve(card,s);}};group.append(point);
   }
   chart.append(group);
@@ -495,7 +499,7 @@ const showOtherWork=card=>points(card).some(({p})=>otherWork(p));
 const showOsdWork=card=>points(card).some(({p})=>known(p.osd_invocation_fraction));
 const pairedMemory=card=>points(card).some(({p})=>known(p.x_shots)&&known(p.z_shots));
 const showRuntimeBudget=card=>points(card).some(({p})=>known(p.metadata?.runtime_ratio_to_bp_osd0));
-const showLogicalCounts=card=>points(card).some(({s})=>s.dataset_id?.startsWith('tinelli-'));
+const showLogicalCounts=card=>points(card).some(({s,p})=>s.dataset_id?.startsWith('tinelli-')&&(known(p.metadata?.logical_errors)||p.metadata?.logical_target));
 function memoryBasisMeans(point,field,unit=''){
  const means=[point['x_'+field],point['z_'+field]];
  if(!means.some(known))return null;
@@ -536,6 +540,34 @@ function tableRows(card){
   ];
  });
 }
+function bpTuningSettings({rule,damping,alpha,beta}){
+ if(rule==='sum-product'&&alpha===1&&beta===0)return `Damping only · d = ${damping}`;
+ const check=rule==='min-sum'?'Min-sum':'Sum-product';
+ return `${check} · d = ${damping} · α = ${alpha} · β = ${beta}`;
+}
+function resultTable(card){
+ const figure=figureFor(card);
+ if(!figure?.paired_bp_tuning||card.metric!=='rate')return {columns:headers(card),rows:tableRows(card)};
+ const pairs=new Map();
+ const panels=new Map(figure.panels.map((panel,index)=>[panel.input_id,{index,label:panel.label}]));
+ for(const {s,p} of points(card)){
+  const circuit=s.circuit_id||s.code_id,key=JSON.stringify([circuit,p.x]);
+  if(!pairs.has(key))pairs.set(key,{...panels.get(circuit),rate:p.x,n:p.n});
+  pairs.get(key)[s.source_decoder_id]=p;
+ }
+ const rows=[...pairs.values()].sort((a,b)=>a.index-b.index||a.rate-b.rate).map(pair=>{
+  const {source_100:source,tuned}=pair;
+  const comparison=source&&tuned?.metadata?.paired_bp_tuning;
+  const controls=tuned?.metadata?.paired_bp_tuning?.controls;
+  const reduction=source?.failures>0&&tuned?`${(100*(source.failures-tuned.failures)/source.failures).toFixed(1)}%`:'—';
+  return [pair.label,String(pair.rate),count(pair.n),source?count(source.failures):'—',tuned?count(tuned.failures):'—',
+   reduction,comparison?`${count(comparison.rescued)} / ${count(comparison.added)}`:'—',
+   controls?bpTuningSettings(controls):'—',comparison?fmt(comparison.p_value):'—'];
+ });
+ const columns=['Circuit','Physical p','Shots','Source BP failures','Tuned BP failures','Reduction',
+  'Rescued / added','Tuned BP settings','Paired p-value'];
+ return {columns,rows,paired:true};
+}
 function drawMacKayTable(card,box){
  const rows=points(card);
  const section=el('section',{class:'mackay-results','aria-label':'Construction U block error results'});
@@ -565,9 +597,10 @@ function drawTable(card,box){
  if(points(card).some(({p})=>known(p.x_mean_decode_ms)||known(p.z_mean_decode_ms))){
   box.append(el('p',{class:'small muted'},'X and Z work and timing are means per shot for each memory basis. Times include decoder instrumentation and reflect the CPU allocation used for each run.'));
  }
- const columns=headers(card);
+ const {columns,rows,paired}=resultTable(card);
+ if(paired)box.append(el('p',{class:'small muted'},'Rescued shots fail with source BP and pass with tuned BP. Added failures go the other way. Each row reports a two-sided paired p-value.'));
  const wrap=el('div',{class:'table-wrap',tabindex:'0','aria-label':`Results table for plot ${card.id}`});
- const table=el('table',{class:'results-table',style:`min-width:${15+8*(columns.length-1)}rem`}),head=el('thead'),tr=el('tr');
+ const table=el('table',{class:paired?'results-table bp-tuning-table':'results-table',style:`min-width:${paired?63:15+8*(columns.length-1)}rem`}),head=el('thead'),tr=el('tr');
  const definitions={
   [metricNames.iterations]:'Executed sweeps summed across decoder components and rounds, averaged over all sampled shots.',
   [metricNames.edge_updates]:'Variable-to-check plus check-to-variable updates, averaged over all sampled shots.',
@@ -580,14 +613,14 @@ function drawTable(card,box){
  }
  head.append(tr);table.append(head);
  const body=el('tbody');
- for(const row of tableRows(card)){
+ for(const row of rows){
   const tr=el('tr');
   row.forEach((cell,index)=>tr.append(el('td',{title:cell,...(definitions[columns[index]]?{class:'work-average'}:{})},cell)));
   body.append(tr);
  }
  table.append(body);wrap.append(table);box.append(wrap);
 }
-function exportTable(card){const csv=[headers(card),...tableRows(card)].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')+'\n';save(`plot-${card.id}-results.csv`,csv,'text/csv');}
+function exportTable(card){const {columns,rows}=resultTable(card);const csv=[columns,...rows].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')+'\n';save(`plot-${card.id}-results.csv`,csv,'text/csv');}
 function evidenceMembers(s){return s.provenance_members?.length?s.provenance_members:[{series_id:s.series_id,decoder_id:s.decoder_id,dataset_id:s.dataset_id,label:s.label}];}
 function runDetails(card,box){const details=el('details',{class:'run-details'});details.append(el('summary',{},'Run details and reproduction'));details.open=card.detailsOpen===true;details.ontoggle=()=>{card.detailsOpen=details.open;};const members=visible(card);if(!members.length)details.append(el('p',{class:'muted'},'No visible curves. Enable a curve to inspect its run details.'));
  for(const s of members){const section=el('div');section.append(el('h4',{},s.label));if(s.projection)section.append(el('p',{class:'small'},s.projection.rationale||`Evidence view: ${s.projection.method}.`));
