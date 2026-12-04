@@ -21,3 +21,5 @@ The logical counts and exact stopping shots below were checked by regenerating t
 [Projection check and stopping receipts](</work/mg551/bb144-mixed-261203/bb144-early-projection-check.json>)
 
 [Live BB144 results and counts](</work/mg551/bb144-mixed-261203/BB144-MIXED-PROGRESS.md>)
+
+The [60- and 80-sweep follow-up](BB144-SWEEP-BUDGETS.md) uses the same circuits and tuned settings on a new shared confirmation sample after the 32-sweep audit.

@@ -18,7 +18,8 @@ constexpr int detectors = CERTIFICATE_DETECTORS;
 constexpr int detector_words = (detectors + 63) / 64;
 using Word = std::array<uint64_t, detector_words>;
 constexpr double maximum_cost_factor = BB72_CERTIFICATE_MAX_COST_FACTOR;
-static_assert(maximum_cost_factor > 0. && maximum_cost_factor < 16.);
+static_assert(maximum_cost_factor > 0. && maximum_cost_factor <= 32.);
+constexpr int owner_capacity = static_cast<int>(maximum_cost_factor) + 2;
 
 struct Hash {
     size_t operator()(const Word& a) const {
@@ -163,7 +164,7 @@ extern "C" double certificate_cost_limit() {return maximum_cost_factor;}
 extern "C" bool same_logical(void* p,const uint64_t* words,uint16_t obs,double budget,int limit) {
     const Model& m=*static_cast<Model*>(p);
     if (!std::isfinite(budget) || m.min_cost<=0. || budget>m.min_cost*maximum_cost_factor) return false;
-    int32_t owners[16]{};
+    int32_t owners[owner_capacity]{};
     int visits=0;
     Word target;
     std::copy_n(words,detector_words,target.begin());

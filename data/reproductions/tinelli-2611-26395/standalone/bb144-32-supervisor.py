@@ -1,0 +1,56 @@
+"""Continue the qualified mixed-worker BB144 32-sweep run or audit it."""
+
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+
+root, python, code = map(Path, sys.argv[1:4])
+audit_attempts = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+driver = code / "bb144_32_dispatch.py"
+
+from bb144_32_dispatch import base, original
+
+
+def submit(name, options, command):
+    result = subprocess.run(
+        ["sbatch", "--parsable", "-A", "pfisterlab", "-p", "common,scavenger", "--cpus-per-task=1",
+         "--mem=3G", f"--job-name={name}", f"--output={root}/logs/{name}-%A-%a.log", *options, *map(str, command)],
+        check=True, capture_output=True, text=True,
+    )
+    job = result.stdout.strip().split(";")[0]
+    if not job.isdecimal():
+        raise ValueError(result.stdout)
+    with (root / "jobs.tsv").open("a") as file:
+        print(name, job, sep="\t", file=file)
+    print(name, job, flush=True)
+    return job
+
+
+def follow(job, next_attempt=0):
+    submit("bb144-supervisor", [f"--dependency=afterany:{job}", "--time=00:20:00"],
+           [code / "bb144-32-supervisor.sh", root, python, code, str(next_attempt)])
+
+
+if not (root / "extended" / "pilot-audit.json").is_file():
+    raise ValueError("the extended BB144 pilot must pass before a production submission")
+
+if all((original.phase(root, case) / "complete.json").is_file() for case in range(len(original.RATES))):
+    missing = [str(case * base.AUDIT_LANES + lane) for case in range(len(original.RATES))
+               for lane in range(base.AUDIT_LANES)
+               if not (original.phase(root, case) / "audits" / f"{lane:02d}.json").is_file()]
+    if missing:
+        if audit_attempts >= 3:
+            raise RuntimeError("the 32-sweep audit did not finish in three waves")
+        command = shlex.join([str(python), str(driver), str(root), "audit"])
+        job = submit("bb144-audit", [f"--array={','.join(missing)}%320", "--time=08:00:00", "--requeue"],
+                     ["--wrap", f"exec {command} $SLURM_ARRAY_TASK_ID"])
+        follow(job, audit_attempts + 1)
+    else:
+        command = shlex.join([str(python), str(driver), str(root), "report"])
+        submit("bb144-final", ["--time=01:30:00"], ["--wrap", f"exec {command}"])
+else:
+    job = submit("bb144-sample", ["--array=0-379%376", "--time=08:00:00", "--time-min=00:25:00",
+                                 "--signal=B:USR1@90", "--requeue"],
+                 [code / "bb144-worker.sh", root, python, driver])
+    follow(job)
