@@ -234,7 +234,10 @@ def test_tinelli_source_and_followup_scopes():
     assert not deep['reproduction_rules'] and not deep.get('reference_curves')
     series = [s for s in catalog['result_series'] if s['dataset_id'].startswith('tinelli-')]
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
-    assert {p['metric'] for s in series if s['dataset_id'] != 'tinelli-deep' for p in s['points']} == {'Block failure rate'}
+    assert {p['metric'] for s in series if s['dataset_id'] not in ('tinelli-deep', 'tinelli-bb72-ten') for p in s['points']} == {'Block failure rate'}
+    width = [s for s in series if s['dataset_id'] == 'tinelli-bb72-ten']
+    assert {s['source_decoder_id'] for s in width} == {f'k{k}' for k in (1, 4, 8, 16, 32, 64, 128, 256)}
+    assert all(len(s['points']) == 4 and all(p['failures'] >= 10 and p['ci_low'] <= p['y'] <= p['ci_high'] for p in s['points']) for s in width)
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
     paired = figures['tinelli-bp-core-holdout']
     assert paired['paired_bp_tuning'] and not paired.get('reference_curves')

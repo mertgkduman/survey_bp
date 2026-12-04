@@ -115,3 +115,52 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
                 asset(root, f'{BASE}/followup/selection.csv', label='Frozen BP settings', kind='csv'),
             ])
         catalog['datasets'].append({'dataset_id':dataset, 'label':title, 'paper_id':PAPER, 'evidence_status':status, 'source_path':path, 'points':[point for points in groups.values() for point in points], 'assets':assets, 'caveat':'Audited retained circuit-memory results.'})
+    add_bb72_width_results(catalog, root, asset)
+
+
+def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
+    path = f'{BASE}/standalone/bb72-ten-errors.csv'
+    receipt_path = f'{BASE}/standalone/bb72-ten-receipt.json'
+    table = root / path
+    receipt = json.loads((root / receipt_path).read_text())
+    if receipt['status'] != 'passed' or receipt['csv_sha256'] != sha256(table.read_bytes()).hexdigest():
+        raise ValueError('BB72 width results do not match their audit receipt')
+    with table.open(newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    widths = (1, 4, 8, 16, 32, 64, 128, 256)
+    expected = {(width, rate) for width in widths for rate in (.0003, .0005, .001, .002)}
+    if len(rows) != len(expected) or {(int(row['k']), float(row['p'])) for row in rows} != expected or any(
+            row['status'] != 'audited' or int(row['logical_errors']) < 10 for row in rows):
+        raise ValueError('BB72 width results are incomplete')
+    dataset = 'tinelli-bb72-ten'
+    all_points = []
+    for width in widths:
+        arm = f'k{width}'
+        label = 'Tuned mixed BP · 32 sweeps' if width == 1 else f'Tuned aSCED K={width} · 32 sweeps/path'
+        did = f'{dataset}-{arm}'
+        catalog['decoders'].append({'decoder_id':did, 'label':label, 'evidence_status':'controlled_comparison',
+                                    'configuration':{'source':path, 'k':width, 'max_sweeps':32, 'postprocessing':'none'}})
+        points = []
+        for row in rows:
+            if int(row['k']) != width:
+                continue
+            points.append({'x':float(row['p']), 'y':float(row['logical_rate']),
+                'n':int(row['conditional_shots']), 'failures':int(row['logical_errors']),
+                'ci_low':float(row['logical_lo95']), 'ci_high':float(row['logical_hi95']),
+                'status':'complete', 'metric':'Logical observation error rate', 'mean_work':None,
+                'work_unit':None, 'type_i':None, 'type_ii':None, 'mean_iterations':None, 'mean_seconds':None,
+                'metadata':{'source_evidence_path':path, 'metric':'Logical observation error rate',
+                    'logical_errors':int(row['logical_errors']), 'logical_target':'reached',
+                    'denominator_definition':'representative shots conditioned on at least two faults',
+                    'uncertainty_method':'pointwise 95% confidence sequences with exact zero- and one-fault contributions',
+                    'cohort_kind':dataset}})
+        all_points.extend(points)
+        catalog['result_series'].append({'dataset_id':dataset, 'code_id':CODES['bb72'], 'circuit_id':CODES['bb72'],
+            'decoder_id':did, 'source_decoder_id':arm, 'label':label, 'channel_kind':'embedded_circuit',
+            'points':points, 'series_id':f'{dataset}-bb72-{arm}'})
+    catalog['datasets'].append({'dataset_id':dataset, 'label':'Tuned BB72 aSCED · ten logical errors',
+        'paper_id':PAPER, 'evidence_status':'controlled_comparison', 'source_path':path, 'points':all_points,
+        'assets':[asset(root,path,label='Audited results',kind='csv'),
+                  asset(root,receipt_path,label='Audit receipt',kind='receipt'),
+                  asset(root,f'{BASE}/standalone/BB72-TEN-ERRORS.md',label='Study report',kind='report')],
+        'caveat':'Paired representative multiple-fault draws with exact zero- and one-fault contributions.'})
