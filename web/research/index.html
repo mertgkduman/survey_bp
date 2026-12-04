@@ -84,7 +84,7 @@ cd /path/to/survey_bp
 <div id="decoder-search"></div>
 <div class="builder-columns">
 <fieldset><legend>Decoder builder</legend><div class="fields">
-<label>Use for<select id="build-regime"><option value="code">Code</option><option value="circuit">Circuit</option></select></label>
+<label>Noise regime<select id="build-regime"><option value="code">Code capacity</option><option value="circuit">Circuit level</option></select></label>
 <label>Decoder<select id="build-family"><option value="binary_css">BP, binary CSS</option><option value="bp4">Q-BP, joint Pauli</option></select></label>
 <label id="mixed-method-label" hidden>Grouped DEM method<select id="build-mixed-method"><option value="bp">Belief propagation</option><option value="asced">Affine-subcode ensemble (aSCED)</option></select></label>
 <label id="mixed-affine-label" hidden>Affine rows<select id="build-mixed-affine"><option value="1">1 row · 2 paths</option><option value="2">2 rows · 4 paths</option></select></label>
@@ -92,26 +92,26 @@ cd /path/to/survey_bp
 <label id="mixed-checks-label" hidden>Redundant checks<input id="build-mixed-checks" type="number" min="0" value="8"></label>
 <label>Guided decimation<select id="build-variant"><option value="plain">Off</option><option value="guided_decimation">On</option></select></label>
 <label>Check update<select id="build-rule"><option value="sum_product">Sum-product</option><option value="min_sum">Min-sum</option></select></label>
-<label>Maximum iterations<input id="build-iterations" type="number" min="1" value="100"></label>
+<label>Maximum BP iterations<input id="build-iterations" type="number" min="1" value="100"></label>
 </div>
 <div id="policy-controls" class="fields"></div>
 <p id="policy-order" class="small muted" aria-live="polite" hidden></p>
 <details id="numerical-controls"><summary>Damping, scaling, and precision</summary><div class="fields">
-<label>Damping d · old-message weight<input id="build-damping" type="number" min="0" max="0.999" step="0.05" value="0.1"></label>
+<label>V2C damping d · previous-message weight<input id="build-damping" type="number" min="0" max="0.999" step="0.05" value="0.1"></label>
 <label>Message resolution<select id="build-format"><option>float64</option><option>float32</option><option>float16</option><option>int8</option><option>int16</option><option>int32</option></select></label>
 <label>Fixed-point scale s<input id="build-scale" type="number" min="1" value="16"></label>
 <label>Quantize<select id="build-scope"><option value="scalar_edges">Scalar edge messages</option><option value="all_messages">All messages</option><option value="all_state">Messages and beliefs</option></select></label>
 <label>Coefficients<select id="build-coefficients"><option value="float64">float64</option><option value="same">Same resolution as messages</option></select></label>
-<label>MS scale α<input id="build-alpha" type="number" min="0.001" step="0.1" value="1"></label>
-<label>MS offset β<input id="build-beta" type="number" min="0" step="0.05" value="0"></label>
-<label>Q-BP hard decision<select id="build-hard"><option value="strict_pauli">Strict Pauli ladder</option><option value="min_llr">Minimum LLR</option></select></label>
-<label>Stopping<select id="build-stop"><option value="true">First syndrome-matching candidate</option><option value="false">Complete iteration cap, Q-BP only</option></select></label>
+<label>Min-sum scale α<input id="build-alpha" type="number" min="0.001" step="0.1" value="1"></label>
+<label>Min-sum offset β<input id="build-beta" type="number" min="0" step="0.05" value="0"></label>
+<label>Q-BP hard decision<select id="build-hard"><option value="strict_pauli">Strict Pauli comparisons</option><option value="min_llr">Minimum Pauli LLR</option></select></label>
+<label>Stopping<select id="build-stop"><option value="true">First syndrome-matching candidate</option><option value="false">Run to the iteration limit</option></select></label>
 </div></details>
-<details id="decimation-controls" hidden><summary>Guided-decimation budget</summary><div class="fields"><label>Sweeps per round<input id="build-per-round" type="number" min="1" value="10"></label><label>Maximum rounds<input id="build-rounds" type="number" min="1" value="2"></label><label>Fixation ε<input id="build-epsilon" type="number" min="0" step="any" value="0.0000000001"></label></div></details>
+<details id="decimation-controls" hidden><summary>Guided decimation budget</summary><div class="fields"><label>BP iterations per round<input id="build-per-round" type="number" min="1" value="10"></label><label>Maximum decimation rounds<input id="build-rounds" type="number" min="1" value="2"></label><label>Pauli prior weight ε<input id="build-epsilon" type="number" min="0" step="any" value="0.0000000001"></label></div></details>
 <p id="decoder-help" class="muted small"></p>
 <section id="algorithm-view" class="algorithm-view" aria-labelledby="algorithm-heading">
 <h3 id="algorithm-heading">Decoder algorithm</h3>
-<p class="small muted">The steps update with your configuration. Select a coefficient to highlight its step.</p>
+<p class="small muted">Hover over a setting or an algorithm step to highlight its match. Focusing a setting also highlights its step.</p>
 <div id="algorithm-content"></div>
 <p id="algorithm-highlight" class="small algorithm-highlight" aria-live="polite"></p>
 </section>
