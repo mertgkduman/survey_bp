@@ -137,4 +137,5 @@ textarea[readonly] { background:#f7faf9; }
 .algorithm-steps li::before { content:counter(algorithm); text-align:right; color:#667b75; font-variant-numeric:tabular-nums; }
 .algorithm-steps li span { padding-left:calc(var(--algorithm-depth, 0) * .9rem); }
 .algorithm-steps li.is-highlighted { color:#a11924; border-left-color:#b51d2b; background:#ffebeb; font-weight:700; }
+#builder-form label.is-algorithm-linked { outline:2px solid #dfadb2; outline-offset:3px; border-radius:3px; background:#fff4f3; }
 .algorithm-highlight { color:#8c1721; min-height:1.2em; font-weight:600; }

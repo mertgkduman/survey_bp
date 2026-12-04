@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -62,6 +63,10 @@ def verify(url):
         reset()
         page.locator("#build-controller-relay").select_option("on")
         expect(algorithm).to_contain_text("declared relay legs")
+        page.locator("#build-controller-relay").hover()
+        expect(algorithm.locator(".is-highlighted").first).to_contain_text("declared relay legs")
+        algorithm.get_by_text("declared relay legs", exact=False).hover()
+        expect(page.locator("label:has(#build-controller-relay)")).to_have_class(re.compile("is-algorithm-linked"))
         page.locator("#build-controller-beam").select_option("on")
         expect(algorithm).to_contain_text("Select one decoding controller")
         page.locator("#build-controller-beam").select_option("off")
@@ -75,6 +80,13 @@ def verify(url):
         reset()
         page.locator("#build-memory-affine_prior").select_option("on")
         page.locator("#build-memory-posterior_momentum").select_option("on")
+        page.locator("#build-memory-affine_prior").hover()
+        expect(algorithm.locator(".is-highlighted")).to_contain_text("Uniform posterior memory")
+        algorithm.get_by_text("Uniform posterior memory", exact=False).hover()
+        expect(page.locator("label:has(#build-memory-affine_prior)")).to_have_class(re.compile("is-algorithm-linked"))
+        page.locator("#build-memory-posterior_momentum").hover()
+        expect(algorithm.locator(".is-highlighted")).to_contain_text("Apply posterior momentum")
+        expect(page.locator("label:has(#build-memory-affine_prior)")).not_to_have_class(re.compile("is-algorithm-linked"))
         expect(page.locator("#policy-order")).to_contain_text(
             "Uniform posterior memory → Sum-product check update → Posterior momentum → V2C damping"
         )
@@ -86,6 +98,8 @@ def verify(url):
         expect(algorithm.locator(".is-highlighted")).to_contain_text("γ = 0.45")
         page.locator("#build-memory-posterior_momentum").select_option("off")
         expect(algorithm).not_to_contain_text("Apply posterior momentum")
+        page.locator("#build-memory-posterior_momentum").hover()
+        expect(page.locator("#algorithm-highlight")).to_contain_text("is off")
         page.locator("#build-memory-posterior_momentum").select_option("on")
         page.locator("#kernel-guide summary").click()
         expect(page.locator("#kernel-guide")).to_contain_text("Posterior momentum")
