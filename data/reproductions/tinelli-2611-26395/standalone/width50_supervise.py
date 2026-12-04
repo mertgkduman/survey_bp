@@ -69,6 +69,7 @@ def supervise(root, python):
             csv_receipt = load_if_present(root / "width50-audited.json", {"cases": {}})
             if len(csv_receipt["cases"]) != ready:
                 report(root)
+                csv_receipt = read_json(root / "width50-audited.json")
             lines = ["# Tinelli width measurements through K=256", "",
                      "| Circuit | Physical p | New shared shots | Logical errors by increasing width | Status |",
                      "|---|---:|---:|---|---|"]
