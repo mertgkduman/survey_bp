@@ -57,6 +57,32 @@ def test_reject_dependent_axes():
         FaultGroup(((0,), (0,)), (0.25,) * 4)
 
 
+def test_multiple_caps_match_independent_decoding():
+    groups = (
+        FaultGroup(((0, 1), (1, 2)), (.7, .1, .15, .05)),
+        FaultGroup(((0,),), (.91, .09)),
+        FaultGroup(((1, 2),), (.82, .18)),
+        FaultGroup(((0, 2),), (.88, .12)),
+        FaultGroup(((2,),), (.9, .1)),
+    )
+    model = NonbinaryDem(3, 0, groups)
+    caps = (1, 2, 5, 12)
+    controls = (NonbinaryBpControls(), NonbinaryBpControls('sum-product', .3),
+                NonbinaryBpControls('min-sum', .2, .8, .1))
+    for control in controls:
+        decoder = CompiledNonbinaryBP(model, controls=control)
+        for syndrome in product((0, 1), repeat=3):
+            actual = decoder.decode_at_caps(syndrome, caps)
+            for cap, result in zip(caps, actual, strict=True):
+                expected = decoder.decode(syndrome, max_iterations=cap)
+                np.testing.assert_array_equal(result.candidate, expected.candidate)
+                assert (result.iterations, result.converged, result.check_messages, result.variable_messages) == (
+                    expected.iterations, expected.converged, expected.check_messages, expected.variable_messages)
+        for bad in ((), (0,), (2, 1), (1, 1), (1.,)):
+            with pytest.raises(ValueError):
+                decoder.decode_at_caps([0, 0, 0], bad)
+
+
 def test_offset_check_excludes_the_destination_and_preserves_unary_checks():
     old = np.array([-2., 2., 4., -1.])
     result = np.empty_like(old)

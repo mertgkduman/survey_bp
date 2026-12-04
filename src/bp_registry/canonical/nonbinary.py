@@ -179,6 +179,50 @@ def _decode(row_ptr, variables, labels, vptr, vedge, sizes, priors,
     return candidate, max_iterations, False, posterior
 
 
+@njit(cache=True, nogil=True)
+def _decode_caps(row_ptr, variables, labels, vptr, vedge, sizes, priors,
+                 syndrome, caps, epsilon, initial, minsum, damping, alpha, beta):
+    candidates = np.zeros((len(caps), len(sizes)), np.uint8)
+    sweeps = np.zeros(len(caps), np.int64)
+    valid = np.zeros(len(caps), np.bool_)
+    if not np.any(syndrome):
+        valid[:] = True
+        return candidates, sweeps, valid
+    candidate = np.zeros(len(sizes), np.uint8)
+    posterior = np.zeros((len(sizes), 4), np.float64)
+    outgoing = initial.copy()
+    check = np.empty(len(labels), np.float64)
+    factors, prefix = np.empty_like(check), np.empty_like(check)
+    limit = math.log1p(1.0 - epsilon) - math.log(epsilon)
+    previous = np.empty_like(outgoing) if damping else np.empty(0, np.float64)
+    index = 0
+    for it in range(1, caps[-1] + 1):
+        if minsum:
+            _minsum_check(outgoing, row_ptr, syndrome, limit, alpha, beta, check)
+        else:
+            _check_update(outgoing, row_ptr, syndrome, epsilon, check, factors, prefix)
+        project = it < caps[-1]
+        if damping and project:
+            previous[:] = outgoing
+        _variables(vptr, vedge, labels, sizes, priors, check, candidate,
+                   outgoing, posterior, limit, project, False)
+        converged = _matches(row_ptr, variables, labels, syndrome, candidate)
+        if converged:
+            for j in range(index, len(caps)):
+                candidates[j] = candidate
+                sweeps[j] = it
+                valid[j] = True
+            break
+        if it == caps[index]:
+            candidates[index] = candidate
+            sweeps[index] = it
+            index += 1
+        if damping and project:
+            for edge in range(len(outgoing)):
+                outgoing[edge] = (1. - damping) * outgoing[edge] + damping * previous[edge]
+    return candidates, sweeps, valid
+
+
 @dataclass(frozen=True, slots=True)
 class NonbinaryBpResult:
     candidate: np.ndarray
@@ -272,6 +316,30 @@ class CompiledNonbinaryBP:
         return NonbinaryBpResult(candidate, sweeps, valid,
             posterior[self._active_bits] if posterior_on_failure and not valid else None,
             self.edge_count * sweeps, self.edge_count * (prior_messages + variable_updates))
+
+    def decode_at_caps(self, syndrome, caps):
+        """Decode one flooding trajectory at strictly increasing sweep ceilings."""
+        s = np.asarray(syndrome)
+        if (s.shape != (self.model.detector_count,) or s.dtype.kind not in "bui"
+                or np.any((s != 0) & (s != 1))):
+            raise ValueError("a binary detector vector is required")
+        caps = tuple(caps)
+        if (not caps or any(type(cap) is not int or cap < 1 for cap in caps)
+                or any(a >= b for a, b in zip(caps, caps[1:]))):
+            raise ValueError("strictly increasing positive sweep ceilings are required")
+        candidates, sweeps, valid = _decode_caps(
+            self._row_ptr, self._variables, self._labels, self._vptr, self._vedge,
+            self._sizes, self._log_mass, np.ascontiguousarray(s, dtype=np.uint8),
+            np.asarray(caps, dtype=np.int64), self.epsilon, self._initial,
+            self.controls.rule == "min-sum", self.controls.damping,
+            self.controls.alpha, self.controls.beta)
+        results = []
+        for candidate, steps, converged, cap in zip(candidates, sweeps, valid, caps):
+            steps = int(steps)
+            updates = int(steps > 0) + (min(steps, cap - 1) if steps else 0)
+            results.append(NonbinaryBpResult(candidate.copy(), steps, bool(converged), None,
+                                              self.edge_count * steps, self.edge_count * updates))
+        return tuple(results)
 
     def expand(self, states):
         """Expand compact states into contiguous basis-bit coordinates."""
