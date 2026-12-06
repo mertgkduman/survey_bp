@@ -310,7 +310,7 @@
         "tinelli-d5-width50"
       ],
       "rate_label": "Block failure rate",
-      "note": "Block failure includes detector mismatch or a wrong logical prediction. Type I counts detector mismatches and Type II counts wrong predictions with matched detectors. Enable Additional curves to include tuned BP and aSCED through K=256. All color and surface points reached at least 50 logical errors on shared draws. At the lowest surface rate the paper omits both OSD reference points.",
+      "note": "Block failure includes detector mismatch or a wrong logical prediction. Type I counts detector mismatches and Type II counts wrong predictions with matched detectors. Enable Additional curves to include tuned BP and aSCED through K=256. All color and surface points reached at least 50 logical errors on shared draws. At the lowest surface rate the paper omits both OSD reference points. The BB72 K=256 curve has 50 observed block failures at each of its four rates.",
       "reproduction_rules": [
         {
           "dataset_id": "tinelli-grid",
@@ -342,8 +342,7 @@
             "k16",
             "k32",
             "k64",
-            "k128",
-            "k256"
+            "k128"
           ]
         },
         {
@@ -356,6 +355,12 @@
             "k32",
             "k64",
             "k128",
+            "k256"
+          ]
+        },
+        {
+          "dataset_id": "tinelli-bb72-block50",
+          "source_decoder_ids": [
             "k256"
           ]
         }

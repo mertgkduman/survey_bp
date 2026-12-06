@@ -1,0 +1,290 @@
+{
+  "schema": "research-catalog-extension-v1",
+  "decoders": [
+    {
+      "decoder_id": "tinelli-bb72-block50-k256",
+      "label": "Tuned aSCED K=256 \u00b7 32 sweeps/path",
+      "evidence_status": "controlled_comparison",
+      "configuration": {
+        "source": "data/reproductions/tinelli-2611-26395/standalone/BB72-BLOCK50.md",
+        "k": 256,
+        "max_sweeps": 32,
+        "postprocessing": "none"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "tinelli-bb72-block50",
+      "label": "BB72 aSCED K=256 \u00b7 50 block failures",
+      "paper_id": "tinelli-2611-26395-v1",
+      "evidence_status": "controlled_comparison",
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+      "points": [
+        {
+          "x": 0.0003,
+          "y": 1.2494069553849436e-06,
+          "n": 13171310,
+          "failures": 50,
+          "ci_low": 3.896596025596488e-07,
+          "ci_high": 3.155388706527458e-06,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 41,
+          "type_ii": 9,
+          "mean_iterations": 17.308792311642115,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 12,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 1.2494069553849436e-06,
+              "ci_low": 3.896596025596488e-07,
+              "ci_high": 3.155388706527458e-06,
+              "failures": 50,
+              "type_i": 41,
+              "type_ii": 9
+            }
+          }
+        },
+        {
+          "x": 0.0005,
+          "y": 3.6864518237794973e-06,
+          "n": 7916519,
+          "failures": 50,
+          "ci_low": 1.1729331625412715e-06,
+          "ci_high": 9.240433966144762e-06,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 35,
+          "type_ii": 15,
+          "mean_iterations": 85.69951941865608,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 16,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 3.6864518237794973e-06,
+              "ci_low": 1.1729331625412715e-06,
+              "ci_high": 9.240433966144762e-06,
+              "failures": 50,
+              "type_i": 35,
+              "type_ii": 15
+            }
+          }
+        },
+        {
+          "x": 0.001,
+          "y": 2.1020308295863487e-05,
+          "n": 2147461,
+          "failures": 50,
+          "ci_low": 7.349061525601711e-06,
+          "ci_high": 5.132272282319212e-05,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 16,
+          "type_ii": 34,
+          "mean_iterations": 1056.8631478818002,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 35,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 2.1020308295863487e-05,
+              "ci_low": 7.349061525601711e-06,
+              "ci_high": 5.132272282319212e-05,
+              "failures": 50,
+              "type_i": 16,
+              "type_ii": 34
+            }
+          }
+        },
+        {
+          "x": 0.002,
+          "y": 0.0003920831266373125,
+          "n": 127086,
+          "failures": 50,
+          "ci_low": 0.0001420138812197133,
+          "ci_high": 0.0008378678518689373,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 24,
+          "type_ii": 26,
+          "mean_iterations": 3820.428142904225,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 27,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 0.0003920831266373125,
+              "ci_low": 0.0001420138812197133,
+              "ci_high": 0.0008378678518689373,
+              "failures": 50,
+              "type_i": 24,
+              "type_ii": 26
+            }
+          }
+        }
+      ],
+      "caveat": "Each rate uses the first prefix with 50 block failures and exact zero- and one-fault contributions.",
+      "assets": [
+        {
+          "path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+          "label": "Audited results",
+          "kind": "csv"
+        },
+        {
+          "path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.json",
+          "label": "Audit receipt",
+          "kind": "receipt"
+        },
+        {
+          "path": "data/reproductions/tinelli-2611-26395/standalone/BB72-BLOCK50.md",
+          "label": "Replay protocol",
+          "kind": "report"
+        }
+      ]
+    }
+  ],
+  "result_series": [
+    {
+      "dataset_id": "tinelli-bb72-block50",
+      "code_id": "tinelli-bb72-memory-z",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "decoder_id": "tinelli-bb72-block50-k256",
+      "source_decoder_id": "k256",
+      "label": "Tuned aSCED K=256 \u00b7 32 sweeps/path",
+      "channel_kind": "embedded_circuit",
+      "points": [
+        {
+          "x": 0.0003,
+          "y": 1.2494069553849436e-06,
+          "n": 13171310,
+          "failures": 50,
+          "ci_low": 3.896596025596488e-07,
+          "ci_high": 3.155388706527458e-06,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 41,
+          "type_ii": 9,
+          "mean_iterations": 17.308792311642115,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 12,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 1.2494069553849436e-06,
+              "ci_low": 3.896596025596488e-07,
+              "ci_high": 3.155388706527458e-06,
+              "failures": 50,
+              "type_i": 41,
+              "type_ii": 9
+            }
+          }
+        },
+        {
+          "x": 0.0005,
+          "y": 3.6864518237794973e-06,
+          "n": 7916519,
+          "failures": 50,
+          "ci_low": 1.1729331625412715e-06,
+          "ci_high": 9.240433966144762e-06,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 35,
+          "type_ii": 15,
+          "mean_iterations": 85.69951941865608,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 16,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 3.6864518237794973e-06,
+              "ci_low": 1.1729331625412715e-06,
+              "ci_high": 9.240433966144762e-06,
+              "failures": 50,
+              "type_i": 35,
+              "type_ii": 15
+            }
+          }
+        },
+        {
+          "x": 0.001,
+          "y": 2.1020308295863487e-05,
+          "n": 2147461,
+          "failures": 50,
+          "ci_low": 7.349061525601711e-06,
+          "ci_high": 5.132272282319212e-05,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 16,
+          "type_ii": 34,
+          "mean_iterations": 1056.8631478818002,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 35,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 2.1020308295863487e-05,
+              "ci_low": 7.349061525601711e-06,
+              "ci_high": 5.132272282319212e-05,
+              "failures": 50,
+              "type_i": 16,
+              "type_ii": 34
+            }
+          }
+        },
+        {
+          "x": 0.002,
+          "y": 0.0003920831266373125,
+          "n": 127086,
+          "failures": 50,
+          "ci_low": 0.0001420138812197133,
+          "ci_high": 0.0008378678518689373,
+          "status": "complete",
+          "metric": "Block failure rate",
+          "type_i": 24,
+          "type_ii": 26,
+          "mean_iterations": 3820.428142904225,
+          "metadata": {
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv",
+            "metric": "Block failure rate",
+            "logical_errors": 27,
+            "cohort_kind": "tinelli-bb72-block50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions",
+            "block_observation": {
+              "y": 0.0003920831266373125,
+              "ci_low": 0.0001420138812197133,
+              "ci_high": 0.0008378678518689373,
+              "failures": 50,
+              "type_i": 24,
+              "type_ii": 26
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
