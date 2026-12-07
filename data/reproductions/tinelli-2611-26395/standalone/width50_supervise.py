@@ -13,6 +13,7 @@ from width50_audit import LANES, report
 
 WORKERS = (64, 32, 20, 8, 28, 16, 8, 4, 3, 28, 16, 8, 4, 3)
 QUALIFY_ORDER = (13, 8, 12, 7, 3, 11, 6, 2, 10, 5, 1, 9, 4, 0)
+MAX_STALLED_WORK_ARRAYS = 3
 
 
 def submit(root, python, mode, case, array=None):
@@ -85,10 +86,18 @@ def supervise(root, python):
                     array = f"0-{WORKERS[case]-1}"
                 else:
                     mode, array = "qualify", None
-                record = jobs.setdefault(stamp, {}).setdefault(mode, [])
+                case_jobs = jobs.setdefault(stamp, {})
+                record = case_jobs.setdefault(mode, [])
                 if record and record[-1] in active:
                     continue
-                if len(record) >= (2 if mode != "work" else 24):
+                if mode == "work":
+                    head = load_if_present(directory / "progress.json", {"blocks": 0})["blocks"]
+                    stalls = case_jobs.get("work_stalls", 0) + 1 if head == case_jobs.get("work_head") else 0
+                    if stalls >= MAX_STALLED_WORK_ARRAYS:
+                        menus.append(f"{case} stopped after {stalls} work arrays without checkpoint progress")
+                        continue
+                    case_jobs.update(work_head=head, work_stalls=stalls)
+                elif len(record) >= 2:
                     menus.append(f"{case} exhausted {mode} retries")
                     continue
                 job = submit(root, python, mode, case, array)

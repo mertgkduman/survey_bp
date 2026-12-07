@@ -406,6 +406,8 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261207-imk | Verify the BB72 release and recover the last logical-error point | 2026-12-07 | da69ce60 | Live curve verified and logical-error sampling resumed | [261207-imk](./quick/261207-imk-recover-the-last-tinelli-bb72-logical-er/) |
+| 261204-dqc | Resolve all four BB72 K=256 block-failure points | 2026-12-06 | da69ce60 | All four live points audited at 50 block failures | [261204-dqc](./quick/261204-dqc-continue-the-tinelli-bb72-k256-curve-to-/) |
 | 261204-jdw | Align builder notation with BP literature | 2026-12-04 | 1aaa3376, 6fa935ee | Browser and GitHub Pages verified | [261204-jdw](./quick/261204-jdw-align-builder-notation-with-bp-literatur/) |
 | 261204-j9d | Publish the audited Tinelli color and surface width sweeps | 2026-12-04 | 841b2dd8, d8300d11 | 80 live points verified and BB72 restart order fixed | [261204-j9d](./quick/261204-j9d-publish-the-audited-tinelli-d5-width-swe/) |
 | 261203-vko | Publish missing audited Tinelli ensemble curves | 2026-12-03 | 529bc118 | All 32 points and three report links verified live | [261203-vko](./quick/261203-vko-publish-missing-audited-tinelli-ensemble/) |
