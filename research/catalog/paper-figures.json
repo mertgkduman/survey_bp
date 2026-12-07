@@ -306,11 +306,10 @@
       "source_figure": "3",
       "source_path": "data/reproductions/tinelli-2611-26395/paper-figure-3.csv",
       "block_failure_datasets": [
-        "tinelli-bb72-ten",
-        "tinelli-d5-width50"
+        "tinelli-width50"
       ],
       "rate_label": "Block failure rate",
-      "note": "Block failure includes detector mismatch or a wrong logical prediction. Type I counts detector mismatches and Type II counts wrong predictions with matched detectors. Enable Additional curves to include tuned BP and aSCED through K=256. All color and surface points reached at least 50 logical errors on shared draws. At the lowest surface rate the paper omits both OSD reference points. The BB72 K=256 curve has 50 observed block failures at each of its four rates.",
+      "note": "Block failure includes detector mismatch or a wrong logical prediction. Type I counts detector mismatches and Type II counts wrong predictions with matched detectors. Enable Additional curves to include tuned BP and aSCED through K=256. Every BB72, color and surface point reached at least 50 logical errors on shared draws. At the lowest surface rate the paper omits both OSD reference points.",
       "reproduction_rules": [
         {
           "dataset_id": "tinelli-grid",
@@ -334,19 +333,7 @@
           ]
         },
         {
-          "dataset_id": "tinelli-bb72-ten",
-          "source_decoder_ids": [
-            "k1",
-            "k4",
-            "k8",
-            "k16",
-            "k32",
-            "k64",
-            "k128"
-          ]
-        },
-        {
-          "dataset_id": "tinelli-d5-width50",
+          "dataset_id": "tinelli-width50",
           "source_decoder_ids": [
             "k1",
             "k4",
@@ -357,21 +344,19 @@
             "k128",
             "k256"
           ]
-        },
-        {
-          "dataset_id": "tinelli-bb72-block50",
-          "source_decoder_ids": [
-            "k256"
-          ]
         }
       ],
       "guest_paper_id": "tinelli-2611-26395-v1"
     },
     {
-      "figure_id": "tinelli-d5-width50",
+      "figure_id": "tinelli-width50",
       "paper_id": "tinelli-2611-26395-v1",
-      "label": "Color and surface d=5 · Tuned BP and aSCED through K=256",
+      "label": "Tuned BP and aSCED through K=256 · 50 logical errors",
       "panels": [
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        },
         {
           "input_id": "tinelli-color-memory-z",
           "label": "Color d=5 · Z memory"
@@ -383,16 +368,17 @@
       ],
       "show_additional_by_default": true,
       "code_ids": [
+        "tinelli-bb72-memory-z",
         "tinelli-color-memory-z",
         "tinelli-surface-memory-z"
       ],
       "source_figure": null,
-      "source_path": "data/reproductions/tinelli-2611-26395/standalone/width50-d5-audited.csv",
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/width50-audited.csv",
       "note": "Tuned BP and aSCED use 32 sweeps per path. Every point has at least 50 logical errors on shared draws conditioned on two or more faults. Type I logical errors have a detector mismatch and Type II logical errors match the detectors. Rates and mean sweeps include the exact zero- and one-fault contributions. Error bars show pointwise 95% confidence sequences.",
       "reproduction_rules": [],
       "guest_rules": [
         {
-          "dataset_id": "tinelli-d5-width50",
+          "dataset_id": "tinelli-width50",
           "source_decoder_ids": [
             "k1",
             "k4",
