@@ -27,12 +27,14 @@ def submit(root, python, mode, case, array=None):
     return subprocess.check_output(args, text=True).strip().split(";")[0]
 
 
-def write_progress(root, menus=()):
+def write_progress(root, menus=(), selected=None):
     receipt = load_if_present(root / "width50-audited.json", {"cases": {}})
     lines = ["# Tinelli width measurements through K=256", "",
              "| Circuit | Physical p | New shared shots | Logical errors by increasing width | Status |",
              "|---|---:|---:|---|---|"]
     for case, (code, p) in enumerate(cases()):
+        if selected is not None and case not in selected:
+            continue
         directory = phase(root, case)
         manifest = read_json(directory / "manifest.json")
         last = load_if_present(directory / "complete.json", None)
@@ -56,7 +58,9 @@ def write_progress(root, menus=()):
     pending_file.replace(dest)
 
 
-def supervise(root, python):
+def supervise(root, python, selected=None):
+    order = tuple(case for case in QUALIFY_ORDER if selected is None or case in selected)
+    case_keys = {str(case) for case in order}
     (root / "logs").mkdir(exist_ok=True)
     lock = claim(root / "supervisor.lock")
     if lock is None:
@@ -67,7 +71,7 @@ def supervise(root, python):
         while True:
             active = set(subprocess.check_output(["squeue", "-h", "--me", "-o", "%F"], text=True).split())
             menus, ready, capped = [], 0, 0
-            for case in QUALIFY_ORDER:
+            for case in order:
                 directory = phase(root, case)
                 stamp = f"{case:02}"
                 stop = directory / "complete.json"
@@ -105,11 +109,11 @@ def supervise(root, python):
                 atomic(state_file, jobs)
                 print("dispatched", case, mode, job, flush=True)
             csv_receipt = load_if_present(root / "width50-audited.json", {"cases": {}})
-            if len(csv_receipt["cases"]) != ready:
+            if len(case_keys.intersection(csv_receipt["cases"])) != ready:
                 report(root)
-            write_progress(root, menus)
-            if ready + capped == len(cases()) or ready + capped + len(menus) == len(cases()):
-                if ready != len(cases()):
+            write_progress(root, menus, selected=order)
+            if ready + capped + len(menus) == len(order):
+                if ready != len(order):
                     raise SystemExit("one or more points stopped before a completed audit")
                 return
             time.sleep(45)
@@ -119,4 +123,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("python", type=Path)
+    parser.add_argument("--case", dest="selected", action="append", type=int, choices=range(len(cases())))
     supervise(**vars(parser.parse_args()))
