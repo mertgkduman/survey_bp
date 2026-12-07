@@ -197,6 +197,72 @@ function paperCompanions(id){
  });
  return details;
 }
+function bb72StudyTables(){
+ const code='tinelli-bb72-memory-z';
+ const rows=S.catalog.result_series.filter(s=>(s.circuit_id||s.code_id)===code);
+ const rates=[.0003,.0005,.001,.002];
+ const widths=[1,4,8,16,32,64,128,256];
+ const deepArms=[
+  ['untuned_bp','BP'],['tuned_bp','Tuned BP'],['asced_2x200','aSCED 2 × 200'],['asced_4x100','aSCED 4 × 100'],
+  ['untuned_bp_osd','BP + OSD'],['tuned_bp_osd','Tuned BP + OSD'],['asced_2x200_osd','2 × 200 + OSD'],['asced_4x100_osd','4 × 100 + OSD']
+ ];
+ const lookup=(dataset,arm,rate)=>rows.find(s=>s.dataset_id===dataset&&s.source_decoder_id===arm)?.points.find(p=>p.x===rate);
+ const section=el('section',{class:'bb72-studies','aria-labelledby':'bb72-studies-title'});
+ section.append(el('h4',{id:'bb72-studies-title'},'BB72 circuit-level results'));
+ section.append(el('p',{class:'small muted'},'Logical error probability per full Z-memory shot. Each study uses its own paired samples. Cells show the estimated rate and logical failure count.'));
+ function tableView(id,title,note,headers){
+  const item=el('section',{class:'bb72-study','aria-labelledby':`bb72-${id}-title`});
+  item.append(el('h5',{id:`bb72-${id}-title`},title),el('p',{class:'small muted'},note));
+  const wrap=el('div',{class:'table-wrap',tabindex:'0','aria-label':`${title} results`});
+  const table=el('table',{class:'results-table bb72-comparison-table','data-bb72-table':id});
+  const head=el('thead'),row=el('tr');
+  for(const label of headers)row.append(el('th',{scope:'col'},label));
+  head.append(row);table.append(head);const body=el('tbody');table.append(body);wrap.append(table);item.append(wrap);section.append(item);
+  return {item,body};
+ }
+ function sourceLink(item,dataset){
+  const data=record('datasets',dataset),asset=data?.assets?.find(a=>a.kind==='csv'),href=sourceURL(asset);
+  if(href)item.append(el('a',{href,target:'_blank',rel:'noopener',class:'small'},`${data.label} source table`));
+ }
+ function addRateCell(row,point){
+  const cell=el('td');
+  if(point){
+   cell.append(el('span',{},fmt(point.y)),el('span',{class:'bb72-count'},`${count(point.failures)} logical errors`));
+  }else cell.textContent='Unavailable';
+  row.append(cell);
+ }
+ const deep=tableView('deep400','400 aggregate sweeps · direct Stim shots',
+  'Each path stops on convergence. aSCED uses one graph with one or two weight-two affine rows and redundant detector checks. OSD-CS7 is a fallback when no path is admissible.',
+  ['Physical p','Paired shots',...deepArms.map(([,label])=>label)]);
+ for(const rate of rates){
+  const points=deepArms.map(([arm])=>lookup('tinelli-deep',arm,rate));
+  const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)),el('td',{},count(points.find(Boolean)?.n)));
+  for(const point of points)addRateCell(row,point);
+  deep.body.append(row);
+ }
+ sourceLink(deep.item,'tinelli-deep');
+ const width=tableView('width','32 sweeps per path · tuned BP and aSCED widths',
+  'K=256 uses 64 graphs with two weight-four affine rows. The width sweep uses standalone aSCED. At K = 256, 64 graphs with four assignments each allow up to 8,192 total sweeps. Counts come from shots with at least two faults. Rates include exact zero- and one-fault contributions.',
+  ['Physical p','Conditional shots','Cohort target',...widths.map(k=>k===1?'Tuned BP':`K = ${k}`)]);
+ const used=new Set();
+ for(const rate of rates){
+  let chosen=null;
+  for(const dataset of ['tinelli-width50','tinelli-bb72-width50','tinelli-bb72-ten']){
+   const points=widths.map(k=>lookup(dataset,`k${k}`,rate));
+   if(points.every(Boolean)&&points.every(point=>point.n===points[0].n)){
+    chosen={dataset,points};break;
+   }
+  }
+  const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)));
+  row.append(el('td',{},chosen?count(chosen.points[0].n):'Unavailable'));
+  row.append(el('td',{},chosen?(chosen.dataset==='tinelli-bb72-ten'?'10 logical errors':'50 logical errors'):'Unavailable'));
+  if(chosen)used.add(chosen.dataset);
+  for(const [i] of widths.entries())addRateCell(row,chosen?.points[i]);
+  width.body.append(row);
+ }
+ for(const dataset of used)sourceLink(width.item,dataset);
+ return section;
+}
 function paperSections(grid){
  return new Map(S.paperIds.map(id=>{
   const paper=id===retainedPaper.paper_id?retainedPaper:record('papers',id),section=el('section',{class:'paper-section','data-paper':id,'aria-labelledby':'paper-'+id});
@@ -208,6 +274,7 @@ function paperSections(grid){
    remove.onclick=()=>{S.paperIds=S.paperIds.filter(p=>p!==id);renderCards();};heading.append(remove);
   }
   section.append(heading);
+  if(id==='tinelli-2611-26395-v1')section.append(bb72StudyTables());
   const resultReports=el('nav',{class:'paper-result-reports','aria-label':'Supplemental results'});
   for(const report of paper.result_reports||[]){
    const href=sourceURL(report);

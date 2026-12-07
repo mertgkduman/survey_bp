@@ -222,7 +222,8 @@ def test_tinelli_source_and_followup_scopes():
     assert not deep['reproduction_rules'] and not deep.get('reference_curves')
     series = [s for s in catalog['result_series'] if s['dataset_id'].startswith('tinelli-')]
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
-    logical_studies = {'tinelli-deep', 'tinelli-bb72-ten', 'tinelli-width50', 'tinelli-d5-width50'}
+    logical_studies = {'tinelli-deep', 'tinelli-bb72-ten', 'tinelli-bb72-width50',
+                       'tinelli-width50', 'tinelli-d5-width50'}
     assert {p['metric'] for s in series if s['dataset_id'] not in logical_studies
             for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
@@ -277,3 +278,23 @@ def test_tinelli_source_and_followup_scopes():
             assert metadata['original_shots'] + metadata['continuation_shots'] == point['n']
             assert observable['ci_low'] <= observable['rate'] <= observable['ci_high']
             assert observable['rate'] == metadata['logical_errors'] / point['n']
+
+
+def test_bb72_comparison_snapshot_preserves_the_two_width_cohorts():
+    from bp_registry.research.catalog import _asset
+    from bp_registry.research.tinelli_catalog import add_bb72_width_results
+
+    catalog = {'datasets': [], 'decoders': [], 'result_series': []}
+    add_bb72_width_results(catalog, ROOT, _asset)
+    grouped = {}
+    for series in catalog['result_series']:
+        grouped.setdefault(series['dataset_id'], {})[series['source_decoder_id']] = series['points']
+
+    older = grouped['tinelli-bb72-ten']
+    resolved = grouped['tinelli-bb72-width50']
+    assert set(resolved) == set(older) == {f'k{k}' for k in (1, 4, 8, 16, 32, 64, 128, 256)}
+    assert [p['x'] for p in older['k256']] == [.0003, .0005, .001, .002]
+    assert all([p['x'] for p in points] == [.0003, .0005, .002] for points in resolved.values())
+    assert all(p['failures'] >= 50 and p['ci_low'] <= p['y'] <= p['ci_high'] and p['mean_iterations'] > 0
+               for points in resolved.values() for p in points)
+    assert [p['failures'] for p in resolved['k256']] == [50, 50, 50]

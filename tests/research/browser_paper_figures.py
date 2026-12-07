@@ -8,6 +8,19 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
 
 
+def verify_bb72_study_tables(page):
+    comparison = page.locator('.bb72-studies')
+    deep_table = comparison.locator('[data-bb72-table=deep400]')
+    width_table = comparison.locator('[data-bb72-table=width]')
+    assert deep_table.is_visible() and width_table.is_visible()
+    assert deep_table.locator('tbody tr').count() == width_table.locator('tbody tr').count() == 4
+    assert deep_table.locator('tbody tr').first.get_by_text('35,185,806').is_visible()
+    targets = [row.locator('td').nth(1).inner_text() for row in width_table.locator('tbody tr').all()]
+    assert targets[:2] == ['50 logical errors', '50 logical errors'] and targets[3] == '50 logical errors'
+    assert targets[2] in {'10 logical errors', '50 logical errors'}
+    assert '50 logical errors' in width_table.locator('tbody tr').first.locator('td').last.inner_text()
+
+
 def verify(output,url):
     output.mkdir(parents=True,exist_ok=False);checks=[];errors=[]
     catalog=json.loads((ROOT/'web/research/catalog.json').read_text())
@@ -19,6 +32,7 @@ def verify(output,url):
         page.route('**/app.js',lambda r:r.fulfill(body=app,content_type='text/javascript'))
         page.goto(url+'#results');page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         page.locator('#select-paper').select_option('tinelli-2611-26395-v1')
+        verify_bb72_study_tables(page)
         figures = {'tinelli-figure-3': 56, 'tinelli-tuned-100': 84,
                    'tinelli-asced-100': 56, 'tinelli-deep-400': 112}
         for figure_id, rows in figures.items():

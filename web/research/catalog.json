@@ -181593,6 +181593,828 @@
         }
       ],
       "source_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-block50.csv"
+    },
+    {
+      "assets": [
+        {
+          "availability": "tracked",
+          "kind": "csv",
+          "label": "Audited results",
+          "local_storage_path": null,
+          "path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+          "sha256": "725664dd987fbdb58a0e995df95a7e49b42305ae58e22df2d5e0aab95b0ecbb7",
+          "url": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+        },
+        {
+          "availability": "tracked",
+          "kind": "receipt",
+          "label": "Audit receipt",
+          "local_storage_path": null,
+          "path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.json",
+          "sha256": "41db75b8a3fbe6e87225fa12bebbea997ed7e1c74501a58f193600731744519f",
+          "url": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.json"
+        }
+      ],
+      "caveat": "Only rates that passed the 50-logical-error audit are included.",
+      "dataset_id": "tinelli-bb72-width50",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned BB72 aSCED \u00b7 50 logical errors",
+      "paper_id": "tinelli-2611-26395-v1",
+      "points": [
+        {
+          "ci_high": 1.867734183398073e-05,
+          "ci_low": 1.4397646985843084e-05,
+          "failures": 2762,
+          "mean_iterations": 1.214522791887399,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0008455535242726561,
+              "ci_low": 0.0008153958633833617,
+              "failures": 139830,
+              "type_i": 139791,
+              "type_ii": 39,
+              "y": 0.0008303369733124674
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 2762,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 2723,
+          "type_ii": 39,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.6401278125502647e-05
+        },
+        {
+          "ci_high": 0.00010779180546503322,
+          "ci_low": 8.723983206825206e-05,
+          "failures": 3879,
+          "mean_iterations": 1.7506952891452683,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.002409205310255899,
+              "ci_low": 0.0023085346605537472,
+              "failures": 94350,
+              "type_i": 94304,
+              "type_ii": 46,
+              "y": 0.0023583079490093165
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3879,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3833,
+          "type_ii": 46,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 9.695682601173437e-05
+        },
+        {
+          "ci_high": 0.009697181550018428,
+          "ci_low": 0.007124125730929676,
+          "failures": 1578,
+          "mean_iterations": 8.68706241883253,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.06033245730812881,
+              "ci_low": 0.053796974491413456,
+              "failures": 10792,
+              "type_i": 10745,
+              "type_ii": 47,
+              "y": 0.05700474779306282
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1578,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 1531,
+          "type_ii": 47,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.008344111155990578
+        },
+        {
+          "ci_high": 2.3465750819257353e-05,
+          "ci_low": 1.863529653614339e-05,
+          "failures": 3522,
+          "mean_iterations": 2.280090959593906,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0007136743020414458,
+              "ci_low": 0.0006859830748867058,
+              "failures": 117829,
+              "type_i": 116730,
+              "type_ii": 1099,
+              "y": 0.0006996908762671438
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3522,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 2423,
+          "type_ii": 1099,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 2.091430179508339e-05
+        },
+        {
+          "ci_high": 9.63261102322648e-05,
+          "ci_low": 7.690961528582322e-05,
+          "failures": 3443,
+          "mean_iterations": 3.9143108791380716,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.002037006644087693,
+              "ci_low": 0.0019446226574841754,
+              "failures": 79625,
+              "type_i": 79508,
+              "type_ii": 117,
+              "y": 0.001990251938949304
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3443,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3326,
+          "type_ii": 117,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 8.605886876988952e-05
+        },
+        {
+          "ci_high": 0.007770714389209302,
+          "ci_low": 0.005485308787918918,
+          "failures": 1241,
+          "mean_iterations": 68.65094949910227,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.04727300873502887,
+              "ci_low": 0.04147140809846364,
+              "failures": 8389,
+              "type_i": 8278,
+              "type_ii": 111,
+              "y": 0.04431052027601475
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1241,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 1130,
+          "type_ii": 111,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.00656123101888147
+        },
+        {
+          "ci_high": 1.6100873360419065e-05,
+          "ci_low": 1.2150666844098794e-05,
+          "failures": 2356,
+          "mean_iterations": 2.8697738781476354,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0006545744377594709,
+              "ci_low": 0.0006280531832024975,
+              "failures": 107975,
+              "type_i": 107763,
+              "type_ii": 212,
+              "y": 0.0006411759614776062
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 2356,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 2144,
+          "type_ii": 212,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.3990373375700302e-05
+        },
+        {
+          "ci_high": 9.239584389915897e-05,
+          "ci_low": 7.343720559651298e-05,
+          "failures": 3295,
+          "mean_iterations": 5.6604768752165775,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0018627509663546565,
+              "ci_low": 0.001774443441611115,
+              "failures": 72735,
+              "type_i": 72532,
+              "type_ii": 203,
+              "y": 0.0018180342201504253
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3295,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3092,
+          "type_ii": 203,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 8.235956218320825e-05
+        },
+        {
+          "ci_high": 0.0075393548685933585,
+          "ci_low": 0.005293158092001536,
+          "failures": 1201,
+          "mean_iterations": 141.52543072746536,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.04014598502121702,
+              "ci_low": 0.03479541616499319,
+              "failures": 7082,
+              "type_i": 6840,
+              "type_ii": 242,
+              "y": 0.037408077978314594
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1201,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 959,
+          "type_ii": 242,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.006349443151080125
+        },
+        {
+          "ci_high": 1.443483535289346e-05,
+          "ci_low": 1.0705085127657524e-05,
+          "failures": 2094,
+          "mean_iterations": 3.4177503248888916,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0006022505151556452,
+              "ci_low": 0.0005768151543086899,
+              "failures": 99255,
+              "type_i": 99110,
+              "type_ii": 145,
+              "y": 0.0005893949530582061
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 2094,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 1949,
+          "type_ii": 145,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.2434567847502731e-05
+        },
+        {
+          "ci_high": 8.593146228403705e-05,
+          "ci_low": 6.765388023828738e-05,
+          "failures": 3050,
+          "mean_iterations": 9.092300799953726,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0017271669312409308,
+              "ci_low": 0.0016421781037302607,
+              "failures": 67377,
+              "type_i": 67240,
+              "type_ii": 137,
+              "y": 0.001684109323586653
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3050,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 2913,
+          "type_ii": 137,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 7.623571006336422e-05
+        },
+        {
+          "ci_high": 0.006558838085779241,
+          "ci_low": 0.004477732570650462,
+          "failures": 1031,
+          "mean_iterations": 293.5649079578968,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.035459973663074164,
+              "ci_low": 0.030430801495772913,
+              "failures": 6225,
+              "type_i": 6026,
+              "type_ii": 199,
+              "y": 0.03288215364022498
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1031,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 832,
+          "type_ii": 199,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.005451350680523053
+        },
+        {
+          "ci_high": 5.3571084813445905e-06,
+          "ci_low": 3.16447269551596e-06,
+          "failures": 695,
+          "mean_iterations": 4.224113136667355,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0002501462610738541,
+              "ci_low": 0.00023384271245639282,
+              "failures": 40729,
+              "type_i": 40623,
+              "type_ii": 106,
+              "y": 0.00024185650136625535
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 695,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 589,
+          "type_ii": 106,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 4.127041382050811e-06
+        },
+        {
+          "ci_high": 2.6599514663984967e-05,
+          "ci_low": 1.6885794915024225e-05,
+          "failures": 848,
+          "mean_iterations": 13.0147784545275,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0006633300462758576,
+              "ci_low": 0.0006111094809956451,
+              "failures": 25471,
+              "type_i": 25359,
+              "type_ii": 112,
+              "y": 0.0006366556626308034
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 848,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 736,
+          "type_ii": 112,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 2.119602692909274e-05
+        },
+        {
+          "ci_high": 0.0016664919272751748,
+          "ci_low": 0.0007178079176134934,
+          "failures": 213,
+          "mean_iterations": 486.45733052399095,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.008643075338007103,
+              "ci_low": 0.006233357077737854,
+              "failures": 1396,
+              "type_i": 1266,
+              "type_ii": 130,
+              "y": 0.007371523271141277
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 213,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 83,
+          "type_ii": 130,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.0011247381495365987
+        },
+        {
+          "ci_high": 1.9423294653899685e-06,
+          "ci_low": 7.279488885665126e-07,
+          "failures": 203,
+          "mean_iterations": 5.928480913626905,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 9.504603583762766e-05,
+              "ci_low": 8.510858702446929e-05,
+              "failures": 15146,
+              "type_i": 15084,
+              "type_ii": 62,
+              "y": 8.993981118351307e-05
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 203,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 141,
+          "type_ii": 62,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.205452374901172e-06
+        },
+        {
+          "ci_high": 8.129028262124576e-06,
+          "ci_low": 3.1095713939306657e-06,
+          "failures": 203,
+          "mean_iterations": 23.097716641913028,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.00024653810373924476,
+              "ci_low": 0.0002151502023375453,
+              "failures": 9213,
+              "type_i": 9155,
+              "type_ii": 58,
+              "y": 0.0002302818350209097
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 203,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 145,
+          "type_ii": 58,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 5.074048899299323e-06
+        },
+        {
+          "ci_high": 0.0009369232429587535,
+          "ci_low": 0.0002749660816734414,
+          "failures": 102,
+          "mean_iterations": 957.8798297581063,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0032976812014730707,
+              "ci_low": 0.0018850505210120752,
+              "failures": 478,
+              "type_i": 403,
+              "type_ii": 75,
+              "y": 0.002524060260462414
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 102,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 27,
+          "type_ii": 75,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.0005386070011865403
+        },
+        {
+          "ci_high": 8.966059470217729e-07,
+          "ci_low": 1.5696639497260394e-07,
+          "failures": 67,
+          "mean_iterations": 8.764663881295114,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 1.4897220572797303e-05,
+              "ci_low": 1.1109677074295637e-05,
+              "failures": 2167,
+              "type_i": 2116,
+              "type_ii": 51,
+              "y": 1.2868055647344039e-05
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 67,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 16,
+          "type_ii": 51,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 3.97858665607776e-07
+        },
+        {
+          "ci_high": 3.5628725046671414e-06,
+          "ci_low": 6.374043106209418e-07,
+          "failures": 63,
+          "mean_iterations": 40.472868346652476,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 3.7713151772016866e-05,
+              "ci_low": 2.6186874749269625e-05,
+              "failures": 1257,
+              "type_i": 1209,
+              "type_ii": 48,
+              "y": 3.141911067201601e-05
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 63,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 15,
+          "type_ii": 48,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 1.5747048308170316e-06
+        },
+        {
+          "ci_high": 0.0007125985363260698,
+          "ci_low": 0.00016112085051558477,
+          "failures": 70,
+          "mean_iterations": 1843.823664767339,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0014147238083240473,
+              "ci_low": 0.000557686564662304,
+              "failures": 174,
+              "type_i": 114,
+              "type_ii": 60,
+              "y": 0.0009188001784946863
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 70,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 10,
+          "type_ii": 60,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.00036963225571625313
+        },
+        {
+          "ci_high": 7.505357267861812e-07,
+          "ci_low": 1.0026564583229251e-07,
+          "failures": 50,
+          "mean_iterations": 14.19145087833158,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 2.0518273137546423e-06,
+              "ci_low": 8.201928680596941e-07,
+              "failures": 220,
+              "type_i": 175,
+              "type_ii": 45,
+              "y": 1.3064015885628466e-06
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 50,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 5,
+          "type_ii": 45,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 2.969094519461015e-07
+        },
+        {
+          "ci_high": 3.1189084284447643e-06,
+          "ci_low": 4.307762418324621e-07,
+          "failures": 50,
+          "mean_iterations": 77.26067253856213,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 6.91458365923825e-06,
+              "ci_low": 2.490587674337793e-06,
+              "failures": 167,
+              "type_i": 120,
+              "type_ii": 47,
+              "y": 4.174217567403877e-06
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 50,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3,
+          "type_ii": 47,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 1.2497657387436758e-06
+        },
+        {
+          "ci_high": 0.0005634044479360702,
+          "ci_low": 9.868403167304273e-05,
+          "failures": 50,
+          "mean_iterations": 3674.351794647551,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0007817633891099482,
+              "ci_low": 0.0001976124879913236,
+              "failures": 80,
+              "type_i": 32,
+              "type_ii": 48,
+              "y": 0.00042243686367571785
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 50,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 2,
+          "type_ii": 48,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.00026402303979732364
+        }
+      ],
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
     }
   ],
   "decoders": [
@@ -262413,6 +263235,94 @@
         "source": "data/reproductions/tinelli-2611-26395/standalone/BB72-BLOCK50.md"
       },
       "decoder_id": "tinelli-bb72-block50-k256",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned aSCED K=256 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "k": 1,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k1",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned mixed BP \u00b7 32 sweeps"
+    },
+    {
+      "configuration": {
+        "k": 4,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k4",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned aSCED K=4 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "k": 8,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k8",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned aSCED K=8 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "k": 16,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k16",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned aSCED K=16 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "k": 32,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k32",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned aSCED K=32 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "k": 64,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k64",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned aSCED K=64 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "k": 128,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k128",
+      "evidence_status": "controlled_comparison",
+      "label": "Tuned aSCED K=128 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "k": 256,
+        "max_sweeps": 32,
+        "postprocessing": "none",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv"
+      },
+      "decoder_id": "tinelli-bb72-width50-k256",
       "evidence_status": "controlled_comparison",
       "label": "Tuned aSCED K=256 \u00b7 32 sweeps/path"
     }
@@ -468110,6 +469020,894 @@
         }
       ],
       "series_id": "tinelli-bb72-block50:tinelli-bb72-memory-z:tinelli-bb72-block50-k256",
+      "source_decoder_id": "k256"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k1",
+      "label": "Tuned mixed BP \u00b7 32 sweeps",
+      "points": [
+        {
+          "ci_high": 1.867734183398073e-05,
+          "ci_low": 1.4397646985843084e-05,
+          "failures": 2762,
+          "mean_iterations": 1.214522791887399,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0008455535242726561,
+              "ci_low": 0.0008153958633833617,
+              "failures": 139830,
+              "type_i": 139791,
+              "type_ii": 39,
+              "y": 0.0008303369733124674
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 2762,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 2723,
+          "type_ii": 39,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.6401278125502647e-05
+        },
+        {
+          "ci_high": 0.00010779180546503322,
+          "ci_low": 8.723983206825206e-05,
+          "failures": 3879,
+          "mean_iterations": 1.7506952891452683,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.002409205310255899,
+              "ci_low": 0.0023085346605537472,
+              "failures": 94350,
+              "type_i": 94304,
+              "type_ii": 46,
+              "y": 0.0023583079490093165
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3879,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3833,
+          "type_ii": 46,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 9.695682601173437e-05
+        },
+        {
+          "ci_high": 0.009697181550018428,
+          "ci_low": 0.007124125730929676,
+          "failures": 1578,
+          "mean_iterations": 8.68706241883253,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.06033245730812881,
+              "ci_low": 0.053796974491413456,
+              "failures": 10792,
+              "type_i": 10745,
+              "type_ii": 47,
+              "y": 0.05700474779306282
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1578,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 1531,
+          "type_ii": 47,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.008344111155990578
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k1",
+      "source_decoder_id": "k1"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k4",
+      "label": "Tuned aSCED K=4 \u00b7 32 sweeps/path",
+      "points": [
+        {
+          "ci_high": 2.3465750819257353e-05,
+          "ci_low": 1.863529653614339e-05,
+          "failures": 3522,
+          "mean_iterations": 2.280090959593906,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0007136743020414458,
+              "ci_low": 0.0006859830748867058,
+              "failures": 117829,
+              "type_i": 116730,
+              "type_ii": 1099,
+              "y": 0.0006996908762671438
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3522,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 2423,
+          "type_ii": 1099,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 2.091430179508339e-05
+        },
+        {
+          "ci_high": 9.63261102322648e-05,
+          "ci_low": 7.690961528582322e-05,
+          "failures": 3443,
+          "mean_iterations": 3.9143108791380716,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.002037006644087693,
+              "ci_low": 0.0019446226574841754,
+              "failures": 79625,
+              "type_i": 79508,
+              "type_ii": 117,
+              "y": 0.001990251938949304
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3443,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3326,
+          "type_ii": 117,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 8.605886876988952e-05
+        },
+        {
+          "ci_high": 0.007770714389209302,
+          "ci_low": 0.005485308787918918,
+          "failures": 1241,
+          "mean_iterations": 68.65094949910227,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.04727300873502887,
+              "ci_low": 0.04147140809846364,
+              "failures": 8389,
+              "type_i": 8278,
+              "type_ii": 111,
+              "y": 0.04431052027601475
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1241,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 1130,
+          "type_ii": 111,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.00656123101888147
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k4",
+      "source_decoder_id": "k4"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k8",
+      "label": "Tuned aSCED K=8 \u00b7 32 sweeps/path",
+      "points": [
+        {
+          "ci_high": 1.6100873360419065e-05,
+          "ci_low": 1.2150666844098794e-05,
+          "failures": 2356,
+          "mean_iterations": 2.8697738781476354,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0006545744377594709,
+              "ci_low": 0.0006280531832024975,
+              "failures": 107975,
+              "type_i": 107763,
+              "type_ii": 212,
+              "y": 0.0006411759614776062
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 2356,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 2144,
+          "type_ii": 212,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.3990373375700302e-05
+        },
+        {
+          "ci_high": 9.239584389915897e-05,
+          "ci_low": 7.343720559651298e-05,
+          "failures": 3295,
+          "mean_iterations": 5.6604768752165775,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0018627509663546565,
+              "ci_low": 0.001774443441611115,
+              "failures": 72735,
+              "type_i": 72532,
+              "type_ii": 203,
+              "y": 0.0018180342201504253
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3295,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3092,
+          "type_ii": 203,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 8.235956218320825e-05
+        },
+        {
+          "ci_high": 0.0075393548685933585,
+          "ci_low": 0.005293158092001536,
+          "failures": 1201,
+          "mean_iterations": 141.52543072746536,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.04014598502121702,
+              "ci_low": 0.03479541616499319,
+              "failures": 7082,
+              "type_i": 6840,
+              "type_ii": 242,
+              "y": 0.037408077978314594
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1201,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 959,
+          "type_ii": 242,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.006349443151080125
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k8",
+      "source_decoder_id": "k8"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k16",
+      "label": "Tuned aSCED K=16 \u00b7 32 sweeps/path",
+      "points": [
+        {
+          "ci_high": 1.443483535289346e-05,
+          "ci_low": 1.0705085127657524e-05,
+          "failures": 2094,
+          "mean_iterations": 3.4177503248888916,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0006022505151556452,
+              "ci_low": 0.0005768151543086899,
+              "failures": 99255,
+              "type_i": 99110,
+              "type_ii": 145,
+              "y": 0.0005893949530582061
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 2094,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 1949,
+          "type_ii": 145,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.2434567847502731e-05
+        },
+        {
+          "ci_high": 8.593146228403705e-05,
+          "ci_low": 6.765388023828738e-05,
+          "failures": 3050,
+          "mean_iterations": 9.092300799953726,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0017271669312409308,
+              "ci_low": 0.0016421781037302607,
+              "failures": 67377,
+              "type_i": 67240,
+              "type_ii": 137,
+              "y": 0.001684109323586653
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 3050,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 2913,
+          "type_ii": 137,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 7.623571006336422e-05
+        },
+        {
+          "ci_high": 0.006558838085779241,
+          "ci_low": 0.004477732570650462,
+          "failures": 1031,
+          "mean_iterations": 293.5649079578968,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.035459973663074164,
+              "ci_low": 0.030430801495772913,
+              "failures": 6225,
+              "type_i": 6026,
+              "type_ii": 199,
+              "y": 0.03288215364022498
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 1031,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 832,
+          "type_ii": 199,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.005451350680523053
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k16",
+      "source_decoder_id": "k16"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k32",
+      "label": "Tuned aSCED K=32 \u00b7 32 sweeps/path",
+      "points": [
+        {
+          "ci_high": 5.3571084813445905e-06,
+          "ci_low": 3.16447269551596e-06,
+          "failures": 695,
+          "mean_iterations": 4.224113136667355,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0002501462610738541,
+              "ci_low": 0.00023384271245639282,
+              "failures": 40729,
+              "type_i": 40623,
+              "type_ii": 106,
+              "y": 0.00024185650136625535
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 695,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 589,
+          "type_ii": 106,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 4.127041382050811e-06
+        },
+        {
+          "ci_high": 2.6599514663984967e-05,
+          "ci_low": 1.6885794915024225e-05,
+          "failures": 848,
+          "mean_iterations": 13.0147784545275,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0006633300462758576,
+              "ci_low": 0.0006111094809956451,
+              "failures": 25471,
+              "type_i": 25359,
+              "type_ii": 112,
+              "y": 0.0006366556626308034
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 848,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 736,
+          "type_ii": 112,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 2.119602692909274e-05
+        },
+        {
+          "ci_high": 0.0016664919272751748,
+          "ci_low": 0.0007178079176134934,
+          "failures": 213,
+          "mean_iterations": 486.45733052399095,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.008643075338007103,
+              "ci_low": 0.006233357077737854,
+              "failures": 1396,
+              "type_i": 1266,
+              "type_ii": 130,
+              "y": 0.007371523271141277
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 213,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 83,
+          "type_ii": 130,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.0011247381495365987
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k32",
+      "source_decoder_id": "k32"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k64",
+      "label": "Tuned aSCED K=64 \u00b7 32 sweeps/path",
+      "points": [
+        {
+          "ci_high": 1.9423294653899685e-06,
+          "ci_low": 7.279488885665126e-07,
+          "failures": 203,
+          "mean_iterations": 5.928480913626905,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 9.504603583762766e-05,
+              "ci_low": 8.510858702446929e-05,
+              "failures": 15146,
+              "type_i": 15084,
+              "type_ii": 62,
+              "y": 8.993981118351307e-05
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 203,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 141,
+          "type_ii": 62,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 1.205452374901172e-06
+        },
+        {
+          "ci_high": 8.129028262124576e-06,
+          "ci_low": 3.1095713939306657e-06,
+          "failures": 203,
+          "mean_iterations": 23.097716641913028,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.00024653810373924476,
+              "ci_low": 0.0002151502023375453,
+              "failures": 9213,
+              "type_i": 9155,
+              "type_ii": 58,
+              "y": 0.0002302818350209097
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 203,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 145,
+          "type_ii": 58,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 5.074048899299323e-06
+        },
+        {
+          "ci_high": 0.0009369232429587535,
+          "ci_low": 0.0002749660816734414,
+          "failures": 102,
+          "mean_iterations": 957.8798297581063,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0032976812014730707,
+              "ci_low": 0.0018850505210120752,
+              "failures": 478,
+              "type_i": 403,
+              "type_ii": 75,
+              "y": 0.002524060260462414
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 102,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 27,
+          "type_ii": 75,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.0005386070011865403
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k64",
+      "source_decoder_id": "k64"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k128",
+      "label": "Tuned aSCED K=128 \u00b7 32 sweeps/path",
+      "points": [
+        {
+          "ci_high": 8.966059470217729e-07,
+          "ci_low": 1.5696639497260394e-07,
+          "failures": 67,
+          "mean_iterations": 8.764663881295114,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 1.4897220572797303e-05,
+              "ci_low": 1.1109677074295637e-05,
+              "failures": 2167,
+              "type_i": 2116,
+              "type_ii": 51,
+              "y": 1.2868055647344039e-05
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 67,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 16,
+          "type_ii": 51,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 3.97858665607776e-07
+        },
+        {
+          "ci_high": 3.5628725046671414e-06,
+          "ci_low": 6.374043106209418e-07,
+          "failures": 63,
+          "mean_iterations": 40.472868346652476,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 3.7713151772016866e-05,
+              "ci_low": 2.6186874749269625e-05,
+              "failures": 1257,
+              "type_i": 1209,
+              "type_ii": 48,
+              "y": 3.141911067201601e-05
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 63,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 15,
+          "type_ii": 48,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 1.5747048308170316e-06
+        },
+        {
+          "ci_high": 0.0007125985363260698,
+          "ci_low": 0.00016112085051558477,
+          "failures": 70,
+          "mean_iterations": 1843.823664767339,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0014147238083240473,
+              "ci_low": 0.000557686564662304,
+              "failures": 174,
+              "type_i": 114,
+              "type_ii": 60,
+              "y": 0.0009188001784946863
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 70,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 10,
+          "type_ii": 60,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.00036963225571625313
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k128",
+      "source_decoder_id": "k128"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "tinelli-bb72-memory-z",
+      "code_id": "tinelli-bb72-memory-z",
+      "dataset_id": "tinelli-bb72-width50",
+      "decoder_id": "tinelli-bb72-width50-k256",
+      "label": "Tuned aSCED K=256 \u00b7 32 sweeps/path",
+      "points": [
+        {
+          "ci_high": 7.505357267861812e-07,
+          "ci_low": 1.0026564583229251e-07,
+          "failures": 50,
+          "mean_iterations": 14.19145087833158,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 2.0518273137546423e-06,
+              "ci_low": 8.201928680596941e-07,
+              "failures": 220,
+              "type_i": 175,
+              "type_ii": 45,
+              "y": 1.3064015885628466e-06
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 50,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 55425404,
+          "status": "complete",
+          "type_i": 5,
+          "type_ii": 45,
+          "work_unit": null,
+          "x": 0.0003,
+          "y": 2.969094519461015e-07
+        },
+        {
+          "ci_high": 3.1189084284447643e-06,
+          "ci_low": 4.307762418324621e-07,
+          "failures": 50,
+          "mean_iterations": 77.26067253856213,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 6.91458365923825e-06,
+              "ci_low": 2.490587674337793e-06,
+              "failures": 167,
+              "type_i": 120,
+              "type_ii": 47,
+              "y": 4.174217567403877e-06
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 50,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 23351469,
+          "status": "complete",
+          "type_i": 3,
+          "type_ii": 47,
+          "work_unit": null,
+          "x": 0.0005,
+          "y": 1.2497657387436758e-06
+        },
+        {
+          "ci_high": 0.0005634044479360702,
+          "ci_low": 9.868403167304273e-05,
+          "failures": 50,
+          "mean_iterations": 3674.351794647551,
+          "mean_seconds": null,
+          "mean_work": null,
+          "metadata": {
+            "block_observation": {
+              "ci_high": 0.0007817633891099482,
+              "ci_low": 0.0001976124879913236,
+              "failures": 80,
+              "type_i": 32,
+              "type_ii": 48,
+              "y": 0.00042243686367571785
+            },
+            "cohort_kind": "tinelli-bb72-width50",
+            "denominator_definition": "representative shots conditioned on at least two faults",
+            "logical_errors": 50,
+            "logical_target": "reached",
+            "metric": "Logical observation error rate",
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-width50-audited.csv",
+            "uncertainty_method": "pointwise 95% confidence sequences with exact zero- and one-fault contributions"
+          },
+          "metric": "Logical observation error rate",
+          "n": 188727,
+          "status": "complete",
+          "type_i": 2,
+          "type_ii": 48,
+          "work_unit": null,
+          "x": 0.002,
+          "y": 0.00026402303979732364
+        }
+      ],
+      "series_id": "tinelli-bb72-width50-bb72-k256",
       "source_decoder_id": "k256"
     }
   ],

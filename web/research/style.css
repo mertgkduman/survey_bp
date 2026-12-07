@@ -140,3 +140,14 @@ textarea[readonly] { background:#f7faf9; }
 .algorithm-steps li.is-highlighted { color:#a11924; border-left-color:#b51d2b; background:#ffebeb; font-weight:700; }
 #builder-form label.is-algorithm-linked { outline:2px solid #dfadb2; outline-offset:3px; border-radius:3px; background:#fff4f3; }
 .algorithm-highlight { color:#8c1721; min-height:1.2em; font-weight:600; }
+
+.bb72-studies { display:grid; gap:1rem; min-width:0; }
+.bb72-studies h4,.bb72-studies h5,.bb72-studies p { margin:0; }
+.bb72-study { min-width:0; }
+.bb72-study h5 { font-size:.95rem; margin-bottom:.35rem; }
+.bb72-study .table-wrap { max-height:none; }
+.bb72-study .bb72-comparison-table { min-width:70rem; table-layout:auto; }
+.bb72-study .table-wrap .bb72-comparison-table :is(th,td):first-child { width:auto; }
+.bb72-study .bb72-comparison-table tbody :is(th,td) { white-space:nowrap; }
+.bb72-count { display:block; color:var(--muted); font-size:.68rem; margin-top:.2rem; }
+.bb72-study > a { display:inline-block; margin-right:1rem; }

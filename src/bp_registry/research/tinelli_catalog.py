@@ -110,8 +110,15 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
 
 
 def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
-    path = f'{BASE}/standalone/bb72-ten-errors.csv'
-    receipt_path = f'{BASE}/standalone/bb72-ten-receipt.json'
+    base = f'{BASE}/standalone'
+    _add_bb72_width_cohort(catalog, root, asset, 'tinelli-bb72-ten', 10,
+                           f'{base}/bb72-ten-errors.csv', f'{base}/bb72-ten-receipt.json')
+    _add_bb72_width_cohort(catalog, root, asset, 'tinelli-bb72-width50', 50,
+                           f'{base}/bb72-width50-audited.csv', f'{base}/bb72-width50-audited.json')
+
+
+def _add_bb72_width_cohort(catalog: dict, root: Path, asset, dataset: str, target: int,
+                           path: str, receipt_path: str) -> None:
     table = root / path
     receipt = json.loads((root / receipt_path).read_text())
     if receipt['status'] != 'passed' or receipt['csv_sha256'] != sha256(table.read_bytes()).hexdigest():
@@ -119,10 +126,19 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
     with table.open(newline='') as stream:
         rows = list(csv.DictReader(stream))
     widths = (1, 4, 8, 16, 32, 64, 128, 256)
-    rates = (.0003, .0005, .001, .002)
+    all_rates = (.0003, .0005, .001, .002)
+    rates = tuple(sorted({float(row['p']) for row in rows}))
+    if target == 10 and rates != all_rates:
+        raise ValueError('BB72 ten-error cohort requires all circuit rates')
+    if target == 50:
+        audited_cases = {str(all_rates.index(rate)) for rate in rates}
+        if (not audited_cases or receipt['target'] != target or receipt['rows'] != len(rows)
+                or receipt['cases'].keys() != audited_cases
+                or any(len(lanes) != 32 for lanes in receipt['cases'].values())):
+            raise ValueError('BB72 50-error cohort does not bind every retained rate to its audit')
     expected = {(width, rate) for width in widths for rate in rates}
     if len(rows) != len(expected) or {(int(row['k']), float(row['p'])) for row in rows} != expected or any(
-            row['status'] != 'audited' or not 10 <= int(row['logical_errors']) <= int(row['conditional_shots'])
+            row['status'] != 'audited' or not target <= int(row['logical_errors']) <= int(row['conditional_shots'])
             for row in rows):
         raise ValueError('BB72 width results are incomplete')
     for rate in rates:
@@ -132,7 +148,7 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
     work_path = f'{BASE}/standalone/bb72-ten-work.csv'
     work_receipt = f'{BASE}/standalone/bb72-ten-work.json'
     work = {}
-    if (root / work_path).is_file():
+    if target == 10 and (root / work_path).is_file():
         measured = json.loads((root / work_receipt).read_text())
         if (measured['status'] != 'passed' or measured['source_table_sha256'] != receipt['csv_sha256']
                 or measured['work_table_sha256'] != sha256((root / work_path).read_bytes()).hexdigest()):
@@ -142,7 +158,6 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
         work = {(int(row['k']), float(row['p'])): row for row in work_rows}
         if len(work_rows) != len(rows) or work.keys() != expected:
             raise ValueError('BB72 work table has incomplete or duplicated points')
-    dataset = 'tinelli-bb72-ten'
     all_points = []
     for width in widths:
         arm = f'k{width}'
@@ -162,12 +177,13 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
             measured = work.get((width, rate))
             if measured and int(measured['conditional_shots']) != n:
                 raise ValueError('BB72 work used a different conditional sample')
+            mean_sweeps = row.get('mean_sweeps') or (measured and measured['mean_sweeps'])
             points.append({'x':rate, 'y':float(row['logical_rate']),
                 'n':n, 'failures':logical,
                 'ci_low':float(row['logical_lo95']), 'ci_high':float(row['logical_hi95']),
                 'status':'complete', 'metric':'Logical observation error rate', 'mean_work':None,
                 'work_unit':None, 'type_i':logical-type_ii, 'type_ii':type_ii,
-                'mean_iterations':float(measured['mean_sweeps']) if measured else None, 'mean_seconds':None,
+                'mean_iterations':float(mean_sweeps) if mean_sweeps is not None else None, 'mean_seconds':None,
                 'metadata':{'source_evidence_path':path, 'metric':'Logical observation error rate',
                     'logical_errors':logical, 'logical_target':'reached',
                     'block_observation':{'y':float(row['block_rate']), 'ci_low':float(row['block_lo95']),
@@ -179,6 +195,13 @@ def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
         catalog['result_series'].append({'dataset_id':dataset, 'code_id':CODES['bb72'], 'circuit_id':CODES['bb72'],
             'decoder_id':did, 'source_decoder_id':arm, 'label':label, 'channel_kind':'embedded_circuit',
             'points':points, 'series_id':f'{dataset}-bb72-{arm}'})
+    if target == 50:
+        catalog['datasets'].append({'dataset_id':dataset, 'label':'Tuned BB72 aSCED · 50 logical errors',
+            'paper_id':PAPER, 'evidence_status':'controlled_comparison', 'source_path':path, 'points':all_points,
+            'assets':[asset(root,path,label='Audited results',kind='csv'),
+                      asset(root,receipt_path,label='Audit receipt',kind='receipt')],
+            'caveat':'Only rates that passed the 50-logical-error audit are included.'})
+        return
     catalog['datasets'].append({'dataset_id':dataset, 'label':'Tuned BB72 aSCED · ten logical errors',
         'paper_id':PAPER, 'evidence_status':'controlled_comparison', 'source_path':path, 'points':all_points,
         'assets':[asset(root,path,label='Audited results',kind='csv'),
