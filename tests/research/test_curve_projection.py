@@ -229,7 +229,10 @@ def test_rebuilt_catalog_uses_same_active_view_as_browser_and_preserves_retained
     from bp_registry.research.inputs import input_registry
     registry = input_registry(ROOT)
     assert len(c['codes']) == len(registry['codes'])
-    assert len(c['circuits']) == len(registry['circuits']) + 3
+    benchmark_circuits = {'tinelli-surface-memory-z', 'tinelli-color-memory-z', 'tinelli-bb72-memory-z',
+                          'bb72-pbit-fig2a'}
+    assert {r['circuit_id'] for r in c['circuits']} == {
+        r['circuit_id'] for r in registry['circuits']} | benchmark_circuits
     assert {circuit['circuit_id'] for circuit in c['circuits'] if circuit['circuit_id'].startswith('tinelli-')} == {'tinelli-surface-memory-z', 'tinelli-color-memory-z', 'tinelli-bb72-memory-z'}
     assert any(s['code_id'] == 'relay-surface-d3' for s in c['result_series'])
     assert all(len({p['x'] for p in s['points']}) >= 2 for s in view['curves'])

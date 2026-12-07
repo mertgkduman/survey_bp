@@ -224,6 +224,51 @@ function bb72StudyTables(){
   const data=record('datasets',dataset),asset=data?.assets?.find(a=>a.kind==='csv'),href=sourceURL(asset);
   if(href)item.append(el('a',{href,target:'_blank',rel:'noopener',class:'small'},`${data.label} source table`));
  }
+ function decoderOverview(){
+  const item=el('section',{class:'bb72-study','aria-labelledby':'bb72-decoder-title'});
+  item.append(el('h5',{id:'bb72-decoder-title'},'BB72 decoder comparison'),
+   el('p',{class:'small muted'},'The local results report logical error per complete Z-memory shot. The source points report logical error per logical qubit per syndrome round. The two groups use separate samples and units.'));
+  const wrap=el('div',{class:'table-wrap',tabindex:'0','aria-label':'BB72 decoder comparison results'});
+  const table=el('table',{class:'results-table bb72-comparison-table','data-bb72-table':'decoders'});
+  const head=el('thead'),groups=el('tr'),labels=el('tr');
+  groups.append(el('th',{scope:'col',rowspan:'2'},'Physical p'),
+   el('th',{scope:'colgroup',colspan:'2'},'Local · logical error per Z-memory shot'),
+   el('th',{scope:'colgroup',colspan:'2'},'Source Figure 2 · per logical qubit per syndrome round'),
+   el('th',{scope:'colgroup',colspan:'2'},'BB72 circuit measurements'));
+  for(const label of ['Tuned BP + OSD-CS7 · 400','aSCED K = 256 · 32/path','BP + OSD','Relay-BP','Beam Search','PriorTilt'])labels.append(el('th',{scope:'col'},label));
+  head.append(groups,labels);table.append(head);
+  const body=el('tbody');
+  const sourcePoint=(arm,rate)=>S.catalog.result_series.find(s=>s.dataset_id==='tinelli-bb72-pbit-reference'&&s.source_decoder_id===arm)?.points.find(p=>Math.abs(p.x-rate)<1e-8);
+  for(const rate of rates){
+   const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)));
+   const deep=lookup('tinelli-deep','tuned_bp_osd',rate);
+   let width=null;
+   for(const dataset of ['tinelli-width50','tinelli-bb72-width50','tinelli-bb72-ten']){
+    const candidate=lookup(dataset,'k256',rate);
+    if(candidate){width=candidate;break;}
+   }
+   for(const point of [deep,width]){
+    const cell=el('td');
+    if(point)cell.append(el('span',{},fmt(point.y)),el('span',{class:'bb72-count'},`${count(point.failures)} logical errors`));
+    else cell.textContent='Unavailable';
+    row.append(cell);
+   }
+   for(const arm of ['bp-osd','relay-bp']){
+    const point=sourcePoint(arm,rate),cell=el('td',{},point?fmt(point.y):'Unavailable');
+    if(point&&known(point.ci_low)&&known(point.ci_high))cell.title=`Source error bars ${fmt(point.ci_low)} to ${fmt(point.ci_high)}`;
+    row.append(cell);
+   }
+   row.append(el('td',{},'Unavailable'),el('td',{},'Unavailable'));
+   body.append(row);
+  }
+  table.append(body);wrap.append(table);item.append(wrap);
+  item.append(el('p',{class:'small muted'},'The source physical error percentages are converted to probabilities in this table. Source error bars are retained with their published interpretation. Beam Search and PriorTilt have no verified BB72 circuit points in these records.'));
+  item.append(el('a',{href:'https://arxiv.org/html/2610.17520#S4',target:'_blank',rel:'noopener',class:'small'},'Figure 2 source paper'),
+   el('a',{href:'#tinelli-bb72-pbit-reference',class:'small'},'View all supplied source curves'),
+   el('a',{href:'https://arxiv.org/abs/2611.13373',target:'_blank',rel:'noopener',class:'small'},'PriorTilt benchmarks'));
+  section.append(item);
+ }
+ decoderOverview();
  function addRateCell(row,point){
   const cell=el('td');
   if(point){
@@ -261,6 +306,26 @@ function bb72StudyTables(){
   width.body.append(row);
  }
  for(const dataset of used)sourceLink(width.item,dataset);
+ const cssSeries=S.catalog.result_series.filter(s=>s.dataset_id==='bb72-fair-beam-relay-v2'&&s.code_id==='bb72');
+ const cssArms=[['relay-g0500-i20','Relay-BP'],['beam-g0500-i05','Beam Search']];
+ if(cssArms.every(([arm])=>cssSeries.some(s=>s.source_decoder_id===arm))){
+  const css=tableView('css-decoders','BB72 code-capacity comparison',
+   'X-only CSS error model. The two decoders use shared shots, with settings selected before evaluation.',
+   ['Physical error probability','Relay-BP','Beam Search']);
+  for(const rate of [.05,.08]){
+   const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)));
+   for(const [arm] of cssArms){
+    const point=cssSeries.find(s=>s.source_decoder_id===arm)?.points.find(p=>p.x===rate);
+    const value=point?`${fmt(point.y)} · ${count(point.failures)} / ${count(point.n)}`:'Unavailable';
+    row.append(el('td',{},value));
+   }
+   css.body.append(row);
+  }
+  const dataset=record('datasets','bb72-fair-beam-relay-v2');
+  const report=dataset?.assets?.find(asset=>asset.kind==='json');
+  const href=sourceURL(report);
+  if(href)css.item.append(el('a',{href,target:'_blank',rel:'noopener',class:'small'},'BB72 code-capacity source results'));
+ }
  return section;
 }
 function paperSections(grid){
@@ -369,7 +434,7 @@ function renderCards(){
  const sections=paperSections(grid);
  for(const card of S.cards){
   reconcileCard(card);
-  const figure=figureFor(card),container=sections.get(figure?.paper_id)||grid,box=el('article',{class:'plot-card','data-plot':card.id,...(figure?{'data-figure':figure.figure_id}:{})}),heading=el('div',{class:'card-heading'});heading.append(figureHeading(figure,card));
+  const figure=figureFor(card),container=sections.get(figure?.paper_id)||grid,box=el('article',{class:'plot-card','data-plot':card.id,...(figure?{'data-figure':figure.figure_id,...(figure.figure_id==='tinelli-bb72-pbit-reference'?{id:'tinelli-bb72-pbit-reference'}:{})}:{})}),heading=el('div',{class:'card-heading'});heading.append(figureHeading(figure,card));
   if(S.cards.length>1&&!figure){const remove=el('button',{type:'button',class:'secondary','aria-label':`Remove plot ${card.id}`},'Remove');remove.onclick=()=>{S.cards=S.cards.filter(c=>c!==card);renderCards();};heading.append(remove);}box.append(heading);if(figure){box.append(el('p',{class:'small muted figure-note'},figure.note));
    const source=record('papers',figure.guest_paper_id);
    if(source&&figure.guest_paper_id!==figure.paper_id)box.append(el('a',{href:source.source_url,class:'small',target:'_blank',rel:'noopener'},source.title));
@@ -594,7 +659,7 @@ function failureTypes(point){
  }
  return pair(point.type_i,point.type_ii);
 }
-function headers(card){const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';const base=tableStart.map((label,index)=>fraction&&index===4?'All failures':fraction&&index===5?'Type I failures':label);return [...base,...(showLogicalCounts(card)?['Wrong logical predictions','Ten-error target']:[]),...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
+function headers(card){const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';const base=tableStart.map((label,index)=>fraction&&index===4?'All failures':fraction&&index===5?'Type I failures':card.figureId==='tinelli-bb72-pbit-reference'&&label==='CI'?'Source error bars':label);return [...base,...(showLogicalCounts(card)?['Wrong logical predictions','Ten-error target']:[]),...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
 function tableRows(card){
  const paired=pairedMemory(card),includeOther=showOtherWork(card),includeOsd=showOsdWork(card),includeBudget=showRuntimeBudget(card),includeLogical=showLogicalCounts(card);
  return points(card).map(({s,p})=>{

@@ -21,6 +21,27 @@ def verify_bb72_study_tables(page):
     assert '50 logical errors' in width_table.locator('tbody tr').first.locator('td').last.inner_text()
 
 
+def verify_bb72_decoder_comparison(page):
+    comparison = page.locator('[data-bb72-table=decoders]')
+    assert comparison.is_visible()
+    assert comparison.locator('tbody tr').count() == 4
+    assert 'per Z-memory shot' in comparison.inner_text()
+    assert 'per logical qubit per syndrome round' in comparison.inner_text()
+    assert all(name in comparison.inner_text() for name in
+               ('OSD-CS7', 'K = 256', 'Relay-BP', 'Beam Search', 'PriorTilt'))
+    measured = comparison.locator('tbody tr').nth(2)
+    assert '50 logical errors' in measured.inner_text()
+    assert all(measured.locator('td').nth(i).get_attribute('title') for i in (2, 3))
+    css = page.locator('[data-bb72-table=css-decoders]')
+    assert css.is_visible() and css.locator('tbody tr').count() == 2
+    assert any('512' in row for row in css.locator('tbody tr').all_text_contents())
+    figure = page.locator('[data-figure=tinelli-bb72-pbit-reference]')
+    assert figure.is_visible()
+    assert figure.locator('.curve-group[data-visible=true]').count() == 6
+    assert figure.locator('.point').count() == figure.locator('.error-bar').count() == 38
+    assert 'syndrome round' in figure.inner_text()
+
+
 def verify(output,url):
     output.mkdir(parents=True,exist_ok=False);checks=[];errors=[]
     catalog=json.loads((ROOT/'web/research/catalog.json').read_text())
@@ -33,6 +54,7 @@ def verify(output,url):
         page.goto(url+'#results');page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         page.locator('#select-paper').select_option('tinelli-2611-26395-v1')
         verify_bb72_study_tables(page)
+        verify_bb72_decoder_comparison(page)
         figures = {'tinelli-figure-3': 56, 'tinelli-tuned-100': 84,
                    'tinelli-asced-100': 56, 'tinelli-deep-400': 112}
         for figure_id, rows in figures.items():

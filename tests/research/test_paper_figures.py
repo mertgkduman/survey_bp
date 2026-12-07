@@ -224,7 +224,7 @@ def test_tinelli_source_and_followup_scopes():
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
     logical_studies = {'tinelli-deep', 'tinelli-bb72-ten', 'tinelli-bb72-width50',
                        'tinelli-width50', 'tinelli-d5-width50'}
-    assert {p['metric'] for s in series if s['dataset_id'] not in logical_studies
+    assert {p['metric'] for s in series if s['dataset_id'] not in logical_studies | {'tinelli-bb72-pbit-reference'}
             for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
     widths = figures['tinelli-bb72-ten']
@@ -298,3 +298,24 @@ def test_bb72_comparison_snapshot_preserves_the_two_width_cohorts():
     assert all(p['failures'] >= 50 and p['ci_low'] <= p['y'] <= p['ci_high'] and p['mean_iterations'] > 0
                for points in resolved.values() for p in points)
     assert [p['failures'] for p in resolved['k256']] == [50, 50, 50]
+
+
+def test_bb72_pbit_points_preserve_source_units_and_error_bars():
+    from bp_registry.research.catalog import _asset
+    from bp_registry.research.tinelli_catalog import add_bb72_pbit_reference
+
+    catalog = {'circuits': [], 'datasets': [], 'decoders': [], 'result_series': []}
+    add_bb72_pbit_reference(catalog, ROOT, _asset)
+    series = {s['source_decoder_id']: s['points'] for s in catalog['result_series']}
+    assert {arm: len(points) for arm, points in series.items()} == {
+        'bp-osd': 4, 'relay-bp': 9, 'cascade': 5, 'tesseract': 10, 'p-bit': 5, 'correlated-p-bit': 5,
+    }
+    assert catalog['circuits'][0]['circuit_id'] == 'bb72-pbit-fig2a'
+    assert all(p['n'] is None and p['failures'] is None for points in series.values() for p in points)
+    assert all(p['metric'] == 'Logical error per logical qubit per syndrome round'
+               for points in series.values() for p in points)
+    relay = series['relay-bp'][0]
+    assert relay['x'] == 0.1000000112 / 100.
+    assert relay['y'] == 1.411883555e-06
+    assert relay['ci_low'] == relay['y'] - 1.861987016e-07
+    assert relay['ci_high'] == relay['y'] + 2.041667134e-07

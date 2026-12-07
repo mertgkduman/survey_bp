@@ -596,6 +596,34 @@
       ],
       "show_additional_by_default": true,
       "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
+      "figure_id": "tinelli-bb72-pbit-reference",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "BB72 · p-bit Figure 2(a) · circuit reference rates",
+      "note": "Supplied paper points and asymmetric error bars. The physical axis uses probability. Rates are per logical qubit per syndrome round on the source circuits.",
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/BB72-PBIT-REFERENCE.md",
+      "source_figure": "2a",
+      "code_ids": [
+        "bb72-pbit-fig2a"
+      ],
+      "rate_label": "Logical error per logical qubit per syndrome round",
+      "show_additional_by_default": true,
+      "reproduction_rules": [],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-bb72-pbit-reference",
+          "source_decoder_ids": [
+            "bp-osd",
+            "relay-bp",
+            "cascade",
+            "tesseract",
+            "p-bit",
+            "correlated-p-bit"
+          ]
+        }
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
     }
   ],
   "paper_views": {

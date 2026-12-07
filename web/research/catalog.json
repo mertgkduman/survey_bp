@@ -485,6 +485,11 @@
       "circuit_id": "tinelli-bb72-memory-z",
       "comparison_label": "BB72 \u00b7 Z memory",
       "label": "BB72 \u00b7 Z memory"
+    },
+    {
+      "circuit_id": "bb72-pbit-fig2a",
+      "comparison_label": "BB72 \u00b7 p-bit Figure 2(a)",
+      "label": "BB72 \u00b7 p-bit Figure 2(a) circuit memory"
     }
   ],
   "codes": [
@@ -185814,6 +185819,873 @@
         }
       ],
       "source_path": "data/reproductions/tinelli-2611-26395/standalone/width50-audited.csv"
+    },
+    {
+      "assets": [
+        {
+          "availability": "tracked",
+          "kind": "csv",
+          "label": "Source points and error bars",
+          "local_storage_path": null,
+          "path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+          "sha256": "6700d113c7d6159c3d5cddd341ed411f7fd64fed6d6dee673fe60213b6752ee2",
+          "url": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv"
+        },
+        {
+          "availability": "tracked",
+          "kind": "report",
+          "label": "Figure provenance",
+          "local_storage_path": null,
+          "path": "data/reproductions/tinelli-2611-26395/standalone/BB72-PBIT-REFERENCE.md",
+          "sha256": "b824f78670b09ff4e4acab56e24e85d0e9a5f6aa2eadb7571628ef734486587d",
+          "url": "data/reproductions/tinelli-2611-26395/standalone/BB72-PBIT-REFERENCE.md"
+        }
+      ],
+      "caveat": "Source rates per logical qubit per syndrome round from the supplied figure.",
+      "dataset_id": "tinelli-bb72-pbit-reference",
+      "evidence_status": "source_reported",
+      "label": "p-bit Figure 2(a) \u00b7 BB72 source points",
+      "paper_id": "tinelli-2611-26395-v1",
+      "points": [
+        {
+          "ci_high": 3.664077482e-05,
+          "ci_low": 2.7992142309e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000112,
+            "source_error_minus": 4.130426251e-06,
+            "source_error_plus": 4.51820626e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000112,
+          "y": 3.212256856e-05
+        },
+        {
+          "ci_high": 0.00013836953533,
+          "ci_low": 0.00010702370689000001,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1500000178,
+            "source_error_minus": 1.500201821e-05,
+            "source_error_plus": 1.634381023e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001500000178,
+          "y": 0.0001220257251
+        },
+        {
+          "ci_high": 0.00035685707855,
+          "ci_low": 0.00027441160353,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 3.941652307e-05,
+            "source_error_plus": 4.302895195e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 0.0003138281266
+        },
+        {
+          "ci_high": 0.00083835129245,
+          "ci_low": 0.0006976288515799999,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2500000061,
+            "source_error_minus": 6.819752002e-05,
+            "source_error_plus": 7.252492085e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0025000000610000002,
+          "y": 0.0007658263716
+        },
+        {
+          "ci_high": 1.6160502684e-06,
+          "ci_low": 1.2256848533999999e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000112,
+            "source_error_minus": 1.861987016e-07,
+            "source_error_plus": 2.041667134e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000112,
+          "y": 1.411883555e-06
+        },
+        {
+          "ci_high": 7.3552808584e-06,
+          "ci_low": 5.619251052e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1500000178,
+            "source_error_minus": 8.29107039e-07,
+            "source_error_plus": 9.069227674e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001500000178,
+          "y": 6.448358091e-06
+        },
+        {
+          "ci_high": 2.2633626023e-05,
+          "ci_low": 1.7554982049000003e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 2.431885041e-06,
+            "source_error_plus": 2.646758933e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 1.998686709e-05
+        },
+        {
+          "ci_high": 4.7931702954e-05,
+          "ci_low": 3.9987223261e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2500000061,
+            "source_error_minus": 3.852321189e-06,
+            "source_error_plus": 4.092158504e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0025000000610000002,
+          "y": 4.383954445e-05
+        },
+        {
+          "ci_high": 0.000103658203358,
+          "ci_low": 8.6508584793e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3000000024,
+            "source_error_minus": 8.316347047e-06,
+            "source_error_plus": 8.833271518e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0030000000240000004,
+          "y": 9.482493184e-05
+        },
+        {
+          "ci_high": 0.00020321227423,
+          "ci_low": 0.00016951935349,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.349999989,
+            "source_error_minus": 1.633741321e-05,
+            "source_error_plus": 1.735550753e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00349999989,
+          "y": 0.0001858567667
+        },
+        {
+          "ci_high": 0.00038740831775,
+          "ci_low": 0.00032205691882999997,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3999999851,
+            "source_error_minus": 3.166872387e-05,
+            "source_error_plus": 3.368267505e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003999999851,
+          "y": 0.0003537256427
+        },
+        {
+          "ci_high": 0.00061119964647,
+          "ci_low": 0.0005074132167,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4499999745,
+            "source_error_minus": 5.02798401e-05,
+            "source_error_plus": 5.350658967e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004499999745,
+          "y": 0.0005576930568
+        },
+        {
+          "ci_high": 0.0009571803488799999,
+          "ci_low": 0.00079549425604,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.500000028,
+            "source_error_minus": 7.834025596e-05,
+            "source_error_plus": 8.334583688e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00500000028,
+          "y": 0.000873834512
+        },
+        {
+          "ci_high": 9.415276035e-07,
+          "ci_low": 7.012543628999999e-07,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000042,
+            "source_error_minus": 1.14244551e-07,
+            "source_error_plus": 1.260286896e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000042,
+          "y": 8.154989139e-07
+        },
+        {
+          "ci_high": 1.1397659405e-05,
+          "ci_low": 9.369022986900001e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 9.812009131e-07,
+            "source_error_plus": 1.047435505e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 1.03502239e-05
+        },
+        {
+          "ci_high": 7.237437722e-05,
+          "ci_low": 5.9491033384999995e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3000000024,
+            "source_error_minus": 6.231261215e-06,
+            "source_error_plus": 6.65208262e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0030000000240000004,
+          "y": 6.57222946e-05
+        },
+        {
+          "ci_high": 0.00024113350191,
+          "ci_low": 0.00019819419007,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3999999851,
+            "source_error_minus": 2.076760803e-05,
+            "source_error_plus": 2.217170381e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003999999851,
+          "y": 0.0002189617981
+        },
+        {
+          "ci_high": 0.00088008902876,
+          "ci_low": 0.0007231358820900001,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.500000028,
+            "source_error_minus": 7.589798171e-05,
+            "source_error_plus": 8.105516496e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00500000028,
+          "y": 0.0007990338638
+        },
+        {
+          "ci_high": 6.5463205364e-07,
+          "ci_low": 4.998054827899999e-07,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000112,
+            "source_error_minus": 7.393518101e-08,
+            "source_error_plus": 8.089138984e-08,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000112,
+          "y": 5.737406638e-07
+        },
+        {
+          "ci_high": 3.3140845332e-06,
+          "ci_low": 2.5169827181999997e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1500000178,
+            "source_error_minus": 3.802946038e-07,
+            "source_error_plus": 4.168072112e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001500000178,
+          "y": 2.897277322e-06
+        },
+        {
+          "ci_high": 9.269786279999999e-06,
+          "ci_low": 7.059027399e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 1.055237699e-06,
+            "source_error_plus": 1.155521182e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 8.114265098e-06
+        },
+        {
+          "ci_high": 2.3927633923e-05,
+          "ci_low": 1.9711415860000002e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2500000061,
+            "source_error_minus": 2.040032e-06,
+            "source_error_plus": 2.176186063e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0025000000610000002,
+          "y": 2.175144786e-05
+        },
+        {
+          "ci_high": 5.1919270892e-05,
+          "ci_low": 4.2850200275000005e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3000000024,
+            "source_error_minus": 4.389470855e-06,
+            "source_error_plus": 4.679599762e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0030000000240000004,
+          "y": 4.723967113e-05
+        },
+        {
+          "ci_high": 0.000103558979862,
+          "ci_low": 8.5408346307e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.349999989,
+            "source_error_minus": 8.783910113e-06,
+            "source_error_plus": 9.366723442e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00349999989,
+          "y": 9.419225642e-05
+        },
+        {
+          "ci_high": 0.00017974386205,
+          "ci_low": 0.00014820048193999998,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3999999851,
+            "source_error_minus": 1.526425216e-05,
+            "source_error_plus": 1.627912795e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003999999851,
+          "y": 0.0001634647341
+        },
+        {
+          "ci_high": 0.00032390516007000004,
+          "ci_low": 0.00026735496612,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4499999745,
+            "source_error_minus": 2.736973588e-05,
+            "source_error_plus": 2.918045807e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004499999745,
+          "y": 0.000294724702
+        },
+        {
+          "ci_high": 0.00061356114775,
+          "ci_low": 0.00050671522424,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.500000028,
+            "source_error_minus": 5.171502296e-05,
+            "source_error_plus": 5.513090055e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00500000028,
+          "y": 0.0005584302472
+        },
+        {
+          "ci_high": 0.00105749170662,
+          "ci_low": 0.0008727419840899999,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.5500000856,
+            "source_error_minus": 8.940441561e-05,
+            "source_error_plus": 9.534530692e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.005500000856000001,
+          "y": 0.0009621463997
+        },
+        {
+          "ci_high": 2.2093968e-06,
+          "ci_low": 1.5521619e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1,
+            "source_error_minus": 2.996901e-07,
+            "source_error_plus": 3.575448e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001,
+          "y": 1.851852e-06
+        },
+        {
+          "ci_high": 3.136422e-05,
+          "ci_low": 2.7122791e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2,
+            "source_error_minus": 2.043879e-06,
+            "source_error_plus": 2.19755e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002,
+          "y": 2.916667e-05
+        },
+        {
+          "ci_high": 0.00018132442799999998,
+          "ci_low": 0.000163571439,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3,
+            "source_error_minus": 8.650761e-06,
+            "source_error_plus": 9.102228e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003,
+          "y": 0.0001722222
+        },
+        {
+          "ci_high": 0.00062583737,
+          "ci_low": 0.00057429403,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4,
+            "source_error_minus": 2.524297e-05,
+            "source_error_plus": 2.630037e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004,
+          "y": 0.000599537
+        },
+        {
+          "ci_high": 0.00155656271,
+          "ci_low": 0.00144525181,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.5,
+            "source_error_minus": 5.474819e-05,
+            "source_error_plus": 5.656271e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.005,
+          "y": 0.0015
+        },
+        {
+          "ci_high": 2.2459588e-07,
+          "ci_low": 1.342001e-07,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1,
+            "source_error_minus": 3.9411e-08,
+            "source_error_plus": 5.098478e-08,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001,
+          "y": 1.736111e-07
+        },
+        {
+          "ci_high": 3.8579059e-06,
+          "ci_low": 2.4691848e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2,
+            "source_error_minus": 6.172352e-07,
+            "source_error_plus": 7.714859e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002,
+          "y": 3.08642e-06
+        },
+        {
+          "ci_high": 3.3566978e-05,
+          "ci_low": 2.6153254e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3,
+            "source_error_minus": 3.476376e-06,
+            "source_error_plus": 3.937348e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003,
+          "y": 2.962963e-05
+        },
+        {
+          "ci_high": 0.00013755510000000001,
+          "ci_low": 0.00011358138,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4,
+            "source_error_minus": 1.141862e-05,
+            "source_error_plus": 1.25551e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004,
+          "y": 0.000125
+        },
+        {
+          "ci_high": 0.00051776466,
+          "ci_low": 0.00045198113,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.5,
+            "source_error_minus": 3.181517e-05,
+            "source_error_plus": 3.396836e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.005,
+          "y": 0.0004837963
+        }
+      ],
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+      "source_url": "https://arxiv.org/html/2610.17520#S4"
     }
   ],
   "decoders": [
@@ -266812,6 +267684,60 @@
       "decoder_id": "tinelli-width50-k256",
       "evidence_status": "controlled_comparison",
       "label": "Tuned aSCED K=256 \u00b7 32 sweeps/path"
+    },
+    {
+      "configuration": {
+        "arm": "bp-osd",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv"
+      },
+      "decoder_id": "tinelli-bb72-pbit-reference-bp-osd",
+      "evidence_status": "source_reported",
+      "label": "BP+OSD"
+    },
+    {
+      "configuration": {
+        "arm": "relay-bp",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv"
+      },
+      "decoder_id": "tinelli-bb72-pbit-reference-relay-bp",
+      "evidence_status": "source_reported",
+      "label": "Relay-BP"
+    },
+    {
+      "configuration": {
+        "arm": "cascade",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv"
+      },
+      "decoder_id": "tinelli-bb72-pbit-reference-cascade",
+      "evidence_status": "source_reported",
+      "label": "Cascade"
+    },
+    {
+      "configuration": {
+        "arm": "tesseract",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv"
+      },
+      "decoder_id": "tinelli-bb72-pbit-reference-tesseract",
+      "evidence_status": "source_reported",
+      "label": "Tesseract"
+    },
+    {
+      "configuration": {
+        "arm": "p-bit",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv"
+      },
+      "decoder_id": "tinelli-bb72-pbit-reference-p-bit",
+      "evidence_status": "source_reported",
+      "label": "p-bit decoder"
+    },
+    {
+      "configuration": {
+        "arm": "correlated-p-bit",
+        "source": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv"
+      },
+      "decoder_id": "tinelli-bb72-pbit-reference-correlated-p-bit",
+      "evidence_status": "source_reported",
+      "label": "Correlated p-bit decoder"
     }
   ],
   "experiments": [
@@ -274242,6 +275168,34 @@
       ],
       "source_figure": "5",
       "source_path": "data/reproductions/wursthorn-2605-06547/paper-points.csv"
+    },
+    {
+      "code_ids": [
+        "bb72-pbit-fig2a"
+      ],
+      "figure_id": "tinelli-bb72-pbit-reference",
+      "guest_paper_id": "tinelli-2611-26395-v1",
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-bb72-pbit-reference",
+          "source_decoder_ids": [
+            "bp-osd",
+            "relay-bp",
+            "cascade",
+            "tesseract",
+            "p-bit",
+            "correlated-p-bit"
+          ]
+        }
+      ],
+      "label": "BB72 \u00b7 p-bit Figure 2(a) \u00b7 circuit reference rates",
+      "note": "Supplied paper points and asymmetric error bars. The physical axis uses probability. Rates are per logical qubit per syndrome round on the source circuits.",
+      "paper_id": "tinelli-2611-26395-v1",
+      "rate_label": "Logical error per logical qubit per syndrome round",
+      "reproduction_rules": [],
+      "show_additional_by_default": true,
+      "source_figure": "2a",
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/BB72-PBIT-REFERENCE.md"
     }
   ],
   "papers": [
@@ -477098,6 +478052,914 @@
       ],
       "series_id": "tinelli-width50:tinelli-surface-memory-z:tinelli-width50-k256",
       "source_decoder_id": "k256"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "bb72-pbit-fig2a",
+      "code_id": "bb72-pbit-fig2a",
+      "dataset_id": "tinelli-bb72-pbit-reference",
+      "decoder_id": "tinelli-bb72-pbit-reference-bp-osd",
+      "label": "BP+OSD",
+      "points": [
+        {
+          "ci_high": 3.664077482e-05,
+          "ci_low": 2.7992142309e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000112,
+            "source_error_minus": 4.130426251e-06,
+            "source_error_plus": 4.51820626e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000112,
+          "y": 3.212256856e-05
+        },
+        {
+          "ci_high": 0.00013836953533,
+          "ci_low": 0.00010702370689000001,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1500000178,
+            "source_error_minus": 1.500201821e-05,
+            "source_error_plus": 1.634381023e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001500000178,
+          "y": 0.0001220257251
+        },
+        {
+          "ci_high": 0.00035685707855,
+          "ci_low": 0.00027441160353,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 3.941652307e-05,
+            "source_error_plus": 4.302895195e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 0.0003138281266
+        },
+        {
+          "ci_high": 0.00083835129245,
+          "ci_low": 0.0006976288515799999,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2500000061,
+            "source_error_minus": 6.819752002e-05,
+            "source_error_plus": 7.252492085e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0025000000610000002,
+          "y": 0.0007658263716
+        }
+      ],
+      "series_id": "tinelli-bb72-pbit-reference-bp-osd",
+      "source_decoder_id": "bp-osd"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "bb72-pbit-fig2a",
+      "code_id": "bb72-pbit-fig2a",
+      "dataset_id": "tinelli-bb72-pbit-reference",
+      "decoder_id": "tinelli-bb72-pbit-reference-relay-bp",
+      "label": "Relay-BP",
+      "points": [
+        {
+          "ci_high": 1.6160502684e-06,
+          "ci_low": 1.2256848533999999e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000112,
+            "source_error_minus": 1.861987016e-07,
+            "source_error_plus": 2.041667134e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000112,
+          "y": 1.411883555e-06
+        },
+        {
+          "ci_high": 7.3552808584e-06,
+          "ci_low": 5.619251052e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1500000178,
+            "source_error_minus": 8.29107039e-07,
+            "source_error_plus": 9.069227674e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001500000178,
+          "y": 6.448358091e-06
+        },
+        {
+          "ci_high": 2.2633626023e-05,
+          "ci_low": 1.7554982049000003e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 2.431885041e-06,
+            "source_error_plus": 2.646758933e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 1.998686709e-05
+        },
+        {
+          "ci_high": 4.7931702954e-05,
+          "ci_low": 3.9987223261e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2500000061,
+            "source_error_minus": 3.852321189e-06,
+            "source_error_plus": 4.092158504e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0025000000610000002,
+          "y": 4.383954445e-05
+        },
+        {
+          "ci_high": 0.000103658203358,
+          "ci_low": 8.6508584793e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3000000024,
+            "source_error_minus": 8.316347047e-06,
+            "source_error_plus": 8.833271518e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0030000000240000004,
+          "y": 9.482493184e-05
+        },
+        {
+          "ci_high": 0.00020321227423,
+          "ci_low": 0.00016951935349,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.349999989,
+            "source_error_minus": 1.633741321e-05,
+            "source_error_plus": 1.735550753e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00349999989,
+          "y": 0.0001858567667
+        },
+        {
+          "ci_high": 0.00038740831775,
+          "ci_low": 0.00032205691882999997,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3999999851,
+            "source_error_minus": 3.166872387e-05,
+            "source_error_plus": 3.368267505e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003999999851,
+          "y": 0.0003537256427
+        },
+        {
+          "ci_high": 0.00061119964647,
+          "ci_low": 0.0005074132167,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4499999745,
+            "source_error_minus": 5.02798401e-05,
+            "source_error_plus": 5.350658967e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004499999745,
+          "y": 0.0005576930568
+        },
+        {
+          "ci_high": 0.0009571803488799999,
+          "ci_low": 0.00079549425604,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.500000028,
+            "source_error_minus": 7.834025596e-05,
+            "source_error_plus": 8.334583688e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00500000028,
+          "y": 0.000873834512
+        }
+      ],
+      "series_id": "tinelli-bb72-pbit-reference-relay-bp",
+      "source_decoder_id": "relay-bp"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "bb72-pbit-fig2a",
+      "code_id": "bb72-pbit-fig2a",
+      "dataset_id": "tinelli-bb72-pbit-reference",
+      "decoder_id": "tinelli-bb72-pbit-reference-cascade",
+      "label": "Cascade",
+      "points": [
+        {
+          "ci_high": 9.415276035e-07,
+          "ci_low": 7.012543628999999e-07,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000042,
+            "source_error_minus": 1.14244551e-07,
+            "source_error_plus": 1.260286896e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000042,
+          "y": 8.154989139e-07
+        },
+        {
+          "ci_high": 1.1397659405e-05,
+          "ci_low": 9.369022986900001e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 9.812009131e-07,
+            "source_error_plus": 1.047435505e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 1.03502239e-05
+        },
+        {
+          "ci_high": 7.237437722e-05,
+          "ci_low": 5.9491033384999995e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3000000024,
+            "source_error_minus": 6.231261215e-06,
+            "source_error_plus": 6.65208262e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0030000000240000004,
+          "y": 6.57222946e-05
+        },
+        {
+          "ci_high": 0.00024113350191,
+          "ci_low": 0.00019819419007,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3999999851,
+            "source_error_minus": 2.076760803e-05,
+            "source_error_plus": 2.217170381e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003999999851,
+          "y": 0.0002189617981
+        },
+        {
+          "ci_high": 0.00088008902876,
+          "ci_low": 0.0007231358820900001,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.500000028,
+            "source_error_minus": 7.589798171e-05,
+            "source_error_plus": 8.105516496e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00500000028,
+          "y": 0.0007990338638
+        }
+      ],
+      "series_id": "tinelli-bb72-pbit-reference-cascade",
+      "source_decoder_id": "cascade"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "bb72-pbit-fig2a",
+      "code_id": "bb72-pbit-fig2a",
+      "dataset_id": "tinelli-bb72-pbit-reference",
+      "decoder_id": "tinelli-bb72-pbit-reference-tesseract",
+      "label": "Tesseract",
+      "points": [
+        {
+          "ci_high": 6.5463205364e-07,
+          "ci_low": 4.998054827899999e-07,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1000000112,
+            "source_error_minus": 7.393518101e-08,
+            "source_error_plus": 8.089138984e-08,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001000000112,
+          "y": 5.737406638e-07
+        },
+        {
+          "ci_high": 3.3140845332e-06,
+          "ci_low": 2.5169827181999997e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1500000178,
+            "source_error_minus": 3.802946038e-07,
+            "source_error_plus": 4.168072112e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001500000178,
+          "y": 2.897277322e-06
+        },
+        {
+          "ci_high": 9.269786279999999e-06,
+          "ci_low": 7.059027399e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2000000146,
+            "source_error_minus": 1.055237699e-06,
+            "source_error_plus": 1.155521182e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002000000146,
+          "y": 8.114265098e-06
+        },
+        {
+          "ci_high": 2.3927633923e-05,
+          "ci_low": 1.9711415860000002e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2500000061,
+            "source_error_minus": 2.040032e-06,
+            "source_error_plus": 2.176186063e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0025000000610000002,
+          "y": 2.175144786e-05
+        },
+        {
+          "ci_high": 5.1919270892e-05,
+          "ci_low": 4.2850200275000005e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3000000024,
+            "source_error_minus": 4.389470855e-06,
+            "source_error_plus": 4.679599762e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.0030000000240000004,
+          "y": 4.723967113e-05
+        },
+        {
+          "ci_high": 0.000103558979862,
+          "ci_low": 8.5408346307e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.349999989,
+            "source_error_minus": 8.783910113e-06,
+            "source_error_plus": 9.366723442e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00349999989,
+          "y": 9.419225642e-05
+        },
+        {
+          "ci_high": 0.00017974386205,
+          "ci_low": 0.00014820048193999998,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3999999851,
+            "source_error_minus": 1.526425216e-05,
+            "source_error_plus": 1.627912795e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003999999851,
+          "y": 0.0001634647341
+        },
+        {
+          "ci_high": 0.00032390516007000004,
+          "ci_low": 0.00026735496612,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4499999745,
+            "source_error_minus": 2.736973588e-05,
+            "source_error_plus": 2.918045807e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004499999745,
+          "y": 0.000294724702
+        },
+        {
+          "ci_high": 0.00061356114775,
+          "ci_low": 0.00050671522424,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.500000028,
+            "source_error_minus": 5.171502296e-05,
+            "source_error_plus": 5.513090055e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.00500000028,
+          "y": 0.0005584302472
+        },
+        {
+          "ci_high": 0.00105749170662,
+          "ci_low": 0.0008727419840899999,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.5500000856,
+            "source_error_minus": 8.940441561e-05,
+            "source_error_plus": 9.534530692e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.005500000856000001,
+          "y": 0.0009621463997
+        }
+      ],
+      "series_id": "tinelli-bb72-pbit-reference-tesseract",
+      "source_decoder_id": "tesseract"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "bb72-pbit-fig2a",
+      "code_id": "bb72-pbit-fig2a",
+      "dataset_id": "tinelli-bb72-pbit-reference",
+      "decoder_id": "tinelli-bb72-pbit-reference-p-bit",
+      "label": "p-bit decoder",
+      "points": [
+        {
+          "ci_high": 2.2093968e-06,
+          "ci_low": 1.5521619e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1,
+            "source_error_minus": 2.996901e-07,
+            "source_error_plus": 3.575448e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001,
+          "y": 1.851852e-06
+        },
+        {
+          "ci_high": 3.136422e-05,
+          "ci_low": 2.7122791e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2,
+            "source_error_minus": 2.043879e-06,
+            "source_error_plus": 2.19755e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002,
+          "y": 2.916667e-05
+        },
+        {
+          "ci_high": 0.00018132442799999998,
+          "ci_low": 0.000163571439,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3,
+            "source_error_minus": 8.650761e-06,
+            "source_error_plus": 9.102228e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003,
+          "y": 0.0001722222
+        },
+        {
+          "ci_high": 0.00062583737,
+          "ci_low": 0.00057429403,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4,
+            "source_error_minus": 2.524297e-05,
+            "source_error_plus": 2.630037e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004,
+          "y": 0.000599537
+        },
+        {
+          "ci_high": 0.00155656271,
+          "ci_low": 0.00144525181,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.5,
+            "source_error_minus": 5.474819e-05,
+            "source_error_plus": 5.656271e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.005,
+          "y": 0.0015
+        }
+      ],
+      "series_id": "tinelli-bb72-pbit-reference-p-bit",
+      "source_decoder_id": "p-bit"
+    },
+    {
+      "channel_kind": "embedded_circuit",
+      "circuit_id": "bb72-pbit-fig2a",
+      "code_id": "bb72-pbit-fig2a",
+      "dataset_id": "tinelli-bb72-pbit-reference",
+      "decoder_id": "tinelli-bb72-pbit-reference-correlated-p-bit",
+      "label": "Correlated p-bit decoder",
+      "points": [
+        {
+          "ci_high": 2.2459588e-07,
+          "ci_low": 1.342001e-07,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.1,
+            "source_error_minus": 3.9411e-08,
+            "source_error_plus": 5.098478e-08,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.001,
+          "y": 1.736111e-07
+        },
+        {
+          "ci_high": 3.8579059e-06,
+          "ci_low": 2.4691848e-06,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.2,
+            "source_error_minus": 6.172352e-07,
+            "source_error_plus": 7.714859e-07,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.002,
+          "y": 3.08642e-06
+        },
+        {
+          "ci_high": 3.3566978e-05,
+          "ci_low": 2.6153254e-05,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.3,
+            "source_error_minus": 3.476376e-06,
+            "source_error_plus": 3.937348e-06,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.003,
+          "y": 2.962963e-05
+        },
+        {
+          "ci_high": 0.00013755510000000001,
+          "ci_low": 0.00011358138,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.4,
+            "source_error_minus": 1.141862e-05,
+            "source_error_plus": 1.25551e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.004,
+          "y": 0.000125
+        },
+        {
+          "ci_high": 0.00051776466,
+          "ci_low": 0.00045198113,
+          "failures": null,
+          "metadata": {
+            "cohort_kind": "tinelli-bb72-pbit-reference",
+            "denominator_definition": "per logical qubit per syndrome round",
+            "metric": "Logical error per logical qubit per syndrome round",
+            "source_axis_percent": 0.5,
+            "source_error_minus": 3.181517e-05,
+            "source_error_plus": 3.396836e-05,
+            "source_evidence_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-pbit-fig2a-points.csv",
+            "source_figure": "2a",
+            "source_url": "https://arxiv.org/html/2610.17520#S4",
+            "uncertainty_method": "Asymmetric bars retained from the supplied figure"
+          },
+          "metric": "Logical error per logical qubit per syndrome round",
+          "n": null,
+          "status": "complete",
+          "x": 0.005,
+          "y": 0.0004837963
+        }
+      ],
+      "series_id": "tinelli-bb72-pbit-reference-correlated-p-bit",
+      "source_decoder_id": "correlated-p-bit"
     }
   ],
   "schema_version": 1,

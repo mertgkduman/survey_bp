@@ -107,6 +107,7 @@ def add_tinelli_results(catalog: dict, root: Path, asset) -> None:
             ])
         catalog['datasets'].append({'dataset_id':dataset, 'label':title, 'paper_id':PAPER, 'evidence_status':status, 'source_path':path, 'points':[point for points in groups.values() for point in points], 'assets':assets, 'caveat':'Audited retained circuit-memory results.'})
     add_bb72_width_results(catalog, root, asset)
+    add_bb72_pbit_reference(catalog, root, asset)
 
 
 def add_bb72_width_results(catalog: dict, root: Path, asset) -> None:
@@ -215,3 +216,67 @@ def _add_bb72_width_cohort(catalog: dict, root: Path, asset, dataset: str, targe
             asset(root, work_path, label='Audited mean BP sweeps', kind='csv'),
             asset(root, work_receipt, label='Sweep audit receipt', kind='receipt'),
         ])
+
+
+BB72_PBIT_DATASET = 'tinelli-bb72-pbit-reference'
+BB72_PBIT_CIRCUIT = 'bb72-pbit-fig2a'
+BB72_PBIT_LABELS = {
+    'bp-osd': 'BP+OSD', 'relay-bp': 'Relay-BP', 'cascade': 'Cascade',
+    'tesseract': 'Tesseract', 'p-bit': 'p-bit decoder', 'correlated-p-bit': 'Correlated p-bit decoder',
+}
+
+
+def add_bb72_pbit_reference(catalog: dict, root: Path, asset) -> None:
+    """Retain the supplied figure's coordinates and asymmetric error bars."""
+    base = f'{BASE}/standalone'
+    source_path = f'{base}/bb72-pbit-fig2a-points.csv'
+    report = f'{base}/BB72-PBIT-REFERENCE.md'
+    dataset = BB72_PBIT_DATASET
+    circuit = BB72_PBIT_CIRCUIT
+    metric = 'Logical error per logical qubit per syndrome round'
+    status = 'source_reported'
+    source_url = 'https://arxiv.org/html/2610.17520#S4'
+    grouped = defaultdict(list)
+    coordinates = set()
+    with (root / source_path).open(newline='') as stream:
+        for row in csv.DictReader(stream):
+            decoder = row['decoder']
+            percent, rate, plus, minus = (float(row[k]) for k in
+                                           ('p_axis_percent', 'logical_error_rate', 'error_plus', 'error_minus'))
+            if (decoder not in BB72_PBIT_LABELS or (decoder, percent) in coordinates
+                    or not 0 < percent < 1 or not 0 < rate - minus <= rate <= rate + plus < 1):
+                raise ValueError('Invalid or duplicated BB72 Figure 2(a) point')
+            coordinates.add((decoder, percent))
+            grouped[decoder].append({
+                'x': percent / 100., 'y': rate, 'n': None, 'failures': None,
+                'ci_low': rate - minus, 'ci_high': rate + plus, 'status': 'complete', 'metric': metric,
+                'metadata': {'source_evidence_path': source_path, 'source_figure': '2a',
+                             'source_url': source_url, 'metric': metric, 'source_axis_percent': percent,
+                             'source_error_plus': plus, 'source_error_minus': minus,
+                             'denominator_definition': 'per logical qubit per syndrome round',
+                             'uncertainty_method': 'Asymmetric bars retained from the supplied figure',
+                             'cohort_kind': dataset},
+            })
+    if [len(grouped[arm]) for arm in BB72_PBIT_LABELS] != [4, 9, 5, 10, 5, 5]:
+        raise ValueError('Incomplete BB72 Figure 2(a) series')
+    catalog['circuits'].append({
+        'circuit_id': circuit, 'label': 'BB72 · p-bit Figure 2(a) circuit memory',
+        'comparison_label': 'BB72 · p-bit Figure 2(a)',
+    })
+    for arm, label in BB72_PBIT_LABELS.items():
+        did = f'{dataset}-{arm}'
+        catalog['decoders'].append({'decoder_id': did, 'label': label, 'evidence_status': status,
+                                    'configuration': {'source': source_path, 'arm': arm}})
+        catalog['result_series'].append({
+            'dataset_id': dataset, 'code_id': circuit, 'circuit_id': circuit, 'decoder_id': did,
+            'source_decoder_id': arm, 'label': label, 'channel_kind': 'embedded_circuit',
+            'points': grouped[arm], 'series_id': did,
+        })
+    catalog['datasets'].append({
+        'dataset_id': dataset, 'label': 'p-bit Figure 2(a) · BB72 source points', 'paper_id': PAPER,
+        'evidence_status': status, 'source_path': source_path, 'source_url': source_url,
+        'points': [point for arm in BB72_PBIT_LABELS for point in grouped[arm]],
+        'assets': [asset(root, source_path, label='Source points and error bars', kind='csv'),
+                   asset(root, report, label='Figure provenance', kind='report')],
+        'caveat': 'Source rates per logical qubit per syndrome round from the supplied figure.',
+    })
