@@ -35,8 +35,8 @@ def progress(root, failures=()):
              "| --- | ---: | ---: | --- | --- | --- |"]
     for case, (basis, p) in enumerate(CASES):
         dest = folder(root, case)
-        stop = load_if_present(dest / "stop.json")
-        summary = stop or load_if_present(dest / "progress.json")
+        stop = load_if_present(dest / "stop.json", None)
+        summary = stop or load_if_present(dest / "progress.json", None)
         gate = (dest / "qualification.json").is_file()
         exact = len(list((dest / "exact").glob("[0-9][0-9].json")))
         audits = len(list((dest / "audit").glob("[0-9][0-9].json")))
