@@ -406,6 +406,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261209-qk6 | Write the Tinelli mixed-alphabet DEM tuning manuscript subsubsection | 2026-12-09 | ec41d30f | Results reconciled and IEEEtran compile passed | [261209-qk6](./quick/261209-qk6-write-the-tinelli-mixed-alphabet-dem-tun/) |
 | 261207-imk | Verify the BB72 release and recover the last logical-error point | 2026-12-07 | da69ce60 | Live curve verified and logical-error sampling resumed | [261207-imk](./quick/261207-imk-recover-the-last-tinelli-bb72-logical-er/) |
 | 261204-dqc | Resolve all four BB72 K=256 block-failure points | 2026-12-06 | da69ce60 | All four live points audited at 50 block failures | [261204-dqc](./quick/261204-dqc-continue-the-tinelli-bb72-k256-curve-to-/) |
 | 261204-jdw | Align builder notation with BP literature | 2026-12-04 | 1aaa3376, 6fa935ee | Browser and GitHub Pages verified | [261204-jdw](./quick/261204-jdw-align-builder-notation-with-bp-literatur/) |
