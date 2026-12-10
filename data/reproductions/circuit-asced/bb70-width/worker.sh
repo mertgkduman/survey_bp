@@ -8,7 +8,9 @@ case_id="${4:-}"
 driver="$root/frozen/data/reproductions/circuit-asced/bb70-width"
 export PYTHONPATH="$root/frozen/src"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
-export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$root/numba"
+export PYTHONDONTWRITEBYTECODE=1
+export NUMBA_CACHE_DIR="${SLURM_TMPDIR:-${TMPDIR:-/tmp}}/bb70-numba-$UID-${SLURM_JOB_ID:-manual}"
+mkdir -p "$NUMBA_CACHE_DIR"
 cd "$root/frozen"
 sha256sum --quiet -c "$root/source.sha256"
 

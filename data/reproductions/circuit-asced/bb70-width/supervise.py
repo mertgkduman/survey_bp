@@ -1,6 +1,7 @@
 """Submit, resume and collect the qualified BB70 width campaign."""
 
 import argparse
+from os import environ
 from pathlib import Path
 import subprocess
 import time
@@ -23,7 +24,8 @@ def submit(root, python, case, mode, tasks=None):
             f"--job-name=bb70-width-{mode}", "--output", str(root / "logs" / f"{mode}-{case:02d}-%A_%a.log")]
     if tasks:
         args.append(f"--array={tasks}")
-    args.extend((str(HERE / "worker.sh"), str(root), str(python), mode, str(case)))
+    worker = environ.get("BB70_WIDTH_WORKER", str(HERE / "worker.sh"))
+    args.extend((worker, str(root), str(python), mode, str(case)))
     return subprocess.check_output(args, text=True).strip().split(";")[0]
 
 
