@@ -14,6 +14,15 @@ This comparison uses the six-round `[[72,12,6]]` Z-memory circuit with 432 detec
 
 The binary tuning screen selects 96 hard shots from 512 by neutral BP work and adds 96 ordinary shots. Candidate controls include the neutral rules, the existing Sobol sum-product and min-sum proposals and the frozen mixed controls. The neutral sum-product setting and the four lowest-ranked training settings are scored on 512 separate ordinary shots. Block failures rank first and directed BP messages break ties. The training seeds, selected parameters, affine banks and evidence hashes are recorded with each run. The resulting gap compares independently configured decoders with a common circuit, path width and sweep cap.
 
+The original binary graph has 16,164 fault groups and 91,116 edges. The mixed graph has 17,352 edges. Damping δ is the weight retained from the previous variable-to-check message. For min-sum, α scales the check magnitude and β is subtracted after scaling. Sum-product uses the neutral recorded values α = 1 and β = 0.
+
+| Physical p | Binary rule | Binary δ | Binary α | Binary β | Mixed rule | Mixed δ | Mixed α | Mixed β |
+| ---: | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| 0.0003 | Sum-product | 0.677219 | 1.000000 | 0.000000 | Sum-product | 0.576684 | 1.000000 | 0.000000 |
+| 0.0005 | Min-sum | 0.695182 | 0.840256 | 0.321682 | Sum-product | 0.512401 | 1.000000 | 0.000000 |
+| 0.001 | Min-sum | 0.650330 | 1.172735 | 0.507956 | Min-sum | 0.210839 | 1.148472 | 0.360711 |
+| 0.002 | Sum-product | 0.536392 | 1.000000 | 0.000000 | Min-sum | 0.342709 | 1.246857 | 0.395445 |
+
 ## Shared draws and audit
 
 The production stream reuses the fresh IID blocks of the original mixed-alphabet width campaign, in their original order. Conditional draws contain at least two physical faults. The first common prefix with at least ten wrong logical predictions per arm is the checkpoint for each rate. The binary arm enumerates zero- and one-fault signatures exactly, and the mixed arm uses the corresponding audited exact contributions from the original study. Logical rates are unconditional probabilities per six-round memory shot. A logical error means any wrong logical observable, regardless of whether the decoder candidate matches the detectors.
