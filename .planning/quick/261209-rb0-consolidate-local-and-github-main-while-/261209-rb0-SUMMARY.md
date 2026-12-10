@@ -11,3 +11,5 @@ The rebuilt catalog contains all 1,737 series from both tips. Fourteen published
 - Circuit and evidence recovery tests passed (166 passed, 4 skipped).
 - The research suite passed 190 checks and 46 subtests. Its one catalog schema failure passed on rerun after emitting explicit nulls for unavailable optional measurements.
 - Desktop and mobile Chromium checks covered the BB72 release tables, both tuning cohorts, existing paper views, and Pages project-path routing. JavaScript syntax and Git whitespace checks passed.
+
+The primary checkout advanced to `56fc7787` while verification ran. The consolidation also includes the paired sum-product damping study. Its CSV and runner/controller hashes matched the tracked receipt, and it adds no changes to the verified workbench.

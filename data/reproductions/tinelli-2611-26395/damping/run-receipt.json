@@ -1,0 +1,81 @@
+{
+  "figure": "Tinelli Figure 3",
+  "paper": "arXiv:2611.26395v1",
+  "kernel": "flooded-sum-product",
+  "iterations": 100,
+  "damping_scope": "scalar-variable-to-check-retained-message-weight",
+  "detector_models": [
+    "binary",
+    "mixed"
+  ],
+  "run_root": "/work/mg551/nbdem-sp-damping-261209",
+  "source_commit": "26ed76daf41998f6559bbde0ffef31a1c19f8c31",
+  "source_input_sha256": {
+    "circuits/bb72_r6_p1e-3.stim": "d8b11829696f6e0121c86080fbf116ad32cf2229b45b29aeef159016cdc881df",
+    "circuits/color_d5_r5_p1e-3.stim": "885fea8abc3080a5988390edf04aaf1688aa359882cb607da71589fdf2efc1d6",
+    "circuits/surface_d5_r5_p1e-3.stim": "f81a6b91ee38809f4c7483e06e438ce28e7b06e72d038767d68470c8eb50dc37",
+    "bin/nonbinary-dem": "814b1e89e34f3136f086ed875c6666317b8c58bf94e8f790d4ce4877f01967fd"
+  },
+  "runner_sha256": "38b8f3db41c8a67e9bbb2196db84bc0113b2c322757825bcabc35fedf9a2a78f",
+  "controller_sha256": "2cafe7bc652122124621fbb2d1c079cf6e4cbf5fc364606ff3967f955256f051",
+  "stimulus_and_cpu_libraries": {
+    "stim": "1.15.0",
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "numba": "0.64.0"
+  },
+  "jobs": [
+    {
+      "stage": "screen",
+      "slurm": "63589615"
+    },
+    {
+      "stage": "screen-retry",
+      "slurm": "63589982"
+    },
+    {
+      "stage": "local",
+      "slurm": "63590040"
+    },
+    {
+      "stage": "confirm",
+      "slurm": "63590610"
+    },
+    {
+      "stage": "audit",
+      "slurm": "63592164"
+    },
+    {
+      "stage": "confirm-release",
+      "slurm": "63590610_113,63590610_403"
+    }
+  ],
+  "stages": {
+    "screen": {
+      "blocks": 224,
+      "shots": 7168,
+      "plan_sha256": "4b01ad580e46888516f91ee95f4b18abc0f6f56786e539b5ced7cd27c297f100"
+    },
+    "local": {
+      "blocks": 368,
+      "shots": 23552,
+      "plan_sha256": "2a590c724e1cbc2eb132a1b81a374f95147f0ef1a46ea268a6445461b4708a74"
+    },
+    "fine": {
+      "blocks": 0,
+      "shots": 0,
+      "plan_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "confirm": {
+      "blocks": 1136,
+      "shots": 145408,
+      "plan_sha256": "3a4b398b42daee68b296205eae1b4df16c30979a08fcf1bbee9b1c685b7d3a08"
+    }
+  },
+  "audited_confirm_blocks": 28,
+  "summaries_sha256": {
+    "screen.csv": "71a127c46a281f4dbc8216b694d994e9bbfb8ef6bb70ac07ad30eb3281fccf31",
+    "local.csv": "5bcd1702520fd562d440abaffb7f34b33ff369e024e1b0edbec68033483a25c8",
+    "holdout.csv": "323c55dd746d90defdd32ef308b49c3e5d8bcb725648ca0797da39c4db1bdc67"
+  }
+}

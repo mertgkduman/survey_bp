@@ -1,0 +1,77 @@
+Damped sum-product BP on Tinelli detector models (100 iterations)
+
+We kept Tinelli et al.'s limit of 100 iterations for flooded, plain sum-product BP. Each model, circuit and physical error rate received its own scalar variable-to-check damping coefficient delta. The committed message is delta times its previous value plus (1 - delta) times the fresh proposal. The default is delta = 0.
+
+A 256-shot paired screen tested 16 values from 0 to 0.95. Promising settings and neighboring midpoints were compared on 512 or 1,024 fresh shots. The protocol allowed one finer search when a midpoint gave more than a 1.5-fold observed reduction against the best tested coarse value and the coarse value had at least six failures. Settings rank by block failures, then total executed iterations, then smaller delta. The selected coefficient and its runner-up were frozen before their paired holdout with the default.
+
+A block failure is a detector mismatch or a wrong logical-observable prediction, as in the plain BP curves in Figure 3. Detector and logical counts can overlap. Error bars use exact pointwise 95% binomial intervals on the fixed holdouts. An open downward triangle marks the upper endpoint at zero failures. The runner-up status applies to that one tested alternative using a pointwise paired bound. Finite samples can leave the 1.5-fold comparison unresolved.
+
+The local stage selected an intermediate coefficient at 9 of 28 points. It tied the best coarse coefficient on block failures at 7 of those points. Among intermediate selections with at least six coarse failures and a nonzero selected count, the largest improvement was 1.02-fold (88 to 86 failures).
+
+The finer search was triggered at 0 of the 28 model, circuit, and rate combinations.
+
+Binary DEM had 7,646 default and 1,255 selected block failures on 69,632 paired holdout shots, with fewer failures at 14 of 14 points. The paired bound rules out a 1.5-fold runner-up gain at 10 of 14 points.
+Mixed DEM had 3,212 default and 1,074 selected block failures on 75,776 paired holdout shots, with fewer failures at 14 of 14 points. The paired bound rules out a 1.5-fold runner-up gain at 10 of 14 points.
+
+Pointwise holdout results, default to selected. Paired counts list default-only followed by selected-only failures.
+BB72, p=0.0003, binary, case 0. delta=0, 512/8192 (0.0625, 95% [0.0573535, 0.0679603]), detector=512, logical=292 -> delta=0.6, 6/8192 (0.000732422, 95% [0.000268832, 0.00159349]), detector=6, logical=2. Paired 507/1.
+  Runner-up holdout delta=0.625, 5/8192 (0.000610352, 95% [0.000198208, 0.00142378]), detector=5, logical=1. runner-up gain below 1.5x in holdout; precision unresolved.
+BB72, p=0.0003, mixed, case 0. delta=0, 95/8192 (0.0115967, 95% [0.00939226, 0.014158]), detector=95, logical=27 -> delta=0.575, 8/8192 (0.000976562, 95% [0.000421702, 0.00192331]), detector=8, logical=1. Paired 92/5.
+  Runner-up holdout delta=0.55, 8/8192 (0.000976562, 95% [0.000421702, 0.00192331]), detector=8, logical=1. runner-up gain below 1.5x in holdout; precision unresolved.
+BB72, p=0.0005, binary, case 1. delta=0, 1109/8192 (0.135376, 95% [0.128037, 0.142975]), detector=1109, logical=661 -> delta=0.6, 14/8192 (0.00170898, 95% [0.000934623, 0.00286572]), detector=14, logical=3. Paired 1099/4.
+  Runner-up holdout delta=0.575, 15/8192 (0.00183105, 95% [0.00102518, 0.00301825]), detector=15, logical=3. runner-up 1.5x gain ruled out (pointwise 95%).
+BB72, p=0.0005, mixed, case 1. delta=0, 202/8192 (0.0246582, 95% [0.0214089, 0.0282514]), detector=202, logical=85 -> delta=0.475, 26/8192 (0.00317383, 95% [0.00207427, 0.00464696]), detector=26, logical=0. Paired 189/13.
+  Runner-up holdout delta=0.45, 24/8192 (0.00292969, 95% [0.00187798, 0.00435603]), detector=24, logical=0. runner-up 1.5x gain ruled out (pointwise 95%).
+BB72, p=0.001, binary, case 2. delta=0, 1205/4096 (0.294189, 95% [0.280263, 0.30841]), detector=1205, logical=768 -> delta=0.6, 33/4096 (0.00805664, 95% [0.00555212, 0.0112961]), detector=33, logical=9. Paired 1183/11.
+  Runner-up holdout delta=0.55, 35/4096 (0.00854492, 95% [0.00595886, 0.0118641]), detector=35, logical=7. runner-up 1.5x gain ruled out (pointwise 95%).
+BB72, p=0.001, mixed, case 2. delta=0, 250/4096 (0.0610352, 95% [0.053897, 0.0688071]), detector=250, logical=120 -> delta=0.5, 34/4096 (0.00830078, 95% [0.00575519, 0.0115804]), detector=34, logical=0. Paired 230/14.
+  Runner-up holdout delta=0.475, 35/4096 (0.00854492, 95% [0.00595886, 0.0118641]), detector=35, logical=1. runner-up 1.5x gain ruled out (pointwise 95%).
+BB72, p=0.002, binary, case 3. delta=0, 1297/2048 (0.633301, 95% [0.612007, 0.654213]), detector=1297, logical=1001 -> delta=0.55, 89/2048 (0.043457, 95% [0.0350424, 0.0532077]), detector=89, logical=17. Paired 1219/11.
+  Runner-up holdout delta=0.625, 93/2048 (0.0454102, 95% [0.0368057, 0.055344]), detector=93, logical=17. runner-up 1.5x gain ruled out (pointwise 95%).
+BB72, p=0.002, mixed, case 3. delta=0, 369/2048 (0.180176, 95% [0.163753, 0.197519]), detector=369, logical=180 -> delta=0.4, 91/2048 (0.0444336, 95% [0.0359234, 0.0542764]), detector=91, logical=3. Paired 308/30.
+  Runner-up holdout delta=0.35, 98/2048 (0.0478516, 95% [0.0390162, 0.0580081]), detector=98, logical=6. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.00025, binary, case 4. delta=0, 253/8192 (0.0308838, 95% [0.0272441, 0.034862]), detector=253, logical=191 -> delta=0.7, 2/8192 (0.000244141, 95% [2.95679e-05, 0.000881639]), detector=2, logical=2. Paired 252/1.
+  Runner-up holdout delta=0.525, 2/8192 (0.000244141, 95% [2.95679e-05, 0.000881639]), detector=2, logical=2. runner-up gain below 1.5x in holdout; precision unresolved.
+Color code d=5, p=0.00025, mixed, case 4. delta=0, 107/8192 (0.0130615, 95% [0.0107162, 0.015762]), detector=107, logical=77 -> delta=0.5, 2/8192 (0.000244141, 95% [2.95679e-05, 0.000881639]), detector=2, logical=1. Paired 105/0.
+  Runner-up holdout delta=0.475, 2/8192 (0.000244141, 95% [2.95679e-05, 0.000881639]), detector=2, logical=1. runner-up gain below 1.5x in holdout; precision unresolved.
+Color code d=5, p=0.0005, binary, case 5. delta=0, 543/8192 (0.0662842, 95% [0.0609909, 0.0718884]), detector=542, logical=409 -> delta=0.55, 33/8192 (0.00402832, 95% [0.00277448, 0.00565265]), detector=32, logical=14. Paired 514/4.
+  Runner-up holdout delta=0.6, 35/8192 (0.00427246, 95% [0.00297768, 0.005937]), detector=34, logical=15. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.0005, mixed, case 5. delta=0, 248/8192 (0.0302734, 95% [0.02667, 0.0342159]), detector=247, logical=192 -> delta=0.625, 25/8192 (0.00305176, 95% [0.00197588, 0.00450172]), detector=24, logical=7. Paired 226/3.
+  Runner-up holdout delta=0.65, 25/8192 (0.00305176, 95% [0.00197588, 0.00450172]), detector=24, logical=7. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.001, binary, case 6. delta=0, 263/2048 (0.128418, 95% [0.114224, 0.143685]), detector=263, logical=174 -> delta=0.55, 39/2048 (0.019043, 95% [0.0135756, 0.0259412]), detector=39, logical=23. Paired 227/3.
+  Runner-up holdout delta=0.6, 39/2048 (0.019043, 95% [0.0135756, 0.0259412]), detector=39, logical=23. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.001, mixed, case 6. delta=0, 329/4096 (0.0803223, 95% [0.0721783, 0.0890706]), detector=329, logical=228 -> delta=0.45, 54/4096 (0.0131836, 95% [0.00991902, 0.0171671]), detector=54, logical=20. Paired 281/6.
+  Runner-up holdout delta=0.55, 50/4096 (0.012207, 95% [0.0090735, 0.0160621]), detector=50, logical=18. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.002, binary, case 7. delta=0, 503/2048 (0.245605, 95% [0.227094, 0.264848]), detector=502, logical=323 -> delta=0.475, 124/2048 (0.0605469, 95% [0.0506087, 0.0717647]), detector=123, logical=52. Paired 392/13.
+  Runner-up holdout delta=0.5, 122/2048 (0.0595703, 95% [0.0497118, 0.0707115]), detector=121, logical=48. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.002, mixed, case 7. delta=0, 330/2048 (0.161133, 95% [0.145459, 0.177783]), detector=329, logical=210 -> delta=0.475, 99/2048 (0.0483398, 95% [0.0394591, 0.0585401]), detector=98, logical=31. Paired 240/9.
+  Runner-up holdout delta=0.5, 100/2048 (0.0488281, 95% [0.0399023, 0.0590718]), detector=99, logical=32. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.004, binary, case 8. delta=0, 899/2048 (0.438965, 95% [0.417328, 0.460776]), detector=898, logical=518 -> delta=0.6, 455/2048 (0.222168, 95% [0.204328, 0.240807]), detector=453, logical=219. Paired 472/28.
+  Runner-up holdout delta=0.5, 449/2048 (0.219238, 95% [0.201488, 0.237796]), detector=446, logical=220. runner-up 1.5x gain ruled out (pointwise 95%).
+Color code d=5, p=0.004, mixed, case 8. delta=0, 698/2048 (0.34082, 95% [0.320288, 0.361809]), detector=694, logical=403 -> delta=0.45, 386/2048 (0.188477, 95% [0.17175, 0.2061]), detector=381, logical=174. Paired 344/32.
+  Runner-up holdout delta=0.425, 386/2048 (0.188477, 95% [0.17175, 0.2061]), detector=382, logical=176. runner-up 1.5x gain ruled out (pointwise 95%).
+Surface code d=5, p=0.00025, binary, case 9. delta=0, 77/8192 (0.00939941, 95% [0.00742479, 0.0117338]), detector=77, logical=3 -> delta=0.45, 8/8192 (0.000976562, 95% [0.000421702, 0.00192331]), detector=8, logical=1. Paired 70/1.
+  Runner-up holdout delta=0.5, 7/8192 (0.000854492, 95% [0.000343617, 0.00175978]), detector=7, logical=1. runner-up gain below 1.5x in holdout; precision unresolved.
+Surface code d=5, p=0.00025, mixed, case 9. delta=0, 20/8192 (0.00244141, 95% [0.00149189, 0.00376805]), detector=20, logical=0 -> delta=0.4, 4/8192 (0.000488281, 95% [0.000133056, 0.00124972]), detector=4, logical=0. Paired 17/1.
+  Runner-up holdout delta=0.425, 7/8192 (0.000854492, 95% [0.000343617, 0.00175978]), detector=7, logical=0. runner-up gain below 1.5x in holdout; precision unresolved.
+Surface code d=5, p=0.0005, binary, case 10. delta=0, 153/8192 (0.0186768, 95% [0.0158563, 0.0218466]), detector=153, logical=1 -> delta=0.35, 20/8192 (0.00244141, 95% [0.00149189, 0.00376805]), detector=20, logical=1. Paired 140/7.
+  Runner-up holdout delta=0.45, 17/8192 (0.0020752, 95% [0.00120933, 0.00332052]), detector=17, logical=0. runner-up gain below 1.5x in holdout; precision unresolved.
+Surface code d=5, p=0.0005, mixed, case 10. delta=0, 49/8192 (0.00598145, 95% [0.00442829, 0.00790017]), detector=49, logical=1 -> delta=0.4, 14/8192 (0.00170898, 95% [0.000934623, 0.00286572]), detector=14, logical=0. Paired 40/5.
+  Runner-up holdout delta=0.475, 13/8192 (0.00158691, 95% [0.000845227, 0.00271214]), detector=13, logical=0. runner-up gain below 1.5x in holdout; precision unresolved.
+Surface code d=5, p=0.001, binary, case 11. delta=0, 165/4096 (0.0402832, 95% [0.0344697, 0.0467634]), detector=165, logical=12 -> delta=0.4, 41/4096 (0.0100098, 95% [0.00719249, 0.0135551]), detector=41, logical=8. Paired 135/11.
+  Runner-up holdout delta=0.425, 42/4096 (0.0102539, 95% [0.00739983, 0.0138353]), detector=42, logical=8. runner-up 1.5x gain ruled out (pointwise 95%).
+Surface code d=5, p=0.001, mixed, case 11. delta=0, 137/8192 (0.0167236, 95% [0.0140587, 0.0197399]), detector=137, logical=11 -> delta=0.425, 49/8192 (0.00598145, 95% [0.00442829, 0.00790017]), detector=49, logical=10. Paired 92/4.
+  Runner-up holdout delta=0.45, 50/8192 (0.00610352, 95% [0.00453344, 0.0080389]), detector=50, logical=10. runner-up 1.5x gain ruled out (pointwise 95%).
+Surface code d=5, p=0.002, binary, case 12. delta=0, 191/2048 (0.0932617, 95% [0.0810122, 0.106689]), detector=190, logical=13 -> delta=0.65, 71/2048 (0.034668, 95% [0.0271732, 0.0435297]), detector=71, logical=11. Paired 126/6.
+  Runner-up holdout delta=0.675, 69/2048 (0.0336914, 95% [0.0263066, 0.0424469]), detector=69, logical=11. runner-up 1.5x gain ruled out (pointwise 95%).
+Surface code d=5, p=0.002, mixed, case 12. delta=0, 82/2048 (0.0400391, 95% [0.0319686, 0.0494574]), detector=81, logical=9 -> delta=0.5, 44/2048 (0.0214844, 95% [0.0156529, 0.0287354]), detector=43, logical=11. Paired 45/7.
+  Runner-up holdout delta=0.75, 45/2048 (0.0219727, 95% [0.0160711, 0.0292916]), detector=44, logical=11. runner-up 1.5x gain ruled out (pointwise 95%).
+Surface code d=5, p=0.004, binary, case 13. delta=0, 476/2048 (0.232422, 95% [0.214278, 0.251335]), detector=470, logical=97 -> delta=0.35, 320/2048 (0.15625, 95% [0.140781, 0.17271]), detector=313, logical=94. Paired 174/18.
+  Runner-up holdout delta=0.3, 323/2048 (0.157715, 95% [0.142184, 0.174232]), detector=316, logical=93. runner-up 1.5x gain ruled out (pointwise 95%).
+Surface code d=5, p=0.004, mixed, case 13. delta=0, 296/2048 (0.144531, 95% [0.129575, 0.160512]), detector=288, logical=73 -> delta=0.525, 238/2048 (0.116211, 95% [0.102644, 0.130887]), detector=231, logical=72. Paired 72/14.
+  Runner-up holdout delta=0.3, 236/2048 (0.115234, 95% [0.101719, 0.129861]), detector=229, logical=72. runner-up 1.5x gain ruled out (pointwise 95%).
+
+Source holdout table data/reproductions/tinelli-2611-26395/damping/holdout.csv
+Campaign provenance root /work/mg551/nbdem-sp-damping-261209
+
+In the manuscript preamble, load \usepackage{pgfplots} and \usepgfplotslibrary{groupplots}, then set \pgfplotsset{compat=1.18}. In Numerical Results, use \input{texts/tinelli_damped_sumproduct_data.tex}. Follow the input with \clearpage if you want the two-column figures flushed before the next section. The inline data include the holdout counts, confidence limits, and selected damping coefficients.
