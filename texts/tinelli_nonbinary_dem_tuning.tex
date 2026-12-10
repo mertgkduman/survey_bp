@@ -1,0 +1,86 @@
+\subsubsection{Parameter Sensitivity of BP on Non-Binary DEMs}
+\label{sec:results-nonbinary-dem-tuning}
+
+We retuned the standalone mixed-alphabet BP decoder of
+Tinelli \emph{et al.}~\cite[Fig.~3]{Tinelli2026NonBinaryDEM} at the
+14 published circuit and physical-noise settings for the distance-five
+surface and color codes and the $[[72,12,6]]$ bivariate bicycle code (BB72).
+Our canonical default used flooded sum-product (SP) with $\delta=0$ and
+a ceiling of 100 BP sweeps. Its pointwise $95\%$ confidence intervals overlapped
+the digitized paper intervals at all 14 standalone mixed-DEM points.
+The paired default and tuned decoders used the same circuit, detector model,
+categorical priors, sampled shots, flooding schedule, syndrome stopping rule,
+and 100-sweep ceiling. We evaluated both without post-processing~\cite{SurveyBPRepository}.
+
+The search varied three continuous parameters and one discrete choice.
+The scalar variable-to-check damping coefficient $\delta$ weights the
+previous message as in~\eqref{eq:damping-conversion}. The check rule was
+either SP or min-sum (MS). For MS we also varied the multiplier
+$\alpha_{\mathrm{MS}}$ and the post-scaling offset $\beta_{\mathrm{post}}$
+in~\eqref{eq:offset-conversion}. Their neutral MS values are $1$ and $0$,
+respectively. We screened 30 configurations per circuit and rate using
+Sobol proposals and two local refinements on 192 shots, half unfiltered
+and half selected for high default-BP sweep counts. We re-evaluated the
+five leading configurations and the default on 512 fresh unfiltered
+shots per point, ranking by block failures and then by directed message
+count. The settings were frozen before confirmation. Damping was selected
+at all 14 points. At three points the only change from default was
+damping, and at eleven points the check rule also switched to
+MS~\cite{SurveyBPRepository}.
+
+\begin{table}[!t]
+\caption{Frozen settings and default-to-tuned block-failure counts on
+4,096 paired confirmation shots per row. Default is undamped SP at every point.
+The multiplier and offset apply to MS.}
+\label{tab:nonbinary-dem-tuning}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcrrrr@{}}
+\toprule
+Circuit & $10^3p$ & Rule & $\delta$ & $\alpha_{\mathrm{MS}}$ &
+ $\beta_{\mathrm{post}}$ & Failures \\
+\midrule
+BB72    & 0.30 & SP & 0.576684 & \textemdash & \textemdash & $50\to3$ \\
+        & 0.50 & SP & 0.512401 & \textemdash & \textemdash & $90\to14$ \\
+        & 1.00 & MS & 0.210839 & 1.148472 & 0.360711 & $280\to43$ \\
+        & 2.00 & MS & 0.342709 & 1.246857 & 0.395445 & $804\to136$ \\
+\addlinespace
+Color   & 0.25 & MS & 0.626178 & 1.059084 & 0.000000 & $68\to6$ \\
+        & 0.50 & SP & 0.623891 & \textemdash & \textemdash & $154\to10$ \\
+        & 1.00 & MS & 0.591840 & 1.086764 & 0.426360 & $304\to50$ \\
+        & 2.00 & MS & 0.598549 & 1.192170 & 0.173811 & $670\to141$ \\
+        & 4.00 & MS & 0.474262 & 1.156776 & 0.167186 & $1460\to511$ \\
+\addlinespace
+Surface & 0.25 & MS & 0.483246 & 1.069743 & 0.626666 & $10\to2$ \\
+        & 0.50 & MS & 0.410838 & 1.211205 & 0.678056 & $15\to5$ \\
+        & 1.00 & MS & 0.389609 & 1.114441 & 0.218123 & $63\to23$ \\
+        & 2.00 & MS & 0.464700 & 1.152357 & 0.737643 & $169\to80$ \\
+        & 4.00 & MS & 0.390046 & 1.158586 & 0.000000 & $557\to302$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across 57,344 paired confirmation shots, block failures
+($S_{\mathrm{obs}}=0$ in~\eqref{eq:observable-success}) fell from
+4,694 to 1,326, a $71.8\%$ reduction. The reduction held at all 14
+points in Table~\ref{tab:nonbinary-dem-tuning}, with a largest
+Holm-adjusted exact McNemar $p$-value of $0.0127$. At the three
+damping-only points, failures fell from 294 to 27. Across all points,
+detector-inconsistent outputs fell from 4,682 to 1,288, and wrong logical
+predictions among detector-consistent outputs rose from 12 to 38.
+The block-failure gain therefore came from improved syndrome
+satisfaction. The two decoders executed 657,985 and 260,412 sweeps,
+respectively, under the shared cap~\cite{SurveyBPRepository}.
+
+On the 512 selection shots per point, two or more configurations tied
+for the lowest block-failure count at nine of the 14 points. At the other
+five, the runner-up was within three failures. At surface-code
+$p=0.004$, changing only $\delta$ from $0.390046$ to either
+$0.335046$ or $0.445046$ raised the count from 52 to 58, compared
+with 109 for default BP. At color-code $p=0.004$, raising only
+$\beta_{\mathrm{post}}$ from $0.167186$ to $0.277186$ raised the count
+from 59 to 66, compared with 177 for default BP. These perturbations
+preserved most of the gain over default BP. At the search resolution and
+sample size used here, several settings near the selected values gave
+similar failure counts~\cite{SurveyBPRepository}.
