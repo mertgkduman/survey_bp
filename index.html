@@ -3,15 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BP-based QLDPC decoding workbench</title>
-  <script>
-    window.location.replace("web/research/" + window.location.search + window.location.hash);
-  </script>
-  <noscript>
-    <meta http-equiv="refresh" content="0; url=web/research/">
-  </noscript>
+  <meta name="description" content="Audited circuit-level affine subcode ensemble decoding results for BB72, surface d=5, and color d=5.">
+  <title>aSCED circuit-level results · survey_bp</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #162731;
+      background: #fcfbf8;
+      line-height: 1.55;
+      --accent: #075f67;
+      --muted: #45535d;
+      --border: #d9e3df;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+    .site-nav { border-bottom: 1px solid var(--border); }
+    .site-nav .wrap, .links {
+      display: flex;
+      align-items: center;
+      gap: .65rem 1.35rem;
+      flex-wrap: wrap;
+    }
+    .site-nav .wrap { padding-block: .9rem; }
+    .brand { font-weight: 700; margin-inline-end: auto; }
+    .intro { padding-block: clamp(2rem, 6vw, 5rem) 2rem; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12; }
+    h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); max-width: 18ch; margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 .85rem; }
+    h3 { margin: 0 0 .55rem; font-size: 1.15rem; }
+    p { max-width: 74ch; }
+    .intro p { font-size: clamp(1rem, 2vw, 1.22rem); color: var(--muted); }
+    .links { margin-block: 1.2rem; }
+    .primary {
+      background: var(--accent);
+      color: #fff;
+      display: inline-block;
+      border-radius: .25rem;
+      padding: .55rem .85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .primary:hover { text-decoration: underline; }
+    section { padding-block: 2.1rem; border-top: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; vertical-align: top; padding: .8rem .7rem; border-bottom: 1px solid var(--border); }
+    th { font-size: .92rem; }
+    tbody th { font-size: 1rem; }
+    figure { margin: 1.55rem 0 2.1rem; }
+    figure:last-child { margin-bottom: 0; }
+    .plot { overflow-x: auto; border: 1px solid var(--border); }
+    .plot:focus-visible { outline: 3px solid var(--accent); }
+    .plot-hint { display: none; }
+    img { display: block; width: 100%; min-width: 54rem; height: auto; }
+    figcaption, footer { color: var(--muted); }
+    figcaption { margin-top: .55rem; font-size: .92rem; }
+    dl { display: grid; grid-template-columns: fit-content(16rem) 1fr; gap: .65rem 1.3rem; max-width: 54rem; }
+    dt { font-weight: 600; }
+    dd { margin: 0; }
+    footer { padding-block: 1.4rem 2rem; border-top: 1px solid var(--border); }
+    @media (max-width: 57rem) {
+      .plot-hint { display: block; color: var(--muted); }
+    }
+    @media (max-width: 34rem) {
+      .wrap { width: calc(100% - 2rem); }
+      dl { display: block; }
+      dd { margin-block: .15rem 1rem; }
+      th, td { padding: .6rem .35rem; }
+    }
+  </style>
 </head>
 <body>
-  <p>Opening the <a href="web/research/">BP-based QLDPC decoding workbench</a>…</p>
+  <nav class="site-nav" aria-label="Results navigation">
+    <div class="wrap">
+      <a class="brand" href="https://github.com/mertgkduman/survey_bp/tree/asced">survey_bp / asced</a>
+      <a href="#results">Results</a>
+      <a href="#figures">Plots</a>
+      <a href="#parameters">Parameters</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header class="intro">
+      <h1>aSCED circuit-level results</h1>
+      <p>Affine subcode ensembles on three mixed-alphabet Z-memory circuits. All 112 measurements reached at least 50 wrong logical predictions and passed independent audit.</p>
+      <div class="links">
+        <a class="primary" href="https://github.com/mertgkduman/survey_bp/blob/asced/docs/asced/mixed-dem-width-campaign.md">Campaign documentation</a>
+        <a href="data/reproductions/tinelli-2611-26395/standalone/width50-audited.csv" download>Download audited CSV</a>
+      </div>
+    </header>
+
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Accuracy at 256 paths</h2>
+      <p>Relative to one tuned BP path on the same physical samples, using a cap of 32 sweeps per path.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Circuit</th><th scope="col">Lower logical error</th><th scope="col">Measured tradeoff</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">BB72</th><td><strong>32–325×</strong></td><td>At p = 0.001, logical error fell from 4.63e−3 to 1.43e−5 per shot and mean sweeps rose from 6.8 to 1,024.</td></tr>
+          <tr><th scope="row">Surface d=5</th><td><strong>4.3–63×</strong></td><td>At the three lowest rates, logical error fell 17–63× for 1.8–3.6× the mean sweeps.</td></tr>
+          <tr><th scope="row">Color d=5</th><td><strong>4.3–11×</strong></td><td>The 256-path estimate was lowest at all five tested rates.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="figures" aria-labelledby="figures-title">
+      <h2 id="figures-title">Accuracy and work plots</h2>
+      <p class="plot-hint">Scroll each plot to view all three circuits.</p>
+      <figure>
+        <h3 id="logical-error-title">Logical error probability</h3>
+        <div class="plot" role="region" aria-labelledby="logical-error-title" tabindex="0">
+          <img src="docs/asced/figures/logical-error.png" width="2160" height="828" alt="Logical error probability versus circuit noise for all eight widths on BB72, surface d=5, and color d=5.">
+        </div>
+        <figcaption>Wrong logical predictions per full Z-memory shot. Bars give pointwise 95% confidence sequences for one and 256 paths. <a href="docs/asced/figures/logical-error.pdf">PDF</a></figcaption>
+      </figure>
+      <figure>
+        <h3 id="block-failure-title">Block failure probability</h3>
+        <div class="plot" role="region" aria-labelledby="block-failure-title" tabindex="0">
+          <img src="docs/asced/figures/block-failure.png" width="2160" height="828" loading="lazy" alt="Block failure probability versus circuit noise for all eight widths on the three circuits.">
+        </div>
+        <figcaption>A detector mismatch or a wrong logical prediction counts as a block failure. <a href="docs/asced/figures/block-failure.pdf">PDF</a></figcaption>
+      </figure>
+      <figure>
+        <h3 id="mean-bp-sweeps-title">Mean completed BP sweeps</h3>
+        <div class="plot" role="region" aria-labelledby="mean-bp-sweeps-title" tabindex="0">
+          <img src="docs/asced/figures/mean-bp-sweeps.png" width="2160" height="828" loading="lazy" alt="Mean completed BP sweeps per memory shot versus circuit noise for all eight widths.">
+        </div>
+        <figcaption>Work sums sweeps across visited paths. End-to-end latency requires separate timing. <a href="docs/asced/figures/mean-bp-sweeps.pdf">PDF</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="parameters" aria-labelledby="parameters-title">
+      <h2 id="parameters-title">Campaign parameters</h2>
+      <dl>
+        <dt>Memory circuits</dt><dd>BB72 with six rounds, surface d=5 with five rounds, and color d=5 with five rounds. All use Z-memory and the released circuit noise.</dd>
+        <dt>Widths and budget</dt><dd>One tuned BP path or 4, 8, 16, 32, 64, 128, or 256 affine paths. Each path has a 32-sweep cap.</dd>
+        <dt>Affine graphs</dt><dd>Two independent weight-four rows per graph. The decoder enumerates four affine assignments per graph and uses nested graph prefixes.</dd>
+        <dt>Sampling and stop</dt><dd>Shared samples per circuit and rate, exact zero- and one-fault contributions, and at least 50 logical errors at every width.</dd>
+      </dl>
+      <div class="links">
+        <a href="https://github.com/mertgkduman/survey_bp/blob/asced/docs/asced/mixed-dem-width-campaign.md#frozen-bp-controls">Exact per-rate BP controls</a>
+        <a href="data/reproductions/tinelli-2611-26395/followup/selection.csv" download>Frozen settings CSV</a>
+        <a href="data/reproductions/tinelli-2611-26395/standalone/width50-audited.json" download>Audit receipt</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap links">
+      <a href="https://github.com/mertgkduman/survey_bp/tree/asced#circuit-campaign-ranking">Circuit campaign ranking</a>
+      <a href="web/research/">General research workbench</a>
+    </div>
+  </footer>
 </body>
 </html>
