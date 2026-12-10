@@ -243,12 +243,14 @@ def work(root, case):
 def exact(root, case, lane):
     manifest, binding, source, _, decoder = ready(root, case)
     sampler = Sampler(source, manifest["mixed"])
-    sizes = sampler.sizes
+    sizes = sampler.sizes.astype(np.int64)
     slots = np.arange(sampler.signatures.shape[1] - 1)
     single = sampler.signatures[:, 1:][slots < sizes[:, None]]
     w0, w1 = binom.pmf((0, 1), len(sizes), sampler.p)
     raw = np.concatenate((np.zeros_like(single[:1]), single))
-    probability = np.r_[w0, np.repeat(w1 / (len(sizes) * sizes), sizes)]
+    probability = np.r_[w0, np.repeat((w1 / len(sizes)) / sizes, sizes)]
+    if np.any(probability < 0) or not np.isclose(probability.sum(), w0 + w1, atol=1e-12, rtol=0):
+        raise ValueError("exact physical fault masses do not reconcile")
     unique, location = np.unique(raw, axis=0, return_inverse=True)
     weights = np.bincount(location.reshape(-1), weights=probability)[lane::EXACT_LANES]
     raw = unique[lane::EXACT_LANES]
@@ -256,8 +258,12 @@ def exact(root, case, lane):
     directory.mkdir(exist_ok=True)
     path = directory / f"{lane:02d}.npz"
     labels = np.zeros(len(raw), np.int64)
-    save_result(path, decoder, raw, labels, binding, lane)
-    marker = read(path.with_suffix(".json"))
+    marker_path = path.with_suffix(".json")
+    if not marker_path.exists():
+        save_result(path, decoder, raw, labels, binding, lane)
+    marker = read(marker_path)
+    if marker["block"] != lane or marker["manifest_sha256"] != binding:
+        raise ValueError("exact-stratum witnesses belong to another campaign")
     outcomes, _ = check_block(path, marker, raw, labels, decoder, len(raw), True)
     with np.load(path, allow_pickle=False) as data:
         sweeps = sweep_work(decoder, data["sweeps"], data["inverse"], weights)
@@ -324,7 +330,9 @@ def report(root):
         pairs = np.sum([row["discordant"] for row in lanes], axis=0)
         last, = (row["last"] for row in lanes if row["last"] is not None)
         mass = binom.sf(1, manifest["mixed"]["sites"], p)
-        if (stop["manifest_sha256"] != binding or any(r["binding"] != binding for r in low)
+        if (stop["manifest_sha256"] != binding
+                or any(r["binding"] != binding or r["lane"] != i or min(r["mass"], r["errors"], r["sweeps"]) < 0
+                       or r["errors"] > r["mass"] for i, r in enumerate(low))
                 or any(r["case"] != case or r["lane"] != i or r["stop_sha256"] != stop_hash
                        or len(r["ledger_sha256"]) != len(range(i, stop["blocks"], AUDIT_LANES))
                        for i, r in enumerate(lanes))

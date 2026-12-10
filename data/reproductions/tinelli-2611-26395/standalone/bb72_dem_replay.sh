@@ -7,13 +7,15 @@ if [[ "${1:-}" == worker ]]; then
   root="$2"
   python="$3"
   mode="$4"
-  export PYTHONPATH="$root/frozen/src"
+  source_dir="${BB72_DEM_SOURCE:-$root/frozen}"
+  source_manifest="${BB72_DEM_SOURCE_SHA:-$root/source.sha256}"
+  export PYTHONPATH="$source_dir/src"
   export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
   export PYTHONDONTWRITEBYTECODE=1
   export NUMBA_CACHE_DIR="${SLURM_TMPDIR:-${TMPDIR:-/tmp}}/bb72-dem-numba-$UID-${SLURM_JOB_ID:-manual}"
   mkdir -p "$NUMBA_CACHE_DIR"
-  cd "$root/frozen"
-  sha256sum --quiet -c "$root/source.sha256"
+  cd "$source_dir"
+  sha256sum --quiet -c "$source_manifest"
   case "$mode" in
     supervise) exec "$python" "$driver" "$mode" "$root" "$python" ;;
     prepare|work) exec "$python" "$driver" "$mode" "$root" "$5" ;;
