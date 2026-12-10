@@ -2,6 +2,12 @@
 
 This comparison uses the six-round `[[72,12,6]]` Z-memory circuit with 432 detectors and 12 logical observables at physical noise probabilities 0.0003, 0.0005, 0.001 and 0.002. Each shot goes to two standalone aSCED decoders with 256 paths and a cap of 32 flooding BP sweeps per path. The mixed-alphabet arm uses the selected settings and sealed shot events from the [audited width campaign](../../../../docs/asced/mixed-dem-width-campaign.md).
 
+## Audited preliminary check at p = 0.002
+
+The first 4,096 shared multiple-fault draws gave three binary logical errors and two mixed-alphabet logical errors. Including the exact strata, the rates per six-round shot were $7.30\times10^{-4}$ and $4.87\times10^{-4}$, respectively. Two shots failed only in the binary arm and one failed only in the mixed arm. The paired pointwise 95% confidence sequence for mixed minus binary was $[-3.40\times10^{-3}, 2.81\times10^{-3}]$. Each exact stratum contributed zero logical errors. [Audited fixed-prefix data](bb72-dem-pilot-4096.json)
+
+The full comparison continues to the paired ten-error checkpoints. The preliminary check is the first eight blocks of the production stream, split into 128 independently verified slices.
+
 ## Comparison parameters
 
 | Setting | Binary arm | Mixed-alphabet arm |

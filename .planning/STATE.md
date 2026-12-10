@@ -216,6 +216,8 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 ### Circuit aSCED evidence
 
+- Quick task 261210-jg8 qualified the BB72 binary DEM and launched its K=256 replay of the four audited mixed-alphabet Z-memory streams. The four production checkpoints require ten logical errors in each arm. The corrected exact strata reconcile at all four rates. [Protocol and selected controls](../data/reproductions/tinelli-2611-26395/standalone/BB72-PAIRED-DEM.md)
+
 - Quick task 261210-fzk tracks an independently audited BB70 checkpoint at ten logical errors in both K=256 arms per basis and physical rate. It reads the existing sealed samples and reports separately while the 50-error campaign continues. [Checkpoint protocol](../data/reproductions/circuit-asced/bb70-width/README.md#ten-error-checkpoints-at-k256)
 
 - Quick task 261210-ezh qualified and dispatched the paired BB70 binary/mixed DEM sweep. The eight released PriorTilt basis/rate cases use nested widths through 256, 32 BP sweeps per path, and shared moving-qubit physical faults. The 50-logical-error stopping cohorts are in production. [Campaign settings](../data/reproductions/circuit-asced/bb70-width/README.md)
