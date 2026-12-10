@@ -20,7 +20,9 @@ All **112 measurements** across 14 circuit/noise settings passed audit after rea
 
 Logical error is the probability of any wrong logical prediction per full Z-memory shot. Block failure also counts detector mismatches. Sweep counts measure BP work across visited paths. End-to-end latency requires a separate timing comparison.
 
-## BB70 comparison
+## Paired detector error model comparisons
+
+The [BB72 replay](data/reproductions/tinelli-2611-26395/standalone/BB72-PAIRED-DEM.md) evaluates the binary DEM at 256 paths on the same fault draws as the audited mixed-alphabet arm.
 
 The [BB70 width campaign](data/reproductions/circuit-asced/bb70-width/README.md) applies the same 32-sweep path cap and widths through 256 to the released PriorTilt X/Z circuits, with both binary and mixed-alphabet DEMs on shared physical shots.
 
