@@ -19,6 +19,8 @@ from select_arms import write_csv
 from bb144_mixed import read
 from width50_audit import check_block
 
+K256_TARGET = 10
+
 
 def check_bank(decoder):
     def add(pivots, word):
@@ -163,14 +165,15 @@ def exact(root, case, lane):
     print("audited exact stratum", case, lane, len(raw), flush=True)
 
 
-def audit(root, case, lane):
+def audit(root, case, lane, checkpoint=None):
     _, binding, selection = ready(root, case)
     dest = folder(root, case)
-    stop_path = dest / "stop.json"
+    output_case = folder(checkpoint, case) if checkpoint is not None else dest
+    stop_path = output_case / "stop.json"
     stop, stop_digest = read(stop_path), digest(stop_path)
     if stop["manifest_sha256"] != binding:
         raise ValueError("foreign stopping receipt")
-    output = dest / "audit"
+    output = output_case / "audit"
     output.mkdir(exist_ok=True)
     path = output / f"{lane:02d}.json"
     if path.exists():
@@ -230,13 +233,16 @@ def pair_row(first, second, shots, mass, exact_delta):
                 low95=exact_delta + mass * (b_lo-a_hi), high95=exact_delta + mass * (b_hi-a_lo))
 
 
-def report(root):
+def report(root, checkpoint=None):
     rows, pairs, verified = [], [], {}
+    output = root if checkpoint is None else checkpoint
+    target = TARGET if checkpoint is None else K256_TARGET
     for case, (basis, p) in enumerate(CASES):
         dest = folder(root, case)
-        stop_path = dest / "stop.json"
+        output_case = folder(output, case)
+        stop_path = output_case / "stop.json"
         exact_paths = [dest / "exact" / f"{lane:02d}.json" for lane in range(EXACT_LANES)]
-        audit_paths = [dest / "audit" / f"{lane:02d}.json" for lane in range(AUDIT_LANES)]
+        audit_paths = [output_case / "audit" / f"{lane:02d}.json" for lane in range(AUDIT_LANES)]
         if not stop_path.exists() or not all(path.exists() for path in exact_paths + audit_paths):
             continue
         manifest, binding, selection = ready(root, case)
@@ -254,10 +260,13 @@ def report(root):
         work = np.sum([r["work"] for r in audited], axis=0)
         shots = sum(r["shots"] for r in audited)
         last = np.asarray(next(r["last"] for r in audited if r["last"] is not None))
-        reached = bool(np.all(totals[..., 0] >= TARGET))
+        target_slice = slice(None) if checkpoint is None else slice(-1, None)
+        reached = bool(np.all(totals[:, target_slice, 0] >= target))
+        if checkpoint is not None and not reached:
+            raise ValueError("K=256 checkpoint needs ten logical errors in both DEMs")
         if (shots != stop["shots"] or totals.tolist() != stop["counts"] or stop["manifest_sha256"] != binding
                 or reached != (stop["status"] == "target_reached")
-                or (reached and np.all(totals[..., 0] - last >= TARGET))
+                or (reached and np.all(totals[:, target_slice, 0] - last[:, target_slice] >= target))
                 or (not reached and shots != MAX_BLOCKS * SHOTS)):
             raise ValueError("independent audit did not recover the registered stopping prefix")
         mass = gate["multi_fault_mass"]
@@ -304,14 +313,15 @@ def report(root):
                                    audit_sha256=[digest(path) for path in audit_paths])
     if not rows:
         return
-    table = root / "results.csv"
+    table = output / "results.csv"
     write_csv(table, list(rows[0]), rows)
-    paired_table = root / "paired.csv"
+    paired_table = output / "paired.csv"
     write_csv(paired_table, list(pairs[0]), pairs)
-    combined_report(root, rows)
-    atomic(root / "results-receipt.json", dict(status="passed", target=TARGET, rows=len(rows), cases=verified,
-        table_sha256=digest(table), paired_sha256=digest(paired_table),
-        combined_sha256=digest(root / "comparison.csv")))
+    combined_report(output, rows)
+    atomic(output / "results-receipt.json", dict(status="passed", target=target,
+        target_scope="all_widths" if checkpoint is None else "K256_both_dems",
+        rows=len(rows), cases=verified, table_sha256=digest(table), paired_sha256=digest(paired_table),
+        combined_sha256=digest(output / "comparison.csv")))
     print(f"Audited {len(verified)}/{len(CASES)} paired BB70 cases", flush=True)
 
 
@@ -355,6 +365,8 @@ def main():
             sub.add_argument("case", type=int, choices=range(len(CASES)))
         if action in ("exact", "audit"):
             sub.add_argument("lane", type=int, choices=range(EXACT_LANES if action == "exact" else AUDIT_LANES))
+        if action in ("audit", "report"):
+            sub.add_argument("--checkpoint", type=Path)
     args = vars(parser.parse_args())
     {"qualify": qualify, "exact": exact, "audit": audit, "report": report}[args.pop("action")](**args)
 

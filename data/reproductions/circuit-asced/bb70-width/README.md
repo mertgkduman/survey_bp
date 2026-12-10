@@ -47,6 +47,21 @@ Each error estimate is per full nine-round memory shot. It combines exact zero- 
 
 All eight circuit/rate cases passed qualification for both DEMs on December 10, 2026. Slurm supervisor `63635502` owns sampling and collection in `/work/mg551/bb70-width-261210`. The run directory holds the live `PROGRESS.md` and the qualified per-case settings. Performance tables and plots are generated after independent audits.
 
+## Ten-error checkpoints at K=256
+
+Each basis and rate also gets an audited checkpoint at the first shared shot
+where both DEMs have reached ten wrong logical predictions at K=256.
+All widths use that same prefix in the checkpoint tables. The checkpoint
+auditor checks the original detectors and observables, the work traces, the
+first qualifying shot, and the exact zero- and one-fault contributions.
+The 50-error campaign keeps its original stopping rule and sample stream.
+
+The run's `ten-k256/PROGRESS.md` shows the binary and mixed counts for all
+eight cases. The `ten-k256/` tables, interval bounds, and figures update as
+each checkpoint passes audit. Per-cycle comparisons require both memory
+bases at a rate. Cases that reach the source shot cap below ten are shown
+as unresolved.
+
 ## Run and artifacts
 
 From a committed checkout on the Duke cluster, pass an empty run location and the absolute path to a Python environment with the repository's circuit and analysis dependencies.
