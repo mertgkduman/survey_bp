@@ -60,7 +60,30 @@ def verify(output,url):
         app=(ROOT/'web/research/app.js').read_text().replace('\nwire();', '\nwindow.testRefreshCatalog=c=>{S.catalog=c;fillSavedChoices();renderCards();};\nwire();')
         page.route('**/app.js',lambda r:r.fulfill(body=app,content_type='text/javascript'))
         page.goto(url+'#results');page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
+        paper_years = [
+            ('mackay-0304161-v3', 2004),
+            ('roffe-2005-07016-v2', 2020),
+            ('panteleev-2012-04068-v2', 2022),
+            ('yao-2312-10950-v2', 2024),
+            ('relaybp-2506-01779-v2', 2025),
+            ('bpsf-2507-00254-v1', 2026),
+            ('wursthorn-2026-asced', 2026),
+            ('beamsearch-2512-07057-v2', 2026),
+            ('priortilt-2611-13373-v1', 2026),
+            ('tinelli-2611-26395-v1', 2026),
+        ]
+        titles = {paper['paper_id']: paper['title'] for paper in catalog['papers']}
+        choices = [[paper_id, f'{titles[paper_id]} ({year})'] for paper_id, year in paper_years]
+        read_options = '(options) => options.map(option => [option.value, option.label])'
+        assert page.locator('#select-paper option').evaluate_all(read_options) == [['', 'Custom plots'], *choices]
+        search = page.locator('#paper-search input')
+        search.fill('2026')
+        assert page.locator('#paper-search [role=option]').all_text_contents() == [label for _, label in choices[-5:]]
         page.locator('#select-paper').select_option('tinelli-2611-26395-v1')
+        page.locator('#add-paper').click()
+        assert page.locator('#select-additional-paper option').evaluate_all(read_options) == [['', 'Choose a paper'], *choices[:-1]]
+        page.locator('#add-paper').click()
+        checks.append('All paper selectors show publication years in chronological order and search supports the displayed year')
         verify_bb72_study_tables(page)
         verify_bb72_decoder_comparison(page, catalog)
         figures = {'tinelli-figure-3': 56, 'tinelli-tuned-100': 84,
@@ -325,6 +348,8 @@ def verify(output,url):
         page.locator('#add-paper').click()
         search=page.locator('#additional-paper-search input')
         search.fill('Beam search decoder')
+        assert page.locator('#additional-paper-search [role=option]').all_text_contents() == [
+            'Beam search decoder for quantum LDPC codes (2026)']
         search.press('ArrowDown');search.press('Enter')
         assert page.locator('[data-figure=beam-priortilt-figure-1] tbody tr').count()==13
         assert page.locator('[data-figure=beam-priortilt-figure-1] .paper-star').count()==13

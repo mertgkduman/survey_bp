@@ -35,6 +35,24 @@ function addPlot(){const card={id:S.cards.length?Math.max(...S.cards.map(c=>c.id
 function inputChoices(){const view=activeView();return [...new Map([...view.codes.map(x=>[x.code_id,x.label]),...view.circuits.map(x=>[x.circuit_id,x.comparison_label||`${x.label} · circuit`])]).entries()];}
 function figureViews(){return S.figureViews||(S.figureViews=ResearchFigures.views(S.catalog,S.display));}
 const retainedPaper={paper_id:'wursthorn-2026-asced',title:'Affine Subcode Ensemble Decoding for Degeneracy-Aware Quantum Error Correction',source_url:'https://arxiv.org/abs/2605.06547v2'};
+// Use the journal issue or proceedings date when available, and arXiv v1 for preprints.
+const paperDates=new Map([
+ ['mackay-0304161-v3','2004-10'], // 10.1109/TIT.2004.834737
+ ['roffe-2005-07016-v2','2020-12-28'], // 10.1103/PhysRevResearch.2.043423
+ ['panteleev-2012-04068-v2','2022-01'], // 10.1109/TIT.2021.3119384
+ ['yao-2312-10950-v2','2024-07-07'], // 10.1109/ISIT57864.2024.10619083
+ ['relaybp-2506-01779-v2','2025-06-02'],
+ ['bpsf-2507-00254-v1','2026-01-31'], // 10.1109/HPCA68181.2026.11408621
+ ['wursthorn-2026-asced','2026-05-07'],
+ ['beamsearch-2512-07057-v2','2026-07-01'], // 10.1103/6k5x-ztqt
+ ['priortilt-2611-13373-v1','2026-11-09'],
+ ['tinelli-2611-26395-v1','2026-11-19'],
+]);
+function paperDate(paper){return paper.publication_date||paperDates.get(paper.paper_id);}
+function paperLabel(paper){
+ const date=paperDate(paper);
+ return date?`${paper.title} (${date.slice(0,4)})`:paper.title;
+}
 function paperIds(){return new Set([...figureViews().map(f=>f.paper_id),retainedPaper.paper_id]);}
 function figureFor(card){return card.figureId?figureViews().find(f=>f.figure_id===card.figureId):null;}
 function cardInputs(card){
@@ -88,11 +106,11 @@ function paperSearch(target,choices,select){
  const close=()=>{list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;};
  const show=()=>{
   const prefix=input.value.trim().toLocaleLowerCase();
-  matches=choices.filter(p=>[p.title,p.paper_id,p.source_url].some(v=>v?.toLocaleLowerCase().includes(prefix)));
+  matches=choices.filter(p=>[paperLabel(p),p.paper_id,p.source_url].some(v=>v?.toLocaleLowerCase().includes(prefix)));
   active=-1;
   input.removeAttribute('aria-activedescendant');
   list.replaceChildren(...matches.map((paper,i)=>{
-   const option=el('li',{id:list.id+'-'+i,role:'option','aria-selected':'false'},paper.title);
+   const option=el('li',{id:list.id+'-'+i,role:'option','aria-selected':'false'},paperLabel(paper));
    option.onmousedown=event=>event.preventDefault();
    option.onclick=()=>select(paper.paper_id);
    return option;
@@ -118,9 +136,10 @@ function paperSearch(target,choices,select){
 function renderPapers(){
  const ids=paperIds();
  const papers=[...S.catalog.papers.filter(p=>ids.has(p.paper_id)&&p.paper_id!==retainedPaper.paper_id),retainedPaper];
+ papers.sort((a,b)=>(paperDate(a)||'9999').localeCompare(paperDate(b)||'9999')||a.title.localeCompare(b.title));
  const remaining=papers.filter(p=>!S.paperIds.includes(p.paper_id));
  const select=$('select-paper'),additional=$('select-additional-paper');
- const choices=items=>items.map(p=>[p.paper_id,p.title]);
+ const choices=items=>items.map(p=>[p.paper_id,paperLabel(p)]);
  options(select,[['','Custom plots'],...choices(papers)],S.paperIds[0]||'');
  select.onchange=()=>openPaper(select.value);
  paperSearch($('paper-search'),papers,id=>{openPaper(id);select.focus();});
