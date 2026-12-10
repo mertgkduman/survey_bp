@@ -22,11 +22,30 @@ The confirmed width comparison stands alone. The one-path control and all affine
 
 The two rows are independent modulo the original joint detector and logical row space. The search can end early with a qualified likelihood certificate excluding competitive candidates in a different logical class. Full-width replays check the certificate and every path cap. Sweep counts sum actual work and omit certification time.
 
+## Qualified BP settings
+
+Damping δ retains the previous variable-to-check message. For min-sum, α scales the check magnitude and β is subtracted after scaling. Binary BP selected sum-product at every point, with recorded scale 1 and offset 0. [Machine-readable settings and hashes](selected-settings.csv)
+
+| Basis | Physical p | Binary BP rule | Binary δ | Mixed BP rule | Mixed δ | Mixed α | Mixed β |
+| --- | ---: | --- | ---: | --- | ---: | ---: | ---: |
+| X | 0.0005 | sum-product | 0.495352 | sum-product | 0.495352 | 1.000000 | 0.000000 |
+| Z | 0.0005 | sum-product | 0.414521 | sum-product | 0.414521 | 1.000000 | 0.000000 |
+| X | 0.0008 | sum-product | 0.429356 | sum-product | 0.429356 | 1.000000 | 0.000000 |
+| Z | 0.0008 | sum-product | 0.510325 | sum-product | 0.510325 | 1.000000 | 0.000000 |
+| X | 0.001 | sum-product | 0.448777 | sum-product | 0.448777 | 1.000000 | 0.000000 |
+| Z | 0.001 | sum-product | 0.595322 | min-sum | 0.684100 | 1.117638 | 0.465600 |
+| X | 0.002 | sum-product | 0.579099 | sum-product | 0.579099 | 1.000000 | 0.000000 |
+| Z | 0.002 | sum-product | 0.406243 | min-sum | 0.496243 | 0.996882 | 0.515042 |
+
 ## Physical sampling and scoring
 
 The moving-qubit circuits have several site-specific probabilities. The fault inventory uses the released operation and probability for each site. Zero-fault and one-fault signatures are enumerated and weighted exactly. The shared stream conditions on at least two faulty sites. For each distinct site probability, it draws an independent binomial count and chooses a uniform subset of those sites, then rejects total counts below two. Fault states retain the physical operation's uniform nonidentity Pauli distribution. Circuit, model, graph, fault-table, training, and audit hashes bind the results to their inputs.
 
 Each error estimate is per full nine-round memory shot. It combines exact zero- and one-fault contributions with the probability-weighted conditional stratum. A logical failure is a wrong predicted observable vector, including predictions from detector-invalid outputs. Block failure also counts detector mismatches. Pairwise differences compare wrong logical predictions on shared draws. Pointwise 95% beta-binomial confidence sequences account for stopping on error counts. The paper-style curve combines the X and Z logical rates and divides by nine. The PriorTilt, Relay-BP, and Beam Search reference curves use the paper's respective settings and independent samples.
+
+## Production status
+
+All eight circuit/rate cases passed qualification for both DEMs on December 10, 2026. Slurm supervisor `63635502` owns sampling and collection in `/work/mg551/bb70-width-261210`. The run directory holds the live `PROGRESS.md` and the qualified per-case settings. Performance tables and plots are generated after independent audits.
 
 ## Run and artifacts
 
