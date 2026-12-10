@@ -25,3 +25,5 @@ Pointwise bounds in the CSV combine separate confidence sequences for the origin
 [Repairs, new failures and paired difference bounds](bb72-ten-paired.csv)
 
 ![Logical and block errors by width](bb72-ten-errors.png)
+
+[Replay protocol](BB72-TEN-ERRORS-PROTOCOL.md) · [Audit receipt](bb72-ten-receipt.json) · [Verified archive and checksums](bb72-ten-archive.json)

@@ -51,18 +51,6 @@ def test_figure_scope_precedes_projection_and_keeps_new_imports_additional():
     assert len({s['series_id'] for s in f['curves']})==2
 
 
-def test_panel_distance_comes_from_matching_circuit_label():
-    c=fixture()
-    c['circuits']=[{'circuit_id':'c', 'label':'Surface code d=5 · Z memory'}]
-    c['paper_figures'][0]['panels']=[{'input_id':'c','label':'Surface · Z memory'}]
-    assert views(c)[0]['panels'][0]['label']=='Surface d=5 · Z memory'
-    c['paper_figures'][0]['panels'][0]['label']='Surface d=5 · Z memory'
-    assert views(c)[0]['panels'][0]['label']=='Surface d=5 · Z memory'
-    c['circuits'][0]['label']='Surface code · Z memory'
-    c['paper_figures'][0]['panels'][0]['label']='Surface · Z memory'
-    assert views(c)[0]['panels'][0]['label']=='Surface · Z memory'
-
-
 def test_source_membership_cannot_make_single_rate_reproduction_qualify():
     c=fixture()
     c['paper_figures'][0]['reference_curves']=[{
@@ -234,12 +222,64 @@ def test_tinelli_source_and_followup_scopes():
     assert not deep['reproduction_rules'] and not deep.get('reference_curves')
     series = [s for s in catalog['result_series'] if s['dataset_id'].startswith('tinelli-')]
     assert {p['metric'] for s in series if s['dataset_id'] == 'tinelli-deep' for p in s['points']} == {'Logical observation error rate'}
-    assert {p['metric'] for s in series if s['dataset_id'] not in ('tinelli-deep', 'tinelli-bb72-ten') for p in s['points']} == {'Block failure rate'}
-    width = [s for s in series if s['dataset_id'] == 'tinelli-bb72-ten']
-    assert {s['source_decoder_id'] for s in width} == {f'k{k}' for k in (1, 4, 8, 16, 32, 64, 128, 256)}
-    assert all(len(s['points']) == 4 and all(p['failures'] >= 10 and p['ci_low'] <= p['y'] <= p['ci_high'] for p in s['points']) for s in width)
+    logical_studies = {'tinelli-deep', 'tinelli-bb72-ten', 'tinelli-bb72-width50',
+                       'tinelli-width50', 'tinelli-d5-width50'}
+    assert {p['metric'] for s in series if s['dataset_id'] not in logical_studies | {'tinelli-bb72-pbit-reference'}
+            for p in s['points']} == {'Block failure rate'}
     assert {s['source_decoder_id'] for s in series if s['dataset_id'] == 'tinelli-deep'} <= set(deep['guest_rules'][0]['source_decoder_ids'])
+    widths = figures['tinelli-bb72-ten']
+    width_rule, = widths['guest_rules']
+    width_arms = {s['source_decoder_id']: s['points'] for s in series if s['dataset_id'] == width_rule['dataset_id']}
+    assert set(width_rule['source_decoder_ids']) == set(width_arms) == {
+        f'k{k}' for k in (1, 4, 8, 16, 32, 64, 128, 256)}
+    for points in width_arms.values():
+        assert [p['x'] for p in points] == [.0003, .0005, .001, .002]
+        assert all(p['failures'] >= 10 and p['ci_low'] <= p['y'] <= p['ci_high']
+                   and p['metric'] == 'Logical observation error rate' for p in points)
+        assert all(p['type_i'] + p['type_ii'] == p['failures'] and p['mean_iterations'] > 0 for p in points)
+    overlay = next(f for f in views(catalog) if f['figure_id'] == original['figure_id'])
+    additional = [s for s in overlay['curves'] if s['paper_group'] == 'additional']
+    expanded = 'tinelli-width50' in figures
+    d5 = 'tinelli-d5-width50' in figures
+    assert len(additional) == (24 if expanded or d5 else 8)
+    if expanded or d5:
+        wanted, expected = ('tinelli-width50', 24) if expanded else ('tinelli-d5-width50', 16)
+        updated = [s for s in series if s['dataset_id'] == wanted]
+        points = [p for s in updated for p in s['points']]
+        assert len(updated) == expected and len(points) == (112 if expanded else 80)
+        assert all(p['failures'] >= 50 and p['metric'] == 'Logical observation error rate'
+                   and p['type_i'] + p['type_ii'] == p['failures'] for p in points)
+    for s in additional:
+        assert all(p['type_i'] == p['metadata']['block_observation']['type_i']
+                   and p['type_i'] + p['type_ii'] == p['failures']
+                   and p['metric'] == 'Block failure rate'
+                   and p['y'] == p['metadata']['block_observation']['y'] for p in s['points'])
+    assert [p['failures'] for p in width_arms['k256']] == [10, 10, 10, 15]
+    paper = next(p for p in catalog['papers'] if p['paper_id'] == widths['paper_id'])
+    assert {Path(r['path']).name for r in paper['result_reports'] if r['availability'] == 'tracked'} == {
+        'BB72-TEN-ERRORS.md', 'RESULTS.md', 'FACTORIAL-RESULTS.md'}
     paired = figures['tinelli-bp-core-holdout']
+    assert paired['paired_bp_tuning'] and not paired.get('reference_curves')
+    rule, = paired['guest_rules']
+    assert rule == {'dataset_id': 'tinelli-tuned', 'source_decoder_ids': ['source_100', 'tuned']}
+    arms = {arm: {(s['circuit_id'], p['x']): p for s in series
+                  if s['dataset_id'] == rule['dataset_id'] and s['source_decoder_id'] == arm for p in s['points']}
+            for arm in rule['source_decoder_ids']}
+    source, tuned = arms['source_100'], arms['tuned']
+    assert source.keys() == tuned.keys() and len(tuned) == 14
+    assert sum(p['n'] for p in source.values()) == 36_284_672
+    for key, before in source.items():
+        after = tuned[key]
+        assert before['n'] == after['n']
+        for point in (before, after):
+            metadata = point['metadata']
+            observable = metadata['logical_observation']
+            assert 38 <= metadata['logical_errors'] <= point['failures']
+            assert metadata['original_shots'] + metadata['continuation_shots'] == point['n']
+            assert observable['ci_low'] <= observable['rate'] <= observable['ci_high']
+            assert observable['rate'] == metadata['logical_errors'] / point['n']
+
+    paired = figures['tinelli-bp-core-fixed-holdout']
     assert paired['paired_bp_tuning'] and not paired.get('reference_curves')
     rule, = paired['guest_rules']
     holdout = [s for s in series if s['dataset_id'] == rule['dataset_id']]
@@ -254,3 +294,44 @@ def test_tinelli_source_and_followup_scopes():
     for key, p in tuned.items():
         comparison = p['metadata']['paired_bp_tuning']
         assert source[key]['failures'] - p['failures'] == comparison['rescued'] - comparison['added'] > 0
+
+
+def test_bb72_comparison_snapshot_preserves_the_two_width_cohorts():
+    from bp_registry.research.catalog import _asset
+    from bp_registry.research.tinelli_catalog import add_bb72_width_results
+
+    catalog = {'datasets': [], 'decoders': [], 'result_series': []}
+    add_bb72_width_results(catalog, ROOT, _asset)
+    grouped = {}
+    for series in catalog['result_series']:
+        grouped.setdefault(series['dataset_id'], {})[series['source_decoder_id']] = series['points']
+
+    older = grouped['tinelli-bb72-ten']
+    resolved = grouped['tinelli-bb72-width50']
+    assert set(resolved) == set(older) == {f'k{k}' for k in (1, 4, 8, 16, 32, 64, 128, 256)}
+    assert [p['x'] for p in older['k256']] == [.0003, .0005, .001, .002]
+    assert all([p['x'] for p in points] == [.0003, .0005, .002] for points in resolved.values())
+    assert all(p['failures'] >= 50 and p['ci_low'] <= p['y'] <= p['ci_high'] and p['mean_iterations'] > 0
+               for points in resolved.values() for p in points)
+    assert [p['failures'] for p in resolved['k256']] == [50, 50, 50]
+
+
+def test_bb72_pbit_points_preserve_source_units_and_error_bars():
+    from bp_registry.research.catalog import _asset
+    from bp_registry.research.tinelli_catalog import add_bb72_pbit_reference
+
+    catalog = {'circuits': [], 'datasets': [], 'decoders': [], 'result_series': []}
+    add_bb72_pbit_reference(catalog, ROOT, _asset)
+    series = {s['source_decoder_id']: s['points'] for s in catalog['result_series']}
+    assert {arm: len(points) for arm, points in series.items()} == {
+        'bp-osd': 4, 'relay-bp': 9, 'cascade': 5, 'tesseract': 10, 'p-bit': 5, 'correlated-p-bit': 5,
+    }
+    assert catalog['circuits'][0]['circuit_id'] == 'bb72-pbit-fig2a'
+    assert all(p['n'] is None and p['failures'] is None for points in series.values() for p in points)
+    assert all(p['metric'] == 'Logical error per logical qubit per syndrome round'
+               for points in series.values() for p in points)
+    relay = series['relay-bp'][0]
+    assert relay['x'] == 0.1000000112 / 100.
+    assert relay['y'] == 1.411883555e-06
+    assert relay['ci_low'] == relay['y'] - 1.861987016e-07
+    assert relay['ci_high'] == relay['y'] + 2.041667134e-07

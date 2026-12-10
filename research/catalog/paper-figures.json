@@ -305,7 +305,11 @@
       ],
       "source_figure": "3",
       "source_path": "data/reproductions/tinelli-2611-26395/paper-figure-3.csv",
-      "note": "Audited 100-sweep controls and published reference points. Figure 3 block failure includes detector nonconvergence. The table shows wrong logical predictions separately. At the lowest surface rate the paper omits both OSD reference points.",
+      "block_failure_datasets": [
+        "tinelli-width50"
+      ],
+      "rate_label": "Block failure rate",
+      "note": "Block failure includes detector mismatch or a wrong logical prediction. Type I counts detector mismatches and Type II counts wrong predictions with matched detectors. Enable Additional curves to include tuned BP and aSCED through K=256. Every BB72, color and surface point reached at least 50 logical errors on shared draws. At the lowest surface rate the paper omits both OSD reference points.",
       "reproduction_rules": [
         {
           "dataset_id": "tinelli-grid",
@@ -327,6 +331,64 @@
             "binary_osd",
             "mixed_osd"
           ]
+        },
+        {
+          "dataset_id": "tinelli-width50",
+          "source_decoder_ids": [
+            "k1",
+            "k4",
+            "k8",
+            "k16",
+            "k32",
+            "k64",
+            "k128",
+            "k256"
+          ]
+        }
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
+      "figure_id": "tinelli-width50",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "Tuned BP and aSCED through K=256 · 50 logical errors",
+      "panels": [
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color d=5 · Z memory"
+        },
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface d=5 · Z memory"
+        }
+      ],
+      "show_additional_by_default": true,
+      "code_ids": [
+        "tinelli-bb72-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-surface-memory-z"
+      ],
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/width50-audited.csv",
+      "note": "Tuned BP and aSCED use 32 sweeps per path. Every point has at least 50 logical errors on shared draws conditioned on two or more faults. Type I logical errors have a detector mismatch and Type II logical errors match the detectors. Rates and mean sweeps include the exact zero- and one-fault contributions. Error bars show pointwise 95% confidence sequences.",
+      "reproduction_rules": [],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-width50",
+          "source_decoder_ids": [
+            "k1",
+            "k4",
+            "k8",
+            "k16",
+            "k32",
+            "k64",
+            "k128",
+            "k256"
+          ]
         }
       ],
       "guest_paper_id": "tinelli-2611-26395-v1"
@@ -334,11 +396,11 @@
     {
       "figure_id": "tinelli-bb72-ten",
       "paper_id": "tinelli-2611-26395-v1",
-      "label": "BB72 \u00b7 Tuned BP and aSCED through 256 paths",
+      "label": "BB72 · Tuned BP and aSCED through K=256",
       "panels": [
         {
           "input_id": "tinelli-bb72-memory-z",
-          "label": "BB72 \u00b7 Z memory"
+          "label": "BB72 · Z memory"
         }
       ],
       "show_additional_by_default": true,
@@ -347,7 +409,7 @@
       ],
       "source_figure": null,
       "source_path": "data/reproductions/tinelli-2611-26395/standalone/bb72-ten-errors.csv",
-      "note": "Tuned mixed-alphabet BP and aSCED use 32 sweeps per path and shared representative multiple-fault draws. Each point has at least ten logical errors. Rates include the exact zero- and one-fault contributions. Error bars show pointwise 95% confidence sequences.",
+      "note": "Tuned BP and aSCED use 32 sweeps per path. Each point has at least ten logical errors on shared draws conditioned on two or more faults. Type I logical errors have a detector mismatch and Type II logical errors match the detectors. Rate and mean-sweep estimates include the exact zero- and one-fault contributions. Error bars show pointwise 95% confidence sequences.",
       "reproduction_rules": [],
       "guest_rules": [
         {
@@ -369,7 +431,7 @@
     {
       "figure_id": "tinelli-bp-core-holdout",
       "paper_id": "tinelli-2611-26395-v1",
-      "label": "BP-core tuning · Paired 100-sweep holdout",
+      "label": "BP-core tuning · 100 sweeps",
       "panels": [
         {
           "input_id": "tinelli-bb72-memory-z",
@@ -377,11 +439,11 @@
         },
         {
           "input_id": "tinelli-color-memory-z",
-          "label": "Color · Z memory"
+          "label": "Color d=5 · Z memory"
         },
         {
           "input_id": "tinelli-surface-memory-z",
-          "label": "Surface · Z memory"
+          "label": "Surface d=5 · Z memory"
         }
       ],
       "show_additional_by_default": true,
@@ -392,12 +454,12 @@
         "tinelli-surface-memory-z"
       ],
       "source_figure": null,
-      "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-audit.csv",
-      "note": "Both mixed-alphabet BP arms decode the same 4,096 fresh shots at each rate with a 100-sweep cap and post-processing disabled. A block fails if the detectors are inconsistent or the logical prediction is wrong. Error bars show the audited 95% confidence sequences.",
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-resolved.csv",
+      "note": "Both mixed-alphabet BP arms decode the same shots at each rate with a 100-sweep cap and post-processing disabled. The original 4,096 shots and the audited extensions give each arm at least ten wrong logical predictions at all 14 settings. Error bars show pointwise 95% confidence sequences.",
       "reproduction_rules": [],
       "guest_rules": [
         {
-          "dataset_id": "tinelli-bp-core-holdout",
+          "dataset_id": "tinelli-tuned",
           "source_decoder_ids": [
             "source_100",
             "tuned"
@@ -533,6 +595,74 @@
         }
       ],
       "show_additional_by_default": true,
+      "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
+      "figure_id": "tinelli-bb72-pbit-reference",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "BB72 · p-bit Figure 2(a) · circuit reference rates",
+      "note": "Supplied paper points and asymmetric error bars. The physical axis uses probability. Rates are per logical qubit per syndrome round on the source circuits.",
+      "source_path": "data/reproductions/tinelli-2611-26395/standalone/BB72-PBIT-REFERENCE.md",
+      "source_figure": "2a",
+      "code_ids": [
+        "bb72-pbit-fig2a"
+      ],
+      "rate_label": "Logical error per logical qubit per syndrome round",
+      "show_additional_by_default": true,
+      "reproduction_rules": [],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-bb72-pbit-reference",
+          "source_decoder_ids": [
+            "bp-osd",
+            "relay-bp",
+            "cascade",
+            "tesseract",
+            "p-bit",
+            "correlated-p-bit"
+          ]
+        }
+      ],
+      "guest_paper_id": "tinelli-2611-26395-v1"
+    },
+    {
+      "figure_id": "tinelli-bp-core-fixed-holdout",
+      "paper_id": "tinelli-2611-26395-v1",
+      "label": "BP-core tuning · Paired 100-sweep holdout",
+      "panels": [
+        {
+          "input_id": "tinelli-bb72-memory-z",
+          "label": "BB72 · Z memory"
+        },
+        {
+          "input_id": "tinelli-color-memory-z",
+          "label": "Color · Z memory"
+        },
+        {
+          "input_id": "tinelli-surface-memory-z",
+          "label": "Surface · Z memory"
+        }
+      ],
+      "show_additional_by_default": true,
+      "paired_bp_tuning": true,
+      "code_ids": [
+        "tinelli-bb72-memory-z",
+        "tinelli-color-memory-z",
+        "tinelli-surface-memory-z"
+      ],
+      "source_figure": null,
+      "source_path": "data/reproductions/tinelli-2611-26395/followup/tuned-audit.csv",
+      "note": "Both mixed-alphabet BP arms decode the same 4,096 fresh shots at each rate with a 100-sweep cap and post-processing disabled. A block fails if the detectors are inconsistent or the logical prediction is wrong. Error bars show the audited 95% confidence sequences.",
+      "reproduction_rules": [],
+      "guest_rules": [
+        {
+          "dataset_id": "tinelli-bp-core-holdout",
+          "source_decoder_ids": [
+            "source_100",
+            "tuned"
+          ]
+        }
+      ],
       "guest_paper_id": "tinelli-2611-26395-v1"
     }
   ],

@@ -3,7 +3,7 @@
 'use strict';
 const $=id=>document.getElementById(id), copy=x=>JSON.parse(JSON.stringify(x));
 const S={catalog:null,contract:null,template:null,policy:null,cards:[],custom:null,blocked:'',spec:null,imports:[],display:new Map(),paperIds:[],addingPaper:false,customCards:[],figureViews:null};
-const colors=['#087d78','#b47412','#5066aa','#ac4447','#608333','#8058a2'];
+const colors=['#087d78','#b47412','#5066aa','#ac4447','#608333','#8058a2','#32444f','#b33c78'];
 const known=x=>typeof x==='number'&&Number.isFinite(x);
 const fmt=x=>known(x)?(x===0?'0':Math.abs(x)<.001?x.toExponential(3):Number(x.toPrecision(5)).toString()):'Unavailable';
 const count=x=>known(x)?x.toLocaleString('en-US'):'Not reported';
@@ -24,12 +24,13 @@ const curveForDecoder=id=>series().find(s=>evidenceMembers(s).some(m=>m.decoder_
 function selected(card){return available(card).filter(s=>(card.chosen?card.chosen.has(curveIdentity(s)):!card.decoder||curveIdentity(s)===card.decoder));}
 function points(card){return selected(card).filter(s=>!card.hidden.has(s.series_id)).flatMap(s=>s.points.map(p=>({s,p})));}
 function bound(p){return ResearchPlot.upperBound(p);}
-const metricFields={rate:'y',iterations:'mean_iterations',edge_updates:'mean_directed_edge_updates',work:'mean_work',time:'mean_seconds'};
-const metricNames={type_i_fraction:'Type I / all failures',iterations:'Mean iterations / shot',edge_updates:'Mean directed edge updates / shot',time:'Mean decoding time · s',work:'Mean work / shot'};
+const metricFields={rate:'y',logical_rate:'y',iterations:'mean_iterations',edge_updates:'mean_directed_edge_updates',work:'mean_work',time:'mean_seconds'};
+const metricNames={logical_rate:'Logical observation error rate',type_i_fraction:'Type I / all failures',iterations:'Mean iterations / shot',edge_updates:'Mean directed edge updates / shot',time:'Mean decoding time · s',work:'Mean work / shot'};
+const isRateMetric=metric=>metric==='rate'||metric==='logical_rate';
 const namedWorkUnits=new Set(['iterations','BP4 iterations','BP4 sweeps','circuit DEM-BP sweeps','binary_component_sweeps','bp4_joint_sweeps','circuit_dem_bp_sweeps','directed edge updates']);
 const otherWork=p=>known(p.mean_work)&&!namedWorkUnits.has(p.work_unit);
 function value(card,p){return card.metric==='type_i_fraction'?(known(p.type_i)&&known(p.failures)&&p.failures>0?p.type_i/p.failures:null):p[metricFields[card.metric]];}
-function plotValue(card,p){return card.metric==='rate'&&bound(p)&&p.y===0?p.ci_high:value(card,p);}
+function plotValue(card,p){return isRateMetric(card.metric)&&bound(p)&&p.y===0?p.ci_high:value(card,p);}
 function addPlot(){const card={id:S.cards.length?Math.max(...S.cards.map(c=>c.id))+1:1,input:S.cards.length?'b2':'a5',decoder:'',hidden:new Set(),metric:'rate'};const initial=series().find(s=>s.code_id===card.input&&s.source_decoder_id==='bp4_v2'&&s.dataset_id==='yao-vanilla-a5-b2');card.decoder=initial?curveIdentity(initial):curveIdentity(series().find(s=>s.code_id===card.input)||{})||'';S.cards.push(card);renderCards();}
 function inputChoices(){const view=activeView();return [...new Map([...view.codes.map(x=>[x.code_id,x.label]),...view.circuits.map(x=>[x.circuit_id,x.comparison_label||`${x.label} · circuit`])]).entries()];}
 function figureViews(){return S.figureViews||(S.figureViews=ResearchFigures.views(S.catalog,S.display));}
@@ -196,6 +197,138 @@ function paperCompanions(id){
  });
  return details;
 }
+function bb72StudyTables(){
+ const code='tinelli-bb72-memory-z';
+ const rows=S.catalog.result_series.filter(s=>(s.circuit_id||s.code_id)===code);
+ const rates=[.0003,.0005,.001,.002];
+ const widths=[1,4,8,16,32,64,128,256];
+ const deepArms=[
+  ['untuned_bp','BP'],['tuned_bp','Tuned BP'],['asced_2x200','aSCED 2 × 200'],['asced_4x100','aSCED 4 × 100'],
+  ['untuned_bp_osd','BP + OSD'],['tuned_bp_osd','Tuned BP + OSD'],['asced_2x200_osd','2 × 200 + OSD'],['asced_4x100_osd','4 × 100 + OSD']
+ ];
+ const lookup=(dataset,arm,rate)=>rows.find(s=>s.dataset_id===dataset&&s.source_decoder_id===arm)?.points.find(p=>p.x===rate);
+ const section=el('section',{class:'bb72-studies','aria-labelledby':'bb72-studies-title'});
+ section.append(el('h4',{id:'bb72-studies-title'},'BB72 circuit-level results'));
+ section.append(el('p',{class:'small muted'},'Logical error probability per full Z-memory shot. Each study uses its own paired samples. Cells show the estimated rate and logical failure count.'));
+ function tableView(id,title,note,headers){
+  const item=el('section',{class:'bb72-study','aria-labelledby':`bb72-${id}-title`});
+  item.append(el('h5',{id:`bb72-${id}-title`},title),el('p',{class:'small muted'},note));
+  const wrap=el('div',{class:'table-wrap',tabindex:'0','aria-label':`${title} results`});
+  const table=el('table',{class:'results-table bb72-comparison-table','data-bb72-table':id});
+  const head=el('thead'),row=el('tr');
+  for(const label of headers)row.append(el('th',{scope:'col'},label));
+  head.append(row);table.append(head);const body=el('tbody');table.append(body);wrap.append(table);item.append(wrap);section.append(item);
+  return {item,body};
+ }
+ function sourceLink(item,dataset){
+  const data=record('datasets',dataset),asset=data?.assets?.find(a=>a.kind==='csv'),href=sourceURL(asset);
+  if(href)item.append(el('a',{href,target:'_blank',rel:'noopener',class:'small'},`${data.label} source table`));
+ }
+ function decoderOverview(){
+  const item=el('section',{class:'bb72-study','aria-labelledby':'bb72-decoder-title'});
+  item.append(el('h5',{id:'bb72-decoder-title'},'BB72 decoder comparison'),
+   el('p',{class:'small muted'},'The local results report logical error per complete Z-memory shot. The source points report logical error per logical qubit per syndrome round. The two groups use separate samples and units.'));
+  const wrap=el('div',{class:'table-wrap',tabindex:'0','aria-label':'BB72 decoder comparison results'});
+  const table=el('table',{class:'results-table bb72-comparison-table','data-bb72-table':'decoders'});
+  const head=el('thead'),groups=el('tr'),labels=el('tr');
+  groups.append(el('th',{scope:'col',rowspan:'2'},'Physical p'),
+   el('th',{scope:'colgroup',colspan:'2'},'Local · logical error per Z-memory shot'),
+   el('th',{scope:'colgroup',colspan:'2'},'Source Figure 2 · per logical qubit per syndrome round'),
+   el('th',{scope:'colgroup',colspan:'2'},'BB72 circuit measurements'));
+  for(const label of ['Tuned BP + OSD-CS7 · 400','aSCED K = 256 · 32/path','BP + OSD','Relay-BP','Beam Search','PriorTilt'])labels.append(el('th',{scope:'col'},label));
+  head.append(groups,labels);table.append(head);
+  const body=el('tbody');
+  const sourcePoint=(arm,rate)=>S.catalog.result_series.find(s=>s.dataset_id==='tinelli-bb72-pbit-reference'&&s.source_decoder_id===arm)?.points.find(p=>Math.abs(p.x-rate)<1e-8);
+  for(const rate of rates){
+   const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)));
+   const deep=lookup('tinelli-deep','tuned_bp_osd',rate);
+   let width=null;
+   for(const dataset of ['tinelli-width50','tinelli-bb72-width50','tinelli-bb72-ten']){
+    const candidate=lookup(dataset,'k256',rate);
+    if(candidate){width=candidate;break;}
+   }
+   for(const point of [deep,width]){
+    const cell=el('td');
+    if(point)cell.append(el('span',{},fmt(point.y)),el('span',{class:'bb72-count'},`${count(point.failures)} logical errors`));
+    else cell.textContent='Unavailable';
+    row.append(cell);
+   }
+   for(const arm of ['bp-osd','relay-bp']){
+    const point=sourcePoint(arm,rate),cell=el('td',{},point?fmt(point.y):'Unavailable');
+    if(point&&known(point.ci_low)&&known(point.ci_high))cell.title=`Source error bars ${fmt(point.ci_low)} to ${fmt(point.ci_high)}`;
+    row.append(cell);
+   }
+   row.append(el('td',{},'Unavailable'),el('td',{},'Unavailable'));
+   body.append(row);
+  }
+  table.append(body);wrap.append(table);item.append(wrap);
+  item.append(el('p',{class:'small muted'},'The source physical error percentages are converted to probabilities in this table. Source error bars are retained with their published interpretation. Beam Search and PriorTilt have no verified BB72 circuit points in these records.'));
+  item.append(el('a',{href:'https://arxiv.org/html/2610.17520#S4',target:'_blank',rel:'noopener',class:'small'},'Figure 2 source paper'),
+   el('a',{href:'#tinelli-bb72-pbit-reference',class:'small'},'View all supplied source curves'),
+   el('a',{href:'https://arxiv.org/abs/2611.13373',target:'_blank',rel:'noopener',class:'small'},'PriorTilt benchmarks'));
+  section.append(item);
+ }
+ decoderOverview();
+ function addRateCell(row,point){
+  const cell=el('td');
+  if(point){
+   cell.append(el('span',{},fmt(point.y)),el('span',{class:'bb72-count'},`${count(point.failures)} logical errors`));
+  }else cell.textContent='Unavailable';
+  row.append(cell);
+ }
+ const deep=tableView('deep400','400 aggregate sweeps · direct Stim shots',
+  'Each path stops on convergence. aSCED uses one graph with one or two weight-two affine rows and redundant detector checks. OSD-CS7 is a fallback when no path is admissible.',
+  ['Physical p','Paired shots',...deepArms.map(([,label])=>label)]);
+ for(const rate of rates){
+  const points=deepArms.map(([arm])=>lookup('tinelli-deep',arm,rate));
+  const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)),el('td',{},count(points.find(Boolean)?.n)));
+  for(const point of points)addRateCell(row,point);
+  deep.body.append(row);
+ }
+ sourceLink(deep.item,'tinelli-deep');
+ const width=tableView('width','32 sweeps per path · tuned BP and aSCED widths',
+  'K=256 uses 64 graphs with two weight-four affine rows. The width sweep uses standalone aSCED. At K = 256, 64 graphs with four assignments each allow up to 8,192 total sweeps. Counts come from shots with at least two faults. Rates include exact zero- and one-fault contributions.',
+  ['Physical p','Conditional shots','Cohort target',...widths.map(k=>k===1?'Tuned BP':`K = ${k}`)]);
+ const used=new Set();
+ for(const rate of rates){
+  let chosen=null;
+  for(const dataset of ['tinelli-width50','tinelli-bb72-width50','tinelli-bb72-ten']){
+   const points=widths.map(k=>lookup(dataset,`k${k}`,rate));
+   if(points.every(Boolean)&&points.every(point=>point.n===points[0].n)){
+    chosen={dataset,points};break;
+   }
+  }
+  const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)));
+  row.append(el('td',{},chosen?count(chosen.points[0].n):'Unavailable'));
+  row.append(el('td',{},chosen?(chosen.dataset==='tinelli-bb72-ten'?'10 logical errors':'50 logical errors'):'Unavailable'));
+  if(chosen)used.add(chosen.dataset);
+  for(const [i] of widths.entries())addRateCell(row,chosen?.points[i]);
+  width.body.append(row);
+ }
+ for(const dataset of used)sourceLink(width.item,dataset);
+ const cssSeries=S.catalog.result_series.filter(s=>s.dataset_id==='bb72-fair-beam-relay-v2'&&s.code_id==='bb72');
+ const cssArms=[['relay-g0500-i20','Relay-BP'],['beam-g0500-i05','Beam Search']];
+ if(cssArms.every(([arm])=>cssSeries.some(s=>s.source_decoder_id===arm))){
+  const css=tableView('css-decoders','BB72 code-capacity comparison',
+   'X-only CSS error model. The two decoders use the original shared evaluation shots, with settings selected before evaluation. Curves elsewhere may show independent fixed-shot repeats.',
+   ['Physical error probability','Relay-BP','Beam Search']);
+  for(const rate of [.05,.08]){
+   const row=el('tr');row.append(el('th',{scope:'row'},fmt(rate)));
+   for(const [arm] of cssArms){
+    const repeat=cssSeries.find(s=>s.source_decoder_id===arm)?.points.find(p=>p.x===rate);
+    const point=repeat?.metadata?.precision_repeat?.original||repeat;
+    const value=point?`${fmt(point.y)} · ${count(point.failures)} / ${count(point.n)}`:'Unavailable';
+    row.append(el('td',{},value));
+   }
+   css.body.append(row);
+  }
+  const dataset=record('datasets','bb72-fair-beam-relay-v2');
+  const report=dataset?.assets?.find(asset=>asset.kind==='json');
+  const href=sourceURL(report);
+  if(href)css.item.append(el('a',{href,target:'_blank',rel:'noopener',class:'small'},'BB72 code-capacity source results'));
+ }
+ return section;
+}
 function paperSections(grid){
  return new Map(S.paperIds.map(id=>{
   const paper=id===retainedPaper.paper_id?retainedPaper:record('papers',id),section=el('section',{class:'paper-section','data-paper':id,'aria-labelledby':'paper-'+id});
@@ -207,6 +340,13 @@ function paperSections(grid){
    remove.onclick=()=>{S.paperIds=S.paperIds.filter(p=>p!==id);renderCards();};heading.append(remove);
   }
   section.append(heading);
+  if(id==='tinelli-2611-26395-v1')section.append(bb72StudyTables());
+  const resultReports=el('nav',{class:'paper-result-reports','aria-label':'Supplemental results'});
+  for(const report of paper.result_reports||[]){
+   const href=sourceURL(report);
+   if(href)resultReports.append(el('a',{href,target:'_blank',rel:'noopener'},report.label));
+  }
+  if(resultReports.childElementCount)section.append(resultReports);
   const coverage=paper.coverage;
   if(coverage?.remaining_experiments?.length){
    const label='coverage-'+id,aside=el('aside',{class:'paper-coverage','aria-labelledby':label});
@@ -295,7 +435,7 @@ function renderCards(){
  const sections=paperSections(grid);
  for(const card of S.cards){
   reconcileCard(card);
-  const figure=figureFor(card),container=sections.get(figure?.paper_id)||grid,box=el('article',{class:'plot-card','data-plot':card.id,...(figure?{'data-figure':figure.figure_id}:{})}),heading=el('div',{class:'card-heading'});heading.append(figureHeading(figure,card));
+  const figure=figureFor(card),container=sections.get(figure?.paper_id)||grid,box=el('article',{class:'plot-card','data-plot':card.id,...(figure?{'data-figure':figure.figure_id,...(figure.figure_id==='tinelli-bb72-pbit-reference'?{id:'tinelli-bb72-pbit-reference'}:{})}:{})}),heading=el('div',{class:'card-heading'});heading.append(figureHeading(figure,card));
   if(S.cards.length>1&&!figure){const remove=el('button',{type:'button',class:'secondary','aria-label':`Remove plot ${card.id}`},'Remove');remove.onclick=()=>{S.cards=S.cards.filter(c=>c!==card);renderCards();};heading.append(remove);}box.append(heading);if(figure){box.append(el('p',{class:'small muted figure-note'},figure.note));
    const source=record('papers',figure.guest_paper_id);
    if(source&&figure.guest_paper_id!==figure.paper_id)box.append(el('a',{href:source.source_url,class:'small',target:'_blank',rel:'noopener'},source.title));
@@ -315,7 +455,9 @@ function renderCards(){
   let rateLabel='Logical / observable failure rate';
   if(figure?.figure_id==='wursthorn-fig-4')rateLabel='Type I / all failures';
   if(figure?.paired_bp_tuning)rateLabel='Block failure rate';
+  if(figure?.rate_label)rateLabel=figure.rate_label;
   const metricChoices=[['rate',rateLabel]];
+  if(figure?.paired_bp_tuning&&basis.some(({p})=>known(p.metadata?.logical_observation?.rate)))metricChoices.push(['logical_rate',metricNames.logical_rate]);
   if(!figure&&basis.some(({p})=>known(p.type_i)&&known(p.failures)&&p.failures>0))metricChoices.push(['type_i_fraction',metricNames.type_i_fraction]);
   for(const id of ['iterations','edge_updates'])if(basis.some(({p})=>known(p[metricFields[id]])))metricChoices.push([id,metricNames[id]]);
   if(units.length===1)metricChoices.push(['work',`Mean work · ${units[0]}`]);
@@ -371,10 +513,17 @@ function drawPlot(card,box,curves,panel){
  box.append(figure);
 
  const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';
- const log=card.metric==='rate'&&!fraction;
+ const log=isRateMetric(card.metric)&&!fraction;
  const axisMode=ResearchPlot.axis(scaleCurves,card.axis||'auto');
  const plotX=(s,p)=>ResearchPlot.coordinate(s,p,axisMode);
- const all=curves.flatMap(s=>s.points.map(p=>({s,p})));
+ const all=curves.flatMap(s=>s.points.map(p=>{
+  const logical=p.metadata?.logical_observation;
+  if(card.metric==='logical_rate'&&logical){
+   p={...p,y:logical.rate,ci_low:logical.ci_low,ci_high:logical.ci_high,
+    failures:p.metadata.logical_errors,metric:metricNames.logical_rate};
+  }
+  return {s,p};
+ }));
  const scalePoints=all.filter(({s})=>!shown.length||!card.hidden.has(s.series_id));
  const activeUnits=new Set(scalePoints.filter(({p})=>known(p.mean_work)).map(({p})=>p.work_unit));
  const rows=all.filter(({p})=>{
@@ -466,7 +615,7 @@ function drawPlot(card,box,curves,panel){
     group.append(svg('line',{class:bound(p)?'bound-error-bar':'error-bar',x1:x,x2:x,y1:lower,y2:upper,stroke:color}),svg('line',{x1:x-4,x2:x+4,y1:upper,y2:upper,stroke:color}));
     if(!bound(p))group.append(svg('line',{x1:x-4,x2:x+4,y1:lower,y2:lower,stroke:color}));
    }
-   const controls=p.metadata?.paired_bp_tuning?.controls;
+   const controls=p.metadata?.paired_bp_tuning?.controls||(s.source_decoder_id==='tuned'&&p.metadata?.bp_controls);
    const isBound=log&&bound(p),schedule=DecoderDisplay.pointSchedule(p),description=`${s.label}; ${p.x_semantics==='decoder_prior_probability'?'p₀':'p'}=${fmt(p.x)}; ${isBound?'upper limit':'estimate'} ${fmt(plotValue(card,p))}; ${fraction?`Type I ${count(p.type_i)}; all failures ${count(card.metric==='type_i_fraction'?p.failures:p.n)}`:`failures ${count(p.failures)}; samples ${count(p.n)}`}${schedule?'; '+schedule:''}${controls?' · '+bpTuningSettings(controls):''}`;
    const point=isBound?svg('path',{d:`M${x-5},${y-4}L${x+5},${y-4}L${x},${y+5}Z`,fill:'white',stroke:color}):svg('circle',{cx:x,cy:y,r:4,fill:color,stroke:'white'});point.setAttribute('class','point');point.setAttribute('tabindex',hidden?'-1':'0');point.setAttribute('role','button');point.setAttribute('aria-label',description);point.append(svg('title',{},description));point.onfocus=()=>{caption.textContent=description;};point.onclick=()=>toggleCurve(card,s);point.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();caption.textContent=description;}else if(e.key===' '){e.preventDefault();toggleCurve(card,s);}};group.append(point);
   }
@@ -512,7 +661,7 @@ function failureTypes(point){
  }
  return pair(point.type_i,point.type_ii);
 }
-function headers(card){const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';const base=tableStart.map((label,index)=>fraction&&index===4?'All failures':fraction&&index===5?'Type I failures':label);return [...base,...(showLogicalCounts(card)?['Wrong logical predictions','Ten-error target']:[]),...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
+function headers(card){const fraction=(card.figureId==='wursthorn-fig-4'&&card.metric==='rate')||card.metric==='type_i_fraction';const base=tableStart.map((label,index)=>fraction&&index===4?'All failures':fraction&&index===5?'Type I failures':card.figureId==='tinelli-bb72-pbit-reference'&&label==='CI'?'Source error bars':label);return [...base,...(showLogicalCounts(card)?['Wrong logical predictions','Ten-error target']:[]),...(pairedMemory(card)?['Paper LER / cycle']:[]),...(showOtherWork(card)?['Other recorded work / shot']:[]),...(showOsdWork(card)?['OSD calls / shot','Mean OSD candidates / shot','Mean OSD time / shot']:[]),...(showRuntimeBudget(card)?['Time / BP+OSD-0']:[]),'Time','Evidence','Availability'];}
 function tableRows(card){
  const paired=pairedMemory(card),includeOther=showOtherWork(card),includeOsd=showOsdWork(card),includeBudget=showRuntimeBudget(card),includeLogical=showLogicalCounts(card);
  return points(card).map(({s,p})=>{
@@ -547,25 +696,26 @@ function bpTuningSettings({rule,damping,alpha,beta}){
 }
 function resultTable(card){
  const figure=figureFor(card);
- if(!figure?.paired_bp_tuning||card.metric!=='rate')return {columns:headers(card),rows:tableRows(card)};
- const pairs=new Map();
- const panels=new Map(figure.panels.map((panel,index)=>[panel.input_id,{index,label:panel.label}]));
+ if(!figure?.paired_bp_tuning||!isRateMetric(card.metric))return {columns:headers(card),rows:tableRows(card)};
+ const pairs=new Map(),panels=new Map(figure.panels.map((panel,index)=>[panel.input_id,{index,label:panel.label}]));
  for(const {s,p} of points(card)){
   const circuit=s.circuit_id||s.code_id,key=JSON.stringify([circuit,p.x]);
   if(!pairs.has(key))pairs.set(key,{...panels.get(circuit),rate:p.x,n:p.n});
   pairs.get(key)[s.source_decoder_id]=p;
  }
+ const logical=card.metric==='logical_rate';
+ const failures=p=>logical?p?.metadata?.logical_errors:p?.failures;
+ const show=n=>known(n)?count(n):'—';
  const rows=[...pairs.values()].sort((a,b)=>a.index-b.index||a.rate-b.rate).map(pair=>{
   const {source_100:source,tuned}=pair;
-  const comparison=source&&tuned?.metadata?.paired_bp_tuning;
-  const controls=tuned?.metadata?.paired_bp_tuning?.controls;
-  const reduction=source?.failures>0&&tuned?`${(100*(source.failures-tuned.failures)/source.failures).toFixed(1)}%`:'—';
-  return [pair.label,String(pair.rate),count(pair.n),source?count(source.failures):'—',tuned?count(tuned.failures):'—',
-   reduction,comparison?`${count(comparison.rescued)} / ${count(comparison.added)}`:'—',
-   controls?bpTuningSettings(controls):'—',comparison?fmt(comparison.p_value):'—'];
+  const before=failures(source),after=failures(tuned),comparison=source&&tuned?.metadata?.paired_bp_tuning,controls=tuned?.metadata?.paired_bp_tuning?.controls||tuned?.metadata?.bp_controls;
+  const reduction=before>0&&known(after)?`${(100*(before-after)/before).toFixed(1)}%`:'—';
+  return [pair.label,String(pair.rate),count(pair.n),show(source?.failures),show(tuned?.failures),
+   show(source?.metadata?.logical_errors),show(tuned?.metadata?.logical_errors),reduction,
+   controls?bpTuningSettings(controls):'—',comparison?`${count(comparison.rescued)} / ${count(comparison.added)}`:'—',comparison?fmt(comparison.p_value):'—'];
  });
- const columns=['Circuit','Physical p','Shots','Source BP failures','Tuned BP failures','Reduction',
-  'Rescued / added','Tuned BP settings','Paired p-value'];
+ const columns=['Circuit','Physical p','Paired shots','Source BP block failures','Tuned BP block failures',
+  'Source BP logical errors','Tuned BP logical errors',logical?'Logical error reduction':'Block failure reduction','Tuned BP settings','Block rescued / added','Block paired p-value'];
  return {columns,rows,paired:true};
 }
 function drawMacKayTable(card,box){
@@ -598,9 +748,9 @@ function drawTable(card,box){
   box.append(el('p',{class:'small muted'},'X and Z work and timing are means per shot for each memory basis. Times include decoder instrumentation and reflect the CPU allocation used for each run.'));
  }
  const {columns,rows,paired}=resultTable(card);
- if(paired)box.append(el('p',{class:'small muted'},'Rescued shots fail with source BP and pass with tuned BP. Added failures go the other way. Each row reports a two-sided paired p-value.'));
+ if(paired)box.append(el('p',{class:'small muted'},'A block fails if the output is inconsistent with the detectors or predicts the wrong logical outcome. Logical errors count wrong logical predictions on every shot. Block rescued shots fail with source BP and pass with tuned BP; added failures go the other way. Two-sided paired p-values are shown when available.'));
  const wrap=el('div',{class:'table-wrap',tabindex:'0','aria-label':`Results table for plot ${card.id}`});
- const table=el('table',{class:paired?'results-table bp-tuning-table':'results-table',style:`min-width:${paired?63:15+8*(columns.length-1)}rem`}),head=el('thead'),tr=el('tr');
+ const table=el('table',{class:paired?'results-table bp-tuning-table':'results-table',style:`min-width:${paired?83:15+8*(columns.length-1)}rem`}),head=el('thead'),tr=el('tr');
  const definitions={
   [metricNames.iterations]:'Executed sweeps summed across decoder components and rounds, averaged over all sampled shots.',
   [metricNames.edge_updates]:'Variable-to-check plus check-to-variable updates, averaged over all sampled shots.',

@@ -1,0 +1,5 @@
+# BB72 source comparison from Figure 2(a)
+
+The retained values are the 38 points and asymmetric error bars supplied from the BB72 panel in *Chromatic Block-Gibbs p-Bit Decoding of QLDPC Codes*. The source horizontal axis is in percent. In the workbench, 0.1 on that axis appears at physical probability 0.001. The six-round circuit study labels its logical error rate per logical qubit per syndrome round. The underlying failure event is a wrong logical-observable vector. This release preserves the displayed rates and error bars. [Primary source](https://arxiv.org/html/2610.17520#S4)
+
+The p-bit and correlated p-bit arms use the filtered and full undecomposed detector error models, respectively. The pasted panel also includes BP+OSD, Relay-BP, Cascade, and Tesseract. Impulse decoding is represented by a source legend entry. The Tinelli block rates use a whole Z-memory shot as their denominator, and the retained Beam Search repeat uses X-only CSS code-capacity noise. [Source points](bb72-pbit-fig2a-points.csv)

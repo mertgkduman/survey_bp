@@ -8,6 +8,48 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
 
 
+def verify_bb72_study_tables(page):
+    comparison = page.locator('.bb72-studies')
+    deep_table = comparison.locator('[data-bb72-table=deep400]')
+    width_table = comparison.locator('[data-bb72-table=width]')
+    assert deep_table.is_visible() and width_table.is_visible()
+    assert deep_table.locator('tbody tr').count() == width_table.locator('tbody tr').count() == 4
+    assert deep_table.locator('tbody tr').first.get_by_text('35,185,806').is_visible()
+    targets = [row.locator('td').nth(1).inner_text() for row in width_table.locator('tbody tr').all()]
+    assert targets[:2] == ['50 logical errors', '50 logical errors'] and targets[3] == '50 logical errors'
+    assert targets[2] in {'10 logical errors', '50 logical errors'}
+    assert '50 logical errors' in width_table.locator('tbody tr').first.locator('td').last.inner_text()
+
+
+def verify_bb72_decoder_comparison(page, catalog):
+    comparison = page.locator('[data-bb72-table=decoders]')
+    assert comparison.is_visible()
+    assert comparison.locator('tbody tr').count() == 4
+    assert 'per Z-memory shot' in comparison.inner_text()
+    assert 'per logical qubit per syndrome round' in comparison.inner_text()
+    assert all(name in comparison.inner_text() for name in
+               ('OSD-CS7', 'K = 256', 'Relay-BP', 'Beam Search', 'PriorTilt'))
+    measured = comparison.locator('tbody tr').nth(2)
+    assert '50 logical errors' in measured.inner_text()
+    assert all(measured.locator('td').nth(i).get_attribute('title') for i in (2, 3))
+    css = page.locator('[data-bb72-table=css-decoders]')
+    assert css.is_visible() and css.locator('tbody tr').count() == 2
+    for row, rate in zip(css.locator('tbody tr').all(), (.05, .08)):
+        for column, arm in enumerate(('relay-g0500-i20', 'beam-g0500-i05')):
+            series = next(s for s in catalog['result_series'] if s.get('dataset_id') == 'bb72-fair-beam-relay-v2'
+                          and s.get('code_id') == 'bb72' and s.get('source_decoder_id') == arm)
+            point = next(p for p in series['points'] if p['x'] == rate)
+            original = point.get('metadata', {}).get('precision_repeat', {}).get('original', point)
+            assert f"{original['failures']:,} / {original['n']:,}" in row.locator('td').nth(column).inner_text()
+    assert '81 / 512' in css.locator('tbody tr').first.inner_text()
+    assert '82 / 512' in css.locator('tbody tr').first.inner_text()
+    figure = page.locator('[data-figure=tinelli-bb72-pbit-reference]')
+    assert figure.is_visible()
+    assert figure.locator('.curve-group[data-visible=true]').count() == 6
+    assert figure.locator('.point').count() == figure.locator('.error-bar').count() == 38
+    assert 'syndrome round' in figure.inner_text()
+
+
 def verify(output,url):
     output.mkdir(parents=True,exist_ok=False);checks=[];errors=[]
     catalog=json.loads((ROOT/'web/research/catalog.json').read_text())
@@ -19,6 +61,8 @@ def verify(output,url):
         page.route('**/app.js',lambda r:r.fulfill(body=app,content_type='text/javascript'))
         page.goto(url+'#results');page.wait_for_function("document.querySelector('#catalog-status').textContent.includes('measured')")
         page.locator('#select-paper').select_option('tinelli-2611-26395-v1')
+        verify_bb72_study_tables(page)
+        verify_bb72_decoder_comparison(page, catalog)
         figures = {'tinelli-figure-3': 56, 'tinelli-tuned-100': 84,
                    'tinelli-asced-100': 56, 'tinelli-deep-400': 112}
         for figure_id, rows in figures.items():
@@ -37,11 +81,14 @@ def verify(output,url):
         assert paired.locator('.point').count() == paired.locator('.error-bar').count() == 28
         assert paired.locator('.paper-star').count() == 0
         assert paired.locator('tbody tr').count() == 14
-        assert paired.get_by_role('columnheader', name='Source BP failures').count() == 1
-        assert paired.get_by_role('columnheader', name='Tuned BP failures').count() == 1
-        assert paired.locator('tbody tr td:nth-child(8)').evaluate_all(
-            'cells => cells.every(cell => cell.scrollWidth <= cell.clientWidth && getComputedStyle(cell).whiteSpace === "normal")')
-        assert paired.get_by_role('combobox', name='Metric for plot', exact=False).locator('option').first.text_content() == 'Block failure rate'
+        assert paired.get_by_role('columnheader', name='Block failure reduction').count() == 1
+        assert paired.locator('tbody tr td:nth-child(9)').evaluate_all(
+            'cells => cells.every(cell => cell.scrollWidth <= cell.clientWidth)')
+        metric = paired.get_by_role('combobox', name='Metric for plot', exact=False)
+        metric.select_option('logical_rate')
+        assert paired.get_by_role('columnheader', name='Logical error reduction').count() == 1
+        assert paired.locator('.point').count() == paired.locator('.error-bar').count() == 28
+        assert paired.locator('.point[aria-label*="failures 101,933"]').count() == 1
         assert paired.get_by_role('button', name='Damping only · d = 0.576684', exact=False).count() == 1
         with page.expect_download() as download:
             paired.get_by_role('button', name='Export visible table', exact=True).click()
@@ -49,21 +96,50 @@ def verify(output,url):
         download.value.save_as(path)
         with path.open() as stream:
             exported = list(csv.DictReader(stream))
-        assert len(exported) == 14 and {r['Shots'] for r in exported} == {'4,096'}
-        for column, total, damping in (('Source BP failures', 4694, 294), ('Tuned BP failures', 1326, 27)):
-            assert sum(int(row[column].replace(',', '')) for row in exported) == total
-            assert sum(int(row[column].replace(',', '')) for row in exported
-                       if row['Tuned BP settings'].startswith('Damping only')) == damping
-        paired.locator('[data-select=input]').select_option('tinelli-color-memory-z')
-        assert paired.locator('tbody tr').count() == 5
-        tuned = paired.get_by_role('checkbox', name='Tuned BP', exact=False)
+        assert len(exported) == 14
+        assert sum(int(row['Paired shots'].replace(',', '')) for row in exported) == 36_284_672
+        assert min(int(row[f'{arm} BP logical errors'].replace(',', ''))
+                   for row in exported for arm in ('Source', 'Tuned')) == 38
+        assert sum(row['Tuned BP settings'].startswith('Damping only') for row in exported) == 3
+        fixed = page.locator('[data-figure=tinelli-bp-core-fixed-holdout]')
+        assert fixed.locator('tbody tr').count() == 14
+        assert fixed.get_by_role('columnheader', name='Block rescued / added').count() == 1
+        assert fixed.get_by_role('combobox', name='Metric for plot', exact=False).locator('option[value=logical_rate]').count() == 0
+        with page.expect_download() as download:
+            fixed.get_by_role('button', name='Export visible table', exact=True).click()
+        path = output/'tinelli-fixed-paired.csv'
+        download.value.save_as(path)
+        with path.open() as stream:
+            fixed_export = list(csv.DictReader(stream))
+        assert {r['Paired shots'] for r in fixed_export} == {'4,096'}
+        for column, total in (('Source BP block failures', 4694), ('Tuned BP block failures', 1326)):
+            assert sum(int(row[column].replace(',', '')) for row in fixed_export) == total
+        fixed.locator('[data-select=input]').select_option('tinelli-color-memory-z')
+        assert fixed.locator('tbody tr').count() == 5
+        tuned = fixed.get_by_role('checkbox', name='Tuned BP', exact=False)
         tuned.uncheck()
-        assert paired.locator('tbody tr').count() == 5
-        assert paired.locator('tbody tr td:nth-child(5)').all_text_contents() == ['—'] * 5
+        assert fixed.locator('tbody tr td:nth-child(5)').all_text_contents() == ['—'] * 5
         tuned.check()
+        widths = page.locator('[data-figure=tinelli-bb72-ten]')
+        assert widths.locator('.curve-group[data-visible=true]').count() == 8
+        assert widths.locator('tbody tr').count() == widths.locator('.error-bar').count() == 32
+        k256 = widths.locator('.curve-group[data-decoder=tinelli-bb72-ten-k256][data-visible=true]')
+        assert k256.locator('.point').count() == 4
+        with page.expect_download() as download:
+            widths.get_by_role('button', name='Export visible table', exact=True).click()
+        path = output/'tinelli-bb72-widths.csv'
+        download.value.save_as(path)
+        with path.open() as stream:
+            exported = list(csv.DictReader(stream))
+        assert len(exported) == 32
+        assert [int(r['Wrong logical predictions']) for r in exported if 'K=256' in r['Series']] == [10, 10, 10, 15]
+        reports = page.get_by_role('navigation', name='Supplemental results').get_by_role('link')
+        assert reports.count() == 3
+        assert all(page.request.get(link.get_attribute('href')).ok for link in reports.all())
         page.locator('#select-paper').select_option('')
         checks.append('Tinelli shows all 308 measured rows across separate source, tuned BP, aSCED and final 400-sweep plots')
-        checks.append('Tinelli pairs 14 fixed holdout settings across three plots with 28 error bars and verified CSV counts')
+        checks.append('Tinelli compares both 100-sweep BP arms at 14 resolved rates in block-failure and logical-error plots and CSV')
+        checks.append('Tinelli shows all eight audited BB72 widths, exports the four K=256 endpoints and links three published reports')
         custom_input=page.locator('[data-plot]').first.locator('[data-select=input]').input_value()
         page.locator('#select-paper').select_option('yao-2312-10950-v2')
         assert page.locator('[data-figure]').count()==7
