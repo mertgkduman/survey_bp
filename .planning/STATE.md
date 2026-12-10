@@ -7,8 +7,8 @@ current_plan: 17
 status: executing
 stopped_at: Advanced BP kernel tuning running. Confirmation jobs and collector 62150056 depend on training.
 last_updated: "2026-11-30T06:22:46.200430+00:00"
-last_activity: 2026-12-03
-last_activity_desc: "Completed quick 261203-vko and verified all eight BB72 widths through K=256 on GitHub Pages."
+last_activity: 2026-12-09
+last_activity_desc: "Completed quick 261209-s63 with the circuit-level aSCED branch page and audited width campaign figures."
 state_head: 82e2a1e5ed105d463c9cb4d45b2112096f7bfb13
 progress:
   total_phases: 15
@@ -406,6 +406,7 @@ Phase 2 is complete (16/16 plans; 5/5 goal criteria; clean review; 46/46 securit
 
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
+| 261209-s63 | Publish the circuit-level aSCED results branch | 2026-12-09 | 439a2e69 | Data, figures and browser checks passed | [261209-s63](./quick/261209-s63-publish-the-circuit-level-asced-results-/) |
 | 261209-rb0 | Consolidate local research and published Tinelli releases | 2026-12-09 | — | Evidence, catalog and browser checks passed | [261209-rb0](./quick/261209-rb0-consolidate-local-and-github-main-while-/) |
 | 261209-r4d | Tune sum-product damping for both Tinelli detector models at 100 iterations | 2026-12-09 | 8b3f1c85 | All 28 holdouts audited and both figures compiled | [261209-r4d](./quick/261209-r4d-tune-sum-product-damping-for-both-tinell/) |
 | 261209-qk6 | Write the Tinelli mixed-alphabet DEM tuning manuscript subsubsection | 2026-12-09 | ec41d30f | Results reconciled and IEEEtran compile passed | [261209-qk6](./quick/261209-qk6-write-the-tinelli-mixed-alphabet-dem-tun/) |
