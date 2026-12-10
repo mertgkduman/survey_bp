@@ -216,6 +216,8 @@ Phase 02 P10–P16 gap-closure metrics are recorded in their individual summarie
 
 ### Circuit aSCED evidence
 
+- Quick task 261210-fzk tracks an independently audited BB70 checkpoint at ten logical errors in both K=256 arms per basis and physical rate. It reads the existing sealed samples and reports separately while the 50-error campaign continues. [Checkpoint protocol](../data/reproductions/circuit-asced/bb70-width/README.md#ten-error-checkpoints-at-k256)
+
 - Quick task 261210-ezh qualified and dispatched the paired BB70 binary/mixed DEM sweep. The eight released PriorTilt basis/rate cases use nested widths through 256, 32 BP sweeps per path, and shared moving-qubit physical faults. The 50-logical-error stopping cohorts are in production. [Campaign settings](../data/reproductions/circuit-asced/bb70-width/README.md)
 
 - Phase 12 completed a circuit aSCED integration slice with exact four-state Stim DEM regrouping, affine conditioning, sparse parity splitters, and redundant/XOR/duplicate checks. Phase 13 recorded independently audited paired CPU and GPU holdouts. Standalone aSCED's BB144 deficit was dominated by detector nonconvergence. The detector-gated hybrid used 17% and 7% fewer directed updates on 1,024 fresh BB144 shots per X/Z basis, with 37/31 observable errors against 35/31 for PriorTilt. Broader circuit reproduction and publication gates remain open. [Results and evidence](../data/reproductions/circuit-asced/BP4-RESULTS.md)
